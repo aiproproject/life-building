@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=24.7" />
-  <link rel="stylesheet" href="admin.css?v=24.7" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=24.8" />
+  <link rel="stylesheet" href="admin.css?v=24.8" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -748,6 +748,24 @@
               </div>
             </div>
           </form>
+          <form id="aiConfigForm">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>مساعد الموقع الذكي (AI)</h3>
+                  <p class="muted">بيرد من بيانات الموقع بس. المفتاح بيتحفظ على السيرفر ومبيظهرش في المتصفح. الموديلات بترتيب الأفضلية، ولو واحد وقع بيجرب اللي بعده.</p>
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field"><label><input type="checkbox" id="aiEnabled" /> تفعيل المساعد</label></div>
+                <div class="field"><label for="aiBaseUrl">Base URL</label><input type="url" id="aiBaseUrl" dir="ltr" placeholder="https://gateway.example.com/v1" /></div>
+                <div class="field"><label for="aiModels">الموديلات (مفصولة بفاصلة بالترتيب)</label><input type="text" id="aiModels" dir="ltr" placeholder="model-a, model-b" /></div>
+                <div class="field"><label for="aiKey">API Key</label><input type="password" id="aiKey" dir="ltr" autocomplete="new-password" placeholder="سيب فاضي للإبقاء على المفتاح الحالي" /></div>
+              </div>
+              <p class="muted" id="aiStatusLine"></p>
+              <div class="adm-modal-foot"><button type="submit" class="adm-btn adm-btn-primary"><i data-lucide="check" class="adm-ic"></i><span>حفظ إعدادات المساعد</span></button></div>
+            </div>
+          </form>
         </section>
 
         <!-- TAB 8: FULL BRANDING, FAVICON, COLORS, ANIMATIONS & SEO -->
@@ -1353,8 +1371,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=24.7"></script>
-  <script src="assets/vendor/leaflet.js?v=24.7"></script>
-  <script src="admin.js?v=24.7"></script>
+  <script src="assets/vendor/lucide.min.js?v=24.8"></script>
+  <script src="assets/vendor/leaflet.js?v=24.8"></script>
+  <script src="admin.js?v=24.8"></script>
 </body>
 </html>

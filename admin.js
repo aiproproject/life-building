@@ -476,7 +476,7 @@ function doPost(e) {
     authScreen.classList.add('hidden');
     adminShell.classList.remove('hidden');
     refreshIcons();
-    await Promise.all([loadSiteContent(), loadInquiries(), loadApplications(), loadJobs(), loadMailConfig(), loadMediaLibrary()]);
+    await Promise.all([loadSiteContent(), loadInquiries(), loadApplications(), loadJobs(), loadMailConfig(), loadAiConfig(), loadMediaLibrary()]);
   }
 
   loginForm?.addEventListener('submit', async (e) => {
@@ -2035,6 +2035,34 @@ function doPost(e) {
   document.getElementById('copyAppsScriptBtn')?.addEventListener('click', async () => {
     await navigator.clipboard.writeText(APPS_SCRIPT_CODE).catch(() => {});
     toast('✓ تم نسخ كود Google Apps Script الجاهز! الصقه في script.google.com');
+  });
+
+  async function loadAiConfig() {
+    try {
+      const c = await apiFetch('/api/admin/ai-config');
+      document.getElementById('aiEnabled').checked = c.enabled !== false;
+      document.getElementById('aiBaseUrl').value = c.baseUrl || '';
+      document.getElementById('aiModels').value = (c.models || []).join(', ');
+      document.getElementById('aiKey').value = '';
+      const st = c.stats || {};
+      document.getElementById('aiStatusLine').textContent = (c.live ? 'الحالة: شغال' : 'الحالة: مش شغال (ناقص Base URL أو موديلات أو مفتاح)') + (c.hasKey ? ' | المفتاح محفوظ' : '') + ` | ردود ناجحة: ${st.ok || 0}، فاشلة: ${st.failed || 0}` + (st.lastError ? ` | آخر خطأ: ${st.lastError}` : '');
+    } catch (err) { /* ignore */ }
+  }
+  document.getElementById('aiConfigForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await apiFetch('/api/admin/ai-config', {
+        method: 'PUT',
+        body: JSON.stringify({
+          enabled: document.getElementById('aiEnabled').checked,
+          baseUrl: document.getElementById('aiBaseUrl').value.trim(),
+          models: document.getElementById('aiModels').value,
+          apiKey: document.getElementById('aiKey').value.trim()
+        })
+      });
+      await loadAiConfig();
+      toast('✓ تم حفظ إعدادات المساعد');
+    } catch (err) { toast(err.message); }
   });
 
   async function loadMailConfig() {

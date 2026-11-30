@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v24.8 (2026-11-30)
+- AI site assistant: chat widget on home, project and careers pages (Arabic/English, brand style). Answers only from the site's own data (services, projects, branches, contact, open jobs) and hands off to WhatsApp or the inquiry form when it does not know.
+- Server-side proxy (POST /api/assistant): the API key never reaches the browser; per-IP rate limit (20 per 10 min) and a global hourly cap; models are tried in order, so a failing model falls through to the next; if all fail the visitor gets a friendly message with the WhatsApp option.
+- Admin: AI assistant settings (enable, base URL, model order, key) in the Direct Email tab. The widget stays hidden until configured.
+- Config can also come from environment variables AI_BASE_URL, AI_API_KEY, AI_MODELS, AI_ENABLED (they survive redeploys).
+
 ## v24.7 (2026-11-30)
 - Admin: new Quick Add for projects. Add several projects at once with photo, name, location and category, then refine each one from the edit button.
 - Admin: the built-in Google Drive Apps Script template now checks a shared secret, so only the site can post to it.
