@@ -899,7 +899,7 @@ function buildInquiryEmailHtml(inquiry) {
   </div>`;
 }
 
-async function dispatchDirectEmail(inquiry, overrideConfig = null) {
+async function dispatchDirectEmail(inquiry, overrideConfig = null, emailAttachments = null) {
   const cfg = overrideConfig || (await readJsonSafe(MAIL_CONFIG_FILE, {}));
   const content = await readJsonSafe(CONTENT_FILE, {});
   const primaryEmail = cleanText(cfg.receiverEmail || content?.contact?.email || 'lifebuilding@consultant.com', 150);
@@ -954,7 +954,14 @@ async function dispatchDirectEmail(inquiry, overrideConfig = null) {
         cc: ccEmails.length ? ccEmails : undefined,
         reply_to: inquiry.email || undefined,
         subject,
-        html: htmlBody
+        html: htmlBody,
+        attachments:
+          Array.isArray(emailAttachments) && emailAttachments.length
+            ? emailAttachments.slice(0, 5).map((a) => ({
+                filename: String(a.filename || 'attachment.bin').slice(0, 140),
+                content: String(a.content || '')
+              }))
+            : undefined
       })
     });
     if (!resp.ok) {
@@ -1142,16 +1149,20 @@ async function handleApi(req, res, pathname, urlObj) {
     };
 
     try {
-      const mailResult = await dispatchDirectEmail({
-        type: 'career',
-        createdAt: application.createdAt,
-        name,
-        phone,
-        email,
-        message,
-        customSubject: `طلب توظيف جديد: ${job.title?.ar || job.code || job.id} — ${name}`,
-        customHtml: buildApplicationEmailHtml(application)
-      });
+      const mailResult = await dispatchDirectEmail(
+        {
+          type: 'career',
+          createdAt: application.createdAt,
+          name,
+          phone,
+          email,
+          message,
+          customSubject: `طلب توظيف جديد: ${job.title?.ar || job.code || job.id} — ${name}`,
+          customHtml: buildApplicationEmailHtml(application)
+        },
+        null,
+        [{ filename: `${name} - ${cvName}`.slice(0, 140), content: cvB64 }]
+      );
       application.emailDispatched = Boolean(mailResult.sent);
       if (mailResult.to) application.emailTo = mailResult.to;
       if (mailResult.cc) application.emailCc = mailResult.cc;
@@ -1312,7 +1323,10 @@ async function handleApi(req, res, pathname, urlObj) {
 
     // 2. Dispatch direct server-side email
     try {
-      const mailResult = await dispatchDirectEmail(inquiry);
+      const mailAttachments = (memoryBuffersForDrive || [])
+        .filter((f) => f && f.buffer)
+        .map((f) => ({ filename: String(f.originalName || 'attachment.bin').slice(0, 140), content: f.buffer.toString('base64') }));
+      const mailResult = await dispatchDirectEmail(inquiry, null, mailAttachments);
       inquiry.emailDispatched = Boolean(mailResult.sent);
       if (mailResult.to) inquiry.emailTo = mailResult.to;
       if (mailResult.cc) inquiry.emailCc = mailResult.cc;
@@ -1764,6 +1778,71 @@ async function handleApi(req, res, pathname, urlObj) {
   }
 
   // 12. Inquiries management
+  // ---- Admin: manage job openings (portal content) ----
+  function sanitizeJobInput(body, existing = {}) {
+    const t = (v, max = 150) => cleanText(String(v ?? ''), max);
+    const pair = (obj, max = 150) => ({ ar: t(obj?.ar, max), en: t(obj?.en, max) });
+    const reqList = (v) => {
+      if (Array.isArray(v)) return v.map((x) => t(x, 200)).filter(Boolean).slice(0, 20);
+      return String(v || '').split('\n').map((x) => t(x, 200)).filter(Boolean).slice(0, 20);
+    };
+    const job = {
+      id: existing.id || `job-${Date.now().toString(36)}-${crypto.randomBytes(3).toString('hex')}`,
+      code: t(body.code, 30) || existing.code || '',
+      status: body.status === 'closed' ? 'closed' : 'open',
+      title: pair(body.title),
+      dept: pair(body.dept),
+      location: pair(body.location),
+      type: pair(body.type, 60),
+      exp: pair(body.exp, 80),
+      summary: pair(body.summary, 500),
+      requirements: { ar: reqList(body.requirements?.ar), en: reqList(body.requirements?.en) }
+    };
+    if (!job.title.ar && !job.title.en) return null;
+    return job;
+  }
+
+  if (pathname === '/api/admin/jobs' && req.method === 'GET') {
+    if (!requireAdmin(req, res, false)) return;
+    const jobs = await readJsonSafe(CAREERS_FILE, DEFAULT_JOBS);
+    return sendJson(res, 200, { jobs: Array.isArray(jobs) ? jobs : [] });
+  }
+
+  if (pathname === '/api/admin/jobs' && req.method === 'POST') {
+    if (!requireAdmin(req, res, true)) return;
+    const body = await readRequestBody(req, 64 * 1024);
+    const job = sanitizeJobInput(body);
+    if (!job) return sendJson(res, 400, { error: 'اسم الوظيفة مطلوب.' });
+    let jobs = await readJsonSafe(CAREERS_FILE, DEFAULT_JOBS);
+    jobs = Array.isArray(jobs) ? jobs : [];
+    jobs.unshift(job);
+    await atomicWriteJson(CAREERS_FILE, jobs);
+    return sendJson(res, 200, { ok: true, job });
+  }
+
+  if (pathname.startsWith('/api/admin/jobs/')) {
+    if (!requireAdmin(req, res, true)) return;
+    const jobId = decodeURIComponent(pathname.slice('/api/admin/jobs/'.length)).split('?')[0];
+    let jobs = await readJsonSafe(CAREERS_FILE, DEFAULT_JOBS);
+    jobs = Array.isArray(jobs) ? jobs : [];
+    const idx = jobs.findIndex((j) => j.id === jobId);
+    if (idx === -1) return sendJson(res, 404, { error: 'Job not found.' });
+    if (req.method === 'PUT') {
+      const body = await readRequestBody(req, 64 * 1024);
+      const job = sanitizeJobInput(body, jobs[idx]);
+      if (!job) return sendJson(res, 400, { error: 'اسم الوظيفة مطلوب.' });
+      jobs[idx] = job;
+      await atomicWriteJson(CAREERS_FILE, jobs);
+      return sendJson(res, 200, { ok: true, job });
+    }
+    if (req.method === 'DELETE') {
+      jobs.splice(idx, 1);
+      await atomicWriteJson(CAREERS_FILE, jobs);
+      return sendJson(res, 200, { ok: true });
+    }
+    return sendJson(res, 405, { error: 'Method not allowed.' });
+  }
+
   if (req.method === 'GET' && pathname === '/api/admin/applications') {
     if (!requireAdmin(req, res, false)) return;
     const applications = await readJsonSafe(APPLICATIONS_FILE, []);

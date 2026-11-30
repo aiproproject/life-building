@@ -9,6 +9,7 @@
   let currentLang = savedLang === 'en' ? 'en' : 'ar';
   let activeServiceFilter = 'all';
   let activeProjectFilter = 'all';
+  let activeCountryFilter = 'all';
   let activeMapFilter = 'all';
   let siteData = null;
 
@@ -67,6 +68,7 @@
       projects_tag: 'سابقة الأعمال',
       projects_title: 'نماذج من مشروعاتنا على أرض الواقع',
       proj_all: 'الكل',
+      proj_country_all: 'كل الدول',
       proj_res: 'سكني',
       proj_com: 'تجاري وإداري',
       proj_fin: 'تشطيبات',
@@ -171,6 +173,7 @@
       projects_tag: 'Portfolio',
       projects_title: 'Selected Projects Delivered on the Ground',
       proj_all: 'All',
+      proj_country_all: 'All countries',
       proj_res: 'Residential',
       proj_com: 'Commercial & Admin',
       proj_fin: 'Finishing',
@@ -1275,12 +1278,17 @@
     if (projectsGrid) {
       projectsGrid.innerHTML = projects
         .map((proj) => {
-          const hidden = activeProjectFilter !== 'all' && proj.category !== activeProjectFilter ? ' hidden' : '';
+          const cKey = String((proj.country && (proj.country.en || proj.country.ar)) || 'egypt').trim().toLowerCase();
+          const hidden =
+            (activeProjectFilter !== 'all' && proj.category !== activeProjectFilter) ||
+            (activeCountryFilter !== 'all' && cKey !== activeCountryFilter)
+              ? ' hidden'
+              : '';
           const hasCoords = Number.isFinite(Number(proj.lat)) && Number.isFinite(Number(proj.lng)) && settings.enableMapJourney !== false;
           const slides = getProjectSlides(proj);
           const firstCaption = tObj(slides[0]?.caption, '');
           return `
-            <article class="project-card reveal-up${hidden}" data-proj-cat="${esc(proj.category)}" data-proj-id="${esc(proj.id)}">
+            <article class="project-card reveal-up${hidden}" data-proj-cat="${esc(proj.category)}" data-proj-country="${esc(cKey)}" data-proj-id="${esc(proj.id)}">
               <div class="project-img-wrap">
                 ${slides
                   .map(
@@ -1327,6 +1335,40 @@
             </article>`;
         })
         .join('');
+
+      const countryWrap = document.getElementById('projectsCountryFilter');
+      if (countryWrap) {
+        const seen = new Map();
+        projects.forEach((p) => {
+          const c = p.country && (p.country.en || p.country.ar) ? p.country : { ar: 'مصر', en: 'Egypt' };
+          const key = String(c.en || c.ar).trim().toLowerCase();
+          if (key && !seen.has(key)) seen.set(key, c);
+        });
+        if (seen.size > 1) {
+          countryWrap.classList.remove('hidden');
+          countryWrap.innerHTML = [
+            `<button class="filter-pill${activeCountryFilter === 'all' ? ' active' : ''}" data-country-filter="all">${esc(dict.proj_country_all || 'الكل')}</button>`
+          ]
+            .concat(
+              [...seen.entries()].map(
+                ([key, c]) =>
+                  `<button class="filter-pill${activeCountryFilter === key ? ' active' : ''}" data-country-filter="${esc(key)}">${esc(tObj(c))}</button>`
+              )
+            )
+            .join('');
+          countryWrap.querySelectorAll('[data-country-filter]').forEach((pill) => {
+            pill.addEventListener('click', () => {
+              activeCountryFilter = pill.dataset.countryFilter;
+              countryWrap.querySelectorAll('.filter-pill').forEach((p2) => p2.classList.toggle('active', p2 === pill));
+              applyProjectFilters();
+            });
+          });
+        } else {
+          countryWrap.classList.add('hidden');
+          countryWrap.innerHTML = '';
+          activeCountryFilter = 'all';
+        }
+      }
 
       projectsGrid.querySelectorAll('.project-card').forEach((card, cardIdx) => {
         const imgs = [...card.querySelectorAll('.project-slide-img')];
@@ -1507,15 +1549,21 @@
     });
   });
 
+  function applyProjectFilters() {
+    document.querySelectorAll('.project-card').forEach((card) => {
+      const okCat = activeProjectFilter === 'all' || card.dataset.projCat === activeProjectFilter;
+      const okCountry = activeCountryFilter === 'all' || card.dataset.projCountry === activeCountryFilter;
+      card.classList.toggle('hidden', !(okCat && okCountry));
+    });
+  }
+
   const projectPills = document.querySelectorAll('[data-project-filter]');
   projectPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       projectPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
       activeProjectFilter = pill.dataset.projectFilter;
-      document.querySelectorAll('.project-card').forEach((card) => {
-        card.classList.toggle('hidden', activeProjectFilter !== 'all' && card.dataset.projCat !== activeProjectFilter);
-      });
+      applyProjectFilters();
     });
   });
 

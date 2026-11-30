@@ -439,7 +439,7 @@
     authScreen.classList.add('hidden');
     adminShell.classList.remove('hidden');
     refreshIcons();
-    await Promise.all([loadSiteContent(), loadInquiries(), loadApplications(), loadMailConfig(), loadMediaLibrary()]);
+    await Promise.all([loadSiteContent(), loadInquiries(), loadApplications(), loadJobs(), loadMailConfig(), loadMediaLibrary()]);
   }
 
   loginForm?.addEventListener('submit', async (e) => {
@@ -746,6 +746,132 @@
 
   // --- 1. Inquiries Inbox (with Client Attachment Downloads & Drive Links) ---
   // --- Careers / applications ---
+  // ---- Jobs management (careers portal content) ----
+  let jobsData = [];
+
+  async function loadJobs() {
+    try {
+      const res = await apiFetch('/api/admin/jobs');
+      jobsData = res.jobs || [];
+    } catch {
+      jobsData = [];
+    }
+    renderJobs();
+  }
+
+  function jobPairText(obj) {
+    if (!obj) return '';
+    if (typeof obj === 'string') return obj;
+    return (admLang === 'ar' ? obj.ar || obj.en : obj.en || obj.ar) || '';
+  }
+
+  function renderJobs() {
+    const container = document.getElementById('jobsAdminList');
+    if (!container) return;
+    if (!jobsData.length) {
+      container.innerHTML = `<p class="muted">${admLang === 'ar' ? 'لا توجد وظايف بعد.' : 'No jobs yet.'}</p>`;
+      return;
+    }
+    container.innerHTML = jobsData
+      .map((job) => {
+        const closed = job.status === 'closed';
+        return `
+        <div class="inq-card" data-job-id="${esc(job.id)}">
+          <div class="inq-top">
+            <div>
+              <strong>${esc(jobPairText(job.title))}</strong>
+              <div class="muted">${esc(jobPairText(job.dept))} · ${esc(jobPairText(job.location))}</div>
+            </div>
+            <div class="inq-badges">
+              <span class="tag-chip ${closed ? '' : 'new'}">${closed ? (admLang === 'ar' ? 'مغلقة' : 'Closed') : (admLang === 'ar' ? 'متاحة' : 'Open')}</span>
+              <span class="tag-chip">${esc(jobPairText(job.type))}</span>
+              ${job.code ? `<span class="tag-chip" dir="ltr">${esc(job.code)}</span>` : ''}
+            </div>
+          </div>
+          <div class="inq-actions">
+            <button type="button" class="adm-btn adm-btn-outline" data-job-edit="${esc(job.id)}">
+              <i data-lucide="pencil" class="adm-ic"></i> ${admLang === 'ar' ? 'تعديل' : 'Edit'}
+            </button>
+            <button type="button" class="adm-icon-btn" data-job-del="${esc(job.id)}" aria-label="حذف" title="حذف">
+              <i data-lucide="trash-2" class="adm-ic"></i>
+            </button>
+          </div>
+        </div>`;
+      })
+      .join('');
+
+    container.querySelectorAll('[data-job-edit]').forEach((btn) => {
+      btn.addEventListener('click', () => openJobEditor(jobsData.find((j) => j.id === btn.dataset.jobEdit)));
+    });
+    container.querySelectorAll('[data-job-del]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm(admLang === 'ar' ? 'حذف الوظيفة نهائيًا من البوابة؟' : 'Delete this job from the portal?')) return;
+        try {
+          await apiFetch(`/api/admin/jobs/${encodeURIComponent(btn.dataset.jobDel)}`, { method: 'DELETE' });
+          toast('✓ تم حذف الوظيفة');
+          await loadJobs();
+        } catch (err) { toast(err.message); }
+      });
+    });
+    refreshLucide();
+  }
+
+  const jobEditorModal = document.getElementById('jobEditorModal');
+
+  function openJobEditor(job) {
+    const j = job || {};
+    document.getElementById('jeId').value = j.id || '';
+    document.getElementById('jeCode').value = j.code || '';
+    document.getElementById('jeStatus').value = j.status === 'closed' ? 'closed' : 'open';
+    document.getElementById('jeTypeAr').value = j.type?.ar || '';
+    document.getElementById('jeTypeEn').value = j.type?.en || '';
+    document.getElementById('jeTitleAr').value = j.title?.ar || '';
+    document.getElementById('jeTitleEn').value = j.title?.en || '';
+    document.getElementById('jeDeptAr').value = j.dept?.ar || '';
+    document.getElementById('jeDeptEn').value = j.dept?.en || '';
+    document.getElementById('jeLocAr').value = j.location?.ar || '';
+    document.getElementById('jeLocEn').value = j.location?.en || '';
+    document.getElementById('jeExpAr').value = j.exp?.ar || '';
+    document.getElementById('jeExpEn').value = j.exp?.en || '';
+    document.getElementById('jeSumAr').value = j.summary?.ar || '';
+    document.getElementById('jeSumEn').value = j.summary?.en || '';
+    document.getElementById('jeReqAr').value = (j.requirements?.ar || []).join('\n');
+    document.getElementById('jeReqEn').value = (j.requirements?.en || []).join('\n');
+    document.getElementById('jobModalHeading').textContent = j.id ? 'تحرير الوظيفة' : 'إضافة وظيفة جديدة';
+    jobEditorModal.classList.add('open');
+  }
+
+  document.getElementById('addJobBtn')?.addEventListener('click', () => openJobEditor(null));
+  document.getElementById('closeJobModal')?.addEventListener('click', () => jobEditorModal.classList.remove('open'));
+
+  document.getElementById('jobEditorForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('jeId').value;
+    const payload = {
+      code: document.getElementById('jeCode').value.trim(),
+      status: document.getElementById('jeStatus').value,
+      type: { ar: document.getElementById('jeTypeAr').value.trim(), en: document.getElementById('jeTypeEn').value.trim() },
+      title: { ar: document.getElementById('jeTitleAr').value.trim(), en: document.getElementById('jeTitleEn').value.trim() },
+      dept: { ar: document.getElementById('jeDeptAr').value.trim(), en: document.getElementById('jeDeptEn').value.trim() },
+      location: { ar: document.getElementById('jeLocAr').value.trim(), en: document.getElementById('jeLocEn').value.trim() },
+      exp: { ar: document.getElementById('jeExpAr').value.trim(), en: document.getElementById('jeExpEn').value.trim() },
+      summary: { ar: document.getElementById('jeSumAr').value.trim(), en: document.getElementById('jeSumEn').value.trim() },
+      requirements: {
+        ar: document.getElementById('jeReqAr').value.split('\n').map((x) => x.trim()).filter(Boolean),
+        en: document.getElementById('jeReqEn').value.split('\n').map((x) => x.trim()).filter(Boolean)
+      }
+    };
+    try {
+      await apiFetch(id ? `/api/admin/jobs/${encodeURIComponent(id)}` : '/api/admin/jobs', {
+        method: id ? 'PUT' : 'POST',
+        body: JSON.stringify(payload)
+      });
+      jobEditorModal.classList.remove('open');
+      toast('✓ تم حفظ الوظيفة');
+      await loadJobs();
+    } catch (err) { toast(err.message); }
+  });
+
   let applicationsData = [];
 
   async function loadApplications() {
@@ -1235,7 +1361,7 @@
         <div class="admin-item-card">
           <img src="${esc(p.image)}" alt="${esc(p.title?.ar)}" />
           <div class="admin-item-body">
-            <span class="tag-chip">${esc(p.badge?.ar)} • ${esc(p.location?.ar)} • ${slidesCount} صور</span>
+            <span class="tag-chip">${esc(p.country?.ar || 'مصر')} • ${esc(p.badge?.ar)} • ${esc(p.location?.ar)} • ${slidesCount} صور</span>
             <h4>${esc(p.title?.ar)}</h4>
             <p class="muted">${esc(p.summary?.ar)}</p>
             <small class="muted" dir="ltr">${p.lat ? `${p.lat}, ${p.lng}` : '—'}</small>
@@ -1284,6 +1410,7 @@
           image: 'assets/images/real/model-276-1.jpg',
           badge: { ar: 'سكني', en: 'Residential' },
           location: { ar: 'العاشر من رمضان', en: '10th of Ramadan City' },
+          country: { ar: 'مصر', en: 'Egypt' },
           title: { ar: '', en: '' },
           summary: { ar: '', en: '' },
           fullDesc: { ar: '', en: '' },
@@ -1297,6 +1424,8 @@
     document.getElementById('peBadgeAr').value = p.badge?.ar || '';
     document.getElementById('peBadgeEn').value = p.badge?.en || '';
     document.getElementById('peLocAr').value = p.location?.ar || '';
+    document.getElementById('peCountryAr').value = p.country?.ar || 'مصر';
+    document.getElementById('peCountryEn').value = p.country?.en || 'Egypt';
     document.getElementById('peLocEn').value = p.location?.en || '';
     document.getElementById('peTitleAr').value = p.title?.ar || '';
     document.getElementById('peTitleEn').value = p.title?.en || '';
@@ -1379,6 +1508,10 @@
       slides: cleanSlides.length ? cleanSlides : [{ image: mainImg, caption: { ar: document.getElementById('peSumAr').value.trim(), en: document.getElementById('peSumEn').value.trim() } }],
       badge: { ar: document.getElementById('peBadgeAr').value.trim(), en: document.getElementById('peBadgeEn').value.trim() },
       location: { ar: document.getElementById('peLocAr').value.trim(), en: document.getElementById('peLocEn').value.trim() },
+      country: {
+        ar: document.getElementById('peCountryAr').value.trim() || 'مصر',
+        en: document.getElementById('peCountryEn').value.trim() || 'Egypt'
+      },
       title: { ar: document.getElementById('peTitleAr').value.trim(), en: document.getElementById('peTitleEn').value.trim() },
       summary: { ar: document.getElementById('peSumAr').value.trim(), en: document.getElementById('peSumEn').value.trim() },
       fullDesc: { ar: document.getElementById('peFullAr').value.trim(), en: document.getElementById('peFullEn').value.trim() },

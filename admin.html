@@ -224,6 +224,20 @@
         <section class="tab-pane" id="tab-careers">
           <div class="panel">
             <div class="panel-head">
+              <div>
+                <h3 data-adm-i18n="jobs_heading">إدارة الوظايف</h3>
+                <p class="muted" data-adm-i18n="jobs_sub">أضف وعدّل الوظايف الظاهرة في صفحة التوظيف، وحدد نوع كل وظيفة (دوام كامل / جزئي...) وحالتها.</p>
+              </div>
+              <button type="button" class="adm-btn adm-btn-primary" id="addJobBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_job">إضافة وظيفة</span>
+              </button>
+            </div>
+            <div id="jobsAdminList" class="inquiries-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
               <h3 data-adm-i18n="careers_heading">طلبات التوظيف</h3>
               <div class="inline-controls">
                 <select id="appFilterStatus">
@@ -987,6 +1001,109 @@
   </div>
 
   <!-- Project Editor Modal -->
+  <div class="adm-modal" id="jobEditorModal">
+    <div class="adm-modal-box">
+      <div class="adm-modal-head">
+        <h3 id="jobModalHeading">تحرير الوظيفة</h3>
+        <button type="button" class="close-x" id="closeJobModal">&times;</button>
+      </div>
+      <form id="jobEditorForm" class="adm-modal-body">
+        <input type="hidden" id="jeId" />
+        <div class="form-grid-2">
+          <div class="field">
+            <label>كود الوظيفة</label>
+            <input type="text" id="jeCode" dir="ltr" placeholder="LB-CIV-01" />
+          </div>
+          <div class="field">
+            <label>الحالة / Status</label>
+            <select id="jeStatus">
+              <option value="open">متاحة (Open)</option>
+              <option value="closed">مغلقة (Closed)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>نوع الوظيفة (عربي)</label>
+            <input type="text" id="jeTypeAr" list="jobTypesAr" placeholder="دوام كامل" required />
+            <datalist id="jobTypesAr">
+              <option value="دوام كامل"></option>
+              <option value="دوام جزئي"></option>
+              <option value="عن بعد"></option>
+              <option value="تدريب"></option>
+              <option value="عقد مؤقت"></option>
+              <option value="بالقطعة / بنود"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label>Job Type (English)</label>
+            <input type="text" id="jeTypeEn" dir="ltr" list="jobTypesEn" placeholder="Full time" required />
+            <datalist id="jobTypesEn">
+              <option value="Full time"></option>
+              <option value="Part time"></option>
+              <option value="Remote"></option>
+              <option value="Internship"></option>
+              <option value="Fixed-term contract"></option>
+              <option value="Per-item / BOQ based"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label>اسم الوظيفة (عربي)</label>
+            <input type="text" id="jeTitleAr" required />
+          </div>
+          <div class="field">
+            <label>Job Title (English)</label>
+            <input type="text" id="jeTitleEn" dir="ltr" required />
+          </div>
+          <div class="field">
+            <label>القسم (عربي)</label>
+            <input type="text" id="jeDeptAr" required />
+          </div>
+          <div class="field">
+            <label>Department (English)</label>
+            <input type="text" id="jeDeptEn" dir="ltr" required />
+          </div>
+          <div class="field">
+            <label>الموقع (عربي)</label>
+            <input type="text" id="jeLocAr" required />
+          </div>
+          <div class="field">
+            <label>Location (English)</label>
+            <input type="text" id="jeLocEn" dir="ltr" required />
+          </div>
+          <div class="field">
+            <label>الخبرة المطلوبة (عربي)</label>
+            <input type="text" id="jeExpAr" placeholder="٢–٥ سنوات خبرة" />
+          </div>
+          <div class="field">
+            <label>Experience (English)</label>
+            <input type="text" id="jeExpEn" dir="ltr" placeholder="2-5 years experience" />
+          </div>
+          <div class="field">
+            <label>نبذة عن الدور (عربي)</label>
+            <textarea id="jeSumAr" rows="2" required></textarea>
+          </div>
+          <div class="field">
+            <label>Role Summary (English)</label>
+            <textarea id="jeSumEn" dir="ltr" rows="2" required></textarea>
+          </div>
+          <div class="field">
+            <label>المتطلبات بالعربية (كل متطلب في سطر)</label>
+            <textarea id="jeReqAr" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label>Requirements in English (One per line)</label>
+            <textarea id="jeReqEn" dir="ltr" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="adm-modal-foot">
+          <button type="submit" class="adm-btn adm-btn-primary">
+            <i data-lucide="check" class="adm-ic"></i>
+            <span>حفظ الوظيفة</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="adm-modal" id="projectEditorModal">
     <div class="adm-modal-box">
       <div class="adm-modal-head">
@@ -1018,6 +1135,30 @@
           <div class="field">
             <label>Location (English)</label>
             <input type="text" id="peLocEn" dir="ltr" required />
+          </div>
+          <div class="field">
+            <label>الدولة (عربي)</label>
+            <input type="text" id="peCountryAr" list="countryListAr" placeholder="مصر" />
+            <datalist id="countryListAr">
+              <option value="مصر"></option>
+              <option value="السعودية"></option>
+              <option value="الإمارات"></option>
+              <option value="قطر"></option>
+              <option value="الكويت"></option>
+              <option value="عُمان"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label>Country (English)</label>
+            <input type="text" id="peCountryEn" dir="ltr" list="countryListEn" placeholder="Egypt" />
+            <datalist id="countryListEn">
+              <option value="Egypt"></option>
+              <option value="Saudi Arabia"></option>
+              <option value="UAE"></option>
+              <option value="Qatar"></option>
+              <option value="Kuwait"></option>
+              <option value="Oman"></option>
+            </datalist>
           </div>
           <div class="field">
             <label>اسم المشروع (عربي)</label>
