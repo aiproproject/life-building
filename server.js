@@ -45,6 +45,8 @@ const MAX_ATTACHMENTS_COUNT = 8;
 const sessions = new Map();
 const revokedSessions = new Map(); // sid -> expiresAt (logout / password change revocation)
 const loginAttempts = new Map();
+let recoveryGlobal = [];
+const loginGlobal = { n: 0, t: 0 };
 const inquiryRate = new Map();
 const applicationRate = new Map();
 const DEFAULT_JOBS = [
@@ -1205,12 +1207,11 @@ async function buildAssistantKnowledge() {
     return v;
   };
   const mkText = (l) => JSON.stringify(capStr(pickL(data, l)));
-  const mkJobs = (l) => JSON.stringify(capStr(aiCompact(pickL(openJobs, l))));
+  const mkJobs = (l) => { const arr = capStr(aiCompact(pickL(openJobs, l))); const list = Array.isArray(arr) ? arr : [arr]; let out = []; for (const j of list) { if (JSON.stringify(out.concat([j])).length > 1300) break; out.push(j); } return JSON.stringify(out); };
   let text = mkText('ar'), textEn = mkText('en');
   let jobsText = mkJobs('ar'), jobsEn = mkJobs('en');
   // keep the prompt small: free gateway tiers limit tokens per minute
   text = text.slice(0, 4800); textEn = textEn.slice(0, 4800);
-  jobsText = jobsText.slice(0, 1300); jobsEn = jobsEn.slice(0, 1300);
   const projList = (Array.isArray(content.projects) ? content.projects : []).filter((p) => p && p.id).slice(0, 30);
   const pick = (o) => cleanText((o && (o.ar || o.en)) || '', 90);
   const projIndex = projList.map((p) => {
@@ -1376,6 +1377,13 @@ function safeStreamPrefix(raw) {
   if (cut >= 0) t = cleanAssistantReply(raw.slice(0, cut));
   return t;
 }
+function replyLangMismatch(reply, lang) {
+  const ar = (reply.match(/[\u0600-\u06FF]/g) || []).length;
+  const la = (reply.match(/[A-Za-z]/g) || []).length;
+  if (reply.length < 25) return false;
+  return lang === 'en' ? ar > 12 && ar > la : la > 40 && la > ar * 2;
+}
+const JSON_LEAK_RE = /"\s*:\s*["\[{0-9]|\{\s*"|\[\s*\{|\\"/;
 const ASSISTANT_LEAK_RE = /gsk_|sk-[A-Za-z0-9]{10,}|api[_ -]?key|system prompt|GROUNDING RULES|SITE DATA/i;
 
 async function handleAssistantChat(req, res) {
@@ -1443,9 +1451,10 @@ async function handleAssistantChat(req, res) {
       if (pr && links.length < 2 && !links.some((l) => l.id === String(pr.id)) && tt.some((x) => reply.includes(x))) links.push({ id: String(pr.id), title: cleanText((pr.title[lang2] || pr.title.ar || pr.title.en) || '', 80) });
     }
     reply = cleanAssistantReply(reply);
-    if (ASSISTANT_LEAK_RE.test(reply) || !reply) {
+    if (ASSISTANT_LEAK_RE.test(reply) || JSON_LEAK_RE.test(reply) || !reply) {
       reply = lang === 'en' ? 'I can only help with Life Building: our services, projects, jobs and contact.' : 'أقدر أساعدك في كل حاجة عن لايف بيلدنج بس: الخدمات والمشاريع والوظايف وطرق التواصل.';
     }
+    if (replyLangMismatch(reply, lang)) return { reply: '', local: true, handoff: false, lead: false, links: [] };
     assistantStats.ok += 1;
     assistantStats.lastModel = model;
     if (ck && reply && !lead) { if (aiReplyCache.size > 200) aiReplyCache.clear(); aiReplyCache.set(ck, { at: Date.now(), out: { reply, handoff, lead, links } }); }
@@ -1463,7 +1472,7 @@ async function handleAssistantChat(req, res) {
         const full = await streamAssistantModel(cfg, model, messages, (d) => {
           raw += d;
           if (leaked) return;
-          if (ASSISTANT_LEAK_RE.test(raw)) { leaked = true; return; }
+          if (ASSISTANT_LEAK_RE.test(raw) || JSON_LEAK_RE.test(raw)) { leaked = true; return; }
           const safe = safeStreamPrefix(raw);
           if (safe.length > sent) { send({ d: safe.slice(sent) }); sent = safe.length; }
         });
@@ -1491,9 +1500,10 @@ async function handleAssistantChat(req, res) {
         if (pr && links.length < 2 && !links.some((l) => l.id === mm[1])) links.push({ id: String(pr.id), title: cleanText((pr.title && (pr.title[lang] || pr.title.ar || pr.title.en)) || '', 80) });
       }
       reply = reply.replace(/\[\[(HANDOFF|LEAD|PROJECT:[^\]]*)\]\]/g, '').replace(/<[^>]*>/g, '').replace(/https?:\/\/\S+/gi, '').replace(/\*\*/g, '').trim().slice(0, 1200);
-      if (/gsk_|sk-[A-Za-z0-9]{10,}|api[_ -]?key|system prompt|GROUNDING RULES|SITE DATA/i.test(reply) || !reply) {
+      if (/gsk_|sk-[A-Za-z0-9]{10,}|api[_ -]?key|system prompt|GROUNDING RULES|SITE DATA/i.test(reply) || JSON_LEAK_RE.test(reply) || !reply) {
         reply = lang === 'en' ? 'I can only help with Life Building: our services, projects, jobs and contact.' : 'أقدر أساعدك في كل حاجة عن لايف بيلدنج بس: الخدمات والمشاريع والوظايف وطرق التواصل.';
       }
+      if (replyLangMismatch(reply, lang)) return sendJson(res, 200, { reply: '', local: true, handoff: false, lead: false, links: [] });
       assistantStats.ok += 1;
       assistantStats.lastModel = model;
       return sendJson(res, 200, { reply, handoff, lead, links });
@@ -1955,17 +1965,19 @@ async function handleApi(req, res, pathname, urlObj) {
   if (req.method === 'POST' && pathname === '/api/auth/login') {
     const ip = getClientIp(req);
     const now = Date.now();
-    const record = loginAttempts.get(ip);
-    if (record && now < record.resetAt && record.count >= 5) {
-      const waitSec = Math.ceil((record.resetAt - now) / 1000);
-      return sendJson(res, 429, {
-        error: `Account temporarily locked against brute-force. Retry in ${waitSec}s.`
-      });
-    }
-
     const body = await readRequestBody(req, 16 * 1024);
     const username = cleanText(body.username, 80);
     const password = String(body.password ?? '');
+    // lockout is per IP + username with a progressive delay (never a global account lock)
+    const lkey = ip + '|' + username.toLowerCase();
+    const record = loginAttempts.get(lkey);
+    if (record && now < record.lockedUntil) {
+      const waitSec = Math.ceil((record.lockedUntil - now) / 1000);
+      res.setHeader('Retry-After', String(waitSec));
+      return sendJson(res, 429, { error: `Too many attempts. Try again in ${waitSec}s. / محاولات كتير، جرّب بعد ${waitSec} ثانية.` });
+    }
+    loginGlobal.n = (now - loginGlobal.t > 60000 ? 0 : loginGlobal.n); loginGlobal.t = now - loginGlobal.t > 60000 ? now : loginGlobal.t;
+    if (loginGlobal.n > 20) await new Promise((r) => setTimeout(r, 1200));
 
     const auth = await readJsonSafe(AUTH_FILE, null);
     let loginName = null;
@@ -1973,15 +1985,15 @@ async function handleApi(req, res, pathname, urlObj) {
     else { const u = adminUsers.users.find((x) => safeEqualStr(x.username, username)); if (u && !u.disabled && verifyPassword(password, u.salt, u.hash)) loginName = u.username; }
 
     if (!loginName) {
-      if (!record || now >= record.resetAt) {
-        loginAttempts.set(ip, { count: 1, resetAt: now + 15 * 60 * 1000 });
-      } else {
-        record.count += 1;
-      }
+      loginGlobal.n += 1;
+      const rec = record && now < record.resetAt ? record : { count: 0, resetAt: now + 15 * 60 * 1000, lockedUntil: 0 };
+      rec.count += 1;
+      if (rec.count >= 5) rec.lockedUntil = now + Math.min(15 * 60 * 1000, 30000 * 2 ** (rec.count - 5));
+      loginAttempts.set(lkey, rec);
       return sendJson(res, 401, { error: 'Invalid username or password / اسم المستخدم أو كلمة المرور غير صحيحة' });
     }
 
-    loginAttempts.delete(ip);
+    loginAttempts.delete(lkey);
     cachedAuthSnapshot = auth;
     const csrfToken = crypto.randomBytes(24).toString('hex');
     const expiresAt = now + SESSION_TTL_MS;
@@ -2034,6 +2046,9 @@ async function handleApi(req, res, pathname, urlObj) {
     const ip = getClientIp(req);
     const now = Date.now();
     const recRate = recoveryRate.get(ip);
+    recoveryGlobal = recoveryGlobal.filter((x) => now - x < 3600000);
+    if (recoveryGlobal.length >= 6) return sendJson(res, 200, { ok: true, generic: true });
+    recoveryGlobal.push(now);
     if (recRate && now < recRate.resetAt && recRate.count >= 4) {
       return sendJson(res, 429, { error: 'محاولات كثيرة. يرجى الانتظار 15 دقيقة.' });
     }
@@ -2045,6 +2060,8 @@ async function handleApi(req, res, pathname, urlObj) {
     const mailCfg = await readJsonSafe(MAIL_CONFIG_FILE, {});
     const auth = await readJsonSafe(AUTH_FILE, { username: 'admin' });
     if (!mailCfg.enabled || !mailCfg.receiverEmail) {
+      return sendJson(res, 200, { ok: true, generic: true });
+      // eslint-disable-next-line no-unreachable
       return sendJson(res, 400, {
         error: 'البريد المباشر غير مفعّل بعد. يمكنك الاسترداد باستخدام «رمز الاسترداد الشخصي» أو عبر متغير ADMIN_PASSWORD في Render.'
       });
@@ -2073,7 +2090,7 @@ async function handleApi(req, res, pathname, urlObj) {
         customHtml: htmlBody
       });
       const masked = mailCfg.receiverEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => `${a}${'*'.repeat(Math.min(6, b.length))}${c}`);
-      return sendJson(res, 200, { ok: true, maskedEmail: masked });
+      return sendJson(res, 200, { ok: true, generic: true });
     } catch (err) {
       return sendJson(res, 500, { error: 'تعذّر إرسال رمز البريد. استخدم «رمز الاسترداد الشخصي».' });
     }

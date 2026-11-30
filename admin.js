@@ -2319,7 +2319,7 @@ function doPost(e) {
   document.getElementById('requestEmailCodeBtn')?.addEventListener('click', async () => {
     try {
       const res = await apiFetch('/api/auth/request-recovery', { method: 'POST', body: '{}' });
-      showRecMsg(`✓ تم إرسال رمز الاسترداد واسم المستخدم إلى: ${res.maskedEmail}`, true);
+      showRecMsg(`✓ لو البريد مفعّل، هيوصل رمز الاسترداد على بريد الإدارة المسجّل.`, true);
     } catch (err) {
       showRecMsg(err.message, false);
     }

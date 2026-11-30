@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.9
+Security: login lockout per IP+username with progressive delay (no global lock); recovery endpoint is generic (no masked email) with global rate cap; AI replies in the wrong language or JSON-looking replies are discarded; jobs knowledge cut by whole items. Chat: contact buttons now inline after every reply (hidden before when keyboard was open), local smart answers (services, projects, jobs, sectors, contact, request) used by chips and as fallback when the AI fails, never a dead error; chat no longer reopens across pages and the button hides while a form field is focused; chat button is draggable, snaps to an edge, remembers position (48px).
+
 ## v25.8.2
 Fix: seed project-to-sector/service links in the deployed default content (v25.8.1 had them only locally). Sector/service sheet now lists related projects live.
 

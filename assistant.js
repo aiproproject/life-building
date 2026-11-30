@@ -76,6 +76,23 @@
   }
   function save() { try { sessionStorage.setItem('lba_hist', JSON.stringify(history.slice(-10))); } catch {} }
 
+  function inlineActions(strong) {
+    msgsEl.querySelectorAll('.lba-inline-actions').forEach((x) => x.remove());
+    const t = T[lang()];
+    const row = document.createElement('div');
+    row.className = 'lba-inline-actions' + (strong ? ' lba-strong' : '');
+    const mk = (cls, label, href, ext) => { const x = document.createElement('a'); x.className = cls; x.textContent = label; x.href = href; if (ext) { x.target = '_blank'; x.rel = 'noopener noreferrer'; } return x; };
+    row.appendChild(mk('lba-wa', t.wa, 'https://wa.me/' + waNumber, true));
+    if (callNumber) row.appendChild(mk('lba-call', t.call, 'tel:' + callNumber, false));
+    const inq = mk('lba-inq', t.contactUs, '/#contact', false);
+    inq.addEventListener('click', (e) => {
+      panel.classList.remove('lba-open'); try { sessionStorage.removeItem('lba_open'); } catch {} fab.style.display = '';
+      if (location.pathname === '/') { e.preventDefault(); const el = document.getElementById('contact'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    row.appendChild(inq);
+    msgsEl.appendChild(row);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
   function showHandoff(show) {
     const t = T[lang()];
     handoffEl.innerHTML = '';
@@ -193,6 +210,62 @@
     actions(btns);
   }
 
+  // ---- local smart answers (no model): used for chips and as a fallback when the AI is busy ----
+  let siteC = null;
+  const tr2 = (o) => (o && typeof o === 'object' ? o[lang()] || o.ar || o.en || '' : o || '');
+  function intentOf(text) {
+    const q = String(text || '').toLowerCase();
+    if (/وظيف|شغل|توظيف|تقديم|job|career|hiring|vacanc|apply|cv/.test(q)) return 'jobs';
+    if (/مشروع|مشاريع|أعمال|اعمال|project|portfolio|work/.test(q)) return 'projects';
+    if (/خدم|service|تصميم|تشطيب|إشراف|اشراف|design|finishing|supervis/.test(q)) return 'services';
+    if (/قطاع|sector/.test(q)) return 'sectors';
+    if (/طلب|عرض سعر|سعر|اسعار|أسعار|تكلف|quote|price|cost|request|estimate|معاينة/.test(q)) return 'request';
+    if (/تواصل|رقم|تليفون|موبايل|واتس|اتصال|عنوان|فرع|فروع|contact|phone|call|whatsapp|address|branch|location|email/.test(q)) return 'contact';
+    return 'general';
+  }
+  async function localAnswer(intent) {
+    const ar = lang() === 'ar';
+    const c = siteC || {};
+    if (intent === 'services') {
+      const l = (c.services || []).map((x) => tr2(x.title)).filter(Boolean);
+      return { reply: (ar ? 'خدماتنا: ' : 'Our services: ') + l.join(ar ? '، ' : ', ') + (ar ? '.\nاضغط على أي خدمة في الصفحة تشوف مشروعاتها وتفاصيلها.' : '.\nTap any service on the page to see its projects and details.'), links: [] };
+    }
+    if (intent === 'sectors') {
+      const l = (c.sectors || []).map((x) => tr2(x.title)).filter(Boolean);
+      return { reply: (ar ? 'قطاعاتنا: ' : 'Our sectors: ') + l.join(ar ? '، ' : ', ') + '.', links: [] };
+    }
+    if (intent === 'projects') {
+      const ps = (c.projects || []).filter((p) => p && p.id);
+      const links = ps.slice(0, 6).map((p) => ({ id: String(p.id), title: tr2(p.title) })).filter((x) => x.title);
+      return { reply: links.length ? (ar ? 'دي مشروعاتنا. اضغط على أي مشروع تشوف تفاصيله:' : 'Here are our projects. Tap one for details:') : (ar ? 'هنضيف مشروعاتنا هنا قريب. كلمنا ونفهم طلبك.' : 'Projects will appear here soon. Contact us and we will help.'), links };
+    }
+    if (intent === 'jobs') {
+      let jobs = [];
+      try { jobs = (await (await fetch('/api/careers', { cache: 'no-store' })).json()).jobs || []; } catch {}
+      if (!jobs.length) return { reply: ar ? 'مفيش وظايف مفتوحة دلوقتي. تقدر تبعت بياناتك من صفحة الوظائف ونتواصل معاك: /careers' : 'No open jobs right now. You can still send your details on the careers page: /careers', links: [] };
+      return { reply: (ar ? 'الوظائف المتاحة:\n' : 'Open jobs:\n') + jobs.slice(0, 6).map((j) => '- ' + tr2(j.title) + (tr2(j.exp) ? ' (' + tr2(j.exp) + ')' : '')).join('\n') + (ar ? '\nللتقديم: /careers' : '\nTo apply: /careers'), links: [] };
+    }
+    if (intent === 'request') return { reply: ar ? 'تمام. هاخد منك بياناتك على خطوات بسيطة وفريقنا يتواصل معاك.' : 'Sure. I will take your details in a few simple steps and our team will contact you.', links: [], lead: true };
+    if (intent === 'contact') return { reply: ar ? 'تقدر تتواصل معانا بأي طريقة من الأزرار تحت.' : 'You can reach us any way using the buttons below.', links: [] };
+    return null;
+  }
+  async function answerLocally(text, forced) {
+    const intent = forced || intentOf(text);
+    const a = await localAnswer(intent);
+    const ar = lang() === 'ar';
+    const out = a || { reply: ar ? 'أقدر أساعدك في الخدمات والمشروعات والوظائف والتواصل. اختار من الأزرار أو اتواصل مع فريقنا مباشرة.' : 'I can help with services, projects, jobs and contact. Pick a button below or reach our team directly.', links: [] };
+    addMsg('bot', out.reply, out.links);
+    history.push({ role: 'assistant', content: out.reply, links: out.links || [] }); save();
+    showHandoff(false);
+    inlineActions(false);
+    if (out.lead) actions([[T[lang()].lead, leadStart, 'lba-chip-main']]);
+    else if (intent === 'general' || !a) showSuggest();
+  }
+  function showSuggest() {
+    const ar = lang() === 'ar';
+    actions([[ar ? 'الخدمات' : 'Services', () => { addMsg('user', ar ? 'الخدمات' : 'Services'); answerLocally('', 'services'); }], [ar ? 'المشروعات' : 'Projects', () => { addMsg('user', ar ? 'المشروعات' : 'Projects'); answerLocally('', 'projects'); }], [ar ? 'الوظائف' : 'Jobs', () => { addMsg('user', ar ? 'الوظائف' : 'Jobs'); answerLocally('', 'jobs'); }]]);
+  }
+
   async function ask(text) {
     if (lead && text.trim()) { leadInput(text); return; }
     if (busy || !text.trim()) return;
@@ -208,7 +281,7 @@
       let r = null;
       try {
         r = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ stream: true }, payload)) });
-        if (r.status === 429) { dots.remove(); addMsg('bot', t.rate); showHandoff(true); return; }
+        if (r.status === 429) { dots.remove(); await answerLocally(text); return; }
         if (r.ok && r.body && r.body.getReader) {
           const rd = r.body.getReader(); const dec = new TextDecoder(); let buf = ''; let acc = ''; let el = null;
           for (;;) {
@@ -232,22 +305,23 @@
         }
       } catch { j = null; }
       if (!j || j.error) {
-        if (r && r.status === 429) { dots.remove(); addMsg('bot', t.rate); showHandoff(true); return; }
+        if (r && r.status === 429) { dots.remove(); await answerLocally(text); return; }
         const r2 = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-        if (r2.status === 429) { dots.remove(); addMsg('bot', t.rate); showHandoff(true); return; }
+        if (r2.status === 429) { dots.remove(); await answerLocally(text); return; }
         if (!r2.ok) throw new Error('x');
         j = await r2.json();
       }
       dots.remove();
       document.querySelectorAll('.lba-msgs .lba-typing').forEach((x) => x.remove());
+      if (j.local) { await answerLocally(text); return; }
       addMsg('bot', j.reply, j.links);
       history.push({ role: 'assistant', content: j.reply, links: j.links || [] }); save();
       showHandoff(j.handoff);
+      inlineActions(j.handoff);
       if (j.lead) actions([[t.lead, leadStart, 'lba-chip-main']]);
     } catch {
       dots.remove();
-      addMsg('bot', t.err);
-      showHandoff(true);
+      await answerLocally(text);
     } finally {
       busy = false; sendBtn.disabled = false; input.focus();
     }
@@ -267,16 +341,66 @@
     msgsEl.innerHTML = '';
     addMsg('bot', t.hi);
     history.forEach((m) => addMsg(m.role, m.content, m.links));
+    if (history.length && history[history.length - 1].role === 'assistant') inlineActions(false);
     chipsEl.innerHTML = '';
     t.chips.forEach((c, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'lba-chip'; b.textContent = c;
-      b.addEventListener('click', () => (i === 2 ? (addMsg('user', c), leadStart()) : ask(c)));
+      b.addEventListener('click', () => { if (i === 2) { addMsg('user', c); leadStart(); } else { chipsEl.style.display = 'none'; addMsg('user', c); history.push({ role: 'user', content: c }); save(); answerLocally(c, ['services', 'projects', 'request', 'jobs'][i]); } });
       chipsEl.appendChild(b);
     });
     chipsEl.style.display = history.length ? 'none' : 'flex';
     if (!history.length) { chipsEl.classList.add('lba-chips-in'); msgsEl.appendChild(chipsEl); }
     showHandoff(false);
+  }
+
+  let fabMoved = false;
+  function initFabDrag() {
+    const KEY = 'lba_fab'; const M = 8;
+    const vh = () => (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+    const place = (side, ratio) => {
+      const h = fab.offsetHeight || 54;
+      const y = Math.min(Math.max(M, ratio * (vh() - h)), Math.max(M, vh() - h - M));
+      fab.style.top = y + 'px'; fab.style.bottom = 'auto';
+      fab.style.left = side === 'l' ? '10px' : 'auto'; fab.style.right = side === 'r' ? '10px' : 'auto';
+      fab.style.insetInlineEnd = 'auto';
+    };
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+    const apply = () => { if (saved && (saved.s === 'l' || saved.s === 'r') && Number.isFinite(saved.y)) place(saved.s, saved.y); };
+    apply();
+    window.addEventListener('resize', apply);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', apply);
+    fab.style.touchAction = 'none';
+    let st = null;
+    fab.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      const r = fab.getBoundingClientRect();
+      st = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, drag: false };
+    });
+    fab.addEventListener('pointermove', (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      if (!st.drag && Math.hypot(e.clientX - st.sx, e.clientY - st.sy) > 8) { st.drag = true; fab.setPointerCapture(e.pointerId); fab.classList.add('lba-drag'); }
+      if (!st.drag) return;
+      const h = fab.offsetHeight, w = fab.offsetWidth;
+      const x = Math.min(Math.max(M, e.clientX - st.ox), window.innerWidth - w - M);
+      const y = Math.min(Math.max(M, e.clientY - st.oy), vh() - h - M);
+      fab.style.left = x + 'px'; fab.style.right = 'auto'; fab.style.top = y + 'px'; fab.style.bottom = 'auto'; fab.style.insetInlineEnd = 'auto';
+    });
+    const end = (e) => {
+      if (!st || e.pointerId !== st.id) return;
+      const was = st.drag; st = null;
+      if (!was) return;
+      fabMoved = true; setTimeout(() => { fabMoved = false; }, 400);
+      fab.classList.remove('lba-drag');
+      const r = fab.getBoundingClientRect();
+      const side = r.left + r.width / 2 < window.innerWidth / 2 ? 'l' : 'r';
+      const ratio = Math.min(1, Math.max(0, r.top / Math.max(1, vh() - r.height)));
+      saved = { s: side, y: ratio };
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+      fab.classList.add('lba-snap'); place(side, ratio); setTimeout(() => fab.classList.remove('lba-snap'), 260);
+    };
+    fab.addEventListener('pointerup', end); fab.addEventListener('pointercancel', end);
   }
 
   function build() {
@@ -296,12 +420,16 @@
     if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); window.visualViewport.addEventListener('scroll', fit); }
     const openP = () => { panel.classList.add('lba-open'); fab.style.display = 'none'; try { sessionStorage.setItem('lba_open', '1'); } catch {} input.focus(); };
     const closeP = minP;
-    fab.addEventListener('click', openP);
+    fab.addEventListener('click', (e) => { if (fabMoved) { e.preventDefault(); fabMoved = false; return; } openP(); });
+    initFabDrag();
     panel.querySelector('.lba-min').addEventListener('click', minP);
     panel.querySelector('.lba-close').addEventListener('click', endP);
     panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeP(); });
     panel.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
-    if (sessionStorage.getItem('lba_open') === '1') { panel.classList.add('lba-open'); fab.style.display = 'none'; msgsEl.scrollTop = msgsEl.scrollHeight; }
+    try { sessionStorage.removeItem('lba_open'); } catch {}
+    document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input,textarea,select') && !panel.contains(t)) fab.classList.add('lba-away'); });
+    document.addEventListener('focusout', () => { setTimeout(() => { const t = document.activeElement; if (!(t && t.matches && t.matches('input,textarea,select') && !panel.contains(t))) fab.classList.remove('lba-away'); }, 150); });
+    if (false) { panel.classList.add('lba-open'); fab.style.display = 'none'; msgsEl.scrollTop = msgsEl.scrollHeight; }
     let last = lang();
     new MutationObserver(() => { if (lang() !== last) { last = lang(); render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
@@ -310,7 +438,7 @@
     try {
       const s = await (await fetch('/api/assistant/status')).json();
       if (!s.enabled) return;
-      try { const c = await (await fetch('/api/content')).json(); const w = String(c?.contact?.whatsappNumber || '').replace(/\D/g, ''); if (w) waNumber = w; const ph = String(c?.contact?.primaryPhone || '').replace(/[^\d+]/g, ''); if (ph) callNumber = ph; } catch {}
+      try { const c = await (await fetch('/api/content')).json(); siteC = c; const w = String(c?.contact?.whatsappNumber || '').replace(/\D/g, ''); if (w) waNumber = w; const ph = String(c?.contact?.primaryPhone || '').replace(/[^\d+]/g, ''); if (ph) callNumber = ph; } catch {}
       build();
     } catch {}
   }
