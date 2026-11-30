@@ -1007,10 +1007,13 @@ async function handleApi(req, res, pathname, urlObj) {
   if (req.method === 'POST' && pathname === '/api/auth/logout') {
     const session = getActiveSession(req);
     if (session) sessions.delete(session.sid);
+    const isSecure = req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
+    const clearCookie = [`${SESSION_COOKIE}=`, 'HttpOnly', 'SameSite=Lax', 'Path=/', 'Max-Age=0'];
+    if (isSecure) clearCookie.push('Secure');
     setSecurityHeaders(res, true);
     res.writeHead(200, {
       'Content-Type': 'application/json; charset=utf-8',
-      'Set-Cookie': `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`
+      'Set-Cookie': clearCookie.join('; ')
     });
     return res.end(JSON.stringify({ ok: true }));
   }

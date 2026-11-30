@@ -16,11 +16,17 @@
   padding: 0;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
   background: var(--bg);
   color: var(--slate);
   line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
 }
 
 .hidden {
@@ -1064,8 +1070,12 @@ html[dir="ltr"] body {
 
 @media (max-width: 980px) {
   .admin-shell {
-    grid-template-columns: 1fr;
-    padding-bottom: 72px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 76px;
+  }
+  .main-area, .content-panes {
+    min-width: 0;
+    max-width: 100%;
   }
   .adm-drawer-backdrop {
     display: block;
@@ -1088,14 +1098,18 @@ html[dir="ltr"] body {
     width: min(300px, 85vw);
     z-index: 260;
     display: flex;
+    visibility: hidden;
+    pointer-events: none;
     transform: translateX(105%);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   }
   html[dir="ltr"] .sidebar {
     transform: translateX(-105%);
   }
   .sidebar.open {
+    visibility: visible;
+    pointer-events: auto;
     transform: translateX(0) !important;
   }
   .close-side-btn {
@@ -1119,6 +1133,7 @@ html[dir="ltr"] body {
     height: 38px;
     padding: 0;
     border-radius: 10px;
+    flex-shrink: 0;
   }
   .topbar-admin {
     padding: 12px 14px;
@@ -1132,7 +1147,7 @@ html[dir="ltr"] body {
     justify-content: flex-start;
   }
   .topbar-left h2 {
-    font-size: 1.08rem;
+    font-size: 1.05rem;
   }
   .topbar-actions {
     width: 100%;
@@ -1141,11 +1156,13 @@ html[dir="ltr"] body {
     justify-content: space-between;
     gap: 8px;
   }
-  .topbar-actions #saveAllBtn {
-    flex: 1;
-    justify-content: center;
+  .topbar-actions .adm-btn {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+    flex: 0 0 auto;
   }
-  .admin-user-tag {
+  .topbar-actions .admin-user-tag {
     display: none;
   }
   .content-panes {
@@ -1162,9 +1179,17 @@ html[dir="ltr"] body {
   .kpi-card strong {
     font-size: 1.5rem;
   }
-  .form-grid-2, .cards-admin-grid {
-    grid-template-columns: 1fr;
+  .form-grid-2, .cards-admin-grid, .split-2 {
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+  }
+  .img-picker-row {
+    gap: 8px;
+  }
+  .img-picker-row input[type="text"] {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
   }
   .panel {
     padding: 16px 14px;
@@ -1198,6 +1223,10 @@ html[dir="ltr"] body {
   }
   .inq-card .inline-controls select {
     width: 100%;
+  }
+  .field input, .field select, .field textarea {
+    font-size: 16px;
+    padding: 10px 12px;
   }
 
   /* Native App-Style Bottom Quick Navigation */
