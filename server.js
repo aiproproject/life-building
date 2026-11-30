@@ -1142,10 +1142,12 @@ async function buildAssistantKnowledge() {
     branches: content.branches,
     journey: content.journeySteps
   });
-  let text = JSON.stringify(data);
-  let jobsText = JSON.stringify(aiCompact(openJobs));
-  if (text.length > 28000) text = text.slice(0, 28000);
-  if (jobsText.length > 9000) jobsText = jobsText.slice(0, 9000);
+  const capStr = (v) => (Array.isArray(v) ? v.map(capStr) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, capStr(x)])) : typeof v === 'string' && v.length > 170 ? v.slice(0, 170) + '…' : v);
+  let text = JSON.stringify(capStr(data));
+  let jobsText = JSON.stringify(capStr(aiCompact(openJobs)));
+  // keep the prompt small: free gateway tiers limit tokens per minute
+  if (text.length > 9500) text = text.slice(0, 9500);
+  if (jobsText.length > 2500) jobsText = jobsText.slice(0, 2500);
   return { text, jobsText };
 }
 
@@ -1178,7 +1180,7 @@ async function callAssistantModel(cfg, model, messages) {
     const resp = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.apiKey}` },
-      body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 700 }),
+      body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 600 }),
       signal: ctrl.signal
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);

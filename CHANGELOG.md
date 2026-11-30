@@ -5,6 +5,7 @@
 - Server-side proxy (POST /api/assistant): the API key never reaches the browser; per-IP rate limit (20 per 10 min) and a global hourly cap; models are tried in order, so a failing model falls through to the next; if all fail the visitor gets a friendly message with the WhatsApp option.
 - Admin: AI assistant settings (enable, base URL, model order, key) in the Direct Email tab. The widget stays hidden until configured.
 - Auto model discovery: when no models are set, the server reads the gateway /models list and picks the strongest OpenAI and Qwen models (interleaved) as the fallback chain.
+- Prompt kept small (about 13k chars) so free gateway tiers do not hit token-per-minute 429s.
 - Config can also come from environment variables AI_BASE_URL, AI_API_KEY, AI_MODELS, AI_ENABLED (they survive redeploys).
 
 ## v24.7 (2026-11-30)
