@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=16" />
-  <link rel="stylesheet" href="admin.css?v=16" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=19" />
+  <link rel="stylesheet" href="admin.css?v=19" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -88,13 +88,17 @@
 
   <!-- Main Admin Workspace -->
   <div class="admin-shell hidden" id="adminShell">
+    <div class="adm-drawer-backdrop" id="admDrawerBackdrop"></div>
     <aside class="sidebar" id="adminSidebar">
       <div class="sidebar-brand">
         <img id="sideLogoPreview" src="assets/images/logo-mark.svg" alt="" />
-        <div>
+        <div style="flex:1; min-width:0;">
           <strong id="sideBrandText">لايف <span>بيلدنج</span></strong>
           <small data-adm-i18n="cms_sub">نظام الإدارة الشامل</small>
         </div>
+        <button type="button" class="close-side-btn" id="closeMobileSide" aria-label="Close Menu">
+          <i data-lucide="x" class="adm-ic-xs"></i>
+        </button>
       </div>
 
       <nav class="sidebar-nav">
@@ -920,6 +924,26 @@
         </section>
       </main>
     </div>
+
+    <!-- Mobile App-Style Bottom Quick Navigation -->
+    <nav class="adm-mobile-bottom-nav" id="admMobileBottomNav" aria-label="Quick Navigation">
+      <button type="button" class="mob-nav-btn active" data-mob-tab="inbox">
+        <i data-lucide="inbox" class="adm-ic"></i>
+        <span>الرسائل</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-tab="projects">
+        <i data-lucide="building-2" class="adm-ic"></i>
+        <span>المشروعات</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-tab="services-sectors">
+        <i data-lucide="layers" class="adm-ic"></i>
+        <span>الخدمات</span>
+      </button>
+      <button type="button" class="mob-nav-btn" id="mobNavMoreBtn">
+        <i data-lucide="layout-grid" class="adm-ic"></i>
+        <span>المزيد</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Project Editor Modal -->
@@ -1092,8 +1116,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=15"></script>
-  <script src="assets/vendor/leaflet.js?v=15"></script>
-  <script src="admin.js?v=15"></script>
+  <script src="assets/vendor/lucide.min.js?v=19"></script>
+  <script src="assets/vendor/leaflet.js?v=19"></script>
+  <script src="admin.js?v=19"></script>
 </body>
 </html>

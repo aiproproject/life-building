@@ -488,8 +488,41 @@
     });
   });
 
+  const admDrawerBackdrop = document.getElementById('admDrawerBackdrop');
+  const setDrawerOpen = (open) => {
+    adminSidebar?.classList.toggle('open', open);
+    admDrawerBackdrop?.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
   document.getElementById('mobileSideToggle')?.addEventListener('click', () => {
-    adminSidebar.classList.toggle('open');
+    setDrawerOpen(!adminSidebar.classList.contains('open'));
+  });
+  document.getElementById('closeMobileSide')?.addEventListener('click', () => setDrawerOpen(false));
+  admDrawerBackdrop?.addEventListener('click', () => setDrawerOpen(false));
+
+  // Sync bottom quick-nav bar on mobile
+  document.querySelectorAll('[data-mob-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.mobTab;
+      const sideBtn = document.querySelector(`.side-link[data-tab="${targetTab}"]`);
+      if (sideBtn) sideBtn.click();
+      document.querySelectorAll('.mob-nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      setDrawerOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  document.getElementById('mobNavMoreBtn')?.addEventListener('click', () => setDrawerOpen(true));
+
+  // Close drawer backdrop whenever a sidebar link is clicked
+  document.querySelectorAll('.side-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      setDrawerOpen(false);
+      const tab = link.dataset.tab;
+      document.querySelectorAll('.mob-nav-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.mobTab === tab);
+      });
+    });
   });
 
   // --- Load & Save Content ---
