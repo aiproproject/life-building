@@ -15,12 +15,25 @@
     const s = Array.isArray(p.slides) ? p.slides.filter((x) => x && x.image) : [];
     return s.length ? s : [{ image: p.image || 'assets/images/hero-architecture.jpg', caption: p.summary }];
   };
-  let slides = [], lbIdx = 0;
+  let slides = [], lbIdx = 0, lbLastFocus = null;
   function lb(i) {
     lbIdx = (i + slides.length) % slides.length;
     document.getElementById('pjLbImg').src = img(slides[lbIdx].image);
+    document.getElementById('pjLbImg').alt = tr(slides[lbIdx].caption) || '';
     document.getElementById('pjLbCap').textContent = tr(slides[lbIdx].caption);
-    document.getElementById('pjLightbox').hidden = false;
+    const box = document.getElementById('pjLightbox');
+    if (box.hidden) {
+      lbLastFocus = document.activeElement;
+      box.hidden = false;
+      document.getElementById('pjLbClose').focus();
+    }
+  }
+  function lbClose() {
+    const box = document.getElementById('pjLightbox');
+    if (box.hidden) return;
+    box.hidden = true;
+    if (lbLastFocus && document.contains(lbLastFocus)) lbLastFocus.focus();
+    lbLastFocus = null;
   }
   function render() {
     document.documentElement.lang = lang;
@@ -48,7 +61,7 @@
     const prev = projects[(idx - 1 + projects.length) % projects.length];
     const next = projects[(idx + 1) % projects.length];
     const others = projects.filter((x) => x.id !== p.id).slice(0, 3);
-    const np = (q, label) => `<a class="pj-np" href="/project/${encodeURIComponent(q.id)}"><img src="${esc(img(q.image))}" alt="" loading="lazy"/><div><small>${esc(label)}</small><b>${esc(tr(q.title))}</b></div></a>`;
+    const np = (q, label) => `<a class="pj-np" href="/project/${encodeURIComponent(q.id)}"><img src="${esc(img(q.image))}" alt="${esc(tr(q.title))}" loading="lazy"/><div><small>${esc(label)}</small><b>${esc(tr(q.title))}</b></div></a>`;
     main.innerHTML = `
     <section class="pj-hero"><img id="pjHeroImg" src="${esc(img(slides[0].image))}" alt="${esc(title)}"/>
       <div class="pj-hero-text"><div class="pj-wrap"><div class="pj-chips"><span class="pj-chip">${esc(tr(p.badge) || L.cats[p.category] || '')}</span><span class="pj-chip pj-chip-w">${esc(country)}</span></div>
@@ -72,10 +85,10 @@
     }
   }
   document.getElementById('pjLang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lb_lang', lang); render(); });
-  document.getElementById('pjLbClose').addEventListener('click', () => (document.getElementById('pjLightbox').hidden = true));
+  document.getElementById('pjLbClose').addEventListener('click', lbClose);
   document.getElementById('pjLbPrev').addEventListener('click', () => lb(lbIdx - 1));
   document.getElementById('pjLbNext').addEventListener('click', () => lb(lbIdx + 1));
-  document.addEventListener('keydown', (e) => { if (document.getElementById('pjLightbox').hidden) return; if (e.key === 'Escape') document.getElementById('pjLightbox').hidden = true; if (e.key === 'ArrowLeft') lb(lbIdx - 1); if (e.key === 'ArrowRight') lb(lbIdx + 1); });
+  document.addEventListener('keydown', (e) => { if (document.getElementById('pjLightbox').hidden) return; if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lb(lbIdx - 1); if (e.key === 'ArrowRight') lb(lbIdx + 1); });
   const boot = () => fetch('/api/content').then((r) => r.json()).then((d) => { data = d; render(); }).catch(() => { main.innerHTML = '<div class="pj-wrap pj-loading">Error</div>'; });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.addEventListener('load', () => { if (data) render(); });

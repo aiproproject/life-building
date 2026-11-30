@@ -1195,6 +1195,7 @@
       ? 'م. محمد ج. شلبي'
       : founder.nameEn || 'ENG. MOHAMED G. SHALABY';
     setTxt('founderCardName', founderName);
+    document.getElementById('founderImg')?.setAttribute('alt', founderName);
     setTxt('founderBadgeSub', tObj(founder.badgeSub));
     setTxt('founderTagText', tObj(founder.tag));
     setTxt('founderTitleText', tObj(founder.title));
@@ -1571,6 +1572,8 @@
   const modal = document.getElementById('projectModal');
   const modalClose = document.getElementById('modalClose');
   const modalImg = document.getElementById('modalImg');
+  let modalLastFocus = null;
+  let lightboxLastFocus = null;
   const modalTag = document.getElementById('modalTag');
   const modalTitle = document.getElementById('modalTitle');
   const modalDesc = document.getElementById('modalDesc');
@@ -1666,13 +1669,18 @@
       setTimeout(() => document.getElementById('cName')?.focus(), 350);
     };
 
+    modalLastFocus = document.activeElement;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    modalClose?.focus();
   }
 
   function closeProjectModal() {
+    if (!modal?.classList.contains('open')) return;
     modal?.classList.remove('open');
     modal?.setAttribute('aria-hidden', 'true');
+    if (modalLastFocus && document.contains(modalLastFocus)) modalLastFocus.focus();
+    modalLastFocus = null;
   }
 
   modalClose?.addEventListener('click', closeProjectModal);
@@ -1689,13 +1697,18 @@
     lightboxImg.src = src;
     lightboxImg.alt = caption || '';
     lightboxCaption.textContent = caption || '';
+    lightboxLastFocus = document.activeElement;
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
+    lightboxClose?.focus();
   }
 
   function closeLightbox() {
+    if (!lightbox?.classList.contains('open')) return;
     lightbox?.classList.remove('open');
     lightbox?.setAttribute('aria-hidden', 'true');
+    if (lightboxLastFocus && document.contains(lightboxLastFocus)) lightboxLastFocus.focus();
+    lightboxLastFocus = null;
   }
 
   lightboxClose?.addEventListener('click', closeLightbox);

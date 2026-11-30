@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v24.5 (2026-11-30)
+- Accessibility: descriptive alt text for logo, founder photo, project gallery and prev/next images.
+- Keyboard: project modal and gallery lightboxes move focus to the close button on open and return focus to the trigger on close (home + project pages).
+
 ## v24.4 (2026-11-30)
 - SEO: Organization (GeneralContractor) structured data with real address, phone, email and social links.
 - Branded 404 page (AR/EN) with links home, projects, careers.
