@@ -1060,13 +1060,53 @@ const assistantRate = new Map();
 let assistantHourly = { count: 0, resetAt: 0 };
 const assistantStats = { ok: 0, failed: 0, lastError: '', lastModel: '' };
 
+let aiDiscovered = { at: 0, key: '', models: [] };
+function rankAiModel(id) {
+  const m = String(id).toLowerCase();
+  if (/embed|whisper|tts|image|dall|vision-only|moderation|rerank|audio|realtime|transcribe|davinci|babbage|instruct-0|search/.test(m)) return -1;
+  let score = 0;
+  if (/gpt-?5/.test(m)) score = 95; else if (/gpt-?4\.1/.test(m)) score = 90; else if (/gpt-?4o/.test(m)) score = 85;
+  else if (/o[134](-|$)/.test(m)) score = 70; else if (/gpt-?4/.test(m)) score = 60; else if (/gpt-?3\.5/.test(m)) score = 40;
+  else if (/qwen/.test(m)) {
+    score = 50;
+    const v = m.match(/qwen-?(\d+(?:\.\d+)?)/); if (v) score += Number(v[1]) * 5;
+    if (/max|plus|235b|480b|72b|32b|coder/.test(m)) score += 8;
+    if (/mini|small|0\.5b|1\.5b|3b|7b/.test(m)) score -= 10;
+  } else return -1;
+  if (/mini|nano|lite/.test(m)) score -= 12;
+  if (/preview|thinking|reason/.test(m)) score -= 3;
+  return score;
+}
+async function discoverAiModels(baseUrl, apiKey) {
+  const key = baseUrl + '|' + apiKey.slice(-6);
+  if (aiDiscovered.key === key && Date.now() - aiDiscovered.at < 10 * 60 * 1000) return aiDiscovered.models;
+  let models = [];
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 10000);
+    const r = await fetch(baseUrl + '/models', { headers: { Authorization: 'Bearer ' + apiKey }, signal: ctrl.signal });
+    clearTimeout(t);
+    const j = await r.json().catch(() => ({}));
+    const ids = (Array.isArray(j.data) ? j.data : Array.isArray(j) ? j : []).map((x) => (typeof x === 'string' ? x : x && x.id)).filter(Boolean);
+    const ranked = ids.map((id) => ({ id, sc: rankAiModel(id) })).filter((x) => x.sc >= 0).sort((a, b) => b.sc - a.sc);
+    const pick = [];
+    const q = ranked.filter((x) => /qwen/i.test(x.id)), o = ranked.filter((x) => !/qwen/i.test(x.id));
+    // interleave best OpenAI and best Qwen for resilience
+    for (let i = 0; i < 3; i++) { if (o[i]) pick.push(o[i].id); if (q[i]) pick.push(q[i].id); }
+    models = pick.slice(0, 6);
+  } catch (e) { models = []; }
+  aiDiscovered = { at: Date.now(), key, models };
+  return models;
+}
+
 async function getAiConfig() {
   const file = await readJsonSafe(AI_CONFIG_FILE, {});
   const envModels = String(process.env.AI_MODELS || '').split(',').map((s) => s.trim()).filter(Boolean);
   const fileModels = Array.isArray(file.models) ? file.models.map((s) => String(s).trim()).filter(Boolean) : [];
   const baseUrl = String(process.env.AI_BASE_URL || file.baseUrl || '').trim().replace(/\/+$/, '');
   const apiKey = String(process.env.AI_API_KEY || file.apiKey || '').trim();
-  const models = (envModels.length ? envModels : fileModels).slice(0, 6);
+  let models = (envModels.length ? envModels : fileModels).slice(0, 6);
+  if (!models.length && baseUrl && apiKey) models = await discoverAiModels(baseUrl, apiKey);
   const enabledFlag = process.env.AI_ENABLED !== undefined ? process.env.AI_ENABLED !== 'false' : file.enabled !== false;
   return { baseUrl, apiKey, models, enabled: Boolean(enabledFlag && baseUrl && apiKey && models.length), enabledFlag };
 }
@@ -1200,7 +1240,7 @@ async function handleApi(req, res, pathname, urlObj) {
     return handleAssistantChat(req, res);
   }
   if (req.method === 'GET' && pathname === '/api/admin/ai-config') {
-    if (!requireAdmin(req, res)) return;
+    if (!requireAdmin(req, res, false)) return;
     const cfg = await getAiConfig();
     return sendJson(res, 200, { enabled: cfg.enabledFlag, baseUrl: cfg.baseUrl, models: cfg.models, hasKey: Boolean(cfg.apiKey), live: cfg.enabled, stats: assistantStats });
   }
