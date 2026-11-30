@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.8
+AI: model pool with cooldown and round-robin, smaller per-language prompt, reply cache. Phone numbers in one box. Admin: users and roles with per-section none/view/edit, enforced on the server. ADMIN_PASSWORD_HASH/SALT env support.
+
 ## v25.7.9
 - QA: chat panel sits above the header (close button always reachable); assistant retries all models twice with a short backoff before failing; replies stay in one language; map tabs 44px; dark section badges lighter; service/sector descriptions not truncated; counters finish in 0.6s; form fields have max lengths.
 

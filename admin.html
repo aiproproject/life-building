@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.7.9" />
-  <link rel="stylesheet" href="admin.css?v=25.7.9" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.8" />
+  <link rel="stylesheet" href="admin.css?v=25.8" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -134,6 +134,9 @@
         </button>
         <button type="button" class="side-link" data-tab="media-security" data-i18n-tab="tab_security">
           <span class="side-lbl"><i data-lucide="shield" class="adm-ic"></i> <span data-adm-i18n="tab_security">مكتبة الصور والأمان</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="users" id="usersTabBtn" style="display:none">
+          <span class="side-lbl"><i data-lucide="users" class="adm-ic"></i> <span>المستخدمين والصلاحيات</span></span>
         </button>
       </nav>
 
@@ -760,7 +763,7 @@
                 <div class="field"><label><input type="checkbox" id="aiEnabled" /> تفعيل المساعد</label></div>
                 <div class="field"><label for="aiProvider">الشركة / المزوّد</label><select id="aiProvider"><option value="">اختار…</option><option value="https://api.groq.com/openai/v1|openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b">Groq</option><option value="https://api.openai.com/v1|gpt-4o-mini, gpt-4o">OpenAI</option><option value="https://openrouter.ai/api/v1|openai/gpt-4o-mini, qwen/qwen-2.5-72b-instruct">OpenRouter (Qwen وغيره)</option><option value="https://dashscope-intl.aliyuncs.com/compatible-mode/v1|qwen-plus, qwen-turbo">Qwen (Alibaba)</option><option value="https://api.together.xyz/v1|meta-llama/Llama-3.3-70B-Instruct-Turbo">Together</option><option value="custom">مخصص (اكتب بنفسك)</option></select></div>
                 <div class="field"><label for="aiBaseUrl">Base URL</label><input type="url" id="aiBaseUrl" dir="ltr" placeholder="https://gateway.example.com/v1" /></div>
-                <div class="field"><label for="aiModels">الموديلات (مفصولة بفاصلة بالترتيب)</label><input type="text" id="aiModels" dir="ltr" placeholder="model-a, model-b" /></div>
+                <div class="field"><label for="aiModels">الموديلات (مفصولة بفاصلة بالترتيب)</label><input type="text" id="aiModels" dir="ltr" placeholder="model-a, model-b" /><button type="button" class="adm-btn" id="aiFetchModels" style="margin-top:8px"><span>جيب الموديلات المتاحة وضيفها</span></button><small class="muted" id="aiPoolNote"></small></div>
                 <div class="field"><label for="aiKey">API Key</label><input type="password" id="aiKey" dir="ltr" autocomplete="new-password" placeholder="سيب فاضي للإبقاء على المفتاح الحالي" /></div>
               </div>
               <p class="muted" id="aiStatusLine"></p>
@@ -934,6 +937,25 @@
         </section>
 
         <!-- TAB 9: MEDIA LIBRARY, SECURITY & BACKUPS -->
+        <section class="tab-pane" id="tab-users">
+          <div class="panel">
+            <div class="panel-head"><div><h2>المستخدمين والصلاحيات</h2><p class="hint">كل مستخدم له دور. الدور بيحدد لكل قسم: مفيش وصول، عرض بس، أو تعديل.</p></div></div>
+            <div id="usersNote" class="hint" style="margin-bottom:12px"></div>
+            <div id="usersList"></div>
+            <h3 style="margin:18px 0 8px">مستخدم جديد</h3>
+            <div class="field-row" style="display:flex;gap:8px;flex-wrap:wrap">
+              <input id="nuName" dir="ltr" placeholder="اسم المستخدم" autocomplete="off" style="flex:1;min-width:140px">
+              <select id="nuRole" style="flex:1;min-width:140px"></select>
+              <button type="button" class="adm-btn adm-btn-primary" id="nuAdd">إضافة</button>
+            </div>
+            <div id="nuResult" class="hint" style="margin-top:10px"></div>
+            <h3 style="margin:22px 0 8px">الأدوار</h3>
+            <div id="rolesEditor"></div>
+            <button type="button" class="adm-btn" id="rolesAdd" style="margin-top:8px">دور جديد</button>
+            <button type="button" class="adm-btn adm-btn-primary" id="rolesSave" style="margin-top:8px">حفظ الأدوار</button>
+          </div>
+        </section>
+
         <section class="tab-pane" id="tab-media-security">
           <div class="panel">
             <div class="panel-head">
@@ -1372,8 +1394,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=25.7.9"></script>
-  <script src="assets/vendor/leaflet.js?v=25.7.9"></script>
-  <script src="admin.js?v=25.7.9"></script>
+  <script src="assets/vendor/lucide.min.js?v=25.8"></script>
+  <script src="assets/vendor/leaflet.js?v=25.8"></script>
+  <script src="admin.js?v=25.8"></script>
 </body>
 </html>

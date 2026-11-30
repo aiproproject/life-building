@@ -161,3 +161,9 @@ html[data-theme="dark"] .section-tag, html[data-theme="dark"] .hook-badge, html[
 html[data-theme="dark"] .section-tag i, html[data-theme="dark"] .section-tag svg { color: #FF9A9D; }
 .map-stage-wrap { min-height: 0; }
 .service-card p, .sector-card p, .service-card .desc, .sector-card .desc { -webkit-line-clamp: unset !important; line-clamp: unset !important; display: block !important; overflow: visible !important; max-height: none !important; }
+/* v25.8 one phone box */
+.contact-nums-col { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.contact-nums-col .contact-num-pill { display: flex; width: 100%; justify-content: space-between; }
+.contact-nums-col .num-call-link { flex: 1; justify-content: flex-start; }
+.contact-item-phones .contact-item-meta { flex: 1; min-width: 0; }
+.contact-item-phones .contact-item-head { width: 100%; align-items: flex-start; }

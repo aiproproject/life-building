@@ -293,11 +293,12 @@ async function ensureStorageInitialized() {
     const initUser = process.env.ADMIN_USERNAME || 'admin';
     let initPass = process.env.ADMIN_PASSWORD || '';
     let generated = false;
-    if (initPass.length < 8) {
+    if (initPass.length < 8 && !(process.env.ADMIN_PASSWORD_HASH && process.env.ADMIN_PASSWORD_SALT)) {
       initPass = crypto.randomBytes(12).toString('base64url');
       generated = true;
     }
-    const { salt, hash } = hashPassword(initPass);
+    let { salt, hash } = hashPassword(initPass);
+    if (process.env.ADMIN_PASSWORD_HASH && process.env.ADMIN_PASSWORD_SALT) { salt = process.env.ADMIN_PASSWORD_SALT; hash = process.env.ADMIN_PASSWORD_HASH; generated = false; }
     await atomicWriteJson(AUTH_FILE, {
       username: initUser,
       salt,
@@ -314,6 +315,7 @@ async function ensureStorageInitialized() {
     }
   }
   cachedAuthSnapshot = await readJsonSafe(AUTH_FILE, null);
+  { const u = await readJsonSafe(USERS_FILE, null); if (u && Array.isArray(u.users)) adminUsers = { users: u.users, roles: Array.isArray(u.roles) && u.roles.length ? u.roles : DEFAULT_ROLES }; }
   if (cachedAuthSnapshot && verifyPassword(LEGACY_DEFAULT_PASSWORD, cachedAuthSnapshot.salt, cachedAuthSnapshot.hash)) {
     console.warn('[SECURITY] The admin password is still the old public default. Open /admin and change it now.');
   }
@@ -497,11 +499,46 @@ function getActiveSession(req) {
   return null;
 }
 
+const USERS_FILE = path.join(DATA_DIR, 'admin-users.json');
+const ADMIN_SECTIONS = ['inquiries', 'careers', 'content', 'settings'];
+const DEFAULT_ROLES = [
+  { id: 'hiring', name: 'التوظيف', perms: { inquiries: 'none', careers: 'edit', content: 'none', settings: 'none' } },
+  { id: 'editor', name: 'محرر المحتوى', perms: { inquiries: 'view', careers: 'none', content: 'edit', settings: 'none' } },
+  { id: 'viewer', name: 'مشاهدة فقط', perms: { inquiries: 'view', careers: 'view', content: 'view', settings: 'none' } }
+];
+let adminUsers = { users: [], roles: DEFAULT_ROLES };
+function sectionForPath(p) {
+  if (/^\/api\/admin\/me\//.test(p)) return 'self';
+  if (/^\/api\/admin\/(inquiries|attachments)/.test(p)) return 'inquiries';
+  if (/^\/api\/admin\/(jobs|applications)/.test(p)) return 'careers';
+  if (/^\/api\/admin\/(content|media|upload|restore-backup)/.test(p)) return 'content';
+  if (/^\/api\/admin\/(ai-|mail-config|test-email|test-gdrive)/.test(p)) return 'settings';
+  return 'owner';
+}
+function adminContext(session) {
+  if (!session) return null;
+  if (cachedAuthSnapshot && session.username === cachedAuthSnapshot.username) return { owner: true, perms: Object.fromEntries(ADMIN_SECTIONS.map((k) => [k, 'edit'])) };
+  const u = adminUsers.users.find((x) => x.username === session.username && !x.disabled);
+  if (!u) return null;
+  const role = adminUsers.roles.find((r) => r.id === u.roleId);
+  return { owner: false, perms: (role && role.perms) || {}, role: role ? role.name : '' };
+}
 function requireAdmin(req, res, checkCsrf = true) {
   const session = getActiveSession(req);
   if (!session) {
     sendJson(res, 401, { error: 'Unauthorized session. Please sign in.' });
     return null;
+  }
+  const pth = String(req.url || '').split('?')[0];
+  if (pth.startsWith('/api/admin')) {
+    const ctx = adminContext(session);
+    if (!ctx) { sendJson(res, 403, { error: 'Account disabled or removed.' }); return null; }
+    if (!ctx.owner) {
+      const sec = sectionForPath(pth);
+      const need = req.method === 'GET' || req.method === 'HEAD' ? 'view' : 'edit';
+      const lvl = ctx.perms[sec];
+      if (sec !== 'self' && !(lvl === 'edit' || (lvl === 'view' && need === 'view'))) { sendJson(res, 403, { error: 'Not allowed for your role.' }); return null; }
+    }
   }
   if (checkCsrf) {
     const headerToken = req.headers['x-csrf-token'];
@@ -1103,7 +1140,7 @@ async function discoverAiModels(baseUrl, apiKey) {
     const q = ranked.filter((x) => /qwen/i.test(x.id)), o = ranked.filter((x) => !/qwen/i.test(x.id));
     // interleave best OpenAI and best Qwen for resilience
     for (let i = 0; i < 3; i++) { if (o[i]) pick.push(o[i].id); if (q[i]) pick.push(q[i].id); }
-    models = pick.slice(0, 6);
+    models = pick.slice(0, 8);
   } catch (e) { models = []; }
   aiDiscovered = { at: Date.now(), key, models };
   return models;
@@ -1122,7 +1159,7 @@ async function getAiConfig() {
   if (host && keys[host]) apiKey = String(keys[host]).trim();
   if (!apiKey && host && file.apiKey && aiHost(file.baseUrl || '') === host) apiKey = String(file.apiKey).trim();
   if (!apiKey && host && process.env.AI_API_KEY && aiHost(process.env.AI_BASE_URL || '') === host) apiKey = String(process.env.AI_API_KEY).trim();
-  let models = (fileModels.length ? fileModels : envModels).slice(0, 6);
+  let models = (fileModels.length ? fileModels : envModels).slice(0, 8);
   if (!models.length && baseUrl && apiKey) models = await discoverAiModels(baseUrl, apiKey);
   const enabledFlag = process.env.AI_ENABLED !== undefined ? process.env.AI_ENABLED !== 'false' : file.enabled !== false;
   return { baseUrl, apiKey, host, models, enabled: Boolean(enabledFlag && baseUrl && apiKey && models.length), enabledFlag };
@@ -1152,20 +1189,28 @@ async function buildAssistantKnowledge() {
   const openJobs = (Array.isArray(jobs) ? jobs : []).filter((j) => j && j.status !== 'closed');
   const data = aiCompact({
     company: content.settings,
-    hero: content.hero,
-    founder: content.founder,
     contact: content.contact,
     sectors: content.sectors,
     services: content.services,
-    branches: content.branches,
-    journey: content.journeySteps
+    branches: content.branches
   });
-  const capStr = (v) => (Array.isArray(v) ? v.map(capStr) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, capStr(x)])) : typeof v === 'string' && v.length > 170 ? v.slice(0, 170) + '…' : v);
-  let text = JSON.stringify(capStr(data));
-  let jobsText = JSON.stringify(capStr(aiCompact(openJobs)));
+  const capStr = (v) => (Array.isArray(v) ? v.map(capStr) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, capStr(x)])) : typeof v === 'string' && v.length > 110 ? v.slice(0, 170) + '…' : v);
+  const pickL = (v, l) => {
+    if (Array.isArray(v)) return v.map((x) => pickL(x, l));
+    if (v && typeof v === 'object') {
+      const ks = Object.keys(v);
+      if (ks.length && ks.every((k) => k === 'ar' || k === 'en')) return v[l] || v.ar || v.en;
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pickL(x, l)]));
+    }
+    return v;
+  };
+  const mkText = (l) => JSON.stringify(capStr(pickL(data, l)));
+  const mkJobs = (l) => JSON.stringify(capStr(aiCompact(pickL(openJobs, l))));
+  let text = mkText('ar'), textEn = mkText('en');
+  let jobsText = mkJobs('ar'), jobsEn = mkJobs('en');
   // keep the prompt small: free gateway tiers limit tokens per minute
-  if (text.length > 9500) text = text.slice(0, 9500);
-  if (jobsText.length > 2500) jobsText = jobsText.slice(0, 2500);
+  text = text.slice(0, 4800); textEn = textEn.slice(0, 4800);
+  jobsText = jobsText.slice(0, 1300); jobsEn = jobsEn.slice(0, 1300);
   const projList = (Array.isArray(content.projects) ? content.projects : []).filter((p) => p && p.id).slice(0, 30);
   const pick = (o) => cleanText((o && (o.ar || o.en)) || '', 90);
   const projIndex = projList.map((p) => {
@@ -1185,7 +1230,7 @@ async function buildAssistantKnowledge() {
     const ids = projList.filter((p) => re.test(JSON.stringify([p.category, p.badge, p.title, p.summary, p.specs]))).map((p) => p.id);
     return `${label} -> ${ids.length ? 'projects: ' + ids.join(', ') : 'NO project page (only the sector/service exists in data; do not claim past work)'}`;
   }).join('\n');
-  const out = { text, jobsText, projIndex, hints };
+  const out = { text, textEn, jobsText, jobsEn, projIndex, hints };
   assistantKnowCache = { at: Date.now(), v: out };
   return out;
 }
@@ -1217,8 +1262,8 @@ function buildAssistantSystemPrompt(lang, knowledge, pageCtx) {
     '',
     pageCtx ? 'CURRENT PAGE: ' + pageCtx : 'CURRENT PAGE: unknown',
     '',
-    'SITE DATA (JSON, bilingual fields have ar and en):',
-    knowledge.text,
+    'SITE DATA (JSON):',
+    (lang === 'en' ? knowledge.textEn : knowledge.text),
     '',
     'PROJECT PAGES (id | title ar | title en | category/badge | location | summary | scope):',
     knowledge.projIndex || '(none)',
@@ -1227,10 +1272,33 @@ function buildAssistantSystemPrompt(lang, knowledge, pageCtx) {
     knowledge.hints || '',
     '',
     'OPEN JOBS (JSON):',
-    knowledge.jobsText
+    (lang === 'en' ? knowledge.jobsEn : knowledge.jobsText)
   ].join('\n');
 }
 
+const aiCooldown = {};
+const aiReplyCache = new Map();
+let aiRR = 0;
+async function aiFail(model, resp) {
+  if (resp.status === 429) {
+    let sec = Number(resp.headers.get('retry-after'));
+    if (!sec) {
+      const t = await resp.text().catch(() => '');
+      const m = t.match(/try again in ([\d.]+)\s*(ms|s)/i);
+      sec = m ? (m[2].toLowerCase() === 'ms' ? Number(m[1]) / 1000 : Number(m[1])) : 10;
+    }
+    aiCooldown[model] = Date.now() + Math.min(60, sec + 0.5) * 1000;
+  }
+  throw new Error(`HTTP ${resp.status}`);
+}
+function aiPrepareOrder(order, simple) {
+  let o = order.slice();
+  if (simple && o.length > 2) { const k = aiRR++ % o.length; o = o.slice(k).concat(o.slice(0, k)); }
+  const now = Date.now();
+  const ready = o.filter((m) => !(aiCooldown[m] > now));
+  const cooled = o.filter((m) => aiCooldown[m] > now).sort((a, b) => aiCooldown[a] - aiCooldown[b]);
+  return ready.concat(cooled);
+}
 async function callAssistantModel(cfg, model, messages) {
   const url = /\/chat\/completions$/.test(cfg.baseUrl) ? cfg.baseUrl : `${cfg.baseUrl}/chat/completions`;
   const ctrl = new AbortController();
@@ -1242,8 +1310,9 @@ async function callAssistantModel(cfg, model, messages) {
       body: JSON.stringify(Object.assign({ model, messages, temperature: 0.2, max_tokens: 600 }, /gpt-oss/i.test(model) ? { reasoning_effort: 'low' } : {})),
       signal: ctrl.signal
     });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    if (!resp.ok) await aiFail(model, resp);
     const json = await resp.json();
+    if (json && json.usage) { assistantStats.lastTokens = json.usage.prompt_tokens; if (process.env.AI_DEBUG) console.log('ai tokens', model, json.usage.prompt_tokens); }
     const text = json?.choices?.[0]?.message?.content;
     if (typeof text !== 'string' || !text.trim()) throw new Error('empty reply');
     return text.trim();
@@ -1263,7 +1332,7 @@ async function streamAssistantModel(cfg, model, messages, onDelta) {
       body: JSON.stringify(Object.assign({ model, messages, temperature: 0.2, max_tokens: 600, stream: true }, /gpt-oss/i.test(model) ? { reasoning_effort: 'low' } : {})),
       signal: ctrl.signal
     });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    if (!resp.ok) await aiFail(model, resp);
     const ct = String(resp.headers.get('content-type') || '');
     if (!/event-stream/i.test(ct)) {
       const json = await resp.json();
@@ -1343,13 +1412,22 @@ async function handleAssistantChat(req, res) {
     pageCtx = 'the visitor is on the ' + pageType + ' page';
   }
   const messages = [{ role: 'system', content: buildAssistantSystemPrompt(lang, knowledge, pageCtx) }, ...history];
+  if (process.env.AI_DEBUG) console.log('prompt chars', messages[0].content.length, 'text', (lang === 'en' ? knowledge.textEn : knowledge.text).length, 'proj', (knowledge.projIndex || '').length, 'hints', (knowledge.hints || '').length, 'jobs', (knowledge.jobsText || '').length);
   let order = cfg.models.slice();
   const lastQ = history[history.length - 1].content;
+  const ck = history.length === 1 ? lang + '|' + String(lastQ).toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 200) : '';
+  const cached = ck && aiReplyCache.get(ck);
+  if (cached && Date.now() - cached.at < 15 * 60 * 1000) {
+    if (body.stream === true) { res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform' }); res.write('data: ' + JSON.stringify(Object.assign({ done: true }, cached.out)) + '\n\n'); return res.end(); }
+    return sendJson(res, 200, cached.out);
+  }
   const simple = history.length <= 2 && lastQ.length < 45 && !/مشروع|عايز|ابني|أبني|build|project|مستشف|فيلا|مصنع|مول|عمار|سعر|تكلف|price|cost/i.test(lastQ);
   if (simple) {
     const fi = order.findIndex((m) => /20b|8b|instant|flash|mini/i.test(m));
     if (fi > 0) order.unshift(order.splice(fi, 1)[0]);
   }
+  order = aiPrepareOrder(order, simple);
+  { const w = (aiCooldown[order[0]] || 0) - Date.now(); if (w > 0 && w < 9000) await new Promise((r) => setTimeout(r, w)); }
   const finish = (reply0, model) => {
     let reply = reply0;
     const handoff = reply.includes('[[HANDOFF]]');
@@ -1370,6 +1448,7 @@ async function handleAssistantChat(req, res) {
     }
     assistantStats.ok += 1;
     assistantStats.lastModel = model;
+    if (ck && reply && !lead) { if (aiReplyCache.size > 200) aiReplyCache.clear(); aiReplyCache.set(ck, { at: Date.now(), out: { reply, handoff, lead, links } }); }
     return { reply, handoff, lead, links };
   };
   if (body.stream === true) {
@@ -1435,6 +1514,84 @@ async function handleApi(req, res, pathname, urlObj) {
   if (req.method === 'POST' && pathname === '/api/assistant') {
     return handleAssistantChat(req, res);
   }
+  if (pathname === '/api/admin/users' || pathname.startsWith('/api/admin/users/') || pathname === '/api/admin/roles' || pathname === '/api/admin/users-export' || pathname === '/api/admin/users-import' || pathname === '/api/admin/me/password') {
+    const sess = requireAdmin(req, res, req.method !== 'GET');
+    if (!sess) return;
+    const saveUsers = () => atomicWriteJson(USERS_FILE, adminUsers);
+    const genPw = () => crypto.randomBytes(9).toString('base64url');
+    const mkHash = (pw) => hashPassword(pw);
+    if (pathname === '/api/admin/me/password' && req.method === 'POST') {
+      const b = await readRequestBody(req, 4096);
+      const u = adminUsers.users.find((x) => x.username === sess.username);
+      if (!u) return sendJson(res, 400, { error: 'Owner changes the password from the security tab.' });
+      if (!verifyPassword(String(b.currentPassword || ''), u.salt, u.hash)) return sendJson(res, 401, { error: 'Current password is wrong.' });
+      const np = String(b.newPassword || '');
+      if (np.length < 8) return sendJson(res, 400, { error: 'Password must be at least 8 characters.' });
+      Object.assign(u, mkHash(np)); await saveUsers();
+      return sendJson(res, 200, { ok: true });
+    }
+    if (pathname === '/api/admin/users' && req.method === 'GET') {
+      return sendJson(res, 200, { users: adminUsers.users.map((u) => ({ id: u.id, username: u.username, roleId: u.roleId, disabled: Boolean(u.disabled) })), roles: adminUsers.roles, sections: ADMIN_SECTIONS });
+    }
+    if (pathname === '/api/admin/users' && req.method === 'POST') {
+      const b = await readRequestBody(req, 4096);
+      const username = String(b.username || '').trim();
+      if (!/^[A-Za-z0-9_.-]{3,40}$/.test(username)) return sendJson(res, 400, { error: 'Username: 3-40 letters, digits, dot, dash or underscore.' });
+      if ((cachedAuthSnapshot && cachedAuthSnapshot.username === username) || adminUsers.users.some((x) => x.username === username)) return sendJson(res, 409, { error: 'Username already exists.' });
+      if (!adminUsers.roles.some((r) => r.id === b.roleId)) return sendJson(res, 400, { error: 'Pick a role.' });
+      const given = String(b.password || '');
+      const pw = given.length >= 8 ? given : genPw();
+      const u = { id: crypto.randomBytes(6).toString('hex'), username, roleId: b.roleId, disabled: false, ...mkHash(pw) };
+      adminUsers.users.push(u); await saveUsers();
+      return sendJson(res, 200, { ok: true, id: u.id, tempPassword: given.length >= 8 ? undefined : pw });
+    }
+    const um = pathname.match(/^\/api\/admin\/users\/([a-f0-9]{12})$/);
+    if (um && req.method === 'PATCH') {
+      const u = adminUsers.users.find((x) => x.id === um[1]);
+      if (!u) return sendJson(res, 404, { error: 'Not found' });
+      const b = await readRequestBody(req, 4096);
+      if (typeof b.disabled === 'boolean') u.disabled = b.disabled;
+      if (b.roleId && adminUsers.roles.some((r) => r.id === b.roleId)) u.roleId = b.roleId;
+      let temp;
+      if (b.resetPassword) { temp = genPw(); Object.assign(u, mkHash(temp)); }
+      else if (String(b.password || '').length >= 8) Object.assign(u, mkHash(String(b.password)));
+      await saveUsers();
+      return sendJson(res, 200, { ok: true, tempPassword: temp });
+    }
+    if (um && req.method === 'DELETE') {
+      adminUsers.users = adminUsers.users.filter((x) => x.id !== um[1]); await saveUsers();
+      return sendJson(res, 200, { ok: true });
+    }
+    if (pathname === '/api/admin/roles' && req.method === 'PUT') {
+      const b = await readRequestBody(req, 16 * 1024);
+      const roles = (Array.isArray(b.roles) ? b.roles : []).slice(0, 20).map((r) => ({
+        id: String(r.id || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 30) || crypto.randomBytes(4).toString('hex'),
+        name: cleanText(String(r.name || ''), 60) || 'Role',
+        perms: Object.fromEntries(ADMIN_SECTIONS.map((k) => [k, ['none', 'view', 'edit'].includes(r.perms && r.perms[k]) ? r.perms[k] : 'none']))
+      }));
+      if (!roles.length) return sendJson(res, 400, { error: 'At least one role.' });
+      adminUsers.roles = roles;
+      adminUsers.users.forEach((u) => { if (!roles.some((r) => r.id === u.roleId)) u.disabled = true; });
+      await saveUsers();
+      return sendJson(res, 200, { ok: true });
+    }
+    if (pathname === '/api/admin/users-export' && req.method === 'GET') return sendJson(res, 200, adminUsers);
+    if (pathname === '/api/admin/users-import' && req.method === 'POST') {
+      const b = await readRequestBody(req, 256 * 1024);
+      if (!Array.isArray(b.users)) return sendJson(res, 400, { error: 'Bad file' });
+      adminUsers = { users: b.users.filter((u) => u && u.username && u.salt && u.hash).slice(0, 100), roles: Array.isArray(b.roles) && b.roles.length ? b.roles : DEFAULT_ROLES };
+      await saveUsers();
+      return sendJson(res, 200, { ok: true, users: adminUsers.users.length });
+    }
+    return sendJson(res, 404, { error: 'Not found' });
+  }
+  if (req.method === 'GET' && pathname === '/api/admin/ai-models') {
+    if (!requireAdmin(req, res, false)) return;
+    const cfg = await getAiConfig();
+    let ids = [];
+    try { const r = await fetch(cfg.baseUrl + '/models', { headers: { Authorization: 'Bearer ' + cfg.apiKey } }); const j = await r.json(); ids = (j.data || []).filter((x) => x && x.active !== false).map((x) => x.id).filter((id) => rankAiModel(id) >= 0 && !/guard|safeguard|orpheus|prompt/i.test(id)); } catch {}
+    return sendJson(res, 200, { available: ids, selected: cfg.models, cooldown: Object.fromEntries(Object.entries(aiCooldown).filter(([, v]) => v > Date.now()).map(([k2, v]) => [k2, Math.ceil((v - Date.now()) / 1000)])) });
+  }
   if (req.method === 'GET' && pathname === '/api/admin/ai-config') {
     if (!requireAdmin(req, res, false)) return;
     const cfg = await getAiConfig();
@@ -1447,7 +1604,7 @@ async function handleApi(req, res, pathname, urlObj) {
     const baseUrl = sanitizeSafeUrl(String(body.baseUrl || ''), false);
     if (body.baseUrl && !/^https:\/\//.test(baseUrl)) return sendJson(res, 400, { error: 'Base URL must start with https://' });
     const models = (Array.isArray(body.models) ? body.models : String(body.models || '').split(','))
-      .map((s) => cleanText(String(s), 80)).filter(Boolean).slice(0, 6);
+      .map((s) => cleanText(String(s), 80)).filter(Boolean).slice(0, 8);
     const finalBase = baseUrl || existing.baseUrl || '';
     const keys = existing.keys && typeof existing.keys === 'object' ? { ...existing.keys } : {};
     if (existing.apiKey && existing.baseUrl && !keys[aiHost(existing.baseUrl)]) keys[aiHost(existing.baseUrl)] = existing.apiKey;
@@ -1787,7 +1944,10 @@ async function handleApi(req, res, pathname, urlObj) {
     return sendJson(res, 200, {
       authenticated: true,
       username: session.username,
-      csrfToken: session.csrfToken
+      csrfToken: session.csrfToken,
+      owner: Boolean((adminContext(session) || {}).owner),
+      perms: (adminContext(session) || {}).perms || {},
+      role: (adminContext(session) || {}).role || ''
     });
   }
 
@@ -1808,10 +1968,11 @@ async function handleApi(req, res, pathname, urlObj) {
     const password = String(body.password ?? '');
 
     const auth = await readJsonSafe(AUTH_FILE, null);
-    const userOk = auth && safeEqualStr(username, auth.username);
-    const passOk = auth && verifyPassword(password, auth.salt, auth.hash);
+    let loginName = null;
+    if (auth && safeEqualStr(username, auth.username) && verifyPassword(password, auth.salt, auth.hash)) loginName = auth.username;
+    else { const u = adminUsers.users.find((x) => safeEqualStr(x.username, username)); if (u && !u.disabled && verifyPassword(password, u.salt, u.hash)) loginName = u.username; }
 
-    if (!userOk || !passOk) {
+    if (!loginName) {
       if (!record || now >= record.resetAt) {
         loginAttempts.set(ip, { count: 1, resetAt: now + 15 * 60 * 1000 });
       } else {
@@ -1824,9 +1985,9 @@ async function handleApi(req, res, pathname, urlObj) {
     cachedAuthSnapshot = auth;
     const csrfToken = crypto.randomBytes(24).toString('hex');
     const expiresAt = now + SESSION_TTL_MS;
-    const sid = signStatelessSession(auth.username, csrfToken, expiresAt);
+    const sid = signStatelessSession(loginName, csrfToken, expiresAt);
     sessions.set(sid, {
-      username: auth.username,
+      username: loginName,
       csrfToken,
       expiresAt
     });
@@ -1847,7 +2008,7 @@ async function handleApi(req, res, pathname, urlObj) {
       'Cache-Control': 'no-store',
       'Set-Cookie': cookieParts.join('; ')
     });
-    return res.end(JSON.stringify({ ok: true, username: auth.username, csrfToken }));
+    return res.end(JSON.stringify({ ok: true, username: loginName, csrfToken }));
   }
 
   // 5. Auth: Logout

@@ -1089,7 +1089,8 @@
         return '';
       };
 
-      channelsEl.innerHTML = channels
+      const phoneRows = [];
+      const othersHtml = channels
         .map((ch) => {
           const valStr = String(ch.value || '').trim();
           const isPhoneChannel = (ch.href && ch.href.startsWith('tel:')) || ch.icon === 'smartphone' || ch.icon === 'phone' || ch.icon === 'phone-call';
@@ -1117,16 +1118,8 @@
               })
               .join('');
 
-            return `
-              <div class="contact-item contact-item-phones">
-                <div class="contact-item-head">
-                  <span class="contact-icon-box"><i data-lucide="${esc(ch.icon || 'phone')}" class="lucide-md"></i></span>
-                  <div class="contact-item-meta">
-                    <small>${esc(tObj(ch.label))}</small>
-                    <div class="contact-nums-row">${numberPills}</div>
-                  </div>
-                </div>
-              </div>`;
+            phoneRows.push(numberPills);
+            return '';
           }
 
           return `
@@ -1141,6 +1134,10 @@
             </div>`;
         })
         .join('');
+      const phoneCard = phoneRows.length
+        ? `<div class="contact-item contact-item-phones"><div class="contact-item-head"><span class="contact-icon-box"><i data-lucide="phone" class="lucide-md"></i></span><div class="contact-item-meta"><small>${currentLang === 'ar' ? 'أرقام التواصل' : 'Phone numbers'}</small><div class="contact-nums-col">${phoneRows.join('')}</div></div></div></div>`
+        : '';
+      channelsEl.innerHTML = phoneCard + othersHtml;
 
     }
 

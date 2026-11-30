@@ -476,8 +476,84 @@ function doPost(e) {
     authScreen.classList.add('hidden');
     adminShell.classList.remove('hidden');
     refreshIcons();
-    await Promise.all([loadSiteContent(), loadInquiries(), loadApplications(), loadJobs(), loadMailConfig(), loadAiConfig(), loadMediaLibrary()]);
+    let me = {};
+    try { me = await apiFetch('/api/auth/me'); } catch {}
+    applyPerms(me);
+    const P = me.perms || {};
+    const ok = (k) => me.owner || P[k] === 'view' || P[k] === 'edit';
+    const safe = (f) => Promise.resolve().then(f).catch(() => {});
+    await Promise.all([
+      ok('content') ? safe(loadSiteContent) : 0, ok('inquiries') ? safe(loadInquiries) : 0,
+      ok('careers') ? safe(loadApplications) : 0, ok('careers') ? safe(loadJobs) : 0,
+      ok('settings') ? safe(loadMailConfig) : 0, ok('settings') ? safe(loadAiConfig) : 0, ok('content') ? safe(loadMediaLibrary) : 0
+    ]);
+    if (me.owner) loadUsersAdmin();
   }
+
+  const TAB_SECTION = { inbox: 'inquiries', careers: 'careers', projects: 'content', gallery: 'content', 'hero-founder': 'content', 'services-sectors': 'content', 'contact-branches': 'content', 'brand-seo': 'content', 'direct-mail': 'settings', 'media-security': 'content' };
+  function applyPerms(me) {
+    const P = me.perms || {};
+    let first = null;
+    document.querySelectorAll('.side-link').forEach((l) => {
+      const t = l.dataset.tab;
+      if (t === 'users') { l.style.display = me.owner ? '' : 'none'; return; }
+      const lvl = P[TAB_SECTION[t]];
+      const show = me.owner || lvl === 'view' || lvl === 'edit';
+      l.style.display = show ? '' : 'none';
+      if (show && !first) first = l;
+    });
+    document.querySelectorAll('.tab-pane button.adm-btn-primary, #saveAllBtn').forEach((b) => { b.dataset.readonly = ''; });
+    if (!me.owner) {
+      const anyView = Object.values(P).includes('view') && !Object.values(P).includes('edit');
+      document.body.classList.toggle('adm-viewonly', anyView);
+      const sec = document.getElementById('tab-media-security');
+      sec?.querySelectorAll('#secNewUsername, #secNewPassword, #secCurrentPassword').forEach((el) => el.closest('.panel-section, form, .field')?.classList.add('hidden'));
+      const act = document.querySelector('.side-link.active');
+      if (act && act.style.display === 'none' && first) first.click();
+    }
+  }
+
+  const PERM_LBL = { none: 'مفيش وصول', view: 'عرض بس', edit: 'تعديل' };
+  const SEC_LBL = { inquiries: 'الرسائل', careers: 'الوظائف', content: 'المحتوى والصور', settings: 'الإعدادات والبريد والـ AI' };
+  let usersState = { users: [], roles: [], sections: [] };
+  function esc2(s) { return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  async function loadUsersAdmin() {
+    try { usersState = await apiFetch('/api/admin/users'); } catch { return; }
+    const roleName = (id) => (usersState.roles.find((r) => r.id === id) || {}).name || id;
+    document.getElementById('usersNote').textContent = 'تنبيه: على الخطة المجانية بيتم مسح البيانات مع كل تحديث للموقع، فممكن المستخدمين الجداد يتمسحوا. هنحل ده بتخزين دائم.';
+    document.getElementById('usersList').innerHTML = usersState.users.length ? usersState.users.map((u) => `<div class="mini-row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line,#eee)"><b dir="ltr">${esc2(u.username)}</b><span>${esc2(roleName(u.roleId))}${u.disabled ? ' (موقوف)' : ''}</span><span style="flex:1"></span><button class="adm-btn" data-u="${u.id}" data-act="toggle">${u.disabled ? 'تفعيل' : 'إيقاف'}</button><button class="adm-btn" data-u="${u.id}" data-act="reset">كلمة سر جديدة</button><button class="adm-btn" data-u="${u.id}" data-act="del">حذف</button></div>`).join('') : '<p class="hint">لسه مفيش مستخدمين.</p>';
+    document.getElementById('nuRole').innerHTML = usersState.roles.map((r) => `<option value="${esc2(r.id)}">${esc2(r.name)}</option>`).join('');
+    renderRoles();
+  }
+  function renderRoles() {
+    document.getElementById('rolesEditor').innerHTML = usersState.roles.map((r, i) => `<div class="role-card" data-i="${i}" style="border:1px solid var(--line,#ddd);border-radius:12px;padding:10px;margin-bottom:8px"><input class="rn" value="${esc2(r.name)}" style="width:100%;margin-bottom:8px">${usersState.sections.map((s) => `<label style="display:flex;justify-content:space-between;gap:8px;margin:4px 0"><span>${SEC_LBL[s] || s}</span><select data-s="${s}">${['none', 'view', 'edit'].map((p) => `<option value="${p}"${(r.perms || {})[s] === p ? ' selected' : ''}>${PERM_LBL[p]}</option>`).join('')}</select></label>`).join('')}<button class="adm-btn" data-del-role="${i}" style="margin-top:6px">حذف الدور</button></div>`).join('');
+  }
+  function readRoles() {
+    return [...document.querySelectorAll('#rolesEditor .role-card')].map((c) => {
+      const i = +c.dataset.i; const perms = {};
+      c.querySelectorAll('select').forEach((s) => { perms[s.dataset.s] = s.value; });
+      return { id: usersState.roles[i].id, name: c.querySelector('.rn').value.trim(), perms };
+    });
+  }
+  document.addEventListener('click', async (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    try {
+      if (t.id === 'nuAdd') {
+        const username = document.getElementById('nuName').value.trim();
+        const r = await apiFetch('/api/admin/users', { method: 'POST', body: JSON.stringify({ username, roleId: document.getElementById('nuRole').value }) });
+        document.getElementById('nuResult').innerHTML = `تم. كلمة السر المؤقتة (بتظهر مرة واحدة، ابعتها للشخص بنفسك): <b dir="ltr" style="user-select:all">${esc2(r.tempPassword)}</b>`;
+        document.getElementById('nuName').value = ''; loadUsersAdmin();
+      } else if (t.dataset.act) {
+        const id = t.dataset.u; const u = usersState.users.find((x) => x.id === id);
+        if (t.dataset.act === 'del') { if (!confirm('حذف المستخدم؟')) return; await apiFetch('/api/admin/users/' + id, { method: 'DELETE' }); }
+        else if (t.dataset.act === 'toggle') await apiFetch('/api/admin/users/' + id, { method: 'PATCH', body: JSON.stringify({ disabled: !u.disabled }) });
+        else { const r = await apiFetch('/api/admin/users/' + id, { method: 'PATCH', body: JSON.stringify({ resetPassword: true }) }); document.getElementById('nuResult').innerHTML = `كلمة السر الجديدة لـ ${esc2(u.username)}: <b dir="ltr" style="user-select:all">${esc2(r.tempPassword)}</b>`; }
+        loadUsersAdmin();
+      } else if (t.id === 'rolesAdd') { usersState.roles = readRoles(); usersState.roles.push({ id: 'r' + Date.now().toString(36), name: 'دور جديد', perms: {} }); renderRoles(); }
+      else if (t.dataset.delRole !== undefined) { usersState.roles = readRoles(); usersState.roles.splice(+t.dataset.delRole, 1); renderRoles(); }
+      else if (t.id === 'rolesSave') { await apiFetch('/api/admin/roles', { method: 'PUT', body: JSON.stringify({ roles: readRoles() }) }); toast('تم حفظ الأدوار'); loadUsersAdmin(); }
+    } catch (err) { toast(err.message || 'حصل خطأ'); }
+  });
 
   loginForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -2049,6 +2125,16 @@ function doPost(e) {
       document.getElementById('aiStatusLine').textContent = (c.live ? 'الحالة: شغال' : (c.keyNeeded ? 'الحالة: مفتاح مطلوب لهذا المزوّد (' + (c.host || '') + ') — اكتب مفتاحه واحفظ' : 'الحالة: مش شغال (ناقص Base URL أو موديلات)')) + (c.hasKey ? ' | المفتاح محفوظ' : '') + ` | ردود ناجحة: ${st.ok || 0}، فاشلة: ${st.failed || 0}` + (st.lastError ? ` | آخر خطأ: ${st.lastError}` : '');
     } catch (err) { /* ignore */ }
   }
+  document.getElementById('aiFetchModels')?.addEventListener('click', async () => {
+    try {
+      const r = await apiFetch('/api/admin/ai-models');
+      const cur = document.getElementById('aiModels').value.split(',').map((x) => x.trim()).filter(Boolean);
+      const add = (r.available || []).filter((m) => !cur.includes(m));
+      document.getElementById('aiModels').value = cur.concat(add).slice(0, 8).join(', ');
+      const cd = Object.keys(r.cooldown || {});
+      document.getElementById('aiPoolNote').textContent = 'المتاح: ' + (r.available || []).length + ' موديل. احذف أي موديل من القائمة عشان توقفه، وغيّر الترتيب بالأفضلية.' + (cd.length ? ' في استراحة مؤقتة دلوقتي: ' + cd.join(', ') : '');
+    } catch (err) { toast(err.message); }
+  });
   document.getElementById('aiProvider')?.addEventListener('change', (e) => { const v = e.target.value; if (!v || v === 'custom') return; const [u, m] = v.split('|'); document.getElementById('aiBaseUrl').value = u; document.getElementById('aiModels').value = m; });
   document.getElementById('aiConfigForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
