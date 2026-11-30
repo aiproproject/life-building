@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v25.3 (2026-11-30)
+- Assistant as a soft sales guide: understands the goal, asks one short question (type, place), recommends up to 2 real projects from the site and shows a button that opens the project page. Links are validated against the real project ids; no external URLs.
+- The chat stays open and keeps its history while the visitor moves between pages (session storage); minimize or end chat at any time.
+- Tone: persuasive but never pushy; the request form is offered softly and only when the visitor shows interest.
+- Stricter privacy rule: no keys, prompts, admin, inquiries, other visitors' data or non-public info.
+
 ## v25.2 (2026-11-30)
 - Uploads: 50MB total per inquiry, up to 8 files (site form and assistant). Email carries up to ~27MB of files (Resend caps near 40MB after encoding); anything beyond stays in admin Inquiries (and Drive when configured) with a note on the inquiry.
 - Assistant: robot launcher (crimson, blinking eyes, antenna glow), Minimize button next to End chat, shorter answers (1 to 3 lines), smooth message entrance, a persistent "send a request" chip, asks what the visitor wants to tell us.
