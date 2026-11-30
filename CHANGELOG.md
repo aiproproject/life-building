@@ -1,5 +1,10 @@
 # Life Building site - Changelog
 
+## v25.1 (2026-11-30)
+- Assistant lead capture: the visitor taps "I want to send a request" (or the assistant suggests it for design/quote/visit questions). Guided steps: name, mobile (validated), service, location, area (digits), budget/timing/details, optional files (PDF, images, DWG, ZIP, DOCX, max 3 x 5MB). A summary is shown and nothing is sent until the visitor taps Confirm.
+- The request goes through the existing inquiry pipeline (admin Inquiries, Resend email, Drive sync if configured), tagged "Request from website assistant" with the page path. The model never handles personal data; the form logic is fixed code with validation and the existing per-IP inquiry rate limit.
+- Assistant guides unsure visitors with one short question and a next-step suggestion; scope and protections unchanged.
+
 ## v25.0 (2026-11-30)
 - Project page is now one journey: idea, design, execution, supervision, handover, as a light timeline. The project's own text, scope points and photos sit inside the steps; the map closes the story at handover. The separate slogan strip is gone.
 - Gallery: no lone half-width tile.

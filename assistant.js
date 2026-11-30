@@ -10,14 +10,16 @@
     ar: {
       title: 'مساعد لايف بيلدنج', sub: 'اسألني عن خدماتنا ومشاريعنا ووظائفنا', ph: 'اكتب سؤالك هنا', send: 'إرسال', close: 'إغلاق', open: 'افتح المساعد',
       hi: 'أهلاً بيك في لايف بيلدنج. أقدر أساعدك في معلومات عن خدماتنا ومشاريعنا والوظائف وطرق التواصل. تحب تسأل عن إيه؟',
-      chips: ['إيه خدماتكم؟', 'ورّيني مشاريعكم', 'عايز تقدير تكلفة', 'في وظايف متاحة؟'],
-      wa: 'واتساب', inq: 'ابعت استفسار', err: 'المساعد مش متاح دلوقتي. ممكن تكلمنا على واتساب ونرد عليك بسرعة.', rate: 'الأسئلة كتير دلوقتي، جرّب بعد شوية أو كلمنا على واتساب.'
+      chips: ['إيه خدماتكم؟', 'ورّيني مشاريعكم', 'عايز أبعت طلب', 'في وظايف متاحة؟'],
+      wa: 'واتساب', inq: 'ابعت استفسار', lead: 'سجّل طلبك', cancel: 'إلغاء', skip: 'تخطي', confirm: 'تأكيد وإرسال', attach: 'إرفاق ملفات', noFiles: 'من غير ملفات', edit: 'ابدأ من جديد',
+      L: { name: 'اسمك إيه؟', phone: 'رقم موبايلك للتواصل؟ (واتساب لو أمكن)', badPhone: 'الرقم مش واضح. اكتبه بالأرقام فقط، مثال: 01012345678', badName: 'اكتب اسمك بشكل واضح (حرفين على الأقل).', service: 'محتاج إيه بالظبط؟', loc: 'المشروع فين؟ (المدينة أو المنطقة)', area: 'المساحة التقريبية بالمتر؟ (أرقام فقط)', badArea: 'اكتب المساحة بالأرقام فقط، أو اضغط تخطي.', extra: 'الميزانية أو الموعد المتوقع، وأي تفاصيل تحب نعرفها؟', files: 'عندك صور أو مخططات؟ (PDF, صور, DWG, ZIP, DOCX، لحد 3 ملفات 5MB لكل ملف)', sum: 'ده ملخص طلبك:', ok: 'تمام، الطلب اتبعت لفريق لايف بيلدنج وهنكلمك قريب. شكراً ليك.', fail: 'معرفتش أبعت الطلب. ممكن تبعته على واتساب أو من نموذج التواصل.', big: 'الملف كبير أو نوعه مش مدعوم.', n: 'الاسم', p: 'الموبايل', s: 'الخدمة', lc: 'الموقع', ar: 'المساحة', ex: 'تفاصيل', fl: 'ملفات', svc: ['تصميم معماري', 'تنفيذ وبناء', 'تشطيبات', 'إشراف هندسي', 'استشارة هندسية', 'حاجة تانية'], tag: 'طلب من مساعد الموقع' }, err: 'المساعد مش متاح دلوقتي. ممكن تكلمنا على واتساب ونرد عليك بسرعة.', rate: 'الأسئلة كتير دلوقتي، جرّب بعد شوية أو كلمنا على واتساب.'
     },
     en: {
       title: 'Life Building Assistant', sub: 'Ask about our services, projects and jobs', ph: 'Type your question', send: 'Send', close: 'Close', open: 'Open assistant',
       hi: 'Welcome to Life Building. I can help with our services, projects, jobs and how to reach us. What would you like to know?',
-      chips: ['What are your services?', 'Show me your projects', 'I need a cost estimate', 'Any open jobs?'],
-      wa: 'WhatsApp', inq: 'Send an inquiry', err: 'The assistant is unavailable right now. Please reach us on WhatsApp and we will reply quickly.', rate: 'Too many questions right now. Please try again shortly or message us on WhatsApp.'
+      chips: ['What are your services?', 'Show me your projects', 'I want to send a request', 'Any open jobs?'],
+      wa: 'WhatsApp', inq: 'Send an inquiry', lead: 'Request a quote', cancel: 'Cancel', skip: 'Skip', confirm: 'Confirm and send', attach: 'Attach files', noFiles: 'No files', edit: 'Start over',
+      L: { name: 'What is your name?', phone: 'Your mobile number? (WhatsApp if possible)', badPhone: 'That number looks wrong. Digits only, e.g. 01012345678', badName: 'Please type your name (2 letters at least).', service: 'What do you need?', loc: 'Where is the project? (city or area)', area: 'Approximate area in m2? (digits only)', badArea: 'Digits only please, or tap Skip.', extra: 'Budget or expected timing, and anything else we should know?', files: 'Any photos or drawings? (PDF, images, DWG, ZIP, DOCX, up to 3 files, 5MB each)', sum: 'Here is your request:', ok: 'Done. Your request was sent to the Life Building team and we will contact you soon. Thank you.', fail: 'Could not send it. Please use WhatsApp or the contact form.', big: 'File is too large or not supported.', n: 'Name', p: 'Mobile', s: 'Service', lc: 'Location', ar: 'Area', ex: 'Details', fl: 'Files', svc: ['Architectural design', 'Construction', 'Finishing', 'Engineering supervision', 'Consultation', 'Something else'], tag: 'Request from website assistant' }, err: 'The assistant is unavailable right now. Please reach us on WhatsApp and we will reply quickly.', rate: 'Too many questions right now. Please try again shortly or message us on WhatsApp.'
     }
   };
   let panel, fab, msgsEl, chipsEl, handoffEl, input, sendBtn, waNumber = '201065188153';
@@ -67,7 +69,91 @@
     handoffEl.classList.toggle('lba-show', Boolean(show));
   }
 
+  // ---- lead wizard (deterministic, explicit confirmation, no model involved) ----
+  let lead = null; // { step, d, files }
+  const digits = (s) => String(s).replace(/[٠-٩]/g, (c) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[۰-۹]/g, (c) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));
+  const clean = (s, n) => String(s || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+  function actions(buttons) {
+    chipsEl.innerHTML = ''; chipsEl.style.display = 'flex';
+    buttons.forEach(([label, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lba-chip' + (cls ? ' ' + cls : ''); b.textContent = label; b.addEventListener('click', fn); chipsEl.appendChild(b); });
+  }
+  function leadStart() {
+    const t = T[lang()].L;
+    lead = { step: 'name', d: {}, files: [] };
+    showHandoff(false);
+    addMsg('bot', t.name);
+    actions([[T[lang()].cancel, leadCancel]]);
+    input.placeholder = T[lang()].L.name;
+  }
+  function leadCancel() { lead = null; input.placeholder = T[lang()].ph; chipsEl.innerHTML = ''; chipsEl.style.display = 'none'; }
+  function leadNext(step) {
+    const t = T[lang()], L = t.L;
+    lead.step = step;
+    if (step === 'phone') { addMsg('bot', L.phone); actions([[t.cancel, leadCancel]]); }
+    else if (step === 'service') { addMsg('bot', L.service); actions(L.svc.map((x) => [x, () => { addMsg('user', x); lead.d.service = x; leadNext('loc'); }])); }
+    else if (step === 'loc') { addMsg('bot', L.loc); actions([[t.skip, () => { lead.d.loc = ''; leadNext('area'); }], [t.cancel, leadCancel]]); }
+    else if (step === 'area') { addMsg('bot', L.area); actions([[t.skip, () => { lead.d.area = ''; leadNext('extra'); }], [t.cancel, leadCancel]]); }
+    else if (step === 'extra') { addMsg('bot', L.extra); actions([[t.skip, () => { lead.d.extra = ''; leadNext('files'); }], [t.cancel, leadCancel]]); }
+    else if (step === 'files') {
+      addMsg('bot', L.files);
+      actions([[t.attach, pickFiles], [t.noFiles, () => leadNext('confirm')], [t.cancel, leadCancel]]);
+    } else if (step === 'confirm') {
+      const d = lead.d;
+      const lines = [L.sum, `${L.n}: ${d.name}`, `${L.p}: ${d.phone}`, `${L.s}: ${d.service}`, d.loc ? `${L.lc}: ${d.loc}` : '', d.area ? `${L.ar}: ${d.area} m²` : '', d.extra ? `${L.ex}: ${d.extra}` : '', lead.files.length ? `${L.fl}: ${lead.files.map((f) => f.name).join(', ')}` : ''].filter(Boolean);
+      addMsg('bot', lines.join('\n'));
+      actions([[t.confirm, leadSubmit, 'lba-chip-main'], [t.edit, leadStart], [t.cancel, leadCancel]]);
+    }
+  }
+  function pickFiles() {
+    const t = T[lang()].L;
+    const f = document.createElement('input'); f.type = 'file'; f.multiple = true; f.accept = '.pdf,.jpg,.jpeg,.png,.webp,.dwg,.zip,.docx';
+    f.addEventListener('change', async () => {
+      const list = [...f.files].slice(0, 3);
+      for (const file of list) {
+        if (file.size > 5 * 1024 * 1024) { addMsg('bot', t.big + ' (' + file.name + ')'); continue; }
+        const dataUrl = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(''); r.readAsDataURL(file); });
+        if (dataUrl) lead.files.push({ name: file.name, dataUrl });
+      }
+      lead.files = lead.files.slice(0, 3);
+      leadNext('confirm');
+    });
+    f.click();
+  }
+  function leadInput(text) {
+    const t = T[lang()], L = t.L;
+    const v = clean(text, 300);
+    addMsg('user', v);
+    if (lead.step === 'name') { if (v.length < 2) { addMsg('bot', L.badName); return; } lead.d.name = clean(v, 80); leadNext('phone'); }
+    else if (lead.step === 'phone') { const p = digits(v).replace(/[\s\-()]/g, ''); if (!/^\+?\d{8,15}$/.test(p)) { addMsg('bot', L.badPhone); return; } lead.d.phone = p; leadNext('service'); }
+    else if (lead.step === 'service') { lead.d.service = clean(v, 100); leadNext('loc'); }
+    else if (lead.step === 'loc') { lead.d.loc = clean(v, 120); leadNext('area'); }
+    else if (lead.step === 'area') { const n = digits(v).replace(/[^\d.]/g, ''); if (!n || Number(n) <= 0 || Number(n) > 10000000) { addMsg('bot', L.badArea); return; } lead.d.area = n; leadNext('extra'); }
+    else if (lead.step === 'extra') { lead.d.extra = clean(v, 600); leadNext('files'); }
+    else if (lead.step === 'files') { leadNext('confirm'); }
+    else if (lead.step === 'confirm') { addMsg('bot', L.sum); }
+  }
+  async function leadSubmit() {
+    const t = T[lang()], L = t.L, d = lead.d;
+    chipsEl.innerHTML = ''; chipsEl.style.display = 'none';
+    const message = [`[${L.tag}]`, d.loc ? `${L.lc}: ${d.loc}` : '', d.area ? `${L.ar}: ${d.area} m2` : '', d.extra ? `${L.ex}: ${d.extra}` : '', `Page: ${location.pathname}`].filter(Boolean).join('\n');
+    const dots = typing();
+    try {
+      const r = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'contact', channel: 'direct', name: d.name, phone: d.phone, service: d.service, area: d.area, message, files: lead.files }) });
+      dots.remove();
+      if (!r.ok) throw new Error('x');
+      addMsg('bot', L.ok);
+      leadCancel();
+      showHandoff(true);
+    } catch {
+      dots.remove();
+      addMsg('bot', L.fail);
+      showHandoff(true);
+      actions([[t.confirm, leadSubmit, 'lba-chip-main'], [t.cancel, leadCancel]]);
+    }
+  }
+
   async function ask(text) {
+    if (lead && text.trim()) { leadInput(text); return; }
     if (busy || !text.trim()) return;
     busy = true; sendBtn.disabled = true;
     chipsEl.style.display = 'none';
@@ -84,6 +170,7 @@
       addMsg('bot', j.reply);
       history.push({ role: 'assistant', content: j.reply }); save();
       showHandoff(j.handoff);
+      if (j.lead) actions([[t.lead, leadStart, 'lba-chip-main']]);
     } catch {
       dots.remove();
       addMsg('bot', t.err);
@@ -107,10 +194,10 @@
     addMsg('bot', t.hi);
     history.forEach((m) => addMsg(m.role, m.content));
     chipsEl.innerHTML = '';
-    t.chips.forEach((c) => {
+    t.chips.forEach((c, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'lba-chip'; b.textContent = c;
-      b.addEventListener('click', () => ask(c));
+      b.addEventListener('click', () => (i === 2 ? (addMsg('user', c), leadStart()) : ask(c)));
       chipsEl.appendChild(b);
     });
     chipsEl.style.display = history.length ? 'none' : 'flex';
