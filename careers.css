@@ -195,3 +195,8 @@ img { max-width: 100%; display: block; }
 .cr-job-meta span{border-radius:var(--radius-sm)}
 .cr-nav .cr-btn{height:40px}
 @media (max-width: 640px) { .cr-hero-stats { display: grid; grid-template-columns: 1fr 1fr; } .cr-stat { text-align: start; } }
+
+.cr-hero-stats { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 8px; }
+.cr-stat { padding: 10px 8px !important; text-align: center; min-width: 0; }
+.cr-stat span { font-size: .68rem; display: block; line-height: 1.4; }
+.cr-hook { margin: 14px 0 0; font-weight: 800; font-size: 1rem; line-height: 1.7; }

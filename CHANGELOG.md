@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v25.7.3
+- Chat: suggestion chips sit right under the welcome message, panel resizes above the phone keyboard (header stays visible), project links are one line each and not duplicated.
+- Careers: hook line for applicants in the hero, the 4 stats on one row.
+
 ## v25.7.2 (hotfix)
 - Careers and all pages: inline icons now keep their requested size (style attribute was not copied, icons rendered huge). Default 18px, class sizes still apply. Checked home, project, careers, contact in AR/EN, light/dark at 420px: no oversized icons, no leftover placeholders.
 - Careers stats in a tidy 2x2 grid on mobile.

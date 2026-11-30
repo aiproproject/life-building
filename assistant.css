@@ -77,3 +77,10 @@
 @media (max-width: 600px) { .lba-panel { height: 60vh; max-height: 60vh; bottom: 0; } }
 @supports (height: 60dvh) { @media (max-width: 600px) { .lba-panel { height: 60dvh; max-height: 60dvh; } } }
 @media (max-width: 600px) { .lba-head { padding: 10px 14px; } .lba-head-t small { display: none; } .lba-msgs { padding: 10px; gap: 8px; } .lba-handoff { padding: 6px 12px; } .lba-form { padding: 8px 10px; } }
+
+.lba-chips-in { background: transparent !important; padding: 2px 0 0 !important; border: 0 !important; }
+.lba-msgs { justify-content: flex-start; }
+
+.lba-link { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
+.lba-link::before { content: '\2190 '; }
+[dir="ltr"] .lba-link::before, html[lang="en"] .lba-link::before { content: '\2192 '; }

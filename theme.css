@@ -122,3 +122,4 @@ html[data-theme="dark"] .leaflet-container img:not(.leaflet-tile) { filter: none
 html[data-theme="dark"] .leaflet-bar a, html[data-theme="dark"] .leaflet-bar a:hover { background: var(--surface); color: var(--ink); border-color: var(--border); }
 html[data-theme="dark"] .leaflet-control-attribution { background: rgba(20,28,32,.75) !important; color: #9aa6ab; }
 html[data-theme="dark"] .leaflet-control-attribution a { color: #c9d1d4; }
+html[data-theme="dark"] .lba-chips-in { background: transparent !important; }
