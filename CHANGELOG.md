@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v25.5 (2026-11-30)
+- Assistant is faster: replies stream word by word (first text appears in about half a second), the site knowledge is cached, gpt-oss runs with low reasoning effort, and short simple questions go to the fastest model first. Fallback chain kept.
+- Assistant knows the projects deeply: each project's title, sector, place, summary and scope are in its context, plus sector match hints (medical/hospital, residential, commercial, industrial, finishing, urban). It only says "we did similar work" when a real project matches; otherwise it says what is closest and offers a call with our engineers or WhatsApp. Project button kept.
+- WhatsApp buttons restyled to the brand: floating button is white with crimson ring and glyph, chat/project/contact WhatsApp buttons use crimson outline or soft rose. No green left on the public site.
+- Lead capture, privacy and scope rules unchanged.
+
 ## v25.4 (2026-11-30)
 - Assistant request flow: a failed send no longer loses the lead. If the files are the problem, the request is resent automatically without them and the visitor is told why and to send the files on WhatsApp; otherwise the details stay in the chat with Try again / Send without files buttons. Messages now say the real reason (unsupported file, too many requests, connection).
 - More image types accepted: HEIC/HEIF, AVIF, GIF, BMP (phone photos) in addition to JPG, PNG, WebP, PDF, DWG, ZIP, DOCX.

@@ -1153,13 +1153,13 @@ html[data-animations="off"] .project-hover-reveal {
   justify-content: center;
   width: 32px;
   height: 30px;
-  background: rgba(37, 211, 102, 0.12);
-  color: #16A34A;
+  background: var(--crimson-soft);
+  color: var(--crimson);
   border-inline-start: 1px solid var(--border);
   transition: background 0.18s ease, color 0.18s ease;
 }
 .num-wa-link:hover {
-  background: #25D366;
+  background: var(--crimson);
   color: #FFFFFF;
 }
 .contact-email-link { display: flex; align-items: center; gap: 12px; }
@@ -1444,14 +1444,15 @@ html[data-animations="off"] .project-hover-reveal {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #25D366;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--crimson);
+  border: 1.5px solid var(--crimson);
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+  box-shadow: 0 8px 22px rgba(166, 28, 32, 0.22);
   transition: transform 0.2s;
 }
-.whatsapp-fab:hover { transform: scale(1.07); }
+.whatsapp-fab:hover { transform: scale(1.07); background: var(--crimson); color: #FFFFFF; }
 
 /* Modals & Toast */
 .modal-backdrop {

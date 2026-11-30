@@ -185,11 +185,43 @@
     const dots = typing();
     const t = T[lang()];
     try {
-      const r = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: lang(), page: pageInfo(), messages: history.map((m) => ({ role: m.role, content: m.content })) }) });
+      const payload = { lang: lang(), page: pageInfo(), messages: history.map((m) => ({ role: m.role, content: m.content })) };
+      let j = null;
+      let r = null;
+      try {
+        r = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ stream: true }, payload)) });
+        if (r.status === 429) { dots.remove(); addMsg('bot', t.rate); showHandoff(true); return; }
+        if (r.ok && r.body && r.body.getReader) {
+          const rd = r.body.getReader(); const dec = new TextDecoder(); let buf = ''; let acc = ''; let el = null;
+          for (;;) {
+            const { value, done } = await rd.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let i;
+            while ((i = buf.indexOf('\n\n')) >= 0) {
+              const ev = buf.slice(0, i).trim(); buf = buf.slice(i + 2);
+              if (!ev.startsWith('data:')) continue;
+              let o; try { o = JSON.parse(ev.slice(5)); } catch { continue; }
+              if (o.d) {
+                if (!el) { dots.remove(); addMsg('bot', ''); el = msgsEl.lastElementChild; }
+                acc += o.d; el.textContent = acc; msgsEl.scrollTop = msgsEl.scrollHeight;
+              }
+              if (o.done) j = o;
+              if (o.error) j = { error: true };
+            }
+          }
+          if (el && j && j.reply !== undefined) el.remove();
+        }
+      } catch { j = null; }
+      if (!j || j.error) {
+        if (r && r.status === 429) { dots.remove(); addMsg('bot', t.rate); showHandoff(true); return; }
+        const r2 = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (r2.status === 429) { dots.remove(); addMsg('bot', t.rate); showHandoff(true); return; }
+        if (!r2.ok) throw new Error('x');
+        j = await r2.json();
+      }
       dots.remove();
-      if (r.status === 429) { addMsg('bot', t.rate); showHandoff(true); return; }
-      if (!r.ok) throw new Error('x');
-      const j = await r.json();
+      document.querySelectorAll('.lba-msgs .lba-typing').forEach((x) => x.remove());
       addMsg('bot', j.reply, j.links);
       history.push({ role: 'assistant', content: j.reply, links: j.links || [] }); save();
       showHandoff(j.handoff);

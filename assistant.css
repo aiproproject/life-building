@@ -26,7 +26,7 @@
 .lba-handoff { display: none; gap: 8px; padding: 8px 14px; background: #fff; border-top: 1px solid #E4E8EE; }
 .lba-handoff.lba-show { display: flex; }
 .lba-handoff a { flex: 1; text-align: center; padding: 9px 8px; border-radius: 10px; font-size: .85rem; font-weight: 700; text-decoration: none; }
-.lba-wa { background: #25D366; color: #fff; }
+.lba-wa { background: rgba(166, 28, 32, 0.08); color: #A61C20; border: 1px solid rgba(166, 28, 32, 0.25); }
 .lba-inq { background: #fff; color: #A61C20; border: 1px solid #A61C20; }
 .lba-form { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid #E4E8EE; }
 .lba-form input { flex: 1; min-width: 0; border: 1px solid #D5DBE3; border-radius: 12px; padding: 10px 12px; font: inherit; font-size: .92rem; }
