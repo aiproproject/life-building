@@ -22,6 +22,7 @@
   let mapMarkersLayer = null;
   let currentMapStyle = 'minimal';
   let mapStops = [];
+  let mapStopFocused = false;
   let autoTourTimer = null;
   let autoTourIdx = 0;
 
@@ -698,7 +699,7 @@
               try {
                 mapInstance.invalidateSize();
               } catch {}
-              fitAllMapStops(false);
+              if (!mapStopFocused) fitAllMapStops(false);
             }, 260);
             obs.disconnect();
           }
@@ -709,6 +710,33 @@
     }
 
     renderMapMarkers();
+
+    // Phones: the map section can be measured at 0×0 before it scrolls into view,
+    // which leaves Leaflet at a broken centre/zoom (street-level tiles, no pins).
+    // Re-measure as soon as the container has a real size, then fit once.
+    if ('ResizeObserver' in window) {
+      let sized = false;
+      const ro = new ResizeObserver(() => {
+        const w = mapContainer.clientWidth;
+        const h = mapContainer.clientHeight;
+        if (!w || !h) return;
+        try {
+          mapInstance.invalidateSize();
+        } catch {}
+        if (!sized) {
+          sized = true;
+          if (!mapStopFocused) fitAllMapStops(false);
+        }
+      });
+      ro.observe(mapContainer);
+    }
+
+    mapInstance.on('load', () => {
+      try {
+        mapInstance.invalidateSize();
+      } catch {}
+      if (!mapStopFocused) fitAllMapStops(false);
+    });
   }
 
   function fitAllMapStops(animate = true) {
@@ -736,6 +764,10 @@
       b.classList.toggle('active', b.dataset.stopUid === uid);
     });
 
+    mapStopFocused = true;
+    try {
+      mapInstance.invalidateSize();
+    } catch {}
     mapInstance.flyTo([stop.lat, stop.lng], stop.zoom || 14, { animate: true, duration: 1.6 });
 
     const card = document.getElementById('mapActiveCard');
@@ -843,6 +875,7 @@
 
   document.getElementById('mapRegionViewBtn')?.addEventListener('click', () => {
     stopAutoTour();
+    mapStopFocused = false;
     document.getElementById('mapActiveCard')?.classList.add('hidden');
     fitAllMapStops(true);
   });
