@@ -52,10 +52,11 @@
       view_details: 'التفاصيل والمواصفات',
       fly_on_map: 'الموقع',
       map_tag: 'الخريطة التفاعلية',
-      map_style_soft: 'كرتوني مبسط',
-      map_style_minimal: 'معماري هادئ',
-      map_style_streets: 'شوارع وتفاصيل',
+      map_style_soft: 'مبسط',
+      map_style_minimal: 'هادئ',
+      map_style_streets: 'الشوارع',
       map_style_sat: 'قمر صناعي',
+      follow_us: 'تابعنا عبر منصاتنا',
       map_world_btn: 'العالم',
       map_region_btn: 'كل المواقع',
       map_tour_btn: 'جولة',
@@ -142,10 +143,11 @@
       view_details: 'Project Specs',
       fly_on_map: 'Locate',
       map_tag: 'Interactive Map',
-      map_style_soft: 'Soft Minimal',
-      map_style_minimal: 'Architectural',
+      map_style_soft: 'Simple',
+      map_style_minimal: 'Minimal',
       map_style_streets: 'Streets',
       map_style_sat: 'Satellite',
+      follow_us: 'Follow Us',
       map_world_btn: 'World',
       map_region_btn: 'All Sites',
       map_tour_btn: 'Tour',
@@ -1091,11 +1093,6 @@
                   )
                   .join('')}
                 <span class="project-badge">${esc(tObj(proj.badge))}</span>
-                ${
-                  slides.length > 1
-                    ? `<span class="project-slide-count" dir="ltr"><i data-lucide="images" class="lucide-xs"></i> <span class="slide-num-now">1</span> / ${slides.length}</span>`
-                    : ''
-                }
               </div>
               <div class="project-body">
                 <span class="project-loc"><i data-lucide="map-pin" class="lucide-xs"></i> ${esc(tObj(proj.location))}</span>

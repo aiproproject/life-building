@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=6" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Thin Scroll Progress Line -->
@@ -249,16 +249,16 @@
             </button>
             <div class="map-layers-popover hidden" id="mapLayersPopover" role="menu">
               <button type="button" class="map-layer-opt active" data-map-style="soft" role="menuitem">
-                <i data-lucide="sparkles" class="lucide-xs"></i>
-                <span data-i18n="map_style_soft">كرتوني مبسط</span>
+                <i data-lucide="compass" class="lucide-xs"></i>
+                <span data-i18n="map_style_soft">مبسط</span>
               </button>
               <button type="button" class="map-layer-opt" data-map-style="minimal" role="menuitem">
                 <i data-lucide="map" class="lucide-xs"></i>
-                <span data-i18n="map_style_minimal">معماري هادئ</span>
+                <span data-i18n="map_style_minimal">هادئ</span>
               </button>
               <button type="button" class="map-layer-opt" data-map-style="streets" role="menuitem">
                 <i data-lucide="navigation-2" class="lucide-xs"></i>
-                <span data-i18n="map_style_streets">شوارع وتفاصيل</span>
+                <span data-i18n="map_style_streets">الشوارع</span>
               </button>
               <button type="button" class="map-layer-opt" data-map-style="satellite" role="menuitem">
                 <i data-lucide="satellite" class="lucide-xs"></i>
@@ -293,16 +293,10 @@
 
           <div class="contact-methods" id="contactChannelsList"></div>
 
-          <!-- Icon-only Socials -->
-          <div class="social-icons-bar" id="socialIconsBar" aria-label="Social Media"></div>
-
-          <!-- Compact Branches List -->
-          <div class="branches-compact-wrap" id="branches">
-            <h4 class="branches-mini-title">
-              <i data-lucide="map-pinned" class="lucide-xs"></i>
-              <span data-i18n="branches_tag">فروعنا</span>
-            </h4>
-            <div class="branches-compact-grid" id="branchesGrid"></div>
+          <!-- Organized Social Channels Strip -->
+          <div class="social-strip-box">
+            <span class="social-strip-label" data-i18n="follow_us">تابعنا عبر منصاتنا</span>
+            <div class="social-icons-bar" id="socialIconsBar" aria-label="Social Media"></div>
           </div>
         </div>
 
@@ -429,6 +423,17 @@
           </form>
         </div>
       </div>
+
+      <!-- Full-Width Balanced 4-Column Branches Row -->
+      <div class="branches-full-wrap reveal-up" id="branches">
+        <div class="branches-full-head">
+          <h4 class="branches-mini-title">
+            <i data-lucide="map-pinned" class="lucide-xs"></i>
+            <span data-i18n="branches_tag">فروعنا وانتشارنا</span>
+          </h4>
+        </div>
+        <div class="branches-full-grid" id="branchesGrid"></div>
+      </div>
     </div>
   </section>
 
@@ -503,8 +508,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/vendor/lucide.min.js?v=6"></script>
-  <script src="assets/vendor/leaflet.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="assets/vendor/lucide.min.js?v=7"></script>
+  <script src="assets/vendor/leaflet.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
