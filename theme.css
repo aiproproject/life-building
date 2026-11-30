@@ -126,3 +126,16 @@ html[data-theme="dark"] .lba-chips-in { background: transparent !important; }
 html[data-theme="dark"] .lba-handoff a, html[data-theme="dark"] .lba-handoff a.lba-wa, html[data-theme="dark"] .lba-handoff a.lba-call { background: var(--bg-alt); color: var(--text-main); border-color: var(--border); }
 html[data-theme="dark"] .lba-handoff a.lba-inq { background: #A61C20; color: #fff; border-color: #A61C20; }
 html[data-theme="dark"] .lba-tag { background: rgba(255,87,92,.12); color: #FF9A9D !important; border-color: rgba(255,122,126,.35); }
+
+/* v25.7.5 header: wordmark always English on the LEFT, controls on the RIGHT in AR and EN */
+.header-inner, .pj-header-inner, .cr-header-inner { direction: ltr !important; }
+.brand, .brand-text, .pj-brand, .cr-brand { direction: ltr; text-align: left; }
+.brand-title { direction: ltr; }
+.header-actions, .pj-nav, .cr-nav { direction: ltr; }
+/* project CTA buttons: strong, equal */
+.pj-cta .pj-btn { height: 44px; min-width: 150px; justify-content: center; padding: 0 20px; font-weight: 800; border-radius: 12px; }
+.pj-cta .pj-btn-primary { background: #fff !important; color: #A61C20 !important; border: 1px solid #fff !important; }
+.pj-cta .pj-btn-primary:hover { background: #fdeaea !important; }
+.pj-cta .pj-btn-wa { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.8) !important; }
+.pj-cta .pj-btn-wa:hover { background: rgba(255,255,255,.14) !important; }
+.pj-cta .pj-btn span { display: inline !important; }

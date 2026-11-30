@@ -1,5 +1,10 @@
 # Life Building site - Changelog
 
+## v25.7.5
+- Header on every page: wordmark always English (LIFE BUILDING) on the left, controls (theme, language, menu, apply) on the right in AR and EN.
+- Project CTA card: both buttons are real buttons, same size (filled white + outlined).
+- Chat: curly quotes around project tags removed.
+
 ## v25.7.4
 - Chat: compact floating panel on mobile (56% height, side margins, keyboard-aware). Action buttons unified (two outlined, one crimson primary). Project names are inline tappable tags inside the sentence instead of full-width buttons.
 

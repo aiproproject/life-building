@@ -51,7 +51,7 @@
     let rest = String(text);
     if (valid.length) {
       const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const re = new RegExp('[«"]?(' + valid.map((l) => esc(l.title)).join('|') + ')[»"]?', 'g');
+      const re = new RegExp('[«"“]?(' + valid.map((l) => esc(l.title)).join('|') + ')[»"”]?', 'g');
       let last = 0, m;
       while ((m = re.exec(rest))) {
         const l = valid.find((x) => x.title === m[1]); if (!l) continue;

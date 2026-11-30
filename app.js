@@ -1020,8 +1020,8 @@
       ? tObj(settings.brandName, 'لايف بيلدنج', 'LIFE BUILDING')
       : `${part1} ${part2}`;
 
-    setTxt('brandLifeSpan', part1);
-    setTxt('brandBuildingSpan', part2);
+    setTxt('brandLifeSpan', 'LIFE');
+    setTxt('brandBuildingSpan', 'BUILDING');
     setTxt('brandSubSpan', tObj(settings.brandSub, 'للاستشارات الهندسية والتطوير', 'Engineering Consultations & Development'));
     setTxt('topbarHqText', tObj(settings.topbarHq, 'المقر الرئيسي: العاشر من رمضان', 'HQ: 10th of Ramadan City'));
     setTxt('sinceBadgeText', tObj(settings.sinceBadge, 'منذ ٢٠١٢', 'Since 2012'));
