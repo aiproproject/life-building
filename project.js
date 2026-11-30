@@ -2,8 +2,8 @@
   const lang0 = localStorage.getItem('lb_lang') === 'en' ? 'en' : 'ar';
   let lang = lang0;
   const T = {
-    ar: { all: 'كل المشروعات', loc: 'الموقع', country: 'الدولة', cat: 'النوع', year: 'السنة', area: 'المساحة', status: 'الحالة', client: 'الجهة', about: 'عن المشروع', scope: 'نطاق العمل والنقاط الفنية', gallery: 'صور المشروع', map: 'موقع المشروع', ctaH: 'عايز مشروع زي ده؟', ctaP: 'ابعتلنا تفاصيل مشروعك ونرد عليك بمعاينة هندسية مبدئية.', wa: 'واتساب', inq: 'اطلب معاينة', next: 'المشروع التالي', prev: 'المشروع السابق', more: 'مشروعات أخرى', nf: 'المشروع غير موجود', back: 'رجوع للمشروعات', cats: { residential: 'سكني', commercial: 'تجاري وإداري', finishing: 'تشطيبات' } },
-    en: { all: 'All projects', loc: 'Location', country: 'Country', cat: 'Type', year: 'Year', area: 'Area', status: 'Status', client: 'Client', about: 'About the project', scope: 'Scope & technical points', gallery: 'Project photos', map: 'Project location', ctaH: 'Want a project like this?', ctaP: 'Send us your project details and we will reply with an initial engineering assessment.', wa: 'WhatsApp', inq: 'Request a visit', next: 'Next project', prev: 'Previous project', more: 'More projects', nf: 'Project not found', back: 'Back to projects', cats: { residential: 'Residential', commercial: 'Commercial & Admin', finishing: 'Finishing' } }
+    ar: { all: 'كل المشروعات', loc: 'الموقع', country: 'الدولة', cat: 'النوع', year: 'السنة', area: 'المساحة', status: 'الحالة', client: 'الجهة', about: 'عن المشروع', scope: 'نطاق العمل والنقاط الفنية', gallery: 'صور المشروع', map: 'موقع المشروع', ctaH: 'عايز مشروع زي ده؟', ctaP: 'ابعتلنا تفاصيل مشروعك ونرد عليك بمعاينة هندسية مبدئية.', wa: 'واتساب', inq: 'اطلب معاينة', next: 'المشروع التالي', prev: 'المشروع السابق', more: 'مشروعات أخرى', nf: 'المشروع غير موجود', back: 'رجوع للمشروعات', closeLbl: 'إغلاق', prevLbl: 'السابق', nextLbl: 'التالي', cats: { residential: 'سكني', commercial: 'تجاري وإداري', finishing: 'تشطيبات' } },
+    en: { all: 'All projects', loc: 'Location', country: 'Country', cat: 'Type', year: 'Year', area: 'Area', status: 'Status', client: 'Client', about: 'About the project', scope: 'Scope & technical points', gallery: 'Project photos', map: 'Project location', ctaH: 'Want a project like this?', ctaP: 'Send us your project details and we will reply with an initial engineering assessment.', wa: 'WhatsApp', inq: 'Request a visit', next: 'Next project', prev: 'Previous project', more: 'More projects', nf: 'Project not found', back: 'Back to projects', closeLbl: 'Close', prevLbl: 'Previous', nextLbl: 'Next', cats: { residential: 'Residential', commercial: 'Commercial & Admin', finishing: 'Finishing' } }
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tr = (o, f = '') => (o && typeof o === 'object' ? o[lang] || o.ar || o.en || f : o || f);
@@ -39,6 +39,9 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     const L = T[lang];
+    document.getElementById('pjLbClose').setAttribute('aria-label', L.closeLbl);
+    document.getElementById('pjLbPrev').setAttribute('aria-label', L.prevLbl);
+    document.getElementById('pjLbNext').setAttribute('aria-label', L.nextLbl);
     document.querySelectorAll('[data-i18n]').forEach((n) => (n.textContent = L[n.dataset.i18n] || n.textContent));
     const projects = data.projects || [];
     const idx = projects.findIndex((p) => p.id === id);

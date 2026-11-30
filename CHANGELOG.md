@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v24.6 (2026-11-30)
+- Performance: preconnect to the map tile server on home and project pages.
+- Consistency: all pages now share one asset version (?v=24.6); careers and admin were stuck on older versions and could serve stale CSS/JS.
+- Accessibility: project lightbox controls (close/previous/next) now have Arabic or English labels matching the page language.
+- Admin security review: verified strong password hashing (scrypt), signed sessions, CSRF protection, login rate limiting, secure cookies. No changes needed.
+
 ## v24.5 (2026-11-30)
 - Accessibility: descriptive alt text for logo, founder photo, project gallery and prev/next images.
 - Keyboard: project modal and gallery lightboxes move focus to the close button on open and return focus to the trigger on close (home + project pages).
