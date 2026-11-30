@@ -59,29 +59,53 @@
       "id": "js1",
       "icon": "compass",
       "target": "#founder",
-      "title": { "ar": "١. اكتشف رؤيتنا", "en": "1. Our Vision" },
-      "sub": { "ar": "خبرة وضمان منذ ٢٠١٢", "en": "Trusted Since 2012" }
+      "title": {
+        "ar": "١. اكتشف رؤيتنا",
+        "en": "1. Our Vision"
+      },
+      "sub": {
+        "ar": "خبرة وضمان منذ ٢٠١٢",
+        "en": "Trusted Since 2012"
+      }
     },
     {
       "id": "js2",
       "icon": "layers",
       "target": "#services",
-      "title": { "ar": "٢. استكشف خدماتنا", "en": "2. Our Services" },
-      "sub": { "ar": "١١ خدمة هندسية متكاملة", "en": "11 Integrated Services" }
+      "title": {
+        "ar": "٢. استكشف خدماتنا",
+        "en": "2. Our Services"
+      },
+      "sub": {
+        "ar": "١١ خدمة هندسية متكاملة",
+        "en": "11 Integrated Services"
+      }
     },
     {
       "id": "js3",
       "icon": "globe-2",
       "target": "#map-journey",
-      "title": { "ar": "٣. جولة الخريطة والموقع", "en": "3. Live Map Tour" },
-      "sub": { "ar": "شاهد مشاريعنا على الطبيعة", "en": "Explore Real Sites" }
+      "title": {
+        "ar": "٣. جولة الخريطة والموقع",
+        "en": "3. Live Map Tour"
+      },
+      "sub": {
+        "ar": "شاهد مشاريعنا على الطبيعة",
+        "en": "Explore Real Sites"
+      }
     },
     {
       "id": "js4",
       "icon": "paperclip",
       "target": "#estimator",
-      "title": { "ar": "٤. أرفق مخططك وابدأ", "en": "4. Attach & Start" },
-      "sub": { "ar": "إرسال مباشر للمكتب الهندسي", "en": "Direct Engineering Review" }
+      "title": {
+        "ar": "٤. أرفق مخططك وابدأ",
+        "en": "4. Attach & Start"
+      },
+      "sub": {
+        "ar": "إرسال مباشر للمكتب الهندسي",
+        "en": "Direct Engineering Review"
+      }
     }
   ],
   "contact": {
@@ -102,7 +126,10 @@
       {
         "id": "ch1",
         "icon": "smartphone",
-        "label": { "ar": "الجوال والواتساب", "en": "Mobile & WhatsApp" },
+        "label": {
+          "ar": "الجوال والواتساب",
+          "en": "Mobile & WhatsApp"
+        },
         "value": "01065188153 / 01022815819",
         "href": "tel:01065188153",
         "copyValue": ""
@@ -110,7 +137,10 @@
       {
         "id": "ch2",
         "icon": "phone",
-        "label": { "ar": "الهاتف الأرضي", "en": "Landline Office" },
+        "label": {
+          "ar": "الهاتف الأرضي",
+          "en": "Landline Office"
+        },
         "value": "0554370440",
         "href": "tel:0554370440",
         "copyValue": ""
@@ -118,7 +148,10 @@
       {
         "id": "ch3",
         "icon": "mail",
-        "label": { "ar": "البريد الرسمي", "en": "Official Email" },
+        "label": {
+          "ar": "البريد الرسمي",
+          "en": "Official Email"
+        },
         "value": "lifebuilding@consultant.com",
         "href": "#contactForm",
         "copyValue": "lifebuilding@consultant.com"
@@ -128,25 +161,37 @@
       {
         "id": "soc1",
         "icon": "facebook",
-        "label": { "ar": "فيسبوك", "en": "Facebook" },
+        "label": {
+          "ar": "فيسبوك",
+          "en": "Facebook"
+        },
         "url": "https://www.facebook.com/lifebuilding6/"
       },
       {
         "id": "soc2",
         "icon": "instagram",
-        "label": { "ar": "إنستجرام", "en": "Instagram" },
+        "label": {
+          "ar": "إنستجرام",
+          "en": "Instagram"
+        },
         "url": "https://www.instagram.com/lifebuilding2012/"
       },
       {
         "id": "soc3",
         "icon": "message-circle",
-        "label": { "ar": "واتساب مباشر", "en": "WhatsApp" },
+        "label": {
+          "ar": "واتساب مباشر",
+          "en": "WhatsApp"
+        },
         "url": "https://wa.me/201065188153"
       },
       {
         "id": "soc4",
         "icon": "map-pin",
-        "label": { "ar": "موقع المقر على الخريطة", "en": "Headquarters Location" },
+        "label": {
+          "ar": "موقع المقر على الخريطة",
+          "en": "Headquarters Location"
+        },
         "url": "#map-journey"
       }
     ]
@@ -267,7 +312,10 @@
     {
       "id": "sec1",
       "icon": "building-2",
-      "title": { "ar": "المشروعات السكنية", "en": "Residential" },
+      "title": {
+        "ar": "المشروعات السكنية",
+        "en": "Residential"
+      },
       "desc": {
         "ar": "فيلات وعمارات سكنية متكاملة من الأساسات حتى تسليم المفتاح.",
         "en": "Villas and residential buildings delivered from foundations to turnkey handover."
@@ -276,7 +324,10 @@
     {
       "id": "sec2",
       "icon": "briefcase",
-      "title": { "ar": "المشروعات الإدارية", "en": "Administrative" },
+      "title": {
+        "ar": "المشروعات الإدارية",
+        "en": "Administrative"
+      },
       "desc": {
         "ar": "مقار شركات ومبانٍ إدارية ذكية ببنية تقنية وبيئية متطورة.",
         "en": "Corporate headquarters and smart office buildings with modern infrastructure."
@@ -285,7 +336,10 @@
     {
       "id": "sec3",
       "icon": "factory",
-      "title": { "ar": "المشروعات الصناعية", "en": "Industrial" },
+      "title": {
+        "ar": "المشروعات الصناعية",
+        "en": "Industrial"
+      },
       "desc": {
         "ar": "مصانع وهياكل معدنية ومستودعات بالمدن الصناعية الكبرى.",
         "en": "Factories, steel structures, and warehouses across major industrial zones."
@@ -294,7 +348,10 @@
     {
       "id": "sec4",
       "icon": "store",
-      "title": { "ar": "المشروعات التجارية", "en": "Commercial" },
+      "title": {
+        "ar": "المشروعات التجارية",
+        "en": "Commercial"
+      },
       "desc": {
         "ar": "مولات ومعارض ومراكز تجارية بواجهات عصرية جاذبة للاستثمار.",
         "en": "Malls, showrooms, and retail hubs featuring contemporary architectural facades."
@@ -303,7 +360,10 @@
     {
       "id": "sec5",
       "icon": "heart-pulse",
-      "title": { "ar": "المشروعات الطبية", "en": "Medical" },
+      "title": {
+        "ar": "المشروعات الطبية",
+        "en": "Medical"
+      },
       "desc": {
         "ar": "مراكز طبية وعيادات ومستشفيات وفق أدق الاشتراطات القياسية.",
         "en": "Clinics, medical centers, and healthcare facilities built to strict standards."
@@ -312,7 +372,10 @@
     {
       "id": "sec6",
       "icon": "landmark",
-      "title": { "ar": "المشروعات الخدمية", "en": "Public & Service" },
+      "title": {
+        "ar": "المشروعات الخدمية",
+        "en": "Public & Service"
+      },
       "desc": {
         "ar": "منشآت تعليمية وخدمية وأعمال طرق وبنية تحتية ولاندسكيب.",
         "en": "Educational facilities, road networks, utilities infrastructure, and landscaping."
@@ -324,7 +387,10 @@
       "id": "srv1",
       "category": "design",
       "icon": "compass",
-      "title": { "ar": "الاستشارات الهندسية", "en": "Engineering Consultations" },
+      "title": {
+        "ar": "الاستشارات الهندسية",
+        "en": "Engineering Consultations"
+      },
       "desc": {
         "ar": "دراسات جدوى فنية ومراجعة مخططات واستشارات للمباني الذكية والبيئية.",
         "en": "Technical feasibility studies, blueprint reviews, and smart building consulting."
@@ -334,7 +400,10 @@
       "id": "srv2",
       "category": "design",
       "icon": "pencil-ruler",
-      "title": { "ar": "التصميمات المعمارية والإنشائية", "en": "Architectural & Structural Design" },
+      "title": {
+        "ar": "التصميمات المعمارية والإنشائية",
+        "en": "Architectural & Structural Design"
+      },
       "desc": {
         "ar": "مخططات معمارية ثلاثية الأبعاد وحسابات إنشائية دقيقة تحقق الأمان والجمال.",
         "en": "3D architectural concepts and precise structural engineering calculations."
@@ -344,7 +413,10 @@
       "id": "srv3",
       "category": "execution",
       "icon": "hard-hat",
-      "title": { "ar": "التنفيذ والإشراف", "en": "Execution & Supervision" },
+      "title": {
+        "ar": "التنفيذ والإشراف",
+        "en": "Execution & Supervision"
+      },
       "desc": {
         "ar": "تنفيذ كافة بنود الخرسانات والمباني تحت إشراف هندسي مباشر في الموقع.",
         "en": "Full concrete and construction execution under dedicated on-site supervision."
@@ -354,7 +426,10 @@
       "id": "srv4",
       "category": "execution",
       "icon": "paint-roller",
-      "title": { "ar": "التشطيبات والديكورات", "en": "Interior & Exterior Finishing" },
+      "title": {
+        "ar": "التشطيبات والديكورات",
+        "en": "Interior & Exterior Finishing"
+      },
       "desc": {
         "ar": "تشطيبات داخلية فاخرة وواجهات حجر هاشمي وعصرية بأعلى جودة.",
         "en": "Luxury interior fit-outs, Hashmi stone cladding, and modern facades."
@@ -364,7 +439,10 @@
       "id": "srv5",
       "category": "infra",
       "icon": "file-check-2",
-      "title": { "ar": "التراخيص والمصالحات", "en": "Permits & Reconciliation" },
+      "title": {
+        "ar": "التراخيص والمصالحات",
+        "en": "Permits & Reconciliation"
+      },
       "desc": {
         "ar": "إعداد الملفات الهندسية وتقارير السلامة وإنهاء إجراءات التراخيص والتصالح.",
         "en": "Engineering dossiers, structural safety reports, and permit processing."
@@ -374,7 +452,10 @@
       "id": "srv6",
       "category": "infra",
       "icon": "map-pinned",
-      "title": { "ar": "أعمال المساحة", "en": "Land Surveying" },
+      "title": {
+        "ar": "أعمال المساحة",
+        "en": "Land Surveying"
+      },
       "desc": {
         "ar": "الرفع المساحي الدقيق وتوقيع المحاور الهندسية بأحدث الأجهزة.",
         "en": "High-precision land surveying and axis layout using modern instruments."
@@ -384,7 +465,10 @@
       "id": "srv7",
       "category": "execution",
       "icon": "shield-check",
-      "title": { "ar": "تدعيم وترميم المنشآت", "en": "Structural Strengthening" },
+      "title": {
+        "ar": "تدعيم وترميم المنشآت",
+        "en": "Structural Strengthening"
+      },
       "desc": {
         "ar": "فحص العناصر الإنشائية ومعالجة الشروخ وتدعيم الأساسات والأعمدة.",
         "en": "Structural diagnostics, crack remediation, and foundation strengthening."
@@ -394,7 +478,10 @@
       "id": "srv8",
       "category": "execution",
       "icon": "layers",
-      "title": { "ar": "المنشآت المعدنية", "en": "Steel Structures" },
+      "title": {
+        "ar": "المنشآت المعدنية",
+        "en": "Steel Structures"
+      },
       "desc": {
         "ar": "تصميم وتصنيع وتركيب الهناجر والمصانع والمنشآت المعدنية.",
         "en": "Design, fabrication, and erection of industrial hangars and steel structures."
@@ -404,7 +491,10 @@
       "id": "srv9",
       "category": "infra",
       "icon": "wrench",
-      "title": { "ar": "البنية التحتية والمرافق", "en": "Utilities Infrastructure" },
+      "title": {
+        "ar": "البنية التحتية والمرافق",
+        "en": "Utilities Infrastructure"
+      },
       "desc": {
         "ar": "تنفيذ وصيانة شبكات المياه والصرف والكهرباء للمجمعات والمصانع.",
         "en": "Water, sewage, and electrical network execution and maintenance."
@@ -414,7 +504,10 @@
       "id": "srv10",
       "category": "infra",
       "icon": "route",
-      "title": { "ar": "رصف وصيانة الطرق", "en": "Road Paving & Works" },
+      "title": {
+        "ar": "رصف وصيانة الطرق",
+        "en": "Road Paving & Works"
+      },
       "desc": {
         "ar": "أعمال التسوية والأسفلت والإنترلوك والبردورات وصيانة الطرق.",
         "en": "Grading, asphalt paving, interlock walkways, and road maintenance."
@@ -424,7 +517,10 @@
       "id": "srv11",
       "category": "design",
       "icon": "trees",
-      "title": { "ar": "تصميم وتنفيذ اللاندسكيب", "en": "Landscape Architecture" },
+      "title": {
+        "ar": "تصميم وتنفيذ اللاندسكيب",
+        "en": "Landscape Architecture"
+      },
       "desc": {
         "ar": "تنسيق الحدائق والمسطحات الخضراء والممرات والإضاءة الخارجية.",
         "en": "Outdoor gardens, green courtyards, walkways, and architectural lighting."
@@ -434,7 +530,10 @@
       "id": "srv12",
       "category": "infra",
       "icon": "clipboard-check",
-      "title": { "ar": "إدارة المشروعات وحصر الكميات", "en": "Project Management & BOQ" },
+      "title": {
+        "ar": "إدارة المشروعات وحصر الكميات",
+        "en": "Project Management & BOQ"
+      },
       "desc": {
         "ar": "إعداد المقايسات الهندسية، حصر الكميات بدقة، وإدارة الجداول الزمنية والتكاليف.",
         "en": "Engineering cost estimation, accurate quantity surveying (BOQ), and schedule control."
@@ -472,9 +571,18 @@
           }
         }
       ],
-      "badge": { "ar": "سكني", "en": "Residential" },
-      "location": { "ar": "العاشر من رمضان — مناطق المجاورة", "en": "10th of Ramadan City" },
-      "title": { "ar": "مشروع نموذج ٢٧٦ إسكان اجتماعي", "en": "Social Housing Model 276" },
+      "badge": {
+        "ar": "سكني",
+        "en": "Residential"
+      },
+      "location": {
+        "ar": "العاشر من رمضان — مناطق المجاورة",
+        "en": "10th of Ramadan City"
+      },
+      "title": {
+        "ar": "مشروع نموذج ٢٧٦ إسكان اجتماعي",
+        "en": "Social Housing Model 276"
+      },
       "summary": {
         "ar": "تنفيذ متكامل من الهيكل الخرساني والمباني وحتى الواجهات الكلاسيكية الفاخرة.",
         "en": "Complete execution from reinforced concrete structure to classical stone facades."
@@ -494,7 +602,13 @@
           "Classic architectural facades and perimeter walls with exterior lighting",
           "Direct on-site engineering supervision and strict schedule compliance"
         ]
-      }
+      },
+      "sectorIds": [
+        "sec1"
+      ],
+      "serviceIds": [
+        "srv3"
+      ]
     },
     {
       "id": "p3",
@@ -526,9 +640,18 @@
           }
         }
       ],
-      "badge": { "ar": "تشطيبات فاخرة", "en": "Luxury Finishing" },
-      "location": { "ar": "العاشر من رمضان — من قلب الموقع", "en": "10th of Ramadan — Live Site" },
-      "title": { "ar": "أعمال المحارة والواجهات بالحجر الهاشمي", "en": "Plastering & Hashmi Stone Facades" },
+      "badge": {
+        "ar": "تشطيبات فاخرة",
+        "en": "Luxury Finishing"
+      },
+      "location": {
+        "ar": "العاشر من رمضان — من قلب الموقع",
+        "en": "10th of Ramadan — Live Site"
+      },
+      "title": {
+        "ar": "أعمال المحارة والواجهات بالحجر الهاشمي",
+        "en": "Plastering & Hashmi Stone Facades"
+      },
       "summary": {
         "ar": "محارة هندسية دقيقة وتكسيات حجر هاشمي للواجهات والأسوار بتسليم هندسي معتمد.",
         "en": "Precision plastering and natural Hashmi stone cladding for facades and boundary walls."
@@ -548,7 +671,13 @@
           "Hashmi stone cladding and classical archways for boundary walls",
           "Technical inspection and engineering sign-off at every stage"
         ]
-      }
+      },
+      "sectorIds": [
+        "sec1"
+      ],
+      "serviceIds": [
+        "srv4"
+      ]
     },
     {
       "id": "p2",
@@ -573,9 +702,18 @@
           }
         }
       ],
-      "badge": { "ar": "إداري / طبي", "en": "Admin & Medical" },
-      "location": { "ar": "السادس من أكتوبر — المدن الجديدة", "en": "6th of October City" },
-      "title": { "ar": "مجمع ذكي متعدد الاستخدامات", "en": "Smart Mixed-Use Complex" },
+      "badge": {
+        "ar": "إداري / طبي",
+        "en": "Admin & Medical"
+      },
+      "location": {
+        "ar": "السادس من أكتوبر — المدن الجديدة",
+        "en": "6th of October City"
+      },
+      "title": {
+        "ar": "مجمع ذكي متعدد الاستخدامات",
+        "en": "Smart Mixed-Use Complex"
+      },
       "summary": {
         "ar": "مبنى ذكي يدمج الأنظمة البيئية والطاقة النظيفة مع واجهات الزجاج والمنشآت المعدنية.",
         "en": "Smart complex integrating eco-systems, solar energy, and insulated glass curtain walls."
@@ -595,7 +733,15 @@
           "Medical and office units engineered to strict ventilation and safety standards",
           "Solar integration and sustainable materials reducing operational costs"
         ]
-      }
+      },
+      "sectorIds": [
+        "sec2",
+        "sec5"
+      ],
+      "serviceIds": [
+        "srv2",
+        "srv3"
+      ]
     },
     {
       "id": "p4",
@@ -620,9 +766,18 @@
           }
         }
       ],
-      "badge": { "ar": "تطوير عمراني", "en": "Urban Development" },
-      "location": { "ar": "السويس والشرقية", "en": "Suez & Al-Sharqia" },
-      "title": { "ar": "تطوير عمراني ولاندسكيب مستدام", "en": "Sustainable Urban & Landscape Works" },
+      "badge": {
+        "ar": "تطوير عمراني",
+        "en": "Urban Development"
+      },
+      "location": {
+        "ar": "السويس والشرقية",
+        "en": "Suez & Al-Sharqia"
+      },
+      "title": {
+        "ar": "تطوير عمراني ولاندسكيب مستدام",
+        "en": "Sustainable Urban & Landscape Works"
+      },
       "summary": {
         "ar": "تنسيق المسطحات الخضراء وشبكات البنية التحتية والطرق للمشروعات السكنية والتجارية.",
         "en": "Green courtyards, utilities infrastructure, and internal road networks."
@@ -642,14 +797,25 @@
           "Asphalt paving, interlock walkways, and curbs built to standard specs",
           "Landscaped courtyards with energy-efficient architectural lighting"
         ]
-      }
+      },
+      "sectorIds": [
+        "sec4"
+      ],
+      "serviceIds": [
+        "srv9",
+        "srv10",
+        "srv11"
+      ]
     }
   ],
   "gallery": [
     {
       "id": "g1",
       "image": "assets/images/real/model-276-2.jpg",
-      "step": { "ar": "المرحلة ١: الهيكل والمباني", "en": "Phase 1: Structure & Masonry" },
+      "step": {
+        "ar": "المرحلة ١: الهيكل والمباني",
+        "en": "Phase 1: Structure & Masonry"
+      },
       "caption": {
         "ar": "تنفيذ الخرسانات وأعمال الطوب الأحمر في مشروع نموذج ٢٧٦",
         "en": "Reinforced concrete and red-brick masonry works at Model 276"
@@ -658,7 +824,10 @@
     {
       "id": "g2",
       "image": "assets/images/real/site-hashmi-1.jpg",
-      "step": { "ar": "المرحلة ٢: المحارة والواجهات", "en": "Phase 2: Plastering & Facades" },
+      "step": {
+        "ar": "المرحلة ٢: المحارة والواجهات",
+        "en": "Phase 2: Plastering & Facades"
+      },
       "caption": {
         "ar": "تشطيب المحارة وتأسيس الحليات المعمارية للواجهات",
         "en": "Precision plastering and architectural moldings preparation"
@@ -667,7 +836,10 @@
     {
       "id": "g3",
       "image": "assets/images/real/site-hashmi-2.jpg",
-      "step": { "ar": "المرحلة ٣: الحجر الهاشمي", "en": "Phase 3: Hashmi Stone Cladding" },
+      "step": {
+        "ar": "المرحلة ٣: الحجر الهاشمي",
+        "en": "Phase 3: Hashmi Stone Cladding"
+      },
       "caption": {
         "ar": "تكسيات الحجر الهاشمي والعقود المعمارية للأسوار والمداخل",
         "en": "Hashmi stone facades and classical archways for boundary walls"
@@ -676,7 +848,10 @@
     {
       "id": "g4",
       "image": "assets/images/real/site-hashmi-3.jpg",
-      "step": { "ar": "المرحلة ٤: دقة التسليم", "en": "Phase 4: Handover Precision" },
+      "step": {
+        "ar": "المرحلة ٤: دقة التسليم",
+        "en": "Phase 4: Handover Precision"
+      },
       "caption": {
         "ar": "إشراف هندسي مباشر في الموقع على أدق التفاصيل",
         "en": "Direct on-site engineering supervision down to the finest detail"
@@ -689,9 +864,18 @@
       "isHq": true,
       "lat": 30.2912,
       "lng": 31.7419,
-      "badge": { "ar": "المقر الرئيسي", "en": "Headquarters" },
-      "city": { "ar": "العاشر من رمضان — الشرقية", "en": "10th of Ramadan City" },
-      "address": { "ar": "الأردنية — بجوار عتريس للسيراميك (٤٤٦٢٩)", "en": "Al-Ordoneya — Next to Etris Ceramics (44629)" },
+      "badge": {
+        "ar": "المقر الرئيسي",
+        "en": "Headquarters"
+      },
+      "city": {
+        "ar": "العاشر من رمضان — الشرقية",
+        "en": "10th of Ramadan City"
+      },
+      "address": {
+        "ar": "الأردنية — بجوار عتريس للسيراميك (٤٤٦٢٩)",
+        "en": "Al-Ordoneya — Next to Etris Ceramics (44629)"
+      },
       "phone": "01065188153"
     },
     {
@@ -699,9 +883,18 @@
       "isHq": false,
       "lat": 30.5119,
       "lng": 31.3536,
-      "badge": { "ar": "فرع الشرقية", "en": "Al-Sharqia Branch" },
-      "city": { "ar": "منيا القمح — الشرقية", "en": "Minya Al-Qamh" },
-      "address": { "ar": "شارع العمدة — منيا القمح", "en": "El-Omda Street — Minya Al-Qamh" },
+      "badge": {
+        "ar": "فرع الشرقية",
+        "en": "Al-Sharqia Branch"
+      },
+      "city": {
+        "ar": "منيا القمح — الشرقية",
+        "en": "Minya Al-Qamh"
+      },
+      "address": {
+        "ar": "شارع العمدة — منيا القمح",
+        "en": "El-Omda Street — Minya Al-Qamh"
+      },
       "phone": "0554370440"
     },
     {
@@ -709,9 +902,18 @@
       "isHq": false,
       "lat": 29.9092,
       "lng": 30.8924,
-      "badge": { "ar": "فرع الجيزة", "en": "Giza Branch" },
-      "city": { "ar": "السادس من أكتوبر", "en": "6th of October City" },
-      "address": { "ar": "٤٠ جابر بن حيان – زهراء أكتوبر الجديدة", "en": "40 Gaber Ibn Hayyan — Zahraa October El-Gadida" },
+      "badge": {
+        "ar": "فرع الجيزة",
+        "en": "Giza Branch"
+      },
+      "city": {
+        "ar": "السادس من أكتوبر",
+        "en": "6th of October City"
+      },
+      "address": {
+        "ar": "٤٠ جابر بن حيان – زهراء أكتوبر الجديدة",
+        "en": "40 Gaber Ibn Hayyan — Zahraa October El-Gadida"
+      },
       "phone": "01022815819"
     },
     {
@@ -719,9 +921,18 @@
       "isHq": false,
       "lat": 29.9982,
       "lng": 32.5621,
-      "badge": { "ar": "فرع القناة", "en": "Suez Canal Branch" },
-      "city": { "ar": "السويس", "en": "Suez" },
-      "address": { "ar": "الجناين : الحسني — شارع صلاح شيبوب", "en": "El-Ganayen: El-Hasany — Salah Sheiboub St." },
+      "badge": {
+        "ar": "فرع القناة",
+        "en": "Suez Canal Branch"
+      },
+      "city": {
+        "ar": "السويس",
+        "en": "Suez"
+      },
+      "address": {
+        "ar": "الجناين : الحسني — شارع صلاح شيبوب",
+        "en": "El-Ganayen: El-Hasany — Salah Sheiboub St."
+      },
       "phone": "01065188153"
     }
   ]

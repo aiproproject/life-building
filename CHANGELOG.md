@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.8.2
+Fix: seed project-to-sector/service links in the deployed default content (v25.8.1 had them only locally). Sector/service sheet now lists related projects live.
+
 ## v25.8.1
 Sector/service sheet: tap a sector or service to see what it is, related projects with key facts, link to the project page, ask/WhatsApp, and other sectors. Deep links #sector=ID and #service=ID. Project page shows its sector and service chips linking back. Admin: link projects to sectors and services. Seeded links from existing project text. Vision section is first after stats (verified order).
 
