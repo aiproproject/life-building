@@ -200,3 +200,6 @@ img { max-width: 100%; display: block; }
 .cr-stat { padding: 10px 8px !important; text-align: center; min-width: 0; }
 .cr-stat span { font-size: .68rem; display: block; line-height: 1.4; }
 .cr-hook { margin: 14px 0 0; font-weight: 800; font-size: 1rem; line-height: 1.7; }
+a.cr-back,.cr-chip,button.cr-chip,.cr-filter{min-height:44px;display:inline-flex;align-items:center}
+.cr-brand{min-height:44px;display:inline-flex;align-items:center}
+.cr-nav .cr-btn{height:44px}

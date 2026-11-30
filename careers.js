@@ -269,3 +269,4 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+(() => { const cap = () => { document.querySelectorAll('input[type=text],input[type=url],input[type=email],input[type=tel],input:not([type])').forEach((i) => { if (!i.maxLength || i.maxLength < 0) i.maxLength = 200; }); document.querySelectorAll('textarea').forEach((t) => { if (!t.maxLength || t.maxLength < 0) t.maxLength = 2000; }); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cap); else cap(); })();

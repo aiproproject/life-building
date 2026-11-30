@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.9.2
+Careers: length caps on text inputs and the link field; touch targets 44px for brand links and header buttons on careers and project pages.
+
 ## v25.9.1
 Chat: topic chips re-offered after every reply; contact row shown once (inline only when the sticky bar is hidden); replies under 12 chars or wrong language use the local answer; deterministic local answers for jobs, sectors, services, branches (e.g. Alexandria) and project/location questions with project links; Arabic job-word regex fixed.
 
