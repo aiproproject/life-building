@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v25.7.6
+- Chat: with the keyboard up or a short screen the 3-button row and chips hide so the last message and the input stay visible.
+- Admin AI settings: provider presets (Groq, OpenAI, OpenRouter/Qwen, Qwen, Together, custom) fill base URL and model order; settings saved in admin now take priority over Render env values (env stays the fallback after each redeploy). Key stays write-only.
+
 ## v25.7.5
 - Header on every page: wordmark always English (LIFE BUILDING) on the left, controls (theme, language, menu, apply) on the right in AR and EN.
 - Project CTA card: both buttons are real buttons, same size (filled white + outlined).

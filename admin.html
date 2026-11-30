@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.7.5" />
-  <link rel="stylesheet" href="admin.css?v=25.7.5" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.7.6" />
+  <link rel="stylesheet" href="admin.css?v=25.7.6" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -758,6 +758,7 @@
               </div>
               <div class="form-grid-2">
                 <div class="field"><label><input type="checkbox" id="aiEnabled" /> تفعيل المساعد</label></div>
+                <div class="field"><label for="aiProvider">الشركة / المزوّد</label><select id="aiProvider"><option value="">اختار…</option><option value="https://api.groq.com/openai/v1|openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b">Groq</option><option value="https://api.openai.com/v1|gpt-4o-mini, gpt-4o">OpenAI</option><option value="https://openrouter.ai/api/v1|openai/gpt-4o-mini, qwen/qwen-2.5-72b-instruct">OpenRouter (Qwen وغيره)</option><option value="https://dashscope-intl.aliyuncs.com/compatible-mode/v1|qwen-plus, qwen-turbo">Qwen (Alibaba)</option><option value="https://api.together.xyz/v1|meta-llama/Llama-3.3-70B-Instruct-Turbo">Together</option><option value="custom">مخصص (اكتب بنفسك)</option></select></div>
                 <div class="field"><label for="aiBaseUrl">Base URL</label><input type="url" id="aiBaseUrl" dir="ltr" placeholder="https://gateway.example.com/v1" /></div>
                 <div class="field"><label for="aiModels">الموديلات (مفصولة بفاصلة بالترتيب)</label><input type="text" id="aiModels" dir="ltr" placeholder="model-a, model-b" /></div>
                 <div class="field"><label for="aiKey">API Key</label><input type="password" id="aiKey" dir="ltr" autocomplete="new-password" placeholder="سيب فاضي للإبقاء على المفتاح الحالي" /></div>
@@ -1371,8 +1372,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=25.7.5"></script>
-  <script src="assets/vendor/leaflet.js?v=25.7.5"></script>
-  <script src="admin.js?v=25.7.5"></script>
+  <script src="assets/vendor/lucide.min.js?v=25.7.6"></script>
+  <script src="assets/vendor/leaflet.js?v=25.7.6"></script>
+  <script src="admin.js?v=25.7.6"></script>
 </body>
 </html>

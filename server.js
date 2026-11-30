@@ -1113,9 +1113,9 @@ async function getAiConfig() {
   const file = await readJsonSafe(AI_CONFIG_FILE, {});
   const envModels = String(process.env.AI_MODELS || '').split(',').map((s) => s.trim()).filter(Boolean);
   const fileModels = Array.isArray(file.models) ? file.models.map((s) => String(s).trim()).filter(Boolean) : [];
-  const baseUrl = String(process.env.AI_BASE_URL || file.baseUrl || '').trim().replace(/\/+$/, '');
-  const apiKey = String(process.env.AI_API_KEY || file.apiKey || '').trim();
-  let models = (envModels.length ? envModels : fileModels).slice(0, 6);
+  const baseUrl = String(file.baseUrl || process.env.AI_BASE_URL || '').trim().replace(/\/+$/, '');
+  const apiKey = String(file.apiKey || process.env.AI_API_KEY || '').trim();
+  let models = (fileModels.length ? fileModels : envModels).slice(0, 6);
   if (!models.length && baseUrl && apiKey) models = await discoverAiModels(baseUrl, apiKey);
   const enabledFlag = process.env.AI_ENABLED !== undefined ? process.env.AI_ENABLED !== 'false' : file.enabled !== false;
   return { baseUrl, apiKey, models, enabled: Boolean(enabledFlag && baseUrl && apiKey && models.length), enabledFlag };

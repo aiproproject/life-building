@@ -2049,6 +2049,7 @@ function doPost(e) {
       document.getElementById('aiStatusLine').textContent = (c.live ? 'الحالة: شغال' : 'الحالة: مش شغال (ناقص Base URL أو موديلات أو مفتاح)') + (c.hasKey ? ' | المفتاح محفوظ' : '') + ` | ردود ناجحة: ${st.ok || 0}، فاشلة: ${st.failed || 0}` + (st.lastError ? ` | آخر خطأ: ${st.lastError}` : '');
     } catch (err) { /* ignore */ }
   }
+  document.getElementById('aiProvider')?.addEventListener('change', (e) => { const v = e.target.value; if (!v || v === 'custom') return; const [u, m] = v.split('|'); document.getElementById('aiBaseUrl').value = u; document.getElementById('aiModels').value = m; });
   document.getElementById('aiConfigForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
