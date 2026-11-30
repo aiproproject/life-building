@@ -123,3 +123,6 @@ html[data-theme="dark"] .leaflet-bar a, html[data-theme="dark"] .leaflet-bar a:h
 html[data-theme="dark"] .leaflet-control-attribution { background: rgba(20,28,32,.75) !important; color: #9aa6ab; }
 html[data-theme="dark"] .leaflet-control-attribution a { color: #c9d1d4; }
 html[data-theme="dark"] .lba-chips-in { background: transparent !important; }
+html[data-theme="dark"] .lba-handoff a, html[data-theme="dark"] .lba-handoff a.lba-wa, html[data-theme="dark"] .lba-handoff a.lba-call { background: var(--bg-alt); color: var(--text-main); border-color: var(--border); }
+html[data-theme="dark"] .lba-handoff a.lba-inq { background: #A61C20; color: #fff; border-color: #A61C20; }
+html[data-theme="dark"] .lba-tag { background: rgba(255,87,92,.12); color: #FF9A9D !important; border-color: rgba(255,122,126,.35); }

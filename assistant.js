@@ -34,24 +34,34 @@
     if (chipsEl && chipsEl.parentNode === msgsEl) { msgsEl.parentNode.insertBefore(chipsEl, msgsEl.nextSibling); chipsEl.classList.remove('lba-chips-in'); }
     const d = document.createElement('div');
     d.className = 'lba-m ' + (role === 'user' ? 'me' : 'bot');
-    const parts = String(text).split(/(\/careers\b|https?:\/\/[^\s]+)/g);
-    parts.forEach((p) => {
-      if (/^(\/careers\b|https?:\/\/)/.test(p)) {
-        const a = document.createElement('a');
-        a.href = p; a.textContent = p;
-        if (p.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-        d.appendChild(a);
-      } else d.appendChild(document.createTextNode(p));
-    });
-    const seenL = new Set();
-    (links || []).forEach((l) => {
-      if (!/^[A-Za-z0-9_-]{1,40}$/.test(String(l.id)) || seenL.has(l.id)) return;
-      seenL.add(l.id);
-      const a = document.createElement('a');
-      a.className = 'lba-link'; a.href = '/project/' + encodeURIComponent(l.id);
-      a.textContent = String(l.title || '').slice(0, 60);
-      d.appendChild(document.createElement('br')); d.appendChild(a);
-    });
+    const valid = []; const seenL = new Set();
+    (links || []).forEach((l) => { if (/^[A-Za-z0-9_-]{1,40}$/.test(String(l.id)) && !seenL.has(l.id) && String(l.title || '').trim()) { seenL.add(l.id); valid.push({ id: String(l.id), title: String(l.title).trim().slice(0, 80) }); } });
+    const mkTag = (l, label) => { const a = document.createElement('a'); a.className = 'lba-tag'; a.href = '/project/' + encodeURIComponent(l.id); a.textContent = label; return a; };
+    const used = new Set();
+    const addPlain = (chunk) => {
+      String(chunk).split(/(\/careers\b|https?:\/\/[^\s]+)/g).forEach((p) => {
+        if (/^(\/careers\b|https?:\/\/)/.test(p)) {
+          const a = document.createElement('a');
+          a.href = p; a.textContent = p;
+          if (p.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          d.appendChild(a);
+        } else d.appendChild(document.createTextNode(p));
+      });
+    };
+    let rest = String(text);
+    if (valid.length) {
+      const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp('[«"]?(' + valid.map((l) => esc(l.title)).join('|') + ')[»"]?', 'g');
+      let last = 0, m;
+      while ((m = re.exec(rest))) {
+        const l = valid.find((x) => x.title === m[1]); if (!l) continue;
+        addPlain(rest.slice(last, m.index)); d.appendChild(mkTag(l, l.title)); used.add(l.id); last = m.index + m[0].length;
+      }
+      rest = rest.slice(last);
+    }
+    addPlain(rest);
+    const missing = valid.filter((l) => !used.has(l.id));
+    if (missing.length) { const row = document.createElement('div'); row.className = 'lba-tags'; missing.forEach((l) => row.appendChild(mkTag(l, l.title))); d.appendChild(row); }
     msgsEl.appendChild(d);
     msgsEl.scrollTop = msgsEl.scrollHeight;
     return d;
@@ -282,7 +292,7 @@
     render();
     const minP = () => { try { sessionStorage.removeItem('lba_open'); } catch {} panel.classList.remove('lba-open'); fab.style.display = ''; fab.classList.add('lba-has'); fab.focus(); };
     const endP = () => { try { sessionStorage.removeItem('lba_open'); } catch {} history = []; save(); leadCancel(); panel.classList.remove('lba-open'); fab.style.display = ''; fab.classList.remove('lba-has'); render(); };
-    const fit = () => { const v = window.visualViewport; if (!v || !panel || window.innerWidth > 600) { if (panel) { panel.style.bottom = ''; panel.style.height = ''; panel.style.maxHeight = ''; } return; } const kb = Math.max(0, window.innerHeight - v.height - v.offsetTop); if (kb > 80) { panel.style.bottom = kb + 'px'; panel.style.height = Math.min(v.height - 12, 520) + 'px'; panel.style.maxHeight = (v.height - 12) + 'px'; } else { panel.style.bottom = ''; panel.style.height = ''; panel.style.maxHeight = ''; } msgsEl.scrollTop = msgsEl.scrollHeight; };
+    const fit = () => { const v = window.visualViewport; if (!v || !panel || window.innerWidth > 600) { if (panel) { panel.style.bottom = ''; panel.style.height = ''; panel.style.maxHeight = ''; } return; } const kb = Math.max(0, window.innerHeight - v.height - v.offsetTop); if (kb > 80) { panel.style.bottom = (kb + 8) + 'px'; panel.style.height = Math.min(v.height - 16, 440) + 'px'; panel.style.maxHeight = (v.height - 16) + 'px'; } else { panel.style.bottom = ''; panel.style.height = ''; panel.style.maxHeight = ''; } msgsEl.scrollTop = msgsEl.scrollHeight; };
     if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); window.visualViewport.addEventListener('scroll', fit); }
     const openP = () => { panel.classList.add('lba-open'); fab.style.display = 'none'; try { sessionStorage.setItem('lba_open', '1'); } catch {} input.focus(); };
     const closeP = minP;

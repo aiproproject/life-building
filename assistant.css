@@ -84,3 +84,14 @@
 .lba-link { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
 .lba-link::before { content: '\2190 '; }
 [dir="ltr"] .lba-link::before, html[lang="en"] .lba-link::before { content: '\2192 '; }
+
+.lba-tag { display: inline-flex; align-items: center; gap: 4px; margin: 0 2px; padding: 1px 9px; border-radius: 999px; background: rgba(166,28,32,.09); color: #A61C20 !important; border: 1px solid rgba(166,28,32,.25); font-weight: 700; font-size: .84rem; text-decoration: none !important; line-height: 1.7; }
+.lba-tag::after { content: '\2197'; font-size: .72rem; opacity: .8; }
+.lba-tag:hover { background: #A61C20; color: #fff !important; }
+.lba-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lba-handoff a, .lba-handoff a.lba-wa, .lba-handoff a.lba-call { background: #fff; color: #182329; border: 1px solid #E4E8EE; font-weight: 700; font-size: .86rem; min-height: 40px; }
+.lba-handoff a.lba-inq { background: #A61C20; color: #fff; border-color: #A61C20; }
+@media (max-width: 600px) {
+  .lba-panel { inset-inline: 10px; bottom: 10px; width: auto; max-width: none; height: 56dvh; max-height: 56dvh; border-radius: 20px; }
+  .lba-chips-in .lba-chip { font-size: .78rem; padding: 5px 11px; }
+}

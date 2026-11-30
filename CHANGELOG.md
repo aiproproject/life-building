@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.7.4
+- Chat: compact floating panel on mobile (56% height, side margins, keyboard-aware). Action buttons unified (two outlined, one crimson primary). Project names are inline tappable tags inside the sentence instead of full-width buttons.
+
 ## v25.7.3
 - Chat: suggestion chips sit right under the welcome message, panel resizes above the phone keyboard (header stays visible), project links are one line each and not duplicated.
 - Careers: hook line for applicants in the hero, the 4 stats on one row.
