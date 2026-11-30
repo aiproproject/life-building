@@ -267,10 +267,10 @@ html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view) {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, rgba(14, 21, 25, 0.92) 0%, rgba(24, 35, 41, 0.82) 55%, rgba(166, 28, 32, 0.28) 100%);
+  background: linear-gradient(255deg, rgba(11, 18, 22, 0.94) 0%, rgba(18, 27, 32, 0.82) 55%, rgba(14, 21, 25, 0.45) 100%);
 }
 html[dir="ltr"] .hero-overlay {
-  background: linear-gradient(75deg, rgba(14, 21, 25, 0.92) 0%, rgba(24, 35, 41, 0.82) 55%, rgba(166, 28, 32, 0.28) 100%);
+  background: linear-gradient(105deg, rgba(11, 18, 22, 0.94) 0%, rgba(18, 27, 32, 0.82) 55%, rgba(14, 21, 25, 0.45) 100%);
 }
 
 .hero-content {
@@ -325,8 +325,10 @@ html[dir="ltr"] .hero-overlay {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  padding-top: 24px;
+  background: rgba(14, 21, 25, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
 }
 
 .stat-card {
@@ -1599,21 +1601,52 @@ html[data-animations="off"] .project-hover-reveal {
 /* Responsive */
 @media (max-width: 1024px) {
   .sectors-grid, .services-grid, .gallery-grid, .branches-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .founder-grid, .contact-hub-grid, .map-journey-shell { grid-template-columns: minmax(0, 1fr); }
-  .map-stops-panel { max-height: 225px; border-inline-end: none; border-bottom: 1px solid var(--border); }
+  .founder-grid, .contact-hub-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Separate Map Stops Card & Map Card cleanly with breathing room (zero clipping) */
+  .map-journey-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    min-height: 0;
+  }
+  .map-stops-panel {
+    max-height: none;
+    overflow: visible;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
   .map-stops-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    padding: 10px;
+    padding: 12px;
+    overflow: visible;
+  }
+  .map-stage-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    min-height: 400px;
   }
   .map-stop-btn {
-    padding: 8px 10px;
-    gap: 8px;
+    padding: 9px 11px;
+    gap: 9px;
   }
-  .stop-meta strong { font-size: 0.8rem; }
-  .stop-meta small { font-size: 0.68rem; }
-  .founder-img { height: 400px; }
+  .stop-meta strong { font-size: 0.82rem; }
+  .stop-meta small { font-size: 0.7rem; }
+  .founder-img { height: 340px; }
+  .founder-quote-badge {
+    position: static;
+    border-radius: 0;
+    border-inline-start: none;
+    border-top: 3px solid var(--crimson);
+  }
 }
 
 @media (max-width: 768px) {
@@ -1668,17 +1701,14 @@ html[data-animations="off"] .project-hover-reveal {
   .branch-card h3 { font-size: 0.84rem; }
   .branch-addr { font-size: 0.74rem; }
   .branch-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
-  /* Mobile Map: Clean 2-column grid of stops above the map */
+  /* Mobile Map: Keep stops card cleanly separated above map card */
   .map-stops-panel {
-    max-height: 210px;
-    overflow: hidden;
-    border-inline-end: none;
-    border-bottom: 1px solid var(--border);
+    max-height: none;
+    overflow: visible;
   }
   .map-stops-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    overflow-y: auto;
     gap: 8px;
     padding: 10px;
   }
@@ -1688,6 +1718,9 @@ html[data-animations="off"] .project-hover-reveal {
     max-width: none;
     padding: 8px 9px;
   }
+  .hero { min-height: auto; padding-block: 48px 40px; }
+  .hero-stats { padding: 16px; gap: 14px; }
+  .founder-img { height: 270px; }
   .unified-form-card { padding: 20px 16px; max-width: 100%; overflow: hidden; }
   .unified-form-card .btn {
     white-space: normal;
