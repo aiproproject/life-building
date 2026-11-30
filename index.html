@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=7" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Thin Scroll Progress Line -->
@@ -240,21 +240,21 @@
         </aside>
 
         <div class="map-stage-wrap">
-          <div id="interactiveMap" class="interactive-map map-mode-soft"></div>
+          <div id="interactiveMap" class="interactive-map"></div>
 
-          <!-- Compact In-Map Style Switcher (4 Modes) -->
+          <!-- Compact In-Map Style Switcher (4 Modes — Minimal Default) -->
           <div class="map-layers-control" id="mapLayersControl">
             <button type="button" class="map-layers-fab" id="mapLayersToggleBtn" aria-expanded="false" aria-label="Map Styles" title="Map Styles">
               <i data-lucide="layers" class="lucide-sm"></i>
             </button>
             <div class="map-layers-popover hidden" id="mapLayersPopover" role="menu">
-              <button type="button" class="map-layer-opt active" data-map-style="soft" role="menuitem">
-                <i data-lucide="compass" class="lucide-xs"></i>
-                <span data-i18n="map_style_soft">مبسط</span>
-              </button>
-              <button type="button" class="map-layer-opt" data-map-style="minimal" role="menuitem">
+              <button type="button" class="map-layer-opt active" data-map-style="minimal" role="menuitem">
                 <i data-lucide="map" class="lucide-xs"></i>
                 <span data-i18n="map_style_minimal">هادئ</span>
+              </button>
+              <button type="button" class="map-layer-opt" data-map-style="soft" role="menuitem">
+                <i data-lucide="compass" class="lucide-xs"></i>
+                <span data-i18n="map_style_soft">مبسط</span>
               </button>
               <button type="button" class="map-layer-opt" data-map-style="streets" role="menuitem">
                 <i data-lucide="navigation-2" class="lucide-xs"></i>
@@ -508,8 +508,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/vendor/lucide.min.js?v=7"></script>
-  <script src="assets/vendor/leaflet.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="assets/vendor/lucide.min.js?v=8"></script>
+  <script src="assets/vendor/leaflet.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

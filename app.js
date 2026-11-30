@@ -13,7 +13,7 @@
   let mapInstance = null;
   let mapTileGroup = null;
   let mapMarkersLayer = null;
-  let currentMapStyle = 'soft';
+  let currentMapStyle = 'minimal';
   let mapStops = [];
   let autoTourTimer = null;
   let autoTourIdx = 0;
