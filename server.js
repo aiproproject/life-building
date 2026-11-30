@@ -159,15 +159,15 @@ async function ensureStorageInitialized() {
     const hasWeb3 = Boolean(process.env.WEB3FORMS_KEY);
     const hasResend = Boolean(process.env.RESEND_API_KEY);
     const hasSmtp = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
-    const autoProvider = process.env.MAIL_PROVIDER || (hasWeb3 ? 'web3forms' : hasResend ? 'resend' : 'smtp');
+    const autoProvider = process.env.MAIL_PROVIDER || (hasSmtp ? 'smtp' : hasWeb3 ? 'web3forms' : hasResend ? 'resend' : 'smtp');
     await atomicWriteJson(MAIL_CONFIG_FILE, {
-      enabled: hasWeb3 || hasResend || hasSmtp,
+      enabled: hasSmtp || hasWeb3 || hasResend,
       provider: autoProvider,
-      receiverEmail: process.env.MAIL_TO || 'lifebuilding@consultant.com',
+      receiverEmail: process.env.MAIL_TO || process.env.SMTP_USER || 'lifebuilding@consultant.com',
       senderName: 'Life Building Website',
       smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
       smtpPort: Number(process.env.SMTP_PORT) || 465,
-      smtpSecure: true,
+      smtpSecure: process.env.SMTP_SECURE !== 'false',
       smtpUser: process.env.SMTP_USER || '',
       smtpPass: process.env.SMTP_PASS || '',
       resendApiKey: process.env.RESEND_API_KEY || '',
@@ -662,10 +662,11 @@ async function dispatchDirectEmail(inquiry, overrideConfig = null) {
   }
 
   const subject =
-    inquiry.type === 'estimator'
+    inquiry.customSubject ||
+    (inquiry.type === 'estimator'
       ? `طلب معاينة هندسية جديد: ${inquiry.service || inquiry.sector || inquiry.name}`
-      : `رسالة تواصل جديدة من الموقع: ${inquiry.name}`;
-  const htmlBody = buildInquiryEmailHtml(inquiry);
+      : `رسالة تواصل جديدة من الموقع: ${inquiry.name}`);
+  const htmlBody = inquiry.customHtml || buildInquiryEmailHtml(inquiry);
 
   if (cfg.provider === 'smtp') {
     if (!cfg.smtpHost || !cfg.smtpUser || !cfg.smtpPass) {
