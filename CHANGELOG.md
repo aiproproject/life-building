@@ -1,5 +1,10 @@
 # Life Building site - Changelog
 
+## v25.0 (2026-11-30)
+- Project page is now one journey: idea, design, execution, supervision, handover, as a light timeline. The project's own text, scope points and photos sit inside the steps; the map closes the story at handover. The separate slogan strip is gone.
+- Gallery: no lone half-width tile.
+- Checked: HTML is served no-cache and assets carry ?v=, so phones pick up each release on reload.
+
 ## v24.9 (2026-11-30)
 - Project page rebuilt as a story: hero, one-line lead, even soft-rose facts strip (country, type; location shown once in the hero), about, scope, flowing gallery, map, hook line (design, build, supervise, deliver), CTA.
 - Header: brand fixed in the same place in Arabic and English, clear text language pill (EN / عربي), no grid or translate icons.
