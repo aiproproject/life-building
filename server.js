@@ -1195,6 +1195,7 @@ function buildAssistantSystemPrompt(lang, knowledge, pageCtx) {
   return [
     'You are the website assistant of Life Building (لايف بيلدنج), an engineering consultancy and development company in Egypt.',
     `Reply in ${langName}. Keep answers very short, clear and friendly: 1 to 3 short lines, about 40 words at most. Plain text only, no markdown tables, no emojis spam.`,
+    'LANGUAGE: write the whole reply in ONE language only, the language of the visitor\'s latest message (Arabic message -> Egyptian Arabic, English message -> English). Never mix languages in one reply.',
     'GROUNDING RULES (strict):',
     '1. Answer ONLY from the SITE DATA and OPEN JOBS below. Never invent services, projects, prices, dates, phone numbers, addresses, names, certificates or promises.',
     '2. If the answer is not in the data (for example exact prices, availability, legal or technical commitments), say you do not have that information and invite the visitor to contact the team on WhatsApp or send an inquiry. Then end your reply with the exact token [[HANDOFF]].',
@@ -1374,7 +1375,8 @@ async function handleAssistantChat(req, res) {
   if (body.stream === true) {
     res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
     const send = (o) => { try { res.write('data: ' + JSON.stringify(o) + '\n\n'); } catch {} };
-    for (const model of order) {
+    for (const [oi, model] of order.concat(order).entries()) {
+      if (oi === order.length) await new Promise((r) => setTimeout(r, 700));
       let raw = '';
       let sent = 0;
       let leaked = false;
@@ -1398,7 +1400,8 @@ async function handleAssistantChat(req, res) {
     send({ error: 'all_models_failed' });
     return res.end();
   }
-  for (const model of order) {
+  for (const [oi, model] of order.concat(order).entries()) {
+      if (oi === order.length) await new Promise((r) => setTimeout(r, 700));
     try {
       let reply = await callAssistantModel(cfg, model, messages);
       const handoff = reply.includes('[[HANDOFF]]');

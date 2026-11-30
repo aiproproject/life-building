@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.7.9
+- QA: chat panel sits above the header (close button always reachable); assistant retries all models twice with a short backoff before failing; replies stay in one language; map tabs 44px; dark section badges lighter; service/sector descriptions not truncated; counters finish in 0.6s; form fields have max lengths.
+
 ## v25.7.8
 - Review fixes: chat button 48px and 16px from the edge, extra bottom space so it does not cover content; hero visitor counter removed (footer keeps one); careers and project wordmark colors match home (dark mode uses a lighter rose); careers EN placeholder translated, no auto-focus on the name field, normal crimson focus ring; founder quote size 18px/1.8; dark service icon tiles brighter.
 

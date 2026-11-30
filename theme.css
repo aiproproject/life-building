@@ -153,3 +153,11 @@ html[data-theme="dark"] .brand-life, html[data-theme="dark"] .pj-brand strong sp
 .founder-quote, .founder-body .founder-quote { font-size: 1.12rem !important; line-height: 1.8 !important; }
 html[data-theme="dark"] .service-icon, html[data-theme="dark"] .sector-icon { background: rgba(255,122,126,.16); color: #FF9A9D; }
 .cr-form input:focus, .cr-form textarea:focus, .cr-form select:focus { outline: 2px solid var(--crimson); outline-offset: 1px; box-shadow: none; border-color: var(--crimson); }
+/* v25.7.9 QA fixes */
+.lba-panel { z-index: 130 !important; }
+.lba-fab { z-index: 125 !important; }
+.map-tab { min-height: 44px; }
+html[data-theme="dark"] .section-tag, html[data-theme="dark"] .hook-badge, html[data-theme="dark"] .hero-eyebrow { color: #FF9A9D; background: rgba(255,122,126,.14); border-color: rgba(255,122,126,.35); }
+html[data-theme="dark"] .section-tag i, html[data-theme="dark"] .section-tag svg { color: #FF9A9D; }
+.map-stage-wrap { min-height: 0; }
+.service-card p, .sector-card p, .service-card .desc, .sector-card .desc { -webkit-line-clamp: unset !important; line-clamp: unset !important; display: block !important; overflow: visible !important; max-height: none !important; }

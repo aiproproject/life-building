@@ -444,7 +444,7 @@
       if (!match) return;
       const [, prefix, digits, suffix] = match;
       const target = Number(digits);
-      const duration = 1000;
+      const duration = 600;
       const start = performance.now();
 
       const step = (now) => {

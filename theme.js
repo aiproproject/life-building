@@ -27,3 +27,4 @@
   } catch (e) {}
   new MutationObserver(function () { apply(root.getAttribute('data-theme') || 'light', false); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 })();
+;(function () { function lim() { document.querySelectorAll('form input[type=text],form input[type=email],form input[type=tel],form input:not([type])').forEach(function (i) { if (i.maxLength < 0) i.maxLength = 120; }); document.querySelectorAll('form textarea').forEach(function (t) { if (t.maxLength < 0) t.maxLength = 2000; }); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lim); else lim(); })();
