@@ -932,8 +932,8 @@ html[data-animations="off"] .project-hover-reveal {
   color: var(--crimson);
 }
 .map-stop-btn[data-stop-kind="branch"] .stop-pin-icon {
-  background: rgba(24, 35, 41, 0.08);
-  color: var(--slate);
+  background: var(--crimson-soft);
+  color: var(--crimson);
 }
 .map-stop-btn.active .stop-pin-icon { background: var(--crimson); color: #FFFFFF; }
 .stop-meta small { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
