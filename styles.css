@@ -2286,32 +2286,34 @@ html[dir="ltr"] .service-card::before { --start: left; }
   overflow: hidden;
   isolation: isolate;
 }
+.hook-hero { position: relative; }
+.hook-hero-img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: center 58%;
+}
+.hook-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(166, 28, 32, 0.97) 0%,
+    rgba(166, 28, 32, 0.9) 34%,
+    rgba(166, 28, 32, 0.45) 68%,
+    rgba(166, 28, 32, 0.05) 100%
+  );
+  pointer-events: none;
+}
 .hook-head {
-  position: relative;
-  background: linear-gradient(135deg, var(--crimson) 0%, #C02227 62%, #A61C20 100%);
-  padding: 26px 26px 24px;
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  padding: 24px 26px 22px;
   color: #FFFFFF;
-  overflow: hidden;
-}
-.hook-head::before {
-  content: '';
-  position: absolute;
-  inset-block-start: -80px;
-  inset-inline-end: -70px;
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.09);
-}
-.hook-head::after {
-  content: '';
-  position: absolute;
-  inset-block-end: -90px;
-  inset-inline-start: -50px;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  z-index: 1;
 }
 .hook-eyebrow {
   position: relative;
@@ -2411,7 +2413,8 @@ html[dir="ltr"] .service-card::before { --start: left; }
 
 @media (max-width: 768px) {
   .founder-hook { border-radius: 20px; }
-  .hook-head { padding: 22px 20px 20px; }
+  .hook-hero-img { height: 200px; }
+  .hook-head { padding: 18px 20px 18px; }
   .hook-title { font-size: 1.06rem; line-height: 1.52; }
   .hook-body { padding: 18px 18px 16px; }
   .hook-list { gap: 13px; margin-bottom: 18px; }
