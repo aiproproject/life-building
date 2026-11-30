@@ -1319,9 +1319,6 @@ async function handleApi(req, res, pathname, urlObj) {
       return sendJson(res, 400, { error: 'مسار الملف غير مسموح بحذفه.' });
     }
     const baseName = path.basename(relUrl);
-    if (baseName === 'logo-mark.svg') {
-      return sendJson(res, 400, { error: 'لا يمكن حذف ملف الشعار الافتراضي.' });
-    }
     const fullPath = path.resolve(ROOT_DIR, matchedDir, baseName);
     if (!fullPath.startsWith(path.join(ROOT_DIR, 'assets', 'images'))) {
       return sendJson(res, 403, { error: 'Forbidden path.' });

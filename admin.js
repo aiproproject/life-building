@@ -1678,7 +1678,6 @@
     const grid = document.getElementById('mediaLibraryGrid');
     grid.innerHTML = mediaFiles
       .map((f) => {
-        const canDel = f.name !== 'logo-mark.svg';
         return `
         <div class="media-card">
           <img src="${esc(f.url)}" alt="${esc(f.name)}" />
@@ -1686,7 +1685,7 @@
             <code dir="ltr" title="${esc(f.url)}">${esc(f.name)}</code>
             <div class="media-card-actions">
               <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" data-copy-media="${esc(f.url)}"><i data-lucide="copy" class="adm-ic-xs"></i> نسخ</button>
-              ${canDel ? `<button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-del-media="${esc(f.url)}" title="حذف"><i data-lucide="trash-2" class="adm-ic-xs"></i></button>` : ''}
+              <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-del-media="${esc(f.url)}" title="حذف"><i data-lucide="trash-2" class="adm-ic-xs"></i></button>
             </div>
           </div>
         </div>`;

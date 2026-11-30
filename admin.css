@@ -585,13 +585,22 @@ html[dir="ltr"] body {
   font-size: 0.92rem;
   background: #F9FAFC;
   color: var(--slate);
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.field input:not([type="checkbox"]):not([type="color"]), .field select, .inline-controls select {
+  height: 42px;
 }
 
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none;
   border-color: var(--crimson);
   background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(166, 28, 32, 0.1);
+}
+
+.adm-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .image-field-box {
