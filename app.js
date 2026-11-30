@@ -262,18 +262,28 @@
     return banner;
   }
 
-  // Scroll Progress Bar & Sticky Header
+  // Scroll Progress Bar & Sticky Header (60fps GPU-only transform + rAF + passive listener)
   const header = document.getElementById('header');
   const scrollBar = document.getElementById('scrollJourneyBar');
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    header?.classList.toggle('scrolled', y > 20);
-    if (scrollBar) {
-      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      const pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
-      scrollBar.style.width = `${pct}%`;
-    }
-  });
+  let scrollTicking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        header?.classList.toggle('scrolled', y > 20);
+        if (scrollBar) {
+          const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          const ratio = Math.min(1, Math.max(0, y / maxScroll));
+          scrollBar.style.transform = `scaleX(${ratio})`;
+        }
+        scrollTicking = false;
+      });
+    },
+    { passive: true }
+  );
 
   // Mobile Menu
   const menuToggle = document.getElementById('menuToggle');

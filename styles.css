@@ -70,8 +70,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .journey-progress-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: right center;
   background: linear-gradient(90deg, var(--crimson), var(--accent));
+  will-change: transform;
+}
+html[dir="ltr"] .journey-progress-fill {
+  transform-origin: left center;
 }
 
 /* Unified Lucide Icon Scale */
@@ -80,15 +86,19 @@ svg.lucide { stroke-width: 1.75; flex-shrink: 0; }
 .lucide-sm { width: 18px; height: 18px; }
 .lucide-md { width: 22px; height: 22px; }
 
-/* Safe Scroll Animations */
+/* Safe, Calm 60fps Scroll Animations */
 html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view) {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 14px, 0);
 }
 .reveal-up {
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal-up.in-view { opacity: 1; transform: translateY(0); }
+.reveal-up.in-view { opacity: 1; transform: translate3d(0, 0, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up, .project-slide-img, .project-card { transition: none !important; animation: none !important; }
+}
 
 /* Strict Unified Button System */
 .btn {
@@ -606,9 +616,8 @@ html[dir="ltr"] .hero-overlay {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 5.2s ease-out;
-  will-change: opacity, transform;
+  transform: scale(1.04);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 4.5s ease-out;
 }
 .project-slide-img.active {
   opacity: 1;
@@ -1589,6 +1598,12 @@ html[data-animations="off"] .project-hover-reveal {
 }
 
 @media (max-width: 768px) {
+  /* Disable heavy blur compositing on mobile for silky 60fps scrolling */
+  .header, .btn-outline-light, .founder-quote-badge, .map-active-card, .map-layers-fab, .map-layers-popover {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .header { background: #FFFFFF; }
   .hide-xs, .brand-sub { display: none; }
   .header-inner { height: 66px; }
   .nav {
