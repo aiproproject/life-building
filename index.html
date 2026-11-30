@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=23.7" />
-  <link rel="stylesheet" href="styles.css?v=23.7" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=23.8" />
+  <link rel="stylesheet" href="styles.css?v=23.8" />
   <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
@@ -131,6 +131,52 @@
             </div>
           </div>
         </div>
+
+        <aside class="founder-hook reveal-up">
+          <span class="hook-eyebrow">
+            <i data-lucide="sparkles" class="lucide-xs"></i>
+            <span data-i18n="hook_tag">لماذا لايف بيلدنج</span>
+          </span>
+          <h3 class="hook-title" data-i18n="hook_title">من أول فكرة لحد تسليم المفتاح — فريق واحد مسؤول عن كل مرحلة</h3>
+          <ul class="hook-list">
+            <li>
+              <span class="hook-ico"><i data-lucide="ruler" class="lucide-xs"></i></span>
+              <div>
+                <strong data-i18n="hook_b1_t">تصميم ومخططات 3D قبل التنفيذ</strong>
+                <span data-i18n="hook_b1_s">تشوف مشروعك وتعدّل فيه قبل أول طوبة</span>
+              </div>
+            </li>
+            <li>
+              <span class="hook-ico"><i data-lucide="clipboard-check" class="lucide-xs"></i></span>
+              <div>
+                <strong data-i18n="hook_b2_t">عقد وميزانية واضحة من الأول</strong>
+                <span data-i18n="hook_b2_s">بنود مكتوبة ومراحل دفع محددة، مفيش مفاجآت</span>
+              </div>
+            </li>
+            <li>
+              <span class="hook-ico"><i data-lucide="hard-hat" class="lucide-xs"></i></span>
+              <div>
+                <strong data-i18n="hook_b3_t">إشراف هندسي ميداني</strong>
+                <span data-i18n="hook_b3_s">مهندس متابع على الموقع لحد التسليم</span>
+              </div>
+            </li>
+          </ul>
+          <div class="hook-actions">
+            <a href="#contact" class="btn btn-primary btn-md">
+              <i data-lucide="calendar-check" class="lucide-xs"></i>
+              <span data-i18n="hook_cta">احجز استشارة مجانية</span>
+            </a>
+            <a href="#projects" class="btn btn-outline-light btn-md">
+              <i data-lucide="building-2" class="lucide-xs"></i>
+              <span data-i18n="hook_cta2">شوف مشاريعنا</span>
+            </a>
+          </div>
+          <div class="hook-proof">
+            <span class="hook-proof-dot" aria-hidden="true"></span>
+            <span data-i18n="hook_visitors">زائر زار الموقع</span>
+            <strong id="visitorCount" dir="ltr">—</strong>
+          </div>
+        </aside>
 
         <div class="founder-body reveal-up">
           <span class="section-tag">
@@ -470,6 +516,11 @@
       </div>
       <div class="footer-copy">
         <span>© <span id="yearNow">2026</span> <span id="footerCopyBrand"></span> — <span data-i18n="rights"></span></span>
+        <span class="footer-visits" title="عدد زوار الموقع">
+          <i data-lucide="eye" class="lucide-xs"></i>
+          <strong id="footerVisitorCount" dir="ltr">—</strong>
+          <span data-i18n="footer_visits">زائر</span>
+        </span>
       </div>
     </div>
   </footer>
@@ -529,8 +580,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="assets/vendor/lucide.min.js?v=23.7"></script>
-  <script defer src="assets/vendor/leaflet.js?v=23.7"></script>
-  <script defer src="app.js?v=23.7"></script>
+  <script defer src="assets/vendor/lucide.min.js?v=23.8"></script>
+  <script defer src="assets/vendor/leaflet.js?v=23.8"></script>
+  <script defer src="app.js?v=23.8"></script>
 </body>
 </html>

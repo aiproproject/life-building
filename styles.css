@@ -2271,3 +2271,130 @@ html[dir="ltr"] .service-card::before { --start: left; }
   .founder-body { margin-top: 24px; }
   .founder-grid { gap: 0; }
 }
+
+/* ==========================================================================
+   v23.8 — Founder section hook card (replaces the photo + name card) + visitors
+   ========================================================================== */
+.founder-visual { display: none !important; }
+
+.founder-hook {
+  position: relative;
+  background: linear-gradient(158deg, #16232A 0%, #0E1519 58%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 26px;
+  padding: 30px 28px 26px;
+  color: #EAF0F4;
+  box-shadow: 0 24px 60px rgba(14, 21, 25, 0.26);
+  overflow: hidden;
+  isolation: isolate;
+}
+.founder-hook::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -70px;
+  inset-inline-end: -70px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 30, 44, 0.34), transparent 70%);
+  z-index: -1;
+}
+.hook-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #FF8A8E;
+  letter-spacing: 0.01em;
+}
+.hook-title {
+  font-size: 1.26rem;
+  line-height: 1.52;
+  margin: 12px 0 20px;
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.hook-list {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.hook-list li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.hook-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(200, 30, 44, 0.16);
+  color: #FF8A8E;
+  display: grid;
+  place-items: center;
+}
+.hook-list strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #FFFFFF;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+.hook-list li div span {
+  display: block;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: #AEBBC6;
+}
+.hook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hook-actions .btn { flex: 1 1 150px; justify-content: center; }
+.hook-proof {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.78rem;
+  color: #9FB0BC;
+}
+.hook-proof strong {
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.hook-proof-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3DDC84;
+  box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.15);
+}
+.footer-visits {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 14px;
+  color: #AEBBC6;
+  font-size: 0.8rem;
+}
+.footer-visits strong { color: #FFFFFF; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 768px) {
+  .founder-hook { padding: 24px 20px 20px; border-radius: 20px; }
+  .hook-title { font-size: 1.1rem; line-height: 1.5; margin-bottom: 18px; }
+  .hook-list { gap: 13px; margin-bottom: 20px; }
+  .hook-list strong { font-size: 0.88rem; }
+  .hook-list li div span { font-size: 0.78rem; }
+  .hook-actions .btn { flex: 1 1 100%; }
+  .founder-grid { gap: 22px; }
+}

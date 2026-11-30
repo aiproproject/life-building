@@ -43,6 +43,18 @@
       nav_contact: 'تواصل معنا',
       nav_cta: 'ابدأ مشروعك',
       founder_cta: 'تواصل مع المكتب',
+      hook_tag: 'لماذا لايف بيلدنج',
+      hook_title: 'من أول فكرة لحد تسليم المفتاح — فريق واحد مسؤول عن كل مرحلة',
+      hook_b1_t: 'تصميم ومخططات 3D قبل التنفيذ',
+      hook_b1_s: 'تشوف مشروعك وتعدّل فيه قبل أول طوبة',
+      hook_b2_t: 'عقد وميزانية واضحة من الأول',
+      hook_b2_s: 'بنود مكتوبة ومراحل دفع محددة، مفيش مفاجآت',
+      hook_b3_t: 'إشراف هندسي ميداني',
+      hook_b3_s: 'مهندس متابع على الموقع لحد التسليم',
+      hook_cta: 'احجز استشارة مجانية',
+      hook_cta2: 'شوف مشاريعنا',
+      hook_visitors: 'زائر زار الموقع',
+      footer_visits: 'زائر',
       sectors_tag: 'قطاعاتنا',
       sectors_title: 'نعمل في كافة القطاعات الهندسية',
       sectors_desc: 'خبرة تنفيذية واستشارية ممتدة في قطاعات حيوية عبر المدن الجديدة والمحافظات.',
@@ -134,6 +146,18 @@
       nav_contact: 'Contact',
       nav_cta: 'Start Project',
       founder_cta: 'Contact Office',
+      hook_tag: 'Why Life Building',
+      hook_title: 'From the first idea to handing over the keys — one team accountable for every stage',
+      hook_b1_t: '3D design and drawings before we build',
+      hook_b1_s: 'See your project and change it before the first brick',
+      hook_b2_t: 'A clear contract and budget from day one',
+      hook_b2_s: 'Written terms and fixed payment milestones, no surprises',
+      hook_b3_t: 'On-site engineering supervision',
+      hook_b3_s: 'An engineer on site with you until handover',
+      hook_cta: 'Book a free consultation',
+      hook_cta2: 'See our projects',
+      hook_visitors: 'visitors so far',
+      footer_visits: 'visitors',
       sectors_tag: 'Our Sectors',
       sectors_title: 'We Deliver Across Core Engineering Sectors',
       sectors_desc: 'Proven consulting and execution expertise across new urban cities and governorates.',
@@ -2479,6 +2503,20 @@
     } catch {}
   }
 
+  async function loadVisitorCount() {
+    try {
+      const res = await fetch('/api/visit', { method: 'POST' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const text = (Number(data.total) || 0).toLocaleString('en-US');
+      const hero = document.getElementById('visitorCount');
+      const foot = document.getElementById('footerVisitorCount');
+      if (hero) hero.textContent = text;
+      if (foot) foot.textContent = text;
+    } catch {}
+  }
+
   loadContent();
+  loadVisitorCount();
 })();
 

@@ -20,6 +20,7 @@ const CONTENT_FILE = path.join(DATA_DIR, 'site-content.json');
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 const MAIL_CONFIG_FILE = path.join(DATA_DIR, 'mail-config.json');
+const VISITS_FILE = path.join(DATA_DIR, 'visits.json');
 const DEFAULT_CC_EMAILS = ['Mostafa.Alaraby.Shalaby@gmail.com'];
 
 const SESSION_COOKIE = 'lb_admin_sid';
@@ -900,6 +901,29 @@ async function handleApi(req, res, pathname, urlObj) {
   }
 
   // 2. Public: Submit inquiry + Secure File Attachments + Google Drive Sync + Direct Email
+  // Visitor counter — one count per browser per day, totals kept in data/visits.json
+  if (pathname === '/api/visit' && (req.method === 'POST' || req.method === 'GET')) {
+    const stats = await readJsonSafe(VISITS_FILE, { total: 0, days: {} });
+    const days = stats && typeof stats.days === 'object' && stats.days ? stats.days : {};
+    const today = new Date().toISOString().slice(0, 10);
+    let total = Number(stats?.total) || 0;
+
+    if (req.method === 'POST') {
+      const cookies = parseCookies(req);
+      if (cookies.lb_visitor !== today) {
+        total += 1;
+        days[today] = (Number(days[today]) || 0) + 1;
+        const keep = Object.keys(days).sort().slice(-90);
+        const trimmed = {};
+        for (const d of keep) trimmed[d] = days[d];
+        await atomicWriteJson(VISITS_FILE, { total, days: trimmed });
+        res.setHeader('Set-Cookie', `lb_visitor=${today}; Path=/; Max-Age=86400; SameSite=Lax`);
+      }
+    }
+
+    return sendJson(res, 200, { total });
+  }
+
   if (req.method === 'POST' && pathname === '/api/inquiries') {
     const ip = getClientIp(req);
     const now = Date.now();
