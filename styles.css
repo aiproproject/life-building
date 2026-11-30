@@ -2473,3 +2473,16 @@ html[dir="rtl"] .founder-qmark { transform: scaleX(-1); }
 
 .founder-body .founder-quote { background: transparent; border: 0; box-shadow: none; padding: 0; margin: 6px 0 20px; font-size: 1.22rem; }
 .founder-body .founder-quote p { background: none; }
+
+/* v25.7 */
+.branch-hq, .branch-hq:hover { border-color: var(--border); }
+.branch-card:hover { border-color: var(--border); }
+.founder-hook-line { margin: 22px 0 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--crimson); font-weight: 700; font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
+.founder-signature { margin-top: 16px; }
+/* contact channels: one tidy card */
+#contactChannelsList { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; gap: 0; }
+#contactChannelsList .contact-item { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+#contactChannelsList .contact-item + .contact-item { border-top: 1px solid var(--border); }
+#contactChannelsList .contact-item:hover { border-color: var(--border); box-shadow: none; }
+.num-ico { display: inline-flex; align-items: center; justify-content: center; padding-inline: 9px; cursor: default; }
+.contact-icon-box { width: 40px; height: 40px; }

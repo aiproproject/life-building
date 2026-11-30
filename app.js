@@ -45,6 +45,7 @@
       nav_careers: 'الوظائف',
       nav_cta: 'ابدأ مشروعك',
       founder_cta: 'تواصل مع المكتب',
+      founder_hook: 'لو عندك حلم أرض أو بيت، احكيلنا عنه. هنسمعك الأول.',
       next_services: 'اكتشف خدماتنا', next_projects: 'شوف مشروعاتنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معانا', next_top: 'ارجع لأول الصفحة',
       hook_tag: 'لماذا لايف بيلدنج',
       hook_title: 'نصمم. ننفذ. نشرف. ونسلّم بجودة عالية',
@@ -151,6 +152,7 @@
       nav_careers: 'Careers',
       nav_cta: 'Start Project',
       founder_cta: 'Contact Office',
+      founder_hook: 'If you are dreaming of a home or a piece of land, tell us about it. We will listen first.',
       next_services: 'Explore our services', next_projects: 'See our projects', next_map: 'Explore the map', next_contact: 'Start your project', next_top: 'Back to top',
       hook_tag: 'Why Life Building',
       hook_title: 'We design. We build. We supervise. We deliver quality.',
@@ -879,7 +881,7 @@
   function renderMapMarkers() {
     if (!mapMarkersLayer || !window.L) return;
     mapMarkersLayer.clearLayers();
-    mapStops.forEach((s) => {
+    mapStops.filter((s) => activeMapFilter === 'all' || s.kind === activeMapFilter).forEach((s) => {
       const icon = window.L.divIcon({
         className: 'lb-marker-wrap',
         html: `<div class="lb-pin ${s.kind === 'branch' ? 'branch' : ''}"><div class="lb-pin-inner"></div></div>`,
@@ -937,6 +939,8 @@
       tab.classList.add('active');
       activeMapFilter = tab.dataset.mapFilter;
       renderMapJourney();
+      renderMapMarkers();
+      try { const vs = mapStops.filter((s) => activeMapFilter === 'all' || s.kind === activeMapFilter); if (mapInstance && vs.length && window.L) mapInstance.fitBounds(window.L.latLngBounds(vs.map((s) => [s.lat, s.lng])), { padding: [40, 40], maxZoom: 9 }); } catch {}
       refreshLucide();
     });
   });
@@ -1107,7 +1111,7 @@
                         ? `<a href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer" class="num-wa-link" title="${currentLang === 'ar' ? 'محادثة واتساب' : 'WhatsApp Chat'}" aria-label="WhatsApp ${esc(num)}">
                             <i data-lucide="message-circle" class="lucide-xs"></i>
                           </a>`
-                        : ''
+                        : '<span class="num-wa-link num-ico" aria-hidden="true"><i data-lucide="phone" class="lucide-xs"></i></span>'
                     }
                   </div>`;
               })
@@ -1489,7 +1493,7 @@
         .map((br) => {
           const hasCoords = Number.isFinite(Number(br.lat)) && Number.isFinite(Number(br.lng)) && settings.enableMapJourney !== false;
           return `
-          <div class="branch-card reveal-up${br.isHq ? ' branch-hq' : ''}">
+          <div class="branch-card reveal-up${''}">
             <span class="branch-badge">${esc(tObj(br.badge))}</span>
             <h3>${esc(tObj(br.city))}</h3>
             <p class="branch-addr">${esc(tObj(br.address))}</p>

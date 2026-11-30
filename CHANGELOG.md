@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v25.7
+- Branch cards all equal (no red highlight on the first).
+- Contact numbers merged into one tidy card; landline now has an icon like the mobiles.
+- Founder: removed the contact button, added a warm hook line under the letter.
+- Map: All / Projects / Branches filter now filters the pins on the map too (8 / 4 / 4) and refits the view.
+
 ## v25.6 (2026-11-30)
 - Performance: first load on a throttled phone (4x CPU, 1.6 Mbps): load 5.6 s to 3.1 s, DOM ready 3.4 s to 1.5 s, data 1044 KB to 626 KB. Icon library and map library load after first paint, below-fold images are lazy, images re-compressed, versioned JS/CSS cached for a year, compression cached on the server, content-visibility on off-screen sections, polling timers removed.
 - Icons never render empty on refresh: all icons are drawn inline instantly from a built-in set; the icon library only fills in rare leftovers later. Sizes are reserved so nothing jumps.
