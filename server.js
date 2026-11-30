@@ -21,6 +21,10 @@ const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 const MAIL_CONFIG_FILE = path.join(DATA_DIR, 'mail-config.json');
 const VISITS_FILE = path.join(DATA_DIR, 'visits.json');
+const CAREERS_FILE = path.join(DATA_DIR, 'careers.json');
+const APPLICATIONS_FILE = path.join(DATA_DIR, 'applications.json');
+const CV_DIR = path.join(DATA_DIR, 'applications-cv');
+const MAX_CV_BYTES = 5 * 1024 * 1024;
 const DEFAULT_CC_EMAILS = ['Mostafa.Alaraby.Shalaby@gmail.com'];
 
 const SESSION_COOKIE = 'lb_admin_sid';
@@ -41,6 +45,117 @@ const sessions = new Map();
 const revokedSessions = new Map(); // sid -> expiresAt (logout / password change revocation)
 const loginAttempts = new Map();
 const inquiryRate = new Map();
+const applicationRate = new Map();
+const DEFAULT_JOBS = [
+  {
+    id: 'job-site-manager',
+    code: 'LB-PM-01',
+    status: 'open',
+    title: { ar: 'مدير موقع', en: 'Site Manager' },
+    dept: { ar: 'إدارة المشروعات', en: 'Project Management' },
+    location: { ar: 'مواقع المشروعات — القاهرة والدلتا', en: 'Project sites — Cairo & Delta' },
+    type: { ar: 'دوام كامل', en: 'Full time' },
+    exp: { ar: '٨ سنوات خبرة فأكثر', en: '8+ years experience' },
+    summary: {
+      ar: 'إدارة الموقع بالكامل: تنفيذ، عمالة، مقاولين، جدول زمني، وسلامة، وتقرير مباشر لإدارة المكتب.',
+      en: 'Full site ownership: execution, labor, subcontractors, schedule and safety, reporting directly to head office.'
+    },
+    requirements: {
+      ar: ['بكالوريوس هندسة مدنية', 'خبرة مثبتة في إدارة مواقع تنفيذ', 'قيادة فرق ومقاولي باطن', 'إجادة التقارير والمستخلصات'],
+      en: ['BSc in Civil Engineering', 'Proven site management record', 'Leading teams and subcontractors', 'Progress reports and payment certificates']
+    }
+  },
+  {
+    id: 'job-site-engineer',
+    code: 'LB-CIV-02',
+    status: 'open',
+    title: { ar: 'مهندس موقع', en: 'Site Engineer' },
+    dept: { ar: 'الهندسة المدنية', en: 'Civil Engineering' },
+    location: { ar: 'العاشر من رمضان — الشرقية', en: '10th of Ramadan City, Sharqia' },
+    type: { ar: 'دوام كامل', en: 'Full time' },
+    exp: { ar: '٢–٥ سنوات خبرة', en: '2-5 years experience' },
+    summary: {
+      ar: 'إشراف ميداني على التنفيذ من الأساسات للتشطيبات، استلام الأعمال، ومتابعة الجودة والكميات.',
+      en: 'On-site supervision from foundations to finishing, work inspection, quality and quantities follow-up.'
+    },
+    requirements: {
+      ar: ['بكالوريوس هندسة مدنية', 'خبرة تنفيذ وإشراف ميداني', 'قراءة اللوحات وإجادة أوتوكاد', 'الالتزام بإجراءات السلامة'],
+      en: ['BSc in Civil Engineering', 'Execution and site supervision experience', 'Drawings literacy and AutoCAD', 'Commitment to safety procedures']
+    }
+  },
+  {
+    id: 'job-office-engineer',
+    code: 'LB-TO-03',
+    status: 'open',
+    title: { ar: 'مهندس مكتب فني', en: 'Technical Office Engineer' },
+    dept: { ar: 'المكتب الفني', en: 'Technical Office' },
+    location: { ar: 'الجيزة — الدقي', en: 'Dokki, Giza' },
+    type: { ar: 'دوام كامل', en: 'Full time' },
+    exp: { ar: '٢–٤ سنوات خبرة', en: '2-4 years experience' },
+    summary: {
+      ar: 'حصر كميات، لوحات تنفيذية، مستخلصات، ومتابعة التوريدات والتنسيق بين الموقع والاستشاري.',
+      en: 'Quantity take-off, shop drawings, payment certificates, procurement follow-up and site-consultant coordination.'
+    },
+    requirements: {
+      ar: ['بكالوريوس هندسة مدنية', 'إجادة أوتوكاد وبرامج الحصر', 'خبرة في المستخلصات وحصر الكميات', 'دقة وتنظيم في المراسلات الفنية'],
+      en: ['BSc in Civil Engineering', 'AutoCAD and QS tools', 'Payment certificates and quantity take-off experience', 'Accurate, organized technical correspondence']
+    }
+  },
+  {
+    id: 'job-it-engineer',
+    code: 'LB-IT-04',
+    status: 'open',
+    title: { ar: 'مهندس IT', en: 'IT Engineer' },
+    dept: { ar: 'نظم المعلومات', en: 'Information Technology' },
+    location: { ar: 'الجيزة — الدقي', en: 'Dokki, Giza' },
+    type: { ar: 'دوام كامل', en: 'Full time' },
+    exp: { ar: '٢–٥ سنوات خبرة', en: '2-5 years experience' },
+    summary: {
+      ar: 'إدارة أجهزة وشبكة المكتب، دعم المستخدمين، النسخ الاحتياطي، ومتابعة أنظمة الشركة والموقع الإلكتروني.',
+      en: 'Run office hardware and network, user support, backups, and company systems and website follow-up.'
+    },
+    requirements: {
+      ar: ['بكالوريوس هندسة/علوم حاسب أو ما يعادلها', 'خبرة في الشبكات والدعم الفني', 'إدارة حسابات وبريد ونسخ احتياطي', 'معرفة أساسية بأمن المعلومات'],
+      en: ['BSc in Computer Engineering/Science or equivalent', 'Networking and support experience', 'Accounts, email and backup administration', 'Basic information security awareness']
+    }
+  },
+  {
+    id: 'job-qs-engineer',
+    code: 'LB-QS-05',
+    status: 'open',
+    title: { ar: 'مهندس حصر وتسعير', en: 'Quantity Surveyor' },
+    dept: { ar: 'المكتب الفني', en: 'Technical Office' },
+    location: { ar: 'الجيزة — الدقي', en: 'Dokki, Giza' },
+    type: { ar: 'دوام كامل', en: 'Full time' },
+    exp: { ar: '٣–٦ سنوات خبرة', en: '3-6 years experience' },
+    summary: {
+      ar: 'إعداد جداول الكميات والتسعير للمناقصات، ومراجعة مستخلصات المقاولين والموردين.',
+      en: 'Prepare BOQs and pricing for tenders, and review subcontractor and supplier payment certificates.'
+    },
+    requirements: {
+      ar: ['بكالوريوس هندسة مدنية', 'خبرة في الحصر والتسعير والمناقصات', 'إجادة Excel وبرامج الحصر', 'معرفة بأسعار السوق والبنود'],
+      en: ['BSc in Civil Engineering', 'BOQ, pricing and tender experience', 'Excel and QS software', 'Market rates and items knowledge']
+    }
+  },
+  {
+    id: 'job-office-boy',
+    code: 'LB-AD-06',
+    status: 'open',
+    title: { ar: 'عامل مكتب (أوفيس بوي)', en: 'Office Boy' },
+    dept: { ar: 'الشؤون الإدارية', en: 'Administration' },
+    location: { ar: 'الجيزة — الدقي', en: 'Dokki, Giza' },
+    type: { ar: 'دوام كامل', en: 'Full time' },
+    exp: { ar: 'بدون خبرة أو خبرة سنة', en: 'No experience or up to 1 year' },
+    summary: {
+      ar: 'نظافة وترتيب المكتب، تقديم المشروبات، وتوصيل الأوراق والمشتريات البسيطة داخل منطقة المكتب.',
+      en: 'Keep the office clean and tidy, serve beverages, and run simple errands and document deliveries nearby.'
+    },
+    requirements: {
+      ar: ['الالتزام بالمواعيد والنظافة الشخصية', 'حسن التعامل مع الزملاء والزائرين', 'يفضل القرب من منطقة الدقي'],
+      en: ['Punctual and presentable', 'Polite with colleagues and visitors', 'Living near Dokki is a plus']
+    }
+  }
+];
 const recoveryCodes = new Map(); // token -> { code, expiresAt }
 const recoveryRate = new Map();
 
@@ -152,6 +267,10 @@ async function ensureStorageInitialized() {
   await fsp.mkdir(BACKUP_DIR, { recursive: true });
   await fsp.mkdir(ATTACHMENTS_DIR, { recursive: true });
   await fsp.mkdir(UPLOADS_DIR, { recursive: true });
+  await fsp.mkdir(CV_DIR, { recursive: true });
+  if (!fs.existsSync(CAREERS_FILE)) {
+    await atomicWriteJson(CAREERS_FILE, DEFAULT_JOBS);
+  }
 
   try {
     await fsp.access(DATA_DIR, fs.constants.W_OK);
@@ -699,6 +818,41 @@ function sendSmtpMail({ host, port, secure, user, pass, fromEmail, fromName, toE
   });
 }
 
+function buildApplicationEmailHtml(app) {
+  const rows = [
+    ['الوظيفة', `${app.jobTitle?.ar || ''}${app.jobCode ? ` (${app.jobCode})` : ''}`],
+    ['الاسم', app.name],
+    ['الهاتف', app.phone],
+    ['البريد الإلكتروني', app.email],
+    ['المدينة', app.city],
+    ['سنوات الخبرة', app.yearsExp],
+    ['الدور الحالي', app.currentRole],
+    ['الراتب المتوقع', app.expectedSalary],
+    ['مدة الإخطار', app.noticePeriod],
+    ['لينك', app.linkedin]
+  ].filter(([, v]) => v);
+
+  return `<div dir="rtl" style="font-family:Arial,Helvetica,sans-serif;background:#F7F8FA;padding:24px">
+    <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border-radius:14px;overflow:hidden;border:1px solid #E4E8EE">
+      <div style="background:#A61C20;color:#FFFFFF;padding:18px 22px">
+        <strong style="font-size:16px">طلب توظيف جديد — لايف بيلدنج</strong>
+      </div>
+      <div style="padding:20px 22px">
+        <table style="width:100%;border-collapse:collapse;font-size:14px;color:#182329">
+          ${rows
+            .map(
+              ([k, v]) =>
+                `<tr><td style="padding:7px 0;color:#5A6872;width:140px">${escapeHtml(k)}</td><td style="padding:7px 0">${escapeHtml(String(v))}</td></tr>`
+            )
+            .join('')}
+        </table>
+        ${app.message ? `<div style="margin-top:14px;padding:12px 14px;background:#F7F8FA;border-radius:10px;font-size:14px;line-height:1.7">${escapeHtml(app.message)}</div>` : ''}
+        <p style="margin-top:16px;font-size:13px;color:#5A6872">الـ CV مرفوع على الموقع: ${escapeHtml(app.cv?.originalName || '')} (${Math.round((app.cv?.size || 0) / 1024)} KB)</p>
+      </div>
+    </div>
+  </div>`;
+}
+
 function buildInquiryEmailHtml(inquiry) {
   const isEst = inquiry.type === 'estimator';
   const badge = isEst ? 'طلب معاينة / حاسبة مشروعات' : 'رسالة تواصل مباشر';
@@ -901,6 +1055,129 @@ async function handleApi(req, res, pathname, urlObj) {
   }
 
   // 2. Public: Submit inquiry + Secure File Attachments + Google Drive Sync + Direct Email
+  // ---- Careers portal ----
+  if (req.method === 'GET' && pathname === '/api/careers') {
+    const jobs = await readJsonSafe(CAREERS_FILE, DEFAULT_JOBS);
+    const open = (Array.isArray(jobs) ? jobs : DEFAULT_JOBS).filter((j) => j && j.status !== 'closed');
+    return sendJson(res, 200, { jobs: open });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/careers/apply') {
+    const ip = getClientIp(req);
+    const now = Date.now();
+    const rate = applicationRate.get(ip);
+    if (rate && now < rate.resetAt && rate.count >= 10) {
+      return sendJson(res, 429, { error: 'عدد المحاولات كبير. حاول تاني بعد شوية.' });
+    }
+    if (!rate || now >= rate.resetAt) {
+      applicationRate.set(ip, { count: 1, resetAt: now + 60 * 60 * 1000 });
+    } else {
+      rate.count += 1;
+    }
+
+    const body = await readRequestBody(req, 12 * 1024 * 1024);
+
+    const jobs = await readJsonSafe(CAREERS_FILE, DEFAULT_JOBS);
+    const job = (Array.isArray(jobs) ? jobs : []).find((j) => j.id === cleanText(body.jobId, 80));
+    if (!job) return sendJson(res, 400, { error: 'الوظيفة غير متاحة.' });
+
+    const name = cleanText(body.name, 120);
+    const phone = cleanText(body.phone, 40);
+    const email = cleanText(body.email, 150);
+    const city = cleanText(body.city, 80);
+    const yearsExp = cleanText(body.yearsExp, 20);
+    const currentRole = cleanText(body.currentRole, 120);
+    const expectedSalary = cleanText(body.expectedSalary, 60);
+    const noticePeriod = cleanText(body.noticePeriod, 60);
+    const linkedin = sanitizeSafeUrl(cleanText(body.linkedin, 300), false);
+    const message = cleanText(body.message, 2000);
+    const consent = body.consent === true;
+
+    if (name.length < 2) return sendJson(res, 400, { error: 'اكتب الاسم بالكامل.' });
+    if (!/^[+0-9\s()-]{8,20}$/.test(phone)) return sendJson(res, 400, { error: 'رقم الهاتف غير صحيح.' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return sendJson(res, 400, { error: 'البريد الإلكتروني غير صحيح.' });
+    if (!consent) return sendJson(res, 400, { error: 'لازم توافق على حفظ بياناتك للتقييم.' });
+
+    const cvData = String(body.cv?.dataUrl || '');
+    const cvB64Idx = cvData.indexOf(';base64,');
+    if (cvB64Idx === -1) return sendJson(res, 400, { error: 'لازم ترفع الـ CV (PDF أو DOCX).' });
+    const cvB64 = cvData.slice(cvB64Idx + 8);
+    if (!/^[A-Za-z0-9+/=\r\n]+$/.test(cvB64)) return sendJson(res, 400, { error: 'ملف الـ CV غير صالح.' });
+    const cvBuffer = Buffer.from(cvB64, 'base64');
+    if (cvBuffer.length > MAX_CV_BYTES) return sendJson(res, 400, { error: 'حجم الـ CV أكبر من 5 ميجا.' });
+
+    const cvName = sanitizeFilenameDisplay(body.cv?.name || 'cv');
+    const detected = detectSafeAttachmentType(cvBuffer, cvName);
+    if (!detected || !['.pdf', '.docx', '.jpg', '.png', '.webp'].includes(detected.ext)) {
+      return sendJson(res, 400, { error: 'صيغة الـ CV غير مدعومة. المسموح: PDF أو DOCX أو صورة.' });
+    }
+
+    const storedName = `cv_${Date.now()}_${crypto.randomBytes(6).toString('hex')}${detected.ext}`;
+    await fsp.writeFile(path.join(CV_DIR, storedName), cvBuffer);
+
+    const application = {
+      id: `app_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`,
+      createdAt: new Date().toISOString(),
+      status: 'new',
+      jobId: job.id,
+      jobTitle: job.title,
+      jobCode: job.code || '',
+      name,
+      phone,
+      email,
+      city,
+      yearsExp,
+      currentRole,
+      expectedSalary,
+      noticePeriod,
+      linkedin,
+      message,
+      cv: {
+        storedName,
+        originalName: cvName,
+        mime: detected.mime,
+        size: cvBuffer.length
+      },
+      emailDispatched: false
+    };
+
+    try {
+      const mailResult = await dispatchDirectEmail({
+        type: 'career',
+        createdAt: application.createdAt,
+        name,
+        phone,
+        email,
+        message,
+        customSubject: `طلب توظيف جديد: ${job.title?.ar || job.code || job.id} — ${name}`,
+        customHtml: buildApplicationEmailHtml(application)
+      });
+      application.emailDispatched = Boolean(mailResult.sent);
+      if (mailResult.to) application.emailTo = mailResult.to;
+      if (mailResult.cc) application.emailCc = mailResult.cc;
+    } catch (mailErr) {
+      application.emailError = cleanText(mailErr.message, 300);
+    }
+
+    try {
+      const driveResult = await syncAttachmentsToGoogleDrive(
+        { id: application.id, name, phone },
+        [{ originalName: `${name}-${cvName}`, mime: detected.mime, buffer: cvBuffer }]
+      );
+      if (driveResult && driveResult.driveLinks && driveResult.driveLinks.length) {
+        application.driveLinks = driveResult.driveLinks;
+      }
+    } catch (driveErr) {
+      application.driveError = cleanText(driveErr.message, 200);
+    }
+
+    const applications = await readJsonSafe(APPLICATIONS_FILE, []);
+    applications.unshift(application);
+    await atomicWriteJson(APPLICATIONS_FILE, applications.slice(0, 2000));
+
+    return sendJson(res, 200, { ok: true, id: application.id });
+  }
+
   // Visitor counter — one count per browser per day, totals kept in data/visits.json
   if (pathname === '/api/visit' && (req.method === 'POST' || req.method === 'GET')) {
     const stats = await readJsonSafe(VISITS_FILE, { total: 0, days: {} });
@@ -1487,6 +1764,75 @@ async function handleApi(req, res, pathname, urlObj) {
   }
 
   // 12. Inquiries management
+  if (req.method === 'GET' && pathname === '/api/admin/applications') {
+    if (!requireAdmin(req, res, false)) return;
+    const applications = await readJsonSafe(APPLICATIONS_FILE, []);
+    return sendJson(res, 200, { applications });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/admin/applications/export') {
+    if (!requireAdmin(req, res, false)) return;
+    const applications = await readJsonSafe(APPLICATIONS_FILE, []);
+    res.setHeader('Content-Disposition', `attachment; filename="applications-${new Date().toISOString().slice(0, 10)}.json"`);
+    return sendJson(res, 200, { exportedAt: new Date().toISOString(), count: applications.length, applications });
+  }
+
+  if (pathname.startsWith('/api/admin/applications/')) {
+    const rest = decodeURIComponent(pathname.slice('/api/admin/applications/'.length));
+
+    if (req.method === 'GET' && rest.endsWith('/cv')) {
+      if (!requireAdmin(req, res, false)) return;
+      const appId = rest.slice(0, -3).replace(/\/$/, '');
+      const applications = await readJsonSafe(APPLICATIONS_FILE, []);
+      const app = applications.find((a) => a.id === appId);
+      if (!app || !app.cv || !app.cv.storedName) return sendJson(res, 404, { error: 'الملف غير موجود.' });
+      const fileName = path.basename(app.cv.storedName);
+      const filePath = path.join(CV_DIR, fileName);
+      if (!filePath.startsWith(CV_DIR)) return sendJson(res, 400, { error: 'مسار غير صالح.' });
+      try {
+        const stat = await fsp.stat(filePath);
+        res.writeHead(200, {
+          'Content-Type': app.cv.mime || 'application/octet-stream',
+          'Content-Length': stat.size,
+          'Content-Disposition': `attachment; filename="${encodeURIComponent(app.cv.originalName || fileName)}"`,
+          'Cache-Control': 'private, no-store',
+          'X-Content-Type-Options': 'nosniff'
+        });
+        fs.createReadStream(filePath).pipe(res);
+      } catch {
+        return sendJson(res, 404, { error: 'الملف غير موجود على السيرفر.' });
+      }
+      return;
+    }
+
+    const appId = rest.replace(/\/$/, '');
+    const applications = await readJsonSafe(APPLICATIONS_FILE, []);
+    const idx = applications.findIndex((a) => a.id === appId);
+    if (idx === -1) return sendJson(res, 404, { error: 'الطلب غير موجود.' });
+
+    if (req.method === 'PATCH' || req.method === 'PUT') {
+      if (!requireAdmin(req, res, true)) return;
+      const body = await readRequestBody(req, 16 * 1024);
+      if (['new', 'reviewed', 'shortlisted', 'rejected', 'hired'].includes(body.status)) {
+        applications[idx].status = body.status;
+      }
+      if (typeof body.note === 'string') applications[idx].adminNote = cleanText(body.note, 1000);
+      await atomicWriteJson(APPLICATIONS_FILE, applications);
+      return sendJson(res, 200, { ok: true, application: applications[idx] });
+    }
+
+    if (req.method === 'DELETE') {
+      if (!requireAdmin(req, res, true)) return;
+      const target = applications[idx];
+      applications.splice(idx, 1);
+      await atomicWriteJson(APPLICATIONS_FILE, applications);
+      if (target?.cv?.storedName) {
+        fsp.unlink(path.join(CV_DIR, path.basename(target.cv.storedName))).catch(() => {});
+      }
+      return sendJson(res, 200, { ok: true });
+    }
+  }
+
   if (req.method === 'GET' && pathname === '/api/admin/inquiries/export') {
     if (!requireAdmin(req, res, false)) return;
     const inquiries = await readJsonSafe(INQUIRIES_FILE, []);
@@ -1669,6 +2015,7 @@ async function handleStatic(req, res, pathname) {
   let cleanPath = pathname;
   if (cleanPath === '/') cleanPath = '/index.html';
   if (cleanPath === '/admin' || cleanPath === '/admin/') cleanPath = '/admin.html';
+  if (cleanPath === '/careers' || cleanPath === '/careers/') cleanPath = '/careers.html';
 
   const origin = getRequestOrigin(req);
 
@@ -1696,6 +2043,12 @@ async function handleStatic(req, res, pathname) {
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${origin}/careers</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
 `;

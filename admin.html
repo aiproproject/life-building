@@ -105,6 +105,10 @@
           <span class="side-lbl"><i data-lucide="inbox" class="adm-ic"></i> <span data-adm-i18n="tab_inbox">الرسائل والمرفقات</span></span>
           <span class="unread-pill hidden" id="unreadBadge">0</span>
         </button>
+        <button type="button" class="side-link" data-tab="careers" data-i18n-tab="tab_careers">
+          <span class="side-lbl"><i data-lucide="briefcase-business" class="adm-ic"></i> <span data-adm-i18n="tab_careers">طلبات التوظيف</span></span>
+          <span class="unread-pill hidden" id="unreadAppBadge">0</span>
+        </button>
         <div class="side-group-label" data-adm-i18n="grp_content">المحتوى</div>
         <button type="button" class="side-link" data-tab="projects" data-i18n-tab="tab_projects">
           <span class="side-lbl"><i data-lucide="building-2" class="adm-ic"></i> <span data-adm-i18n="tab_projects">إدارة المشروعات</span></span>
@@ -213,6 +217,32 @@
               </div>
             </div>
             <div id="inquiriesList" class="inquiries-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB: CAREERS / APPLICATIONS -->
+        <section class="tab-pane" id="tab-careers">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="careers_heading">طلبات التوظيف</h3>
+              <div class="inline-controls">
+                <select id="appFilterStatus">
+                  <option value="all" data-adm-i18n="flt_all">الكل</option>
+                  <option value="new" data-adm-i18n="app_new">جديد</option>
+                  <option value="reviewed" data-adm-i18n="app_reviewed">تمت المراجعة</option>
+                  <option value="shortlisted" data-adm-i18n="app_shortlisted">قائمة مختصرة</option>
+                  <option value="rejected" data-adm-i18n="app_rejected">مرفوض</option>
+                  <option value="hired" data-adm-i18n="app_hired">تم التعيين</option>
+                </select>
+                <button type="button" class="adm-icon-btn" id="refreshAppBtn" aria-label="تحديث" title="تحديث">
+                  <i data-lucide="refresh-cw" class="adm-ic"></i>
+                </button>
+                <button type="button" class="adm-icon-btn" id="exportAppBtn" aria-label="تصدير" title="تصدير نسخة احتياطية">
+                  <i data-lucide="download" class="adm-ic"></i>
+                </button>
+              </div>
+            </div>
+            <div id="applicationsList" class="inquiries-list"></div>
           </div>
         </section>
 

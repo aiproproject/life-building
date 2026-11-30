@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الوظائف — لايف بيلدنج | Careers at Life Building</title>
+  <meta name="description" content="فرص عمل في لايف بيلدنج للاستشارات الهندسية والتطوير — هندسة مدنية ومعمارية وكهروميكانيكا وإدارة مشروعات. قدّم أونلاين وارفع الـ CV." />
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="careers.css?v=1" />
+  <script defer src="assets/vendor/lucide.min.js?v=24.1"></script>
+  <script defer src="careers.js?v=24.1"></script>
+</head>
+<body>
+  <header class="cr-header">
+    <div class="container cr-header-inner">
+      <a class="cr-brand" href="/">
+        <img src="assets/images/logo-mark.svg" alt="Life Building" />
+        <strong><span>LIFE</span> BUILDING</strong>
+      </a>
+      <nav class="cr-nav">
+        <button type="button" class="cr-icon-btn" id="crLangToggle" aria-label="English" title="English">
+          <i data-lucide="languages" style="width:18px;height:18px"></i>
+        </button>
+        <a class="cr-btn cr-btn-ghost" href="/">
+          <i data-lucide="arrow-left" style="width:16px;height:16px"></i>
+          <span data-i18n="back">رجوع للموقع</span>
+        </a>
+        <a class="cr-btn cr-btn-primary" href="#apply" data-i18n="apply_now">قدّم الآن</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="cr-hero">
+    <div class="container">
+      <span class="cr-eyebrow">
+        <i data-lucide="briefcase-business" style="width:14px;height:14px"></i>
+        <span data-i18n="eyebrow">وظائف متاحة</span>
+      </span>
+      <h1 data-i18n="hero_title">اشتغل معانا وابني مستقبلك مع فريق لايف بيلدنج</h1>
+      <p data-i18n="hero_sub">منذ 2012 وإحنا بننفذ مشروعات سكنية وتجارية وصناعية في 6 قطاعات. بندور على مهندسين ومصممين بيحبوا الشغل المظبوط — قدّم أونلاين وارفع الـ CV في دقيقة.</p>
+      <div class="cr-hero-stats">
+        <div class="cr-stat"><b id="statJobs">—</b><span data-i18n="stat_jobs">وظيفة مفتوحة</span></div>
+        <div class="cr-stat"><b>2012</b><span data-i18n="stat_since">بنشتغل من</span></div>
+        <div class="cr-stat"><b>6</b><span data-i18n="stat_sectors">قطاعات هندسية</span></div>
+        <div class="cr-stat"><b>4</b><span data-i18n="stat_branches">فروع</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section">
+    <div class="container">
+      <div class="cr-section-head">
+        <h2 data-i18n="jobs_title">الوظائف المتاحة</h2>
+        <label class="cr-search">
+          <i data-lucide="search" style="width:16px;height:16px;color:#5A6872"></i>
+          <input type="search" id="crSearch" placeholder="ابحث عن وظيفة…" data-i18n-ph="search_ph" />
+        </label>
+      </div>
+      <div class="cr-chips" id="crChips"></div>
+      <div class="cr-jobs" id="crJobs"></div>
+      <div class="cr-empty" id="crEmpty" hidden data-i18n="no_jobs">مفيش وظائف مطابقة للبحث.</div>
+    </div>
+  </section>
+
+  <section class="cr-apply" id="apply">
+    <div class="container">
+      <div class="cr-card">
+        <div class="cr-card-head">
+          <h2 data-i18n="form_title">قدّم على وظيفة</h2>
+          <p data-i18n="form_sub">املا البيانات وارفع الـ CV (PDF أو DOCX، أقصى حجم 5 ميجا). بنراجع كل الطلبات وبنتواصل مع المرشحين المناسبين.</p>
+        </div>
+        <form class="cr-form" id="crForm" novalidate>
+          <div class="cr-field full">
+            <label for="crJob"><span>*</span> <span data-i18n="f_job">الوظيفة</span></label>
+            <select id="crJob" name="jobId" required></select>
+          </div>
+          <div class="cr-field">
+            <label for="crName"><span>*</span> <span data-i18n="f_name">الاسم بالكامل</span></label>
+            <input type="text" id="crName" name="name" autocomplete="name" required />
+          </div>
+          <div class="cr-field">
+            <label for="crPhone"><span>*</span> <span data-i18n="f_phone">رقم الموبايل</span></label>
+            <input type="tel" id="crPhone" name="phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" required />
+          </div>
+          <div class="cr-field">
+            <label for="crEmail"><span>*</span> <span data-i18n="f_email">البريد الإلكتروني</span></label>
+            <input type="email" id="crEmail" name="email" dir="ltr" autocomplete="email" required />
+          </div>
+          <div class="cr-field">
+            <label for="crCity" data-i18n="f_city">المدينة</label>
+            <input type="text" id="crCity" name="city" />
+          </div>
+          <div class="cr-field">
+            <label for="crExp" data-i18n="f_exp">سنوات الخبرة</label>
+            <select id="crExp" name="yearsExp">
+              <option value="" data-i18n="exp_none">اختر</option>
+              <option value="0-1" data-i18n="exp_0">أقل من سنة</option>
+              <option value="1-3" data-i18n="exp_1">1 – 3 سنوات</option>
+              <option value="3-5" data-i18n="exp_3">3 – 5 سنوات</option>
+              <option value="5-8" data-i18n="exp_5">5 – 8 سنوات</option>
+              <option value="8+" data-i18n="exp_8">أكثر من 8 سنوات</option>
+            </select>
+          </div>
+          <div class="cr-field">
+            <label for="crRole" data-i18n="f_role">الدور الحالي</label>
+            <input type="text" id="crRole" name="currentRole" />
+          </div>
+          <div class="cr-field">
+            <label for="crSalary" data-i18n="f_salary">الراتب المتوقع (جنيه)</label>
+            <input type="text" id="crSalary" name="expectedSalary" dir="ltr" inputmode="numeric" />
+          </div>
+          <div class="cr-field">
+            <label for="crNotice" data-i18n="f_notice">مدة الإخطار</label>
+            <input type="text" id="crNotice" name="noticePeriod" placeholder="مثال: أسبوعين" />
+          </div>
+          <div class="cr-field">
+            <label for="crLink" data-i18n="f_link">لينك LinkedIn أو بورتفوليو</label>
+            <input type="url" id="crLink" name="linkedin" dir="ltr" placeholder="https://" />
+          </div>
+          <div class="cr-field full">
+            <label data-i18n="f_cv">السيرة الذاتية (CV)</label>
+            <label class="cr-upload" id="crUpload" for="crFile">
+              <strong data-i18n="upload_title">اضغط لاختيار الملف أو اسحبه هنا</strong>
+              <span data-i18n="upload_sub">PDF أو DOCX — أقصى حجم 5 ميجا</span>
+              <input type="file" id="crFile" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+              <div class="cr-file-name" id="crFileName"></div>
+            </label>
+          </div>
+          <div class="cr-field full">
+            <label for="crMessage" data-i18n="f_message">رسالة قصيرة (اختياري)</label>
+            <textarea id="crMessage" name="message" data-i18n-ph="message_ph" placeholder="عرّفنا عن نفسك في سطرين…"></textarea>
+          </div>
+          <label class="cr-consent">
+            <input type="checkbox" id="crConsent" required />
+            <span data-i18n="consent">أوافق على حفظ بياناتي والسيرة الذاتية لتقييم طلبي للوظائف المتاحة.</span>
+          </label>
+          <div class="cr-actions">
+            <button type="submit" class="cr-btn cr-btn-primary" id="crSubmit" data-i18n="submit">إرسال الطلب</button>
+            <div class="cr-msg" id="crMsg" role="status"></div>
+          </div>
+        </form>
+        <div class="cr-success" id="crSuccess">
+          <h3 data-i18n="success_title">تم استلام طلبك ✓</h3>
+          <p data-i18n="success_sub">شكرًا لك! طلبك اتسجل عندنا وبنراجعه. لو بياناتك مناسبة هنكلمك على نفس رقم الموبايل.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cr-footer">
+    <div class="container cr-footer-inner">
+      <span>© <span id="crYear">2026</span> Life Building — <span data-i18n="rights">كل الحقوق محفوظة</span></span>
+      <a href="/" data-i18n="back_site">الموقع الرئيسي</a>
+    </div>
+  </footer>
+</body>
+</html>

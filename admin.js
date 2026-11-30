@@ -439,7 +439,7 @@
     authScreen.classList.add('hidden');
     adminShell.classList.remove('hidden');
     refreshIcons();
-    await Promise.all([loadSiteContent(), loadInquiries(), loadMailConfig(), loadMediaLibrary()]);
+    await Promise.all([loadSiteContent(), loadInquiries(), loadApplications(), loadMailConfig(), loadMediaLibrary()]);
   }
 
   loginForm?.addEventListener('submit', async (e) => {
@@ -745,6 +745,129 @@
   });
 
   // --- 1. Inquiries Inbox (with Client Attachment Downloads & Drive Links) ---
+  // --- Careers / applications ---
+  let applicationsData = [];
+
+  async function loadApplications() {
+    try {
+      const res = await apiFetch('/api/admin/applications');
+      applicationsData = res.applications || [];
+    } catch {
+      applicationsData = [];
+    }
+    renderApplications();
+    const badge = document.getElementById('unreadAppBadge');
+    const fresh = applicationsData.filter((a) => a.status === 'new').length;
+    if (badge) {
+      badge.textContent = String(fresh);
+      badge.classList.toggle('hidden', fresh === 0);
+    }
+  }
+
+  const APP_STATUSES = [
+    ['new', 'جديد', 'New'],
+    ['reviewed', 'تمت المراجعة', 'Reviewed'],
+    ['shortlisted', 'قائمة مختصرة', 'Shortlisted'],
+    ['rejected', 'مرفوض', 'Rejected'],
+    ['hired', 'تم التعيين', 'Hired']
+  ];
+
+  function renderApplications() {
+    const container = document.getElementById('applicationsList');
+    if (!container) return;
+    const filter = document.getElementById('appFilterStatus')?.value || 'all';
+    const list = applicationsData.filter((a) => filter === 'all' || a.status === filter);
+
+    if (!list.length) {
+      container.innerHTML = `<p class="muted">${admLang === 'ar' ? 'لا توجد طلبات توظيف مطابقة حالياً.' : 'No applications yet.'}</p>`;
+      return;
+    }
+
+    container.innerHTML = list
+      .map((item) => {
+        const jobTitle = typeof item.jobTitle === 'object' ? item.jobTitle.ar || item.jobTitle.en : item.jobTitle || '';
+        const cvHref = `/api/admin/applications/${encodeURIComponent(item.id)}/cv`;
+        return `
+        <div class="inq-card status-${esc(item.status)}" data-app-id="${esc(item.id)}">
+          <div class="inq-top">
+            <div>
+              <strong>${esc(item.name)}</strong>
+              <div class="muted" dir="ltr">${esc(item.phone || '—')} ${item.email ? `• ${esc(item.email)}` : ''}</div>
+              <div class="muted">${esc(jobTitle)} ${item.jobCode ? `(${esc(item.jobCode)})` : ''}</div>
+            </div>
+            <div class="inq-badges">
+              <span class="tag-chip ${item.status === 'new' ? 'new' : ''}">${esc(item.status)}</span>
+              <span class="tag-chip">${new Date(item.createdAt).toLocaleString()}</span>
+              ${item.emailDispatched ? '<span class="tag-chip">✓ إيميل</span>' : ''}
+              ${Array.isArray(item.driveLinks) && item.driveLinks.length ? '<span class="tag-chip">✓ Drive</span>' : ''}
+            </div>
+          </div>
+          <div class="muted">
+            ${item.yearsExp ? `<strong>خبرة:</strong> ${esc(item.yearsExp)} · ` : ''}
+            ${item.city ? `<strong>مدينة:</strong> ${esc(item.city)} · ` : ''}
+            ${item.expectedSalary ? `<strong>راتب متوقع:</strong> ${esc(item.expectedSalary)} · ` : ''}
+            ${item.noticePeriod ? `<strong>إخطار:</strong> ${esc(item.noticePeriod)}` : ''}
+          </div>
+          ${item.message ? `<p class="muted">${esc(item.message)}</p>` : ''}
+          <div class="inq-actions">
+            <a class="adm-btn adm-btn-outline" href="${cvHref}" target="_blank" rel="noopener">
+              <i data-lucide="file-down" class="adm-ic"></i> CV
+            </a>
+            ${item.linkedin ? `<a class="adm-btn adm-btn-outline" href="${esc(item.linkedin)}" target="_blank" rel="noopener"><i data-lucide="link" class="adm-ic"></i> LinkedIn</a>` : ''}
+            <select class="app-status" data-app-status="${esc(item.id)}">
+              ${APP_STATUSES.map(([v, ar, en]) => `<option value="${v}" ${item.status === v ? 'selected' : ''}>${admLang === 'ar' ? ar : en}</option>`).join('')}
+            </select>
+            <button type="button" class="adm-icon-btn" data-app-del="${esc(item.id)}" aria-label="حذف" title="حذف">
+              <i data-lucide="trash-2" class="adm-ic"></i>
+            </button>
+          </div>
+        </div>`;
+      })
+      .join('');
+
+    container.querySelectorAll('[data-app-status]').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        try {
+          await apiFetch(`/api/admin/applications/${encodeURIComponent(sel.dataset.appStatus)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status: sel.value })
+          });
+          toast('✓ تم تحديث حالة الطلب');
+          await loadApplications();
+        } catch (err) { toast(err.message); }
+      });
+    });
+
+    container.querySelectorAll('[data-app-del]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm(admLang === 'ar' ? 'حذف الطلب نهائيًا؟' : 'Delete this application?')) return;
+        try {
+          await apiFetch(`/api/admin/applications/${encodeURIComponent(btn.dataset.appDel)}`, { method: 'DELETE' });
+          toast('✓ تم حذف الطلب');
+          await loadApplications();
+        } catch (err) { toast(err.message); }
+      });
+    });
+
+    refreshLucide();
+  }
+
+  document.getElementById('refreshAppBtn')?.addEventListener('click', loadApplications);
+  document.getElementById('appFilterStatus')?.addEventListener('change', renderApplications);
+  document.getElementById('exportAppBtn')?.addEventListener('click', async () => {
+    try {
+      const data = await apiFetch('/api/admin/applications/export');
+      const blob = new Blob([JSON.stringify(data.applications || [], null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `applications-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } catch (err) { toast(err.message); }
+  });
+
   async function loadInquiries() {
     const res = await apiFetch('/api/admin/inquiries');
     inquiriesData = res.inquiries || [];
