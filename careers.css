@@ -194,3 +194,4 @@ img { max-width: 100%; display: block; }
 .cr-job{border-radius:var(--radius-md)}
 .cr-job-meta span{border-radius:var(--radius-sm)}
 .cr-nav .cr-btn{height:40px}
+@media (max-width: 640px) { .cr-hero-stats { display: grid; grid-template-columns: 1fr 1fr; } .cr-stat { text-align: start; } }

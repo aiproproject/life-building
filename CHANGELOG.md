@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v25.7.2 (hotfix)
+- Careers and all pages: inline icons now keep their requested size (style attribute was not copied, icons rendered huge). Default 18px, class sizes still apply. Checked home, project, careers, contact in AR/EN, light/dark at 420px: no oversized icons, no leftover placeholders.
+- Careers stats in a tidy 2x2 grid on mobile.
+
 ## v25.7.1
 - Dark theme: map tiles are now dark (the image brightness rule was overriding them), zoom and layers controls and attribution match the dark theme.
 
