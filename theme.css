@@ -206,7 +206,8 @@ body.topic-open{overflow:hidden}
 /* One header system + 44px touch targets (home, project, careers) */
 .header-inner,.pj-header-inner,.cr-header-inner{height:64px;min-height:64px;padding-block:0}
 .header{min-height:64px}
-.header .icon-only-btn,.header .menu-toggle,.pj-icon-btn,.cr-icon-btn{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;border-radius:12px}
+.header .icon-only-btn,.header .menu-toggle,.pj-icon-btn,.cr-icon-btn{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;place-items:center;border-radius:12px}
+.header .icon-only-btn,.pj-icon-btn,.cr-icon-btn{display:inline-grid}
 .brand-logo,.pj-brand img,.cr-brand img{width:36px;height:36px}
 .nav-link{min-height:44px;display:inline-flex;align-items:center}
 .filter-pill{min-height:44px}
@@ -214,7 +215,7 @@ body.topic-open{overflow:hidden}
 .pj-maplink{min-height:44px;display:inline-flex;align-items:center}
 .cr-search{min-height:44px}
 .cr-search input,input[type=search]{min-height:44px;height:44px}
-input[type=checkbox]{width:22px;height:22px;flex:none}
+
 label:has(input[type=checkbox]){min-height:44px;display:flex;align-items:center;gap:10px}
 .cr-footer a,.pj-footer a,.footer a{min-height:44px;display:inline-flex;align-items:center;padding-inline:4px}
 .brand{min-height:44px}
@@ -224,3 +225,17 @@ label:has(input[type=checkbox]){min-height:44px;display:flex;align-items:center;
 .project-slide-dot::after{content:'';position:absolute;inset:-20px -8px}
 .map-layers-fab{width:44px;height:44px}
 .num-call-link,.num-wa-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+
+.project-slide-dot{box-sizing:content-box;padding:20px 14px;margin-inline:-6px;background-clip:content-box}
+.project-slide-dot::after{display:none}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:0;position:relative;cursor:pointer;flex:none;background:transparent;border:0}
+input[type=checkbox]::before{content:'';position:absolute;inset:11px;border:2px solid #A61C20;border-radius:6px;background:#fff}
+input[type=checkbox]:checked::before{background:#A61C20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px;border-radius:10px}
+[data-theme="dark"] input[type=checkbox]::before{background:#1a1a1f;border-color:#FF7A7E}
+[data-theme="dark"] input[type=checkbox]:checked::before{background-color:#A61C20}
+.brand,.pj-brand,.cr-brand{width:160px;flex:none;justify-content:flex-start;overflow:visible}
+.project-slide-dot{padding:21px 14px}
+.social-icon-only,.branch-map-jump.icon-only-btn{width:44px;height:44px}
+.branch-phone{min-height:44px;display:inline-flex;align-items:center}
+.skip-link{min-height:44px}

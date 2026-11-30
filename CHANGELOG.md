@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.9.5
+Desktop: hamburger hidden next to the full nav. Same 160px brand on all pages. Slide dots, social icons, branch links, consent checkbox now have 44px hit areas (audited at 420 and 1280, zero targets under 44).
+
 ## v25.9.4
 One header (64px, 44px controls) on home, project and careers; 44px touch targets across the site (nav, pills, map controls, phone links, card buttons, footer links, checkbox rows, search); chat contact row shown once (inline only when the sticky bar is hidden). Server caps verified on a throwaway copy.
 
