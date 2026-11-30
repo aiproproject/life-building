@@ -91,8 +91,17 @@
     });
     row.appendChild(inq);
     msgsEl.appendChild(row);
+    syncActions();
     msgsEl.scrollTop = msgsEl.scrollHeight;
   }
+  function syncActions() {
+    const row = msgsEl.querySelector('.lba-inline-actions');
+    if (!row) return;
+    const stickyVisible = handoffEl && getComputedStyle(handoffEl).display !== 'none';
+    row.style.display = stickyVisible ? 'none' : 'flex';
+  }
+  window.addEventListener('resize', () => setTimeout(() => { try { syncActions(); } catch {} }, 80));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(() => { try { syncActions(); } catch {} }, 80));
   function showHandoff(show) {
     const t = T[lang()];
     handoffEl.innerHTML = '';
