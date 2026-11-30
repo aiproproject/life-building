@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=6" />
-  <link rel="stylesheet" href="admin.css?v=6" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=9" />
+  <link rel="stylesheet" href="admin.css?v=9" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -1034,9 +1034,28 @@
     </div>
   </div>
 
+  <!-- Attachment Preview Modal (Images & PDFs) -->
+  <div class="adm-modal" id="attachmentPreviewModal">
+    <div class="adm-modal-box adm-modal-wide">
+      <div class="adm-modal-head">
+        <h3 id="attPreviewTitle">معاينة المرفق</h3>
+        <div class="inline-controls">
+          <a id="attPreviewDownloadBtn" href="#" download class="adm-btn adm-btn-outline adm-btn-sm">
+            <i data-lucide="download" class="adm-ic-xs"></i>
+            <span>تنزيل</span>
+          </a>
+          <button type="button" class="close-x" id="closeAttPreview">&times;</button>
+        </div>
+      </div>
+      <div class="adm-modal-body">
+        <div id="attPreviewStage" class="att-preview-stage"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=6"></script>
-  <script src="assets/vendor/leaflet.js?v=6"></script>
-  <script src="admin.js?v=6"></script>
+  <script src="assets/vendor/lucide.min.js?v=9"></script>
+  <script src="assets/vendor/leaflet.js?v=9"></script>
+  <script src="admin.js?v=9"></script>
 </body>
 </html>

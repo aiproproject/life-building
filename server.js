@@ -983,12 +983,17 @@ async function handleApi(req, res, pathname) {
     }
 
     const ext = path.extname(requested).toLowerCase();
+    const isInline = urlObj.searchParams.get('inline') === '1';
     setSecurityHeaders(res, true);
-    res.writeHead(200, {
+    const headers = {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Content-Disposition': `attachment; filename="${requested}"`,
+      'Content-Disposition': `${isInline ? 'inline' : 'attachment'}; filename="${requested}"`,
       'Cache-Control': 'private, no-store'
-    });
+    };
+    if (isInline) {
+      headers['X-Frame-Options'] = 'SAMEORIGIN';
+    }
+    res.writeHead(200, headers);
     return fs.createReadStream(fullPath).pipe(res);
   }
 

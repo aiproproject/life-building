@@ -749,13 +749,28 @@
             atts.length || item.driveLink || item.driveFolderUrl
               ? `<div class="inq-attachments-box">
                   ${atts
-                    .map(
-                      (a) =>
-                        `<a href="/api/admin/attachments/${encodeURIComponent(a.storedName)}" class="att-download-pill">⬇ ${esc(a.originalName)} (${Math.max(1, Math.round((a.size || 0) / 1024))} KB)</a>`
-                    )
+                    .map((a) => {
+                      const dlUrl = `/api/admin/attachments/${encodeURIComponent(a.storedName)}`;
+                      const isPreviewable = /\.(jpe?g|png|webp|gif|pdf)$/i.test(a.storedName || a.originalName || '');
+                      return `
+                        <div class="att-pill-group">
+                          <a href="${dlUrl}" class="att-download-pill">
+                            <i data-lucide="download" class="adm-ic-xs"></i>
+                            <span>${esc(a.originalName)} (${Math.max(1, Math.round((a.size || 0) / 1024))} KB)</span>
+                          </a>
+                          ${
+                            isPreviewable
+                              ? `<button type="button" class="att-preview-btn" data-att-preview="${dlUrl}?inline=1" data-att-dl="${dlUrl}" data-att-name="${esc(a.originalName)}">
+                                  <i data-lucide="eye" class="adm-ic-xs"></i>
+                                  <span>${adminLang === 'ar' ? 'معاينة' : 'Preview'}</span>
+                                </button>`
+                              : ''
+                          }
+                        </div>`;
+                    })
                     .join('')}
-                  ${item.driveFolderUrl ? `<a href="${esc(item.driveFolderUrl)}" target="_blank" rel="noopener" class="att-download-pill">📁 فتح مجلد Google Drive</a>` : ''}
-                  ${item.driveLink ? `<a href="${esc(item.driveLink)}" target="_blank" rel="noopener" class="att-download-pill">🔗 رابط العميل الخارجي</a>` : ''}
+                  ${item.driveFolderUrl ? `<a href="${esc(item.driveFolderUrl)}" target="_blank" rel="noopener" class="att-download-pill">📁 Google Drive</a>` : ''}
+                  ${item.driveLink ? `<a href="${esc(item.driveLink)}" target="_blank" rel="noopener" class="att-download-pill">🔗 رابط العميل</a>` : ''}
                 </div>`
               : ''
           }
@@ -784,6 +799,12 @@
       });
     });
 
+    container.querySelectorAll('[data-att-preview]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openAttachmentPreview(btn.dataset.attPreview, btn.dataset.attDl, btn.dataset.attName);
+      });
+    });
+
     container.querySelectorAll('[data-del-inq]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         if (!confirm('هل أنت متأكد من حذف هذه الرسالة نهائياً؟')) return;
@@ -792,7 +813,38 @@
         toast('تم حذف الرسالة.');
       });
     });
+    refreshIcons();
   }
+
+  const attPreviewModal = document.getElementById('attachmentPreviewModal');
+  const attPreviewStage = document.getElementById('attPreviewStage');
+  const attPreviewTitle = document.getElementById('attPreviewTitle');
+  const attPreviewDownloadBtn = document.getElementById('attPreviewDownloadBtn');
+
+  function openAttachmentPreview(inlineUrl, downloadUrl, fileName) {
+    if (!attPreviewModal || !attPreviewStage) return;
+    if (attPreviewTitle) attPreviewTitle.textContent = fileName || 'معاينة المرفق';
+    if (attPreviewDownloadBtn) attPreviewDownloadBtn.href = downloadUrl || inlineUrl;
+    const isPdf = /\.pdf(\?|$)/i.test(inlineUrl) || /\.pdf$/i.test(fileName || '');
+    if (isPdf) {
+      attPreviewStage.innerHTML = `<iframe src="${esc(inlineUrl)}" class="att-preview-iframe" title="${esc(fileName)}"></iframe>`;
+    } else {
+      attPreviewStage.innerHTML = `<img src="${esc(inlineUrl)}" alt="${esc(fileName)}" class="att-preview-img" />`;
+    }
+    attPreviewModal.classList.add('open');
+    refreshIcons();
+  }
+
+  document.getElementById('closeAttPreview')?.addEventListener('click', () => {
+    attPreviewModal?.classList.remove('open');
+    if (attPreviewStage) attPreviewStage.innerHTML = '';
+  });
+  attPreviewModal?.addEventListener('click', (e) => {
+    if (e.target === attPreviewModal) {
+      attPreviewModal.classList.remove('open');
+      if (attPreviewStage) attPreviewStage.innerHTML = '';
+    }
+  });
 
   document.getElementById('inqFilterStatus')?.addEventListener('change', renderInquiries);
   document.getElementById('refreshInqBtn')?.addEventListener('click', loadInquiries);

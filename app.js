@@ -907,27 +907,73 @@
 
     const channelsEl = document.getElementById('contactChannelsList');
     if (channelsEl) {
+      const toWaNumber = (raw) => {
+        const digits = String(raw || '').replace(/[^\d]/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('01') && digits.length === 11) return `2${digits}`;
+        if (digits.startsWith('201')) return digits;
+        return '';
+      };
+
       channelsEl.innerHTML = channels
-        .map(
-          (ch) => `
-          <div class="contact-item contact-item-split">
-            <a href="${esc(safeHref(ch.href))}" class="contact-email-link">
-              <span class="contact-icon-box"><i data-lucide="${esc(ch.icon || 'phone')}" class="lucide-md"></i></span>
-              <div>
-                <small>${esc(tObj(ch.label))}</small>
-                <strong dir="ltr">${esc(ch.value)}</strong>
-              </div>
-            </a>
-            ${
-              ch.copyValue
-                ? `<button type="button" class="btn-copy-pill" data-dyn-copy="${esc(ch.copyValue)}">
-                    <i data-lucide="copy" class="lucide-xs"></i>
-                    <span>${esc(dict.copy_btn)}</span>
-                  </button>`
-                : ''
-            }
-          </div>`
-        )
+        .map((ch) => {
+          const valStr = String(ch.value || '').trim();
+          const isPhoneChannel = (ch.href && ch.href.startsWith('tel:')) || ch.icon === 'smartphone' || ch.icon === 'phone' || ch.icon === 'phone-call';
+          const parts = isPhoneChannel ? valStr.split(/\s*[/،,|]\s*/).filter(Boolean) : [];
+
+          if (isPhoneChannel && parts.length > 0) {
+            const numberPills = parts
+              .map((num) => {
+                const cleanTel = num.replace(/[^\d+]/g, '');
+                const waNum = toWaNumber(cleanTel);
+                return `
+                  <div class="contact-num-pill">
+                    <a href="tel:${esc(cleanTel)}" class="num-call-link" dir="ltr" title="${currentLang === 'ar' ? 'اتصال مباشر' : 'Direct Call'}">
+                      <i data-lucide="phone-call" class="lucide-xs"></i>
+                      <span>${esc(num)}</span>
+                    </a>
+                    ${
+                      waNum
+                        ? `<a href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer" class="num-wa-link" title="${currentLang === 'ar' ? 'محادثة واتساب' : 'WhatsApp Chat'}" aria-label="WhatsApp ${esc(num)}">
+                            <i data-lucide="message-circle" class="lucide-xs"></i>
+                          </a>`
+                        : ''
+                    }
+                  </div>`;
+              })
+              .join('');
+
+            return `
+              <div class="contact-item contact-item-phones">
+                <div class="contact-item-head">
+                  <span class="contact-icon-box"><i data-lucide="${esc(ch.icon || 'phone')}" class="lucide-md"></i></span>
+                  <div class="contact-item-meta">
+                    <small>${esc(tObj(ch.label))}</small>
+                    <div class="contact-nums-row">${numberPills}</div>
+                  </div>
+                </div>
+              </div>`;
+          }
+
+          return `
+            <div class="contact-item contact-item-split">
+              <a href="${esc(safeHref(ch.href))}" class="contact-email-link">
+                <span class="contact-icon-box"><i data-lucide="${esc(ch.icon || 'mail')}" class="lucide-md"></i></span>
+                <div>
+                  <small>${esc(tObj(ch.label))}</small>
+                  <strong dir="ltr">${esc(valStr)}</strong>
+                </div>
+              </a>
+              ${
+                ch.copyValue
+                  ? `<button type="button" class="btn-copy-pill" data-dyn-copy="${esc(ch.copyValue)}">
+                      <i data-lucide="copy" class="lucide-xs"></i>
+                      <span>${esc(dict.copy_btn)}</span>
+                    </button>`
+                  : ''
+              }
+            </div>`;
+        })
         .join('');
 
       channelsEl.querySelectorAll('[data-dyn-copy]').forEach((btn) => {
