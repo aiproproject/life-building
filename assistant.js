@@ -1,4 +1,10 @@
 (() => {
+  function pageInfo() {
+    const m = location.pathname.match(/^\/project\/([A-Za-z0-9_-]+)/);
+    if (m) return { type: 'project', id: m[1] };
+    if (/careers/.test(location.pathname)) return { type: 'careers' };
+    return { type: 'home' };
+  }
   const lang = () => (localStorage.getItem('lb_lang') === 'en' ? 'en' : 'ar');
   const T = {
     ar: {
@@ -70,7 +76,7 @@
     const dots = typing();
     const t = T[lang()];
     try {
-      const r = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: lang(), messages: history }) });
+      const r = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: lang(), page: pageInfo(), messages: history }) });
       dots.remove();
       if (r.status === 429) { addMsg('bot', t.rate); showHandoff(true); return; }
       if (!r.ok) throw new Error('x');

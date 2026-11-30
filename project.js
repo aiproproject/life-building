@@ -2,8 +2,8 @@
   const lang0 = localStorage.getItem('lb_lang') === 'en' ? 'en' : 'ar';
   let lang = lang0;
   const T = {
-    ar: { all: 'كل المشروعات', loc: 'الموقع', country: 'الدولة', cat: 'النوع', year: 'السنة', area: 'المساحة', status: 'الحالة', client: 'الجهة', about: 'عن المشروع', scope: 'نطاق العمل والنقاط الفنية', gallery: 'صور المشروع', map: 'موقع المشروع', ctaH: 'عايز مشروع زي ده؟', ctaP: 'ابعتلنا تفاصيل مشروعك ونرد عليك بمعاينة هندسية مبدئية.', wa: 'واتساب', inq: 'اطلب معاينة', next: 'المشروع التالي', prev: 'المشروع السابق', more: 'مشروعات أخرى', nf: 'المشروع غير موجود', back: 'رجوع للمشروعات', closeLbl: 'إغلاق', prevLbl: 'السابق', nextLbl: 'التالي', cats: { residential: 'سكني', commercial: 'تجاري وإداري', finishing: 'تشطيبات' } },
-    en: { all: 'All projects', loc: 'Location', country: 'Country', cat: 'Type', year: 'Year', area: 'Area', status: 'Status', client: 'Client', about: 'About the project', scope: 'Scope & technical points', gallery: 'Project photos', map: 'Project location', ctaH: 'Want a project like this?', ctaP: 'Send us your project details and we will reply with an initial engineering assessment.', wa: 'WhatsApp', inq: 'Request a visit', next: 'Next project', prev: 'Previous project', more: 'More projects', nf: 'Project not found', back: 'Back to projects', closeLbl: 'Close', prevLbl: 'Previous', nextLbl: 'Next', cats: { residential: 'Residential', commercial: 'Commercial & Admin', finishing: 'Finishing' } }
+    ar: { all: 'المشروعات', loc: 'الموقع', country: 'الدولة', cat: 'النوع', year: 'السنة', area: 'المساحة', status: 'الحالة', client: 'الجهة', about: 'عن المشروع', scope: 'نطاق العمل والنقاط الفنية', gallery: 'صور المشروع', map: 'موقع المشروع', hook: ['نصمم','ننفذ','نشرف','ونسلّم بجودة عالية'], ctaH: 'عايز مشروع زي ده؟', ctaP: 'ابعتلنا تفاصيل مشروعك ونرد عليك بمعاينة هندسية مبدئية.', wa: 'واتساب', inq: 'اطلب معاينة', next: 'المشروع التالي', prev: 'المشروع السابق', more: 'مشروعات أخرى', nf: 'المشروع غير موجود', back: 'رجوع للمشروعات', closeLbl: 'إغلاق', prevLbl: 'السابق', nextLbl: 'التالي', cats: { residential: 'سكني', commercial: 'تجاري وإداري', finishing: 'تشطيبات' } },
+    en: { all: 'Projects', loc: 'Location', country: 'Country', cat: 'Type', year: 'Year', area: 'Area', status: 'Status', client: 'Client', about: 'About the project', scope: 'Scope & technical points', gallery: 'Project photos', map: 'Project location', hook: ['We design','We build','We supervise','We deliver quality'], ctaH: 'Want a project like this?', ctaP: 'Send us your project details and we will reply with an initial engineering assessment.', wa: 'WhatsApp', inq: 'Request a visit', next: 'Next project', prev: 'Previous project', more: 'More projects', nf: 'Project not found', back: 'Back to projects', closeLbl: 'Close', prevLbl: 'Previous', nextLbl: 'Next', cats: { residential: 'Residential', commercial: 'Commercial & Admin', finishing: 'Finishing' } }
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tr = (o, f = '') => (o && typeof o === 'object' ? o[lang] || o.ar || o.en || f : o || f);
@@ -55,7 +55,7 @@
     document.title = `${title} — ${tr(data.settings?.brandName, 'LIFE BUILDING')}`;
     const country = p.country ? tr(p.country) : T[lang] === L && lang === 'ar' ? 'مصر' : 'Egypt';
     const facts = [
-      [L.country, country], [L.loc, tr(p.location)], [L.cat, L.cats[p.category] || tr(p.badge)],
+      [L.country, country], [L.cat, L.cats[p.category] || tr(p.badge)],
       [L.year, p.year], [L.area, tr(p.area)], [L.status, tr(p.status)], [L.client, tr(p.client)]
     ].filter(([, v]) => v);
     const specs = (p.specs && (p.specs[lang] || p.specs.ar || p.specs.en)) || [];
@@ -67,14 +67,16 @@
     const np = (q, label) => `<a class="pj-np" href="/project/${encodeURIComponent(q.id)}"><img src="${esc(img(q.image))}" alt="${esc(tr(q.title))}" loading="lazy"/><div><small>${esc(label)}</small><b>${esc(tr(q.title))}</b></div></a>`;
     main.innerHTML = `
     <section class="pj-hero"><img id="pjHeroImg" src="${esc(img(slides[0].image))}" alt="${esc(title)}"/>
-      <div class="pj-hero-text"><div class="pj-wrap"><div class="pj-chips"><span class="pj-chip">${esc(tr(p.badge) || L.cats[p.category] || '')}</span><span class="pj-chip pj-chip-w">${esc(country)}</span></div>
-      <h1>${esc(title)}</h1><p><i data-lucide="map-pin"></i>${esc(tr(p.location))}</p></div></div></section>
-    <div class="pj-wrap"><div class="pj-facts">${facts.map(([k, v]) => `<div class="pj-fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
-    <section class="pj-section"><div class="pj-grid2"><div><h2>${esc(L.about)}</h2><div class="pj-desc">${esc(tr(p.fullDesc) || tr(p.summary))}</div></div>
-      ${specs.length ? `<div><h2>${esc(L.scope)}</h2><ul class="pj-list">${specs.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}</div></section>
-    <section class="pj-section"><h2>${esc(L.gallery)}</h2><div class="pj-gallery">${slides.map((s, i) => `<button type="button" data-i="${i}"><img src="${esc(img(s.image))}" alt="${esc(tr(s.caption) || title)}" loading="lazy"/>${tr(s.caption) ? `<span>${esc(tr(s.caption))}</span>` : ''}</button>`).join('')}</div></section>
-    ${hasMap ? `<section class="pj-section"><h2>${esc(L.map)}</h2><div id="pjMap"></div></section>` : ''}
-    <div class="pj-cta"><div><h3>${esc(L.ctaH)}</h3><p>${esc(L.ctaP)}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pj-btn pj-btn-primary" href="/#contact"><span>${esc(L.inq)}</span></a><a class="pj-btn pj-btn-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(String(wa).replace(/\D/g, ''))}?text=${encodeURIComponent(title)}"><i data-lucide="message-circle"></i><span>${esc(L.wa)}</span></a></div></div>
+      <div class="pj-hero-text"><div class="pj-wrap"><span class="pj-chip">${esc(tr(p.badge) || L.cats[p.category] || '')}</span>
+      <h1>${esc(title)}</h1>${tr(p.location) ? `<p><i data-lucide="map-pin"></i>${esc(tr(p.location))}</p>` : ''}</div></div></section>
+    <div class="pj-wrap pj-story">
+    <div class="pj-facts">${facts.map(([k, v]) => `<div class="pj-fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
+    ${tr(p.summary) ? `<p class="pj-lead">${esc(tr(p.summary))}</p>` : ''}
+    ${tr(p.fullDesc) && tr(p.fullDesc) !== tr(p.summary) ? `<section class="pj-section"><h2>${esc(L.about)}</h2><div class="pj-desc">${esc(tr(p.fullDesc))}</div></section>` : ''}
+    ${specs.length ? `<section class="pj-section"><h2>${esc(L.scope)}</h2><ul class="pj-list">${specs.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>` : ''}
+    ${slides.length > 1 || tr(slides[0].caption) ? `<section class="pj-section pj-wide"><h2>${esc(L.gallery)}</h2><div class="pj-gallery">${slides.map((s, i) => `<button type="button" data-i="${i}"><img src="${esc(img(s.image))}" alt="${esc(tr(s.caption) || title)}" loading="lazy"/>${tr(s.caption) ? `<span>${esc(tr(s.caption))}</span>` : ''}</button>`).join('')}</div></section>` : ''}
+    ${hasMap ? `<section class="pj-section"><h2>${esc(L.map)}</h2><div class="pj-mapbox"><div id="pjMap"></div><a class="pj-maplink" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${Number(p.lat)},${Number(p.lng)}" aria-label="Google Maps"><i data-lucide="external-link"></i></a></div>${tr(p.location) ? `<p class="pj-maploc"><i data-lucide="map-pin"></i>${esc(tr(p.location))}</p>` : ''}</section>` : ''}
+    <div class="pj-hookline">${L.hook.map((h) => `<span>${esc(h)}</span>`).join("")}</div><div class="pj-cta"><div><h3>${esc(L.ctaH)}</h3><p>${esc(L.ctaP)}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pj-btn pj-btn-primary" href="/#contact"><span>${esc(L.inq)}</span></a><a class="pj-btn pj-btn-wa" target="_blank" rel="noopener" href="https://wa.me/${esc(String(wa).replace(/\D/g, ''))}?text=${encodeURIComponent(title)}"><i data-lucide="message-circle"></i><span>${esc(L.wa)}</span></a></div></div>
     ${projects.length > 1 ? `<div class="pj-nextprev">${np(prev, L.prev)}${np(next, L.next)}</div>` : ''}
     ${others.length ? `<section class="pj-section" style="padding-top:0"><h2>${esc(L.more)}</h2><div class="pj-more">${others.map((q) => np(q, tr(q.location))).join('')}</div></section>` : ''}
     </div><footer class="pj-footer">© LIFE BUILDING</footer>`;
@@ -82,12 +84,17 @@
     document.getElementById('pjHeroImg').addEventListener('click', () => lb(0));
     if (window.lucide) window.lucide.createIcons();
     if (hasMap && window.L) {
-      const m = window.L.map('pjMap', { scrollWheelZoom: false }).setView([Number(p.lat), Number(p.lng)], Number(p.zoom) || 14);
-      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(m);
-      window.L.marker([Number(p.lat), Number(p.lng)]).addTo(m);
+      const pt = [Number(p.lat), Number(p.lng)];
+      const m = window.L.map('pjMap', { scrollWheelZoom: false, attributionControl: true, zoomControl: true }).setView(pt, Math.min(Math.max(Number(p.zoom) || 14, 11), 16));
+      m.attributionControl.setPrefix(false);
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 18 }).addTo(m);
+      const pin = window.L.divIcon({ className: 'pj-pin', html: '<svg viewBox="0 0 40 52" width="40" height="52"><path d="M20 1C9.5 1 1.5 9 1.5 19.2 1.5 33 20 51 20 51s18.5-18 18.5-31.8C38.5 9 30.5 1 20 1z" fill="#A61C20" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="19" r="7" fill="#fff"/></svg>', iconSize: [40, 52], iconAnchor: [20, 51] });
+      window.L.marker(pt, { icon: pin, keyboard: false }).addTo(m);
+      setTimeout(() => m.invalidateSize(), 200);
     }
   }
-  document.getElementById('pjLang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lb_lang', lang); render(); });
+  const langBtn = document.getElementById('pjLang'); const syncLang = () => { langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي'; }; syncLang();
+  document.getElementById('pjLang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lb_lang', lang); syncLang(); render(); });
   document.getElementById('pjLbClose').addEventListener('click', lbClose);
   document.getElementById('pjLbPrev').addEventListener('click', () => lb(lbIdx - 1));
   document.getElementById('pjLbNext').addEventListener('click', () => lb(lbIdx + 1));

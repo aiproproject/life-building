@@ -1,5 +1,12 @@
 # Life Building site - Changelog
 
+## v24.9 (2026-11-30)
+- Project page rebuilt as a story: hero, one-line lead, even soft-rose facts strip (country, type; location shown once in the hero), about, scope, flowing gallery, map, hook line (design, build, supervise, deliver), CTA.
+- Header: brand fixed in the same place in Arabic and English, clear text language pill (EN / عربي), no grid or translate icons.
+- Map: proper crimson pin (inline SVG, no broken marker image), softer tiles, clamped zoom, open-in-maps icon, location label under the map.
+- Home: "why us" headline is now short and balanced: نصمم. ننفذ. نشرف. ونسلّم بجودة عالية.
+- Assistant hardened and page-aware: knows the current project, strict scope and refusal for off-topic, injection rules, 500-char input cap, output sanitizing (no links, HTML, key or prompt leaks), short answers.
+
 ## v24.8 (2026-11-30)
 - AI site assistant: chat widget on home, project and careers pages (Arabic/English, brand style). Answers only from the site's own data (services, projects, branches, contact, open jobs) and hands off to WhatsApp or the inquiry form when it does not know.
 - Server-side proxy (POST /api/assistant): the API key never reaches the browser; per-IP rate limit (20 per 10 min) and a global hourly cap; models are tried in order, so a failing model falls through to the next; if all fail the visitor gets a friendly message with the WhatsApp option.
