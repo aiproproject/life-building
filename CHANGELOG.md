@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.7.7
+- Safety: AI keys are bound to their provider host. Changing the base URL never reuses another provider's key; with no key saved for the new provider the assistant stays off and admin shows 'key needed'.
+
 ## v25.7.6
 - Chat: with the keyboard up or a short screen the 3-button row and chips hide so the last message and the input stay visible.
 - Admin AI settings: provider presets (Groq, OpenAI, OpenRouter/Qwen, Qwen, Together, custom) fill base URL and model order; settings saved in admin now take priority over Render env values (env stays the fallback after each redeploy). Key stays write-only.

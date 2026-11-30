@@ -1109,16 +1109,23 @@ async function discoverAiModels(baseUrl, apiKey) {
   return models;
 }
 
+function aiHost(u) { try { return new URL(String(u)).host.toLowerCase(); } catch { return ''; } }
 async function getAiConfig() {
   const file = await readJsonSafe(AI_CONFIG_FILE, {});
   const envModels = String(process.env.AI_MODELS || '').split(',').map((s) => s.trim()).filter(Boolean);
   const fileModels = Array.isArray(file.models) ? file.models.map((s) => String(s).trim()).filter(Boolean) : [];
   const baseUrl = String(file.baseUrl || process.env.AI_BASE_URL || '').trim().replace(/\/+$/, '');
-  const apiKey = String(file.apiKey || process.env.AI_API_KEY || '').trim();
+  const host = aiHost(baseUrl);
+  // Keys are bound to a provider host: a key is never sent to a different host.
+  let apiKey = '';
+  const keys = file.keys && typeof file.keys === 'object' ? file.keys : {};
+  if (host && keys[host]) apiKey = String(keys[host]).trim();
+  if (!apiKey && host && file.apiKey && aiHost(file.baseUrl || '') === host) apiKey = String(file.apiKey).trim();
+  if (!apiKey && host && process.env.AI_API_KEY && aiHost(process.env.AI_BASE_URL || '') === host) apiKey = String(process.env.AI_API_KEY).trim();
   let models = (fileModels.length ? fileModels : envModels).slice(0, 6);
   if (!models.length && baseUrl && apiKey) models = await discoverAiModels(baseUrl, apiKey);
   const enabledFlag = process.env.AI_ENABLED !== undefined ? process.env.AI_ENABLED !== 'false' : file.enabled !== false;
-  return { baseUrl, apiKey, models, enabled: Boolean(enabledFlag && baseUrl && apiKey && models.length), enabledFlag };
+  return { baseUrl, apiKey, host, models, enabled: Boolean(enabledFlag && baseUrl && apiKey && models.length), enabledFlag };
 }
 
 const AI_STRIP_KEYS = new Set(['image', 'icon', 'logoUrl', 'faviconUrl', 'coverUrl', 'backgroundImage', 'primaryColor', 'secondaryColor', 'accentColor', 'lat', 'lng', 'zoom', 'slides', 'id', 'uid', 'enableAnimations', 'enableMapJourney', 'enableAttachments', 'seoTitle', 'seoDescription']);
@@ -1428,7 +1435,7 @@ async function handleApi(req, res, pathname, urlObj) {
   if (req.method === 'GET' && pathname === '/api/admin/ai-config') {
     if (!requireAdmin(req, res, false)) return;
     const cfg = await getAiConfig();
-    return sendJson(res, 200, { enabled: cfg.enabledFlag, baseUrl: cfg.baseUrl, models: cfg.models, hasKey: Boolean(cfg.apiKey), live: cfg.enabled, stats: assistantStats });
+    return sendJson(res, 200, { enabled: cfg.enabledFlag, baseUrl: cfg.baseUrl, models: cfg.models, hasKey: Boolean(cfg.apiKey), keyNeeded: Boolean(cfg.baseUrl && !cfg.apiKey), host: cfg.host, live: cfg.enabled, stats: assistantStats });
   }
   if (req.method === 'PUT' && pathname === '/api/admin/ai-config') {
     if (!requireAdmin(req, res, true)) return;
@@ -1438,11 +1445,16 @@ async function handleApi(req, res, pathname, urlObj) {
     if (body.baseUrl && !/^https:\/\//.test(baseUrl)) return sendJson(res, 400, { error: 'Base URL must start with https://' });
     const models = (Array.isArray(body.models) ? body.models : String(body.models || '').split(','))
       .map((s) => cleanText(String(s), 80)).filter(Boolean).slice(0, 6);
+    const finalBase = baseUrl || existing.baseUrl || '';
+    const keys = existing.keys && typeof existing.keys === 'object' ? { ...existing.keys } : {};
+    if (existing.apiKey && existing.baseUrl && !keys[aiHost(existing.baseUrl)]) keys[aiHost(existing.baseUrl)] = existing.apiKey;
+    const h = aiHost(finalBase);
+    if (body.apiKey && h) keys[h] = String(body.apiKey).trim();
     await atomicWriteJson(AI_CONFIG_FILE, {
       enabled: body.enabled !== false,
-      baseUrl: baseUrl || existing.baseUrl || '',
+      baseUrl: finalBase,
       models: models.length ? models : existing.models || [],
-      apiKey: body.apiKey ? String(body.apiKey).trim() : existing.apiKey || ''
+      keys
     });
     return sendJson(res, 200, { ok: true });
   }

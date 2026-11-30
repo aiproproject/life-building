@@ -2046,7 +2046,7 @@ function doPost(e) {
       document.getElementById('aiModels').value = (c.models || []).join(', ');
       document.getElementById('aiKey').value = '';
       const st = c.stats || {};
-      document.getElementById('aiStatusLine').textContent = (c.live ? 'الحالة: شغال' : 'الحالة: مش شغال (ناقص Base URL أو موديلات أو مفتاح)') + (c.hasKey ? ' | المفتاح محفوظ' : '') + ` | ردود ناجحة: ${st.ok || 0}، فاشلة: ${st.failed || 0}` + (st.lastError ? ` | آخر خطأ: ${st.lastError}` : '');
+      document.getElementById('aiStatusLine').textContent = (c.live ? 'الحالة: شغال' : (c.keyNeeded ? 'الحالة: مفتاح مطلوب لهذا المزوّد (' + (c.host || '') + ') — اكتب مفتاحه واحفظ' : 'الحالة: مش شغال (ناقص Base URL أو موديلات)')) + (c.hasKey ? ' | المفتاح محفوظ' : '') + ` | ردود ناجحة: ${st.ok || 0}، فاشلة: ${st.failed || 0}` + (st.lastError ? ` | آخر خطأ: ${st.lastError}` : '');
     } catch (err) { /* ignore */ }
   }
   document.getElementById('aiProvider')?.addEventListener('change', (e) => { const v = e.target.value; if (!v || v === 'custom') return; const [u, m] = v.split('|'); document.getElementById('aiBaseUrl').value = u; document.getElementById('aiModels').value = m; });
