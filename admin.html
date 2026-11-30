@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة التحكم الكاملة | Life Building Admin</title>
+  <link rel="icon" href="assets/images/logo-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=6" />
+  <link rel="stylesheet" href="admin.css?v=6" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-top-row">
+        <div class="auth-brand">
+          <img src="assets/images/logo-mark.svg" alt="" />
+          <div>
+            <strong id="authBrandName">لايف <span>بيلدنج</span></strong>
+            <small data-adm-i18n="auth_portal">بوابة الإدارة والتحكم الآمنة</small>
+          </div>
+        </div>
+        <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="authLangBtn">
+          <i data-lucide="globe" class="adm-ic-xs"></i>
+          <span class="adm-lang-lbl">EN</span>
+        </button>
+      </div>
+      <h1 data-adm-i18n="auth_title">تسجيل دخول المسؤول</h1>
+      <p class="auth-sub" data-adm-i18n="auth_sub">تحكم كامل في محتوى الموقع، الهوية، المشروعات، الخريطة، والمرفقات.</p>
+      <div class="auth-error" id="loginError"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser" data-adm-i18n="lbl_username">اسم المستخدم</label>
+          <input type="text" id="loginUser" autocomplete="username" required dir="ltr" placeholder="admin" />
+        </div>
+        <div class="field">
+          <label for="loginPass" data-adm-i18n="lbl_password">كلمة المرور</label>
+          <input type="password" id="loginPass" autocomplete="current-password" required dir="ltr" placeholder="••••••••••••" />
+        </div>
+        <button type="submit" class="adm-btn adm-btn-primary adm-btn-block" id="loginBtn">
+          <i data-lucide="shield-check" class="adm-ic"></i>
+          <span data-adm-i18n="btn_login">تسجيل الدخول الآمن</span>
+        </button>
+      </form>
+      <a href="/" class="back-site-link">
+        <i data-lucide="external-link" class="adm-ic-xs"></i>
+        <span data-adm-i18n="back_home">فتح الموقع الرئيسي</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Admin Workspace -->
+  <div class="admin-shell hidden" id="adminShell">
+    <aside class="sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <img id="sideLogoPreview" src="assets/images/logo-mark.svg" alt="" />
+        <div>
+          <strong id="sideBrandText">لايف <span>بيلدنج</span></strong>
+          <small data-adm-i18n="cms_sub">نظام الإدارة الشامل</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="side-link active" data-tab="inbox" data-i18n-tab="tab_inbox">
+          <span class="side-lbl"><i data-lucide="inbox" class="adm-ic"></i> <span data-adm-i18n="tab_inbox">الرسائل والمرفقات</span></span>
+          <span class="unread-pill hidden" id="unreadBadge">0</span>
+        </button>
+        <button type="button" class="side-link" data-tab="projects" data-i18n-tab="tab_projects">
+          <span class="side-lbl"><i data-lucide="building-2" class="adm-ic"></i> <span data-adm-i18n="tab_projects">إدارة المشروعات</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="gallery" data-i18n-tab="tab_gallery">
+          <span class="side-lbl"><i data-lucide="camera" class="adm-ic"></i> <span data-adm-i18n="tab_gallery">معرض قلب الموقع</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="hero-founder" data-i18n-tab="tab_hero">
+          <span class="side-lbl"><i data-lucide="compass" class="adm-ic"></i> <span data-adm-i18n="tab_hero">الواجهة والرحلة والمؤسس</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="services-sectors" data-i18n-tab="tab_services">
+          <span class="side-lbl"><i data-lucide="layers" class="adm-ic"></i> <span data-adm-i18n="tab_services">القطاعات والخدمات</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="contact-branches" data-i18n-tab="tab_contact">
+          <span class="side-lbl"><i data-lucide="share-2" class="adm-ic"></i> <span data-adm-i18n="tab_contact">التواصل، السوشيال والفروع</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="direct-mail" data-i18n-tab="tab_mail">
+          <span class="side-lbl"><i data-lucide="hard-drive-upload" class="adm-ic"></i> <span data-adm-i18n="tab_mail">البريد المباشر و Google Drive</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="brand-seo" data-i18n-tab="tab_brand">
+          <span class="side-lbl"><i data-lucide="palette" class="adm-ic"></i> <span data-adm-i18n="tab_brand">الهوية، الأيقونة و SEO</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="media-security" data-i18n-tab="tab_security">
+          <span class="side-lbl"><i data-lucide="shield" class="adm-ic"></i> <span data-adm-i18n="tab_security">مكتبة الصور والأمان</span></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="adm-btn adm-btn-outline adm-btn-block">
+          <i data-lucide="external-link" class="adm-ic"></i>
+          <span data-adm-i18n="preview_site">معاينة الموقع الحي</span>
+        </a>
+        <button type="button" id="logoutBtn" class="adm-btn adm-btn-ghost adm-btn-block">
+          <i data-lucide="log-out" class="adm-ic"></i>
+          <span data-adm-i18n="btn_logout">تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar-admin">
+        <div class="topbar-left">
+          <button type="button" class="mobile-side-btn" id="mobileSideToggle" aria-label="Menu">
+            <i data-lucide="menu" class="adm-ic"></i>
+          </button>
+          <div>
+            <h2 id="activeTabTitle">الرسائل والمرفقات</h2>
+            <span class="status-indicator" id="unsavedIndicator">✓ جميع التعديلات محفوظة</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="admLangToggle">
+            <i data-lucide="globe" class="adm-ic-xs"></i>
+            <span class="adm-lang-lbl">English</span>
+          </button>
+          <span class="admin-user-tag" id="adminUserLabel" dir="ltr">admin</span>
+          <button type="button" class="adm-btn adm-btn-primary" id="saveAllBtn">
+            <i data-lucide="save" class="adm-ic"></i>
+            <span data-adm-i18n="btn_save_all">حفظ ونشر التعديلات</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-panes">
+        <!-- TAB 1: INBOX & CLIENT ATTACHMENTS -->
+        <section class="tab-pane active" id="tab-inbox">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span data-adm-i18n="kpi_new">رسائل جديدة</span>
+              <strong id="kpiNewInq">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span data-adm-i18n="kpi_total">إجمالي الطلبات</span>
+              <strong id="kpiTotalInq">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span data-adm-i18n="kpi_projects">المشروعات النشطة</span>
+              <strong id="kpiProjects">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span data-adm-i18n="kpi_srv_br">الخدمات والفروع</span>
+              <strong id="kpiServicesBranches">0</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="inbox_heading">صندوق رسائل العملاء والملفات المرفقة</h3>
+              <div class="inline-controls">
+                <select id="inqFilterStatus">
+                  <option value="all" data-adm-i18n="flt_all">الكل</option>
+                  <option value="new" data-adm-i18n="flt_new">جديد</option>
+                  <option value="contacted" data-adm-i18n="flt_contacted">تم التواصل</option>
+                  <option value="archived" data-adm-i18n="flt_archived">مؤرشف</option>
+                </select>
+                <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="refreshInqBtn">
+                  <i data-lucide="refresh-cw" class="adm-ic-xs"></i>
+                  <span data-adm-i18n="btn_refresh">تحديث</span>
+                </button>
+              </div>
+            </div>
+            <div id="inquiriesList" class="inquiries-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PROJECTS -->
+        <section class="tab-pane" id="tab-projects">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 data-adm-i18n="proj_heading">معرض المشروعات وإحداثيات الخريطة التفاعلية</h3>
+                <p class="muted" data-adm-i18n="proj_sub">أضف وعدّل المشروعات بالعربية والإنجليزية وحدد موقعها على الخريطة بضغطة واحدة.</p>
+              </div>
+              <button type="button" class="adm-btn adm-btn-primary" id="addProjectBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_proj">إضافة مشروع جديد</span>
+              </button>
+            </div>
+            <div id="projectsAdminList" class="cards-admin-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: REAL SITE GALLERY -->
+        <section class="tab-pane" id="tab-gallery">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 data-adm-i18n="gal_heading">معرض صور «من قلب الموقع»</h3>
+              </div>
+              <button type="button" class="adm-btn adm-btn-primary" id="addGalleryBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_photo">إضافة صورة موقع</span>
+              </button>
+            </div>
+            <div id="galleryAdminList" class="cards-admin-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: HERO, JOURNEY STEPS & FOUNDER -->
+        <section class="tab-pane" id="tab-hero-founder">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="journey_heading">خطوات رحلة استكشاف الزائر (تظهر أسفل الواجهة الرئيسية)</h3>
+              <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="addJourneyStepBtn">
+                <i data-lucide="plus" class="adm-ic-xs"></i>
+                <span data-adm-i18n="btn_add_step">إضافة خطوة</span>
+              </button>
+            </div>
+            <div id="journeyAdminList" class="stack-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="hero_heading">القسم الافتتاحي الرئيسي (Hero — عربي / English)</h3>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>الشريط العلوي (عربي)</label>
+                <input type="text" data-bind="hero.eyebrow.ar" />
+              </div>
+              <div class="field">
+                <label>Eyebrow (English)</label>
+                <input type="text" dir="ltr" data-bind="hero.eyebrow.en" />
+              </div>
+              <div class="field">
+                <label>السطر الأول من العنوان (عربي)</label>
+                <input type="text" data-bind="hero.titleLine1.ar" />
+              </div>
+              <div class="field">
+                <label>Title Line 1 (English)</label>
+                <input type="text" dir="ltr" data-bind="hero.titleLine1.en" />
+              </div>
+              <div class="field">
+                <label>بداية السطر الثاني (عربي)</label>
+                <input type="text" data-bind="hero.titlePrefix.ar" />
+              </div>
+              <div class="field">
+                <label>Line 2 Prefix (English)</label>
+                <input type="text" dir="ltr" data-bind="hero.titlePrefix.en" />
+              </div>
+              <div class="field">
+                <label>الكلمة المميزة (عربي)</label>
+                <input type="text" data-bind="hero.titleHighlight.ar" />
+              </div>
+              <div class="field">
+                <label>Highlighted Phrase (English)</label>
+                <input type="text" dir="ltr" data-bind="hero.titleHighlight.en" />
+              </div>
+              <div class="field">
+                <label>الوصف الرئيسي (عربي)</label>
+                <textarea rows="3" data-bind="hero.description.ar"></textarea>
+              </div>
+              <div class="field">
+                <label>Hero Description (English)</label>
+                <textarea rows="3" dir="ltr" data-bind="hero.description.en"></textarea>
+              </div>
+              <div class="field">
+                <label>الزر الرئيسي (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="hero.ctaPrimary.ar" />
+                  <input type="text" dir="ltr" data-bind="hero.ctaPrimary.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>الزر الثانوي (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="hero.ctaSecondary.ar" />
+                  <input type="text" dir="ltr" data-bind="hero.ctaSecondary.en" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field image-field-box">
+              <label>صورة خلفية الواجهة (Hero Image)</label>
+              <div class="img-picker-row">
+                <img id="previewHeroImg" src="" alt="" class="thumb-preview" />
+                <input type="text" dir="ltr" data-bind="hero.backgroundImage" />
+                <label class="adm-btn adm-btn-outline adm-btn-sm upload-trigger">
+                  <i data-lucide="upload" class="adm-ic-xs"></i>
+                  <span>رفع</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" hidden data-upload-target="hero.backgroundImage" />
+                </label>
+                <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-pick-target="hero.backgroundImage">المكتبة</button>
+              </div>
+            </div>
+
+            <hr class="sep" />
+            <div class="panel-subhead">
+              <h4>الأرقام والإحصائيات المتحركة</h4>
+              <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="addStatBtn">
+                <i data-lucide="plus" class="adm-ic-xs"></i>
+                <span>إضافة رقم</span>
+              </button>
+            </div>
+            <div id="statsAdminList" class="stack-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="founder_heading">قسم المؤسس (عربي صافي / English صافي)</h3>
+            </div>
+            <div class="field image-field-box">
+              <label>صورة قسم المؤسس</label>
+              <div class="img-picker-row">
+                <img id="previewFounderImg" src="" alt="" class="thumb-preview" />
+                <input type="text" dir="ltr" data-bind="founder.image" />
+                <label class="adm-btn adm-btn-outline adm-btn-sm upload-trigger">
+                  <i data-lucide="upload" class="adm-ic-xs"></i>
+                  <span>رفع</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" hidden data-upload-target="founder.image" />
+                </label>
+                <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-pick-target="founder.image">المكتبة</button>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label>اسم المؤسس على البطاقة (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="founder.cardName.ar" placeholder="م. محمد ج. شلبي" />
+                  <input type="text" dir="ltr" data-bind="founder.cardName.en" placeholder="ENG. MOHAMED G. SHALABY" />
+                </div>
+              </div>
+              <div class="field">
+                <label>المسمى أعلى البطاقة (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="founder.badgeRole.ar" />
+                  <input type="text" dir="ltr" data-bind="founder.badgeRole.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>السطر التعريفي بالبطاقة (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="founder.badgeSub.ar" />
+                  <input type="text" dir="ltr" data-bind="founder.badgeSub.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>عنوان القسم (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="founder.title.ar" />
+                  <input type="text" dir="ltr" data-bind="founder.title.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>الاقتباس المؤثر (عربي)</label>
+                <textarea rows="3" data-bind="founder.quote.ar"></textarea>
+              </div>
+              <div class="field">
+                <label>Heartfelt Quote (English)</label>
+                <textarea rows="3" dir="ltr" data-bind="founder.quote.en"></textarea>
+              </div>
+              <div class="field">
+                <label>الفقرة الأولى (عربي)</label>
+                <textarea rows="3" data-bind="founder.paragraph1.ar"></textarea>
+              </div>
+              <div class="field">
+                <label>Paragraph 1 (English)</label>
+                <textarea rows="3" dir="ltr" data-bind="founder.paragraph1.en"></textarea>
+              </div>
+              <div class="field">
+                <label>الفقرة الثانية (عربي)</label>
+                <textarea rows="3" data-bind="founder.paragraph2.ar"></textarea>
+              </div>
+              <div class="field">
+                <label>Paragraph 2 (English)</label>
+                <textarea rows="3" dir="ltr" data-bind="founder.paragraph2.en"></textarea>
+              </div>
+              <div class="field">
+                <label>اسم التوقيع (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="founder.signatureName.ar" />
+                  <input type="text" dir="ltr" data-bind="founder.signatureName.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>وصف التوقيع (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="founder.signatureRole.ar" />
+                  <input type="text" dir="ltr" data-bind="founder.signatureRole.en" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SECTORS & SERVICES -->
+        <section class="tab-pane" id="tab-services-sectors">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="sec_heading">القطاعات الهندسية وأيقونات Lucide</h3>
+              <button type="button" class="adm-btn adm-btn-outline" id="addSectorBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_sector">إضافة قطاع</span>
+              </button>
+            </div>
+            <div id="sectorsAdminList" class="stack-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="srv_heading">الخدمات الهندسية وأيقونات Lucide</h3>
+              <button type="button" class="adm-btn adm-btn-primary" id="addServiceBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_service">إضافة خدمة</span>
+              </button>
+            </div>
+            <div id="servicesAdminList" class="stack-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: DYNAMIC CONTACT CHANNELS, ICON SOCIALS & BRANCHES -->
+        <section class="tab-pane" id="tab-contact-branches">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="cnt_base_heading">الأرقام الأساسية للشريط العلوي وواتساب العائم</h3>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>هاتف الشريط العلوي</label>
+                <input type="text" dir="ltr" data-bind="contact.primaryPhone" />
+              </div>
+              <div class="field">
+                <label>الهاتف الأرضي</label>
+                <input type="text" dir="ltr" data-bind="contact.landline" />
+              </div>
+              <div class="field">
+                <label>رقم واتساب الرسمي (مسبوقاً بـ 20)</label>
+                <input type="text" dir="ltr" data-bind="contact.whatsappNumber" />
+              </div>
+              <div class="field">
+                <label>البريد الرسمي</label>
+                <input type="email" dir="ltr" data-bind="contact.email" />
+              </div>
+              <div class="field">
+                <label>عنوان قسم التواصل (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="contact.sectionTitle.ar" />
+                  <input type="text" dir="ltr" data-bind="contact.sectionTitle.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>وصف قسم التواصل (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="contact.sectionDesc.ar" />
+                  <input type="text" dir="ltr" data-bind="contact.sectionDesc.en" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 data-adm-i18n="channels_heading">وسائل التواصل المعروضة (يمكنك إضافة تليجرام، خط ساخن، بريد إضافي...)</h3>
+              </div>
+              <button type="button" class="adm-btn adm-btn-outline" id="addChannelBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_channel">إضافة وسيلة تواصل</span>
+              </button>
+            </div>
+            <div id="channelsAdminList" class="stack-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 data-adm-i18n="socials_heading">أيقونات منصات التواصل الاجتماعي (تظهر كأيقونات Lucide أنيقة فقط بدون كلام)</h3>
+              </div>
+              <button type="button" class="adm-btn adm-btn-outline" id="addSocialBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_social">إضافة أيقونة منصة</span>
+              </button>
+            </div>
+            <div id="socialsAdminList" class="stack-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 data-adm-i18n="branches_heading">الفروع وإحداثياتها على الخريطة</h3>
+              </div>
+              <button type="button" class="adm-btn adm-btn-primary" id="addBranchBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_branch">إضافة فرع جديد</span>
+              </button>
+            </div>
+            <div id="branchesAdminList" class="stack-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: DIRECT EMAIL & OPTIONAL GOOGLE DRIVE -->
+        <section class="tab-pane" id="tab-direct-mail">
+          <form id="mailConfigForm">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3 data-adm-i18n="mail_heading">إعدادات البريد الإلكتروني المباشر</h3>
+                  <p class="muted">تُحفظ جميع الرسائل والمرفقات تلقائياً في «صندوق الرسائل»، وهنا تفعّل وصول نسخة فورية لبريد الشركة.</p>
+                </div>
+              </div>
+
+              <div class="toggle-banner">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="mcEnabled" />
+                  <strong>تفعيل إرسال نسخة فورية إلى إيميل الشركة</strong>
+                </label>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label>بريد الاستقبال</label>
+                  <input type="email" id="mcReceiver" dir="ltr" required placeholder="lifebuilding@consultant.com" />
+                </div>
+                <div class="field">
+                  <label>اسم المرسِل</label>
+                  <input type="text" id="mcSenderName" placeholder="Life Building Website" />
+                </div>
+                <div class="field">
+                  <label>طريقة الإرسال</label>
+                  <select id="mcProvider">
+                    <option value="smtp">بريد مباشر (SMTP — Gmail / إيميل الشركة)</option>
+                    <option value="web3forms">Web3Forms API</option>
+                    <option value="resend">Resend API</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="providerSmtpBox" class="provider-box">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>SMTP Host</label>
+                    <input type="text" id="mcSmtpHost" dir="ltr" placeholder="smtp.gmail.com" />
+                  </div>
+                  <div class="field">
+                    <label>Port (465 / 587)</label>
+                    <input type="number" id="mcSmtpPort" dir="ltr" value="465" />
+                  </div>
+                  <div class="field">
+                    <label>البريد المرسِل (Username)</label>
+                    <input type="text" id="mcSmtpUser" dir="ltr" />
+                  </div>
+                  <div class="field">
+                    <label>كلمة مرور التطبيق (App Password)</label>
+                    <input type="password" id="mcSmtpPass" dir="ltr" placeholder="••••••••" />
+                    <small id="mcSmtpPassHint" class="saved-secret-hint"></small>
+                  </div>
+                </div>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="mcSmtpSecure" checked />
+                  <span>اتصال مشفر SSL (منفذ 465)</span>
+                </label>
+              </div>
+
+              <div id="providerWeb3Box" class="provider-box hidden">
+                <div class="field">
+                  <label>Web3Forms Access Key</label>
+                  <input type="password" id="mcWeb3Key" dir="ltr" />
+                  <small id="mcWeb3KeyHint" class="saved-secret-hint"></small>
+                </div>
+              </div>
+
+              <div id="providerResendBox" class="provider-box hidden">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>Resend API Key</label>
+                    <input type="password" id="mcResendKey" dir="ltr" />
+                    <small id="mcResendKeyHint" class="saved-secret-hint"></small>
+                  </div>
+                  <div class="field">
+                    <label>From Email</label>
+                    <input type="text" id="mcResendFrom" dir="ltr" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Optional Google Drive Collapsible (Zero Clutter!) -->
+              <details class="clean-details">
+                <summary>
+                  <span>ربط اختياري تلقائي مع Google Drive (اضغط للفتح)</span>
+                  <i data-lucide="chevron-down" class="adm-ic-xs"></i>
+                </summary>
+
+                <div class="toggle-banner">
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="gdEnabled" />
+                    <strong>مزامنة مرفقات العملاء تلقائياً إلى Google Drive</strong>
+                  </label>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label>طريقة الربط</label>
+                    <select id="gdMode">
+                      <option value="webhook">Apps Script Webhook</option>
+                      <option value="oauth">Drive API Token</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Folder ID (اختياري)</label>
+                    <input type="text" id="gdFolderId" dir="ltr" placeholder="1A2b3C..." />
+                  </div>
+                </div>
+
+                <div id="gdWebhookBox">
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label>Webhook URL</label>
+                      <input type="url" id="gdWebhookUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" />
+                    </div>
+                    <div class="field">
+                      <label>كلمة سر الربط (اختياري)</label>
+                      <input type="password" id="gdWebhookSecret" dir="ltr" />
+                      <small id="gdSecretHint" class="saved-secret-hint"></small>
+                    </div>
+                  </div>
+                  <div class="inline-controls">
+                    <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="copyAppsScriptBtn">نسخ كود الربط</button>
+                    <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="testGdriveBtn">اختبار الرفع</button>
+                  </div>
+                </div>
+
+                <div id="gdOauthBox" class="hidden">
+                  <div class="field">
+                    <label>Access Token</label>
+                    <input type="password" id="gdAccessToken" dir="ltr" />
+                    <small id="gdTokenHint" class="saved-secret-hint"></small>
+                  </div>
+                </div>
+              </details>
+
+              <div class="inline-controls mt-16">
+                <button type="submit" class="adm-btn adm-btn-primary">
+                  <i data-lucide="save" class="adm-ic"></i>
+                  <span>حفظ الإعدادات</span>
+                </button>
+                <button type="button" id="testEmailBtn" class="adm-btn adm-btn-outline">
+                  <i data-lucide="send" class="adm-ic"></i>
+                  <span>إرسال إيميل تجريبي</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 8: FULL BRANDING, FAVICON, COLORS, ANIMATIONS & SEO -->
+        <section class="tab-pane" id="tab-brand-seo">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="brand_toggles_heading">التحكم في الخواص التفاعلية والأنيميشن والمرفقات</h3>
+            </div>
+            <div class="form-grid-2">
+              <div class="toggle-banner">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="chkEnableAnimations" />
+                  <strong>تفعيل الأنيميشن الراقية وعدّادات الأرقام المتحركة</strong>
+                </label>
+              </div>
+              <div class="toggle-banner">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="chkEnableMapJourney" />
+                  <strong>تفعيل قسم رحلة الخريطة التفاعلية</strong>
+                </label>
+              </div>
+              <div class="toggle-banner">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="chkEnableAttachments" />
+                  <strong>السماح للعملاء بإرفاق الملفات والمخططات في النماذج</strong>
+                </label>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>عنوان قسم الخريطة (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.mapSectionTitle.ar" />
+                  <input type="text" dir="ltr" data-bind="settings.mapSectionTitle.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>وصف قسم الخريطة (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.mapSectionDesc.ar" />
+                  <input type="text" dir="ltr" data-bind="settings.mapSectionDesc.en" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 data-adm-i18n="brand_id_heading">الهوية البصرية الكاملة، الشعار، أيقونة المتصفح (Favicon)، والألوان</h3>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field image-field-box">
+                <label>شعار الموقع الرئيسي (Logo)</label>
+                <div class="img-picker-row">
+                  <img id="previewLogoImg" src="" alt="" class="thumb-preview logo-thumb" />
+                  <input type="text" dir="ltr" data-bind="settings.logoUrl" />
+                  <label class="adm-btn adm-btn-outline adm-btn-sm upload-trigger">
+                    <i data-lucide="upload" class="adm-ic-xs"></i>
+                    <span>رفع</span>
+                    <input type="file" accept="image/jpeg,image/png,image/webp,.ico" hidden data-upload-target="settings.logoUrl" />
+                  </label>
+                  <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-pick-target="settings.logoUrl">المكتبة</button>
+                </div>
+              </div>
+
+              <div class="field image-field-box">
+                <label>أيقونة المتصفح التبويبية (Favicon Icon)</label>
+                <div class="img-picker-row">
+                  <img id="previewFaviconImg" src="" alt="" class="thumb-preview logo-thumb" />
+                  <input type="text" dir="ltr" data-bind="settings.faviconUrl" />
+                  <label class="adm-btn adm-btn-outline adm-btn-sm upload-trigger">
+                    <i data-lucide="upload" class="adm-ic-xs"></i>
+                    <span>رفع</span>
+                    <input type="file" accept="image/jpeg,image/png,image/webp,.ico" hidden data-upload-target="settings.faviconUrl" />
+                  </label>
+                  <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-pick-target="settings.faviconUrl">المكتبة</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2 mt-16">
+              <div class="field">
+                <label>الجزء الأول من اسم البراند (عربي: لايف / EN: LIFE)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.brandPart1.ar" />
+                  <input type="text" dir="ltr" data-bind="settings.brandPart1.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>الجزء الثاني الملون (عربي: بيلدنج / EN: BUILDING)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.brandPart2.ar" />
+                  <input type="text" dir="ltr" data-bind="settings.brandPart2.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>الاسم الكامل بالفوتر (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.brandName.ar" />
+                  <input type="text" dir="ltr" data-bind="settings.brandName.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>الوصف أسفل الشعار (عربي / English)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.brandSub.ar" />
+                  <input type="text" dir="ltr" data-bind="settings.brandSub.en" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>اللون الأساسي (Primary Crimson)</label>
+                <div class="color-row">
+                  <input type="color" id="colorPrimaryPicker" value="#A61C20" />
+                  <input type="text" dir="ltr" data-bind="settings.primaryColor" id="colorPrimaryText" />
+                </div>
+              </div>
+              <div class="field">
+                <label>اللون الداكن الثانوي (Secondary Slate)</label>
+                <div class="color-row">
+                  <input type="color" id="colorSecondaryPicker" value="#1B282E" />
+                  <input type="text" dir="ltr" data-bind="settings.secondaryColor" id="colorSecondaryText" />
+                </div>
+              </div>
+              <div class="field">
+                <label>لون التمييز المضيء (Accent Highlight)</label>
+                <div class="color-row">
+                  <input type="color" id="colorAccentPicker" value="#FF575C" />
+                  <input type="text" dir="ltr" data-bind="settings.accentColor" id="colorAccentText" />
+                </div>
+              </div>
+              <div class="field">
+                <label>شارة التأسيس والمقر العلوي</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.sinceBadge.ar" placeholder="منذ ٢٠١٢" />
+                  <input type="text" dir="ltr" data-bind="settings.sinceBadge.en" placeholder="Since 2012" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>عنوان البحث في جوجل (SEO Title — عربي / EN)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.seoTitle.ar" />
+                  <input type="text" dir="ltr" data-bind="settings.seoTitle.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>وصف الفوتر السفلي (عربي / EN)</label>
+                <div class="split-2">
+                  <input type="text" data-bind="settings.footerTagline.ar" />
+                  <input type="text" dir="ltr" data-bind="settings.footerTagline.en" />
+                </div>
+              </div>
+              <div class="field">
+                <label>وصف البحث (Meta Description — عربي)</label>
+                <textarea rows="2" data-bind="settings.seoDescription.ar"></textarea>
+              </div>
+              <div class="field">
+                <label>Meta Description (English)</label>
+                <textarea rows="2" dir="ltr" data-bind="settings.seoDescription.en"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 9: MEDIA LIBRARY, SECURITY & BACKUPS -->
+        <section class="tab-pane" id="tab-media-security">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 data-adm-i18n="media_heading">مكتبة الصور والملفات المرفوعة</h3>
+              </div>
+              <label class="adm-btn adm-btn-primary upload-trigger">
+                <i data-lucide="upload" class="adm-ic"></i>
+                <span data-adm-i18n="btn_upload_media">رفع صورة جديدة</span>
+                <input type="file" id="libraryUploadInput" accept="image/jpeg,image/png,image/webp,.ico" hidden />
+              </label>
+            </div>
+            <div id="mediaLibraryGrid" class="media-grid"></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="panel">
+              <div class="panel-head">
+                <h3 data-adm-i18n="sec_pass_heading">تغيير بيانات دخول المسؤول (الأمان)</h3>
+              </div>
+              <form id="passwordForm">
+                <div class="field">
+                  <label data-adm-i18n="lbl_new_user">اسم المستخدم</label>
+                  <input type="text" id="secNewUsername" dir="ltr" required />
+                </div>
+                <div class="field">
+                  <label data-adm-i18n="lbl_cur_pass">كلمة المرور الحالية</label>
+                  <input type="password" id="secCurrentPass" dir="ltr" required />
+                </div>
+                <div class="field">
+                  <label data-adm-i18n="lbl_new_pass">كلمة المرور الجديدة (8+ أحرف)</label>
+                  <input type="password" id="secNewPass" dir="ltr" minlength="8" required />
+                </div>
+                <button type="submit" class="adm-btn adm-btn-primary">
+                  <i data-lucide="key-round" class="adm-ic"></i>
+                  <span data-adm-i18n="btn_update_auth">تحديث بيانات الدخول</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3 data-adm-i18n="backup_heading">النسخ الاحتياطي والاستعادة</h3>
+              </div>
+              <div class="backup-actions">
+                <button type="button" id="exportJsonBtn" class="adm-btn adm-btn-outline adm-btn-block">
+                  <i data-lucide="download" class="adm-ic"></i>
+                  <span data-adm-i18n="btn_export">تنزيل نسخة احتياطية كاملة (JSON)</span>
+                </button>
+                <label class="adm-btn adm-btn-outline adm-btn-block upload-trigger">
+                  <i data-lucide="file-up" class="adm-ic"></i>
+                  <span data-adm-i18n="btn_import">استيراد نسخة احتياطية (JSON)</span>
+                  <input type="file" id="importJsonInput" accept="application/json" hidden />
+                </label>
+                <button type="button" id="restoreLastBackupBtn" class="adm-btn adm-btn-ghost adm-btn-block">
+                  <i data-lucide="rotate-ccw" class="adm-ic"></i>
+                  <span data-adm-i18n="btn_restore">استعادة آخر نسخة تلقائية على الخادم</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Project Editor Modal -->
+  <div class="adm-modal" id="projectEditorModal">
+    <div class="adm-modal-box">
+      <div class="adm-modal-head">
+        <h3 id="projModalHeading">تحرير المشروع</h3>
+        <button type="button" class="close-x" id="closeProjModal">&times;</button>
+      </div>
+      <form id="projectEditorForm" class="adm-modal-body">
+        <input type="hidden" id="peIndex" />
+        <div class="form-grid-2">
+          <div class="field">
+            <label>تصنيف الفلتر / Category</label>
+            <select id="peCategory">
+              <option value="residential">سكني (Residential)</option>
+              <option value="commercial">تجاري وإداري (Commercial & Admin)</option>
+              <option value="finishing">تشطيبات (Finishing)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>الشارة (عربي / English)</label>
+            <div class="split-2">
+              <input type="text" id="peBadgeAr" required placeholder="سكني" />
+              <input type="text" id="peBadgeEn" dir="ltr" required placeholder="Residential" />
+            </div>
+          </div>
+          <div class="field">
+            <label>الموقع (عربي)</label>
+            <input type="text" id="peLocAr" required />
+          </div>
+          <div class="field">
+            <label>Location (English)</label>
+            <input type="text" id="peLocEn" dir="ltr" required />
+          </div>
+          <div class="field">
+            <label>اسم المشروع (عربي)</label>
+            <input type="text" id="peTitleAr" required />
+          </div>
+          <div class="field">
+            <label>Project Title (English)</label>
+            <input type="text" id="peTitleEn" dir="ltr" required />
+          </div>
+          <div class="field">
+            <label>وصف مختصر (عربي)</label>
+            <textarea id="peSumAr" rows="2" required></textarea>
+          </div>
+          <div class="field">
+            <label>Short Summary (English)</label>
+            <textarea id="peSumEn" dir="ltr" rows="2" required></textarea>
+          </div>
+          <div class="field">
+            <label>الوصف الكامل (عربي)</label>
+            <textarea id="peFullAr" rows="3" required></textarea>
+          </div>
+          <div class="field">
+            <label>Full Description (English)</label>
+            <textarea id="peFullEn" dir="ltr" rows="3" required></textarea>
+          </div>
+          <div class="field">
+            <label>النقاط الفنية بالعربية (كل نقطة في سطر)</label>
+            <textarea id="peSpecsAr" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label>Bullet Specs in English (One per line)</label>
+            <textarea id="peSpecsEn" dir="ltr" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="field image-field-box">
+          <label>إحداثيات الخريطة التفاعلية (Lat / Lng)</label>
+          <div class="img-picker-row">
+            <input type="number" step="any" id="peLat" dir="ltr" placeholder="Latitude" />
+            <input type="number" step="any" id="peLng" dir="ltr" placeholder="Longitude" />
+            <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="peOpenMapPickerBtn">
+              <i data-lucide="map-pin" class="adm-ic-xs"></i>
+              <span>تحديد على الخريطة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field image-field-box">
+          <label>الصورة الرئيسية للمشروع (الغلاف)</label>
+          <div class="img-picker-row">
+            <img id="pePreviewImg" src="" alt="" class="thumb-preview" />
+            <input type="text" id="peImage" dir="ltr" required />
+            <label class="adm-btn adm-btn-outline adm-btn-sm upload-trigger">
+              <i data-lucide="upload" class="adm-ic-xs"></i>
+              <span>رفع</span>
+              <input type="file" id="peUploadFile" accept="image/jpeg,image/png,image/webp" hidden />
+            </label>
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" id="pePickMediaBtn">المكتبة</button>
+          </div>
+        </div>
+
+        <div class="field image-field-box">
+          <div class="panel-head" style="margin-bottom: 10px;">
+            <div>
+              <label style="margin:0;">صور المشروع المتحركة بالتعليق (حتى 8 صور)</label>
+              <small class="muted">تتحرك هذه الصور بسلاسة داخل كارت المشروع ونافذة التفاصيل مع تعليق كل صورة.</small>
+            </div>
+            <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="peAddSlideBtn">
+              <i data-lucide="plus" class="adm-ic-xs"></i>
+              <span id="peAddSlideLabel">إضافة صورة (0/8)</span>
+            </button>
+          </div>
+          <div id="peSlidesList" class="pe-slides-list"></div>
+        </div>
+
+        <div class="adm-modal-foot">
+          <button type="submit" class="adm-btn adm-btn-primary">اعتماد المشروع</button>
+          <button type="button" class="adm-btn adm-btn-ghost" id="cancelProjModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Map Coordinate Picker Modal -->
+  <div class="adm-modal" id="coordPickerModal">
+    <div class="adm-modal-box">
+      <div class="adm-modal-head">
+        <h3>تحديد الموقع على خريطة العالم</h3>
+        <button type="button" class="close-x" id="closeCoordPicker">&times;</button>
+      </div>
+      <div class="adm-modal-body">
+        <div class="img-picker-row mb-12">
+          <input type="text" id="coordSearchInput" placeholder="ابحث عن مدينة أو الصق رابط Google Maps..." />
+          <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="coordSearchBtn">بحث</button>
+        </div>
+        <div id="adminPickerMap" class="admin-picker-map"></div>
+        <p class="muted mt-8" dir="ltr" id="coordLiveReadout"></p>
+        <div class="adm-modal-foot mt-16">
+          <button type="button" class="adm-btn adm-btn-primary" id="confirmCoordBtn">اعتماد الموقع</button>
+          <button type="button" class="adm-btn adm-btn-ghost" id="cancelCoordBtn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Picker Modal -->
+  <div class="adm-modal" id="mediaPickerModal">
+    <div class="adm-modal-box">
+      <div class="adm-modal-head">
+        <h3>مكتبة الصور</h3>
+        <button type="button" class="close-x" id="closeMediaPicker">&times;</button>
+      </div>
+      <div class="adm-modal-body">
+        <div id="pickerMediaGrid" class="media-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-toast" id="admToast"></div>
+  <script src="assets/vendor/lucide.min.js?v=6"></script>
+  <script src="assets/vendor/leaflet.js?v=6"></script>
+  <script src="admin.js?v=6"></script>
+</body>
+</html>

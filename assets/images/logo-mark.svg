@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" aria-label="Life Building Logo">
+  <!-- Left Crimson 'l' stem and lower curve -->
+  <path d="M22 14C22 10.6863 24.6863 8 28 8H36C39.3137 8 42 10.6863 42 14V66C42 78.1503 51.8497 88 64 88C68.5 88 72.6 86.6 76 84.3C71.5 92.5 62.6 98 52.5 98C35.6553 98 22 84.3447 22 67.5V14Z" fill="#A61C20"/>
+  <!-- Right Slate-Navy 'b' circular ring -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M68 28C89.5391 28 107 45.4609 107 67C107 88.5391 89.5391 106 68 106C54.2 106 42.1 98.8 35.2 88C41.2 92.4 48.6 95 56.5 95C76.1061 95 92 79.1061 92 59.5C92 43.8 81.8 30.5 67.7 26.1C67.8 26.7 68 27.3 68 28Z" fill="#1B282E"/>
+  <circle cx="68" cy="65" r="34" fill="#1B282E"/>
+  <!-- Inner left crimson overlay curve to match lb interlock -->
+  <path d="M23 12C23 9.79086 24.7909 8 27 8H39V63C39 77.3594 50.6406 89 65 89C70.5 89 75.6 87.3 79.8 84.4C73.4 93.3 62.9 99 51.1 99C35.5808 99 23 86.4192 23 70.9V12Z" fill="#A61C20"/>
+  <!-- White House Silhouette inside the 'b' -->
+  <path d="M68 42L47 58.5H52.5V82H83.5V58.5H89L68 42Z" fill="#FFFFFF"/>
+  <!-- Chimney detail -->
+  <rect x="76" y="44" width="5" height="9" fill="#FFFFFF"/>
+  <!-- 4-Pane Dark Glossy Window -->
+  <rect x="61.5" y="59" width="5.5" height="5.5" rx="1" fill="#1B282E"/>
+  <rect x="69" y="59" width="5.5" height="5.5" rx="1" fill="#1B282E"/>
+  <rect x="61.5" y="66.5" width="5.5" height="5.5" rx="1" fill="#1B282E"/>
+  <rect x="69" y="66.5" width="5.5" height="5.5" rx="1" fill="#1B282E"/>
+</svg>

@@ -1,0 +1,2286 @@
+﻿(() => {
+  let currentLang = 'ar';
+  let activeServiceFilter = 'all';
+  let activeProjectFilter = 'all';
+  let activeMapFilter = 'all';
+  let siteData = null;
+
+  // File attachment queues
+  let estSelectedFiles = [];
+  let contactSelectedFiles = [];
+
+  // Map Journey state
+  let mapInstance = null;
+  let mapTileGroup = null;
+  let mapMarkersLayer = null;
+  let currentMapStyle = 'soft';
+  let mapStops = [];
+  let autoTourTimer = null;
+  let autoTourIdx = 0;
+
+  // Project card auto-slideshow timers
+  let projectSlideTimers = [];
+  let modalSlides = [];
+  let modalSlideIdx = 0;
+
+  const uiStrings = {
+    ar: {
+      nav_founder: 'من نحن',
+      nav_sectors: 'القطاعات',
+      nav_services: 'خدماتنا',
+      nav_projects: 'المشروعات',
+      nav_map: 'الخريطة',
+      nav_gallery: 'من الموقع',
+      nav_branches: 'الفروع',
+      nav_contact: 'تواصل معنا',
+      nav_cta: 'ابدأ مشروعك',
+      founder_cta: 'تواصل مع المكتب',
+      sectors_tag: 'قطاعاتنا',
+      sectors_title: 'نعمل في كافة القطاعات الهندسية',
+      sectors_desc: 'خبرة تنفيذية واستشارية ممتدة في قطاعات حيوية عبر المدن الجديدة والمحافظات.',
+      services_tag: 'خدماتنا',
+      services_title: 'خدماتنا الهندسية تحت سقف واحد',
+      filter_design: 'استشارات وتصميم',
+      filter_exec: 'تنفيذ وتشطيبات',
+      filter_infra: 'بنية تحتية وتراخيص',
+      projects_tag: 'سابقة الأعمال',
+      projects_title: 'نماذج من مشروعاتنا على أرض الواقع',
+      proj_all: 'الكل',
+      proj_res: 'سكني',
+      proj_com: 'تجاري وإداري',
+      proj_fin: 'تشطيبات',
+      view_details: 'التفاصيل والمواصفات',
+      fly_on_map: 'الموقع',
+      map_tag: 'الخريطة التفاعلية',
+      map_style_soft: 'كرتوني مبسط',
+      map_style_minimal: 'معماري هادئ',
+      map_style_streets: 'شوارع وتفاصيل',
+      map_style_sat: 'قمر صناعي',
+      map_world_btn: 'العالم',
+      map_region_btn: 'كل المواقع',
+      map_tour_btn: 'جولة',
+      map_tour_stop: 'إيقاف',
+      map_tab_all: 'الكل',
+      map_tab_proj: 'المشروعات',
+      map_tab_br: 'الفروع',
+      tab_quick_msg: 'رسالة سريعة',
+      tab_planner: 'تخطيط مشروع ومعاينة',
+      gal_tag: 'صور حقيقية ١٠٠٪',
+      gal_title: 'من قلب الموقع — مراحل التنفيذ',
+      gal_desc: 'لقطات فعلية موثقة من مواقع عمل لايف بيلدنج من التأسيس وحتى التسليم.',
+      est_tag: 'خطّط لمشروعك بذكاء',
+      est_title: 'تقدير مبدئي وحجز معاينة هندسية',
+      est_desc: 'حدد تفاصيل مشروعك وأرفق مخططاتك لإرسالها مباشرة للمكتب الهندسي بضغطة واحدة.',
+      est_chk_1: 'معاينة هندسية وتقييم فني في الموقع',
+      est_chk_2: 'حلول أنظمة ذكية وبيئية موفرة للطاقة',
+      est_chk_3: 'إرفاق المخططات وحفظها تلقائياً للمراجعة',
+      lbl_sector: 'القطاع',
+      lbl_service: 'الخدمة المطلوبة',
+      lbl_area: 'المساحة التقريبية',
+      sqm: 'م²',
+      lbl_branch: 'الفرع الأقرب',
+      lbl_opt_name: 'الاسم الكامل',
+      lbl_opt_phone: 'الهاتف أو البريد',
+      est_summary_lbl: 'ملخص الطلب:',
+      est_submit: 'عبر واتساب',
+      est_email_btn: 'إرسال مباشر للمكتب',
+      branches_tag: 'فروعنا وانتشارنا',
+      branches_title: 'نصل إليك عبر فروعنا الرئيسية',
+      branches_desc: 'نخدم مشروعاتكم في العاشر من رمضان، الشرقية، القاهرة، ٦ أكتوبر، السويس، والإسماعيلية.',
+      contact_tag: 'تواصل معنا',
+      copy_btn: 'نسخ',
+      form_title: 'أرسل استفسارك أو ملفات مشروعك مباشرة',
+      lbl_name: 'الاسم الكامل',
+      lbl_phone: 'رقم الهاتف',
+      lbl_cemail: 'البريد الإلكتروني (اختياري)',
+      lbl_drive_link: 'رابط ملفات خارجي / درايف (اختياري)',
+      lbl_msg: 'تفاصيل المشروع',
+      attach_title: 'أرفق مخططات أو صور المشروع (اختياري)',
+      attach_hint: 'PDF, صور, DWG, ZIP (حتى ٤ ملفات — ١٥ ميجابايت)',
+      form_submit_direct: 'إرسال مباشر للمكتب الهندسي (فوري)',
+      form_submit_wa: 'عبر واتساب',
+      form_submit_email: 'تأكيد الإرسال المباشر',
+      rights: 'جميع الحقوق محفوظة.',
+      modal_cta: 'عبر واتساب',
+      modal_email_cta: 'أرسل طلباً مباشراً لهذا المشروع',
+      ph_name: 'م. / أ. الاسم بالكامل',
+      ph_phone: '010xxxxxxxx',
+      ph_email: 'name@example.com',
+      ph_drive: 'https://drive.google.com/...',
+      ph_msg: 'اكتب تفاصيل المشروع أو الخدمة المطلوبة...',
+      sending: 'جاري رفع الملفات والإرسال المباشر...',
+      sent_ok: '✓ تم إرسال رسالتك ومرفقاتك مباشرة إلى إدارة لايف بيلدنج بنجاح!',
+      est_sent_ok: '✓ تم إرسال طلب المعاينة والمرفقات مباشرة إلى المكتب الهندسي بنجاح!',
+      est_need_contact: 'يرجى كتابة الاسم ورقم الهاتف أو البريد ليتمكن فريقنا الهندسي من التواصل معك.',
+      file_limit_err: 'الحد الأقصى ٤ ملفات بإجمالي ١٥ ميجابايت.'
+    },
+    en: {
+      nav_founder: 'About',
+      nav_sectors: 'Sectors',
+      nav_services: 'Services',
+      nav_projects: 'Projects',
+      nav_map: 'Map',
+      nav_gallery: 'Live Site',
+      nav_branches: 'Branches',
+      nav_contact: 'Contact',
+      nav_cta: 'Start Project',
+      founder_cta: 'Contact Office',
+      sectors_tag: 'Our Sectors',
+      sectors_title: 'We Deliver Across Core Engineering Sectors',
+      sectors_desc: 'Proven consulting and execution expertise across new urban cities and governorates.',
+      services_tag: 'Our Services',
+      services_title: 'Engineering Services Under One Roof',
+      filter_design: 'Design & Consulting',
+      filter_exec: 'Execution & Finishing',
+      filter_infra: 'Infrastructure & Permits',
+      projects_tag: 'Portfolio',
+      projects_title: 'Selected Projects Delivered on the Ground',
+      proj_all: 'All',
+      proj_res: 'Residential',
+      proj_com: 'Commercial & Admin',
+      proj_fin: 'Finishing',
+      view_details: 'Project Specs',
+      fly_on_map: 'Locate',
+      map_tag: 'Interactive Map',
+      map_style_soft: 'Soft Minimal',
+      map_style_minimal: 'Architectural',
+      map_style_streets: 'Streets',
+      map_style_sat: 'Satellite',
+      map_world_btn: 'World',
+      map_region_btn: 'All Sites',
+      map_tour_btn: 'Tour',
+      map_tour_stop: 'Pause',
+      map_tab_all: 'All',
+      map_tab_proj: 'Projects',
+      map_tab_br: 'Branches',
+      tab_quick_msg: 'Quick Message',
+      tab_planner: 'Project Planner',
+      gal_tag: '100% Real Site Photos',
+      gal_title: 'From the Site — Construction Progress',
+      gal_desc: 'Authentic snapshots from Life Building sites from structure to final handover.',
+      est_tag: 'Plan Smartly',
+      est_title: 'Preliminary Estimate & Site Inspection',
+      est_desc: 'Configure your project scope and attach blueprints to send directly to our engineering team.',
+      est_chk_1: 'On-site engineering inspection & evaluation',
+      est_chk_2: 'Smart building & energy-saving eco solutions',
+      est_chk_3: 'Direct blueprint & file upload for review',
+      lbl_sector: 'Sector',
+      lbl_service: 'Required Service',
+      lbl_area: 'Approximate Area',
+      sqm: 'm²',
+      lbl_branch: 'Nearest Branch',
+      lbl_opt_name: 'Full Name',
+      lbl_opt_phone: 'Phone or Email',
+      est_summary_lbl: 'Request Summary:',
+      est_submit: 'Via WhatsApp',
+      est_email_btn: 'Send Direct Request',
+      branches_tag: 'Branches & Coverage',
+      branches_title: 'Serving You Through Regional Branches',
+      branches_desc: 'Covering 10th of Ramadan, Al-Sharqia, Cairo, 6th of October, Suez, and Ismailia.',
+      contact_tag: 'Contact Us',
+      copy_btn: 'Copy',
+      form_title: 'Send Your Inquiry or Project Files Directly',
+      lbl_name: 'Full Name',
+      lbl_phone: 'Phone Number',
+      lbl_cemail: 'Email Address (Optional)',
+      lbl_drive_link: 'Google Drive / External Link (Optional)',
+      lbl_msg: 'Project Details',
+      attach_title: 'Attach Blueprints or Site Photos (Optional)',
+      attach_hint: 'PDF, Images, DWG, ZIP (Up to 4 files — 15MB max)',
+      form_submit_direct: 'Send Directly to Engineering Office (Instant)',
+      form_submit_wa: 'Via WhatsApp',
+      form_submit_email: 'Confirm Direct Send',
+      rights: 'All rights reserved.',
+      modal_cta: 'Via WhatsApp',
+      modal_email_cta: 'Send Direct Inquiry for This Project',
+      ph_name: 'Eng. / Mr. / Ms. Full Name',
+      ph_phone: '+20 10xxxxxxxx',
+      ph_email: 'name@example.com',
+      ph_drive: 'https://drive.google.com/...',
+      ph_msg: 'Describe your project, location, or required service...',
+      sending: 'Uploading files & sending directly...',
+      sent_ok: '✓ Your inquiry and attachments have been sent directly to Life Building!',
+      est_sent_ok: '✓ Your inspection request and files were sent directly to our engineering office!',
+      est_need_contact: 'Please enter your name and phone or email so our team can reach you.',
+      file_limit_err: 'Maximum 4 files allowed (up to 15MB total).'
+    }
+  };
+
+  function refreshLucide() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
+  // Strict language lookup so Arabic shows pure Arabic and English shows pure English!
+  function tObj(field, fallbackAr = '', fallbackEn = '') {
+    if (!field) return currentLang === 'ar' ? fallbackAr : fallbackEn;
+    if (typeof field === 'string') return field;
+    if (currentLang === 'en') {
+      return field.en !== undefined && field.en !== '' ? field.en : fallbackEn || field.ar || '';
+    }
+    return field.ar !== undefined && field.ar !== '' ? field.ar : fallbackAr || field.en || '';
+  }
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function safeHref(url) {
+    const s = String(url ?? '').trim();
+    if (/^(https?:|tel:|mailto:|#|assets\/)/i.test(s)) return s;
+    return '#';
+  }
+
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3500);
+  }
+
+  function ensureBanner(formEl, id) {
+    if (!formEl) return null;
+    let banner = document.getElementById(id);
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = id;
+      banner.className = 'form-success-banner';
+      const firstAction = formEl.querySelector('.action-pair, button[type="submit"]');
+      if (firstAction) formEl.insertBefore(banner, firstAction);
+      else formEl.appendChild(banner);
+    }
+    return banner;
+  }
+
+  // Scroll Progress Bar & Sticky Header
+  const header = document.getElementById('header');
+  const scrollBar = document.getElementById('scrollJourneyBar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header?.classList.toggle('scrolled', y > 20);
+    if (scrollBar) {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
+      scrollBar.style.width = `${pct}%`;
+    }
+  });
+
+  // Mobile Menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  navMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Topbar copy button
+  document.getElementById('topbarEmailBtn')?.addEventListener('click', async (e) => {
+    const text = e.currentTarget.getAttribute('data-copy');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(currentLang === 'ar' ? `تم نسخ: ${text}` : `Copied: ${text}`);
+    } catch {
+      showToast(text);
+    }
+  });
+
+  // Scroll Animations & Counters (Safe: visible elements never stay hidden)
+  let revealObserver = null;
+  function initScrollAnimations() {
+    const enabled = siteData?.settings?.enableAnimations !== false;
+    document.documentElement.setAttribute('data-animations', enabled ? 'on' : 'off');
+    if (!enabled) {
+      document.documentElement.classList.remove('anim-ready');
+      return;
+    }
+
+    const els = document.querySelectorAll('.reveal-up');
+    const vh = window.innerHeight || 900;
+    els.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.1) {
+        el.classList.add('in-view');
+      }
+    });
+    document.documentElement.classList.add('anim-ready');
+
+    if (!revealObserver && 'IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px 80px 0px' }
+      );
+    }
+
+    els.forEach((el) => {
+      if (!el.classList.contains('in-view')) {
+        revealObserver?.observe(el);
+      }
+    });
+  }
+
+  function animateStatNumbers() {
+    if (siteData?.settings?.enableAnimations === false) return;
+    document.querySelectorAll('.stat-num[data-target]').forEach((el) => {
+      const raw = el.dataset.target || '';
+      const match = raw.match(/^([^\d]*)(\d+)(.*)$/);
+      if (!match) return;
+      const [, prefix, digits, suffix] = match;
+      const target = Number(digits);
+      const duration = 1000;
+      const start = performance.now();
+
+      const step = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // --- Client File Attachments Handler ---
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function setupAttachmentWidget(inputId, listId, getQueue, setQueue) {
+    const input = document.getElementById(inputId);
+    const listEl = document.getElementById(listId);
+    const dropzone = input?.closest('.attach-dropzone');
+    if (!input || !listEl) return;
+
+    const renderChips = () => {
+      const q = getQueue();
+      listEl.innerHTML = q
+        .map(
+          (f, idx) => `
+          <span class="att-chip">
+            <i data-lucide="file-check" class="lucide-xs"></i>
+            <span>${esc(f.name)} (${Math.max(1, Math.round(f.size / 1024))} KB)</span>
+            <button type="button" data-rm-idx="${idx}" aria-label="Remove">&times;</button>
+          </span>`
+        )
+        .join('');
+      listEl.querySelectorAll('[data-rm-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = getQueue().filter((_, i) => i !== Number(btn.dataset.rmIdx));
+          setQueue(next);
+          renderChips();
+        });
+      });
+      refreshLucide();
+    };
+
+    const handleFiles = async (fileList) => {
+      const incoming = Array.from(fileList || []);
+      const combined = [...getQueue(), ...incoming].slice(0, 4);
+      const totalBytes = combined.reduce((sum, f) => sum + (f.size || 0), 0);
+      if (totalBytes > 15 * 1024 * 1024 || getQueue().length + incoming.length > 4) {
+        showToast(uiStrings[currentLang].file_limit_err);
+        return;
+      }
+
+      const encoded = [];
+      for (const f of combined) {
+        if (f.dataUrl) {
+          encoded.push(f);
+        } else {
+          const dataUrl = await fileToDataUrl(f);
+          encoded.push({ name: f.name, size: f.size, dataUrl });
+        }
+      }
+      setQueue(encoded);
+      renderChips();
+    };
+
+    input.addEventListener('change', () => {
+      handleFiles(input.files);
+      input.value = '';
+    });
+
+    if (dropzone) {
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        handleFiles(e.dataTransfer?.files);
+      });
+    }
+
+    return renderChips;
+  }
+
+  const refreshEstChips = setupAttachmentWidget(
+    'estFilesInput',
+    'estAttachedList',
+    () => estSelectedFiles,
+    (v) => { estSelectedFiles = v; }
+  );
+  const refreshContactChips = setupAttachmentWidget(
+    'contactFilesInput',
+    'contactAttachedList',
+    () => contactSelectedFiles,
+    (v) => { contactSelectedFiles = v; }
+  );
+
+  // --- Interactive World-to-Site Map Journey ---
+  function stopAutoTour() {
+    if (autoTourTimer) {
+      clearInterval(autoTourTimer);
+      autoTourTimer = null;
+    }
+    const lbl = document.getElementById('mapAutoTourLabel');
+    if (lbl) lbl.textContent = uiStrings[currentLang].map_tour_btn;
+  }
+
+  function buildMapStops() {
+    if (!siteData) return [];
+    const projStops = (siteData.projects || [])
+      .filter((p) => Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)))
+      .map((p) => ({
+        uid: `proj_${p.id}`,
+        kind: 'project',
+        refId: p.id,
+        lat: Number(p.lat),
+        lng: Number(p.lng),
+        zoom: Number(p.zoom) || 14,
+        icon: 'building-2',
+        tag: tObj(p.badge),
+        title: tObj(p.title),
+        subtitle: tObj(p.location),
+        desc: tObj(p.summary),
+        image: p.image
+      }));
+
+    const brStops = (siteData.branches || [])
+      .filter((b) => Number.isFinite(Number(b.lat)) && Number.isFinite(Number(b.lng)))
+      .map((b) => ({
+        uid: `br_${b.id}`,
+        kind: 'branch',
+        refId: b.id,
+        lat: Number(b.lat),
+        lng: Number(b.lng),
+        zoom: 14,
+        icon: 'map-pin',
+        tag: tObj(b.badge),
+        title: tObj(b.city),
+        subtitle: tObj(b.address),
+        desc: b.phone,
+        image: ''
+      }));
+
+    return [...projStops, ...brStops];
+  }
+
+  function applyMapTileStyle(styleName) {
+    currentMapStyle = styleName;
+    const mapEl = document.getElementById('interactiveMap');
+    if (mapEl) {
+      mapEl.classList.toggle('map-mode-soft', styleName === 'soft');
+    }
+    if (!mapInstance || !window.L) return;
+    if (!mapTileGroup) {
+      mapTileGroup = window.L.layerGroup().addTo(mapInstance);
+    }
+    mapTileGroup.clearLayers();
+
+    if (styleName === 'soft') {
+      // Soft illustrated / cartoon-minimal mode: ultra-clean landmass + soft warm palette, zero micro-clutter
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '&copy; Esri',
+        maxZoom: 16
+      }).addTo(mapTileGroup);
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16,
+        opacity: 0.72
+      }).addTo(mapTileGroup);
+    } else if (styleName === 'minimal') {
+      // Crisp neutral architectural basemap
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '&copy; Esri',
+        maxZoom: 16
+      }).addTo(mapTileGroup);
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16
+      }).addTo(mapTileGroup);
+    } else if (styleName === 'satellite') {
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '&copy; Esri Satellite',
+        maxZoom: 18
+      }).addTo(mapTileGroup);
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18
+      }).addTo(mapTileGroup);
+    } else {
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 19
+      }).addTo(mapTileGroup);
+    }
+  }
+
+  // In-Map Compact Layers Popover
+  const mapLayersToggleBtn = document.getElementById('mapLayersToggleBtn');
+  const mapLayersPopover = document.getElementById('mapLayersPopover');
+  mapLayersToggleBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = mapLayersPopover?.classList.contains('hidden');
+    mapLayersPopover?.classList.toggle('hidden', !willOpen);
+    mapLayersToggleBtn.setAttribute('aria-expanded', String(!!willOpen));
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#mapLayersControl') && mapLayersPopover && !mapLayersPopover.classList.contains('hidden')) {
+      mapLayersPopover.classList.add('hidden');
+      mapLayersToggleBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.querySelectorAll('[data-map-style]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-map-style]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyMapTileStyle(btn.dataset.mapStyle);
+      mapLayersPopover?.classList.add('hidden');
+      mapLayersToggleBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Unified Contact / Planner Mode Tabs
+  document.querySelectorAll('[data-form-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-form-tab]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const isQuick = btn.dataset.formTab === 'quick';
+      document.getElementById('contactForm')?.classList.toggle('active', isQuick);
+      document.getElementById('estimatorForm')?.classList.toggle('active', !isQuick);
+    });
+  });
+
+  function ensureMapInitialized() {
+    const mapContainer = document.getElementById('interactiveMap');
+    if (!mapContainer || !window.L || mapInstance) return;
+
+    mapInstance = window.L.map(mapContainer, {
+      center: [26.5, 29.5],
+      zoom: 3,
+      scrollWheelZoom: false,
+      zoomControl: true
+    });
+
+    applyMapTileStyle(currentMapStyle);
+
+    mapMarkersLayer = window.L.layerGroup().addTo(mapInstance);
+
+    if ('IntersectionObserver' in window) {
+      let greeted = false;
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting && !greeted) {
+            greeted = true;
+            setTimeout(() => fitAllMapStops(true), 250);
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      obs.observe(mapContainer);
+    }
+  }
+
+  function fitAllMapStops(animate = true) {
+    if (!mapInstance || !mapStops.length) return;
+    const bounds = window.L.latLngBounds(mapStops.map((s) => [s.lat, s.lng]));
+    if (animate) {
+      mapInstance.flyToBounds(bounds.pad(0.28), { duration: 1.5, maxZoom: 12 });
+    } else {
+      mapInstance.fitBounds(bounds.pad(0.28), { maxZoom: 12 });
+    }
+  }
+
+  function focusMapStop(uid, scrollIntoSection = false) {
+    const stop = mapStops.find((s) => s.uid === uid);
+    if (!stop) return;
+
+    if (scrollIntoSection) {
+      document.getElementById('map-journey')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    ensureMapInitialized();
+    if (!mapInstance) return;
+
+    document.querySelectorAll('.map-stop-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.stopUid === uid);
+    });
+
+    mapInstance.flyTo([stop.lat, stop.lng], stop.zoom || 14, { animate: true, duration: 1.6 });
+
+    const card = document.getElementById('mapActiveCard');
+    const content = document.getElementById('mapCardContent');
+    if (card && content) {
+      content.innerHTML = `
+        ${stop.image ? `<img src="${esc(stop.image)}" alt="${esc(stop.title)}" />` : ''}
+        <div class="map-card-body">
+          <span>${esc(stop.tag)}</span>
+          <h4>${esc(stop.title)}</h4>
+          <p>${esc(stop.subtitle)}</p>
+          ${
+            stop.kind === 'project'
+              ? `<button type="button" class="btn btn-primary btn-sm" id="mapCardOpenProjBtn">${esc(uiStrings[currentLang].view_details)}</button>`
+              : `<a href="tel:${esc(stop.desc)}" class="btn btn-primary btn-sm" dir="ltr">${esc(stop.desc)}</a>`
+          }
+        </div>`;
+      card.classList.remove('hidden');
+
+      document.getElementById('mapCardOpenProjBtn')?.addEventListener('click', () => {
+        openProjectModal(stop.refId);
+      });
+    }
+  }
+
+  function renderMapJourney() {
+    const mapSec = document.getElementById('map-journey');
+    const navMapLink = document.getElementById('navMapLink');
+    const enabled = siteData?.settings?.enableMapJourney !== false;
+    if (mapSec) mapSec.classList.toggle('hidden', !enabled);
+    if (navMapLink) navMapLink.classList.toggle('hidden', !enabled);
+    if (!enabled) return;
+
+    const titleEl = document.getElementById('mapJourneyTitle');
+    const descEl = document.getElementById('mapJourneyDesc');
+    if (titleEl) titleEl.textContent = tObj(siteData?.settings?.mapSectionTitle, 'رحلة استكشاف مشروعاتنا وفروعنا', 'Interactive Project & Branch Discovery Map');
+    if (descEl) descEl.textContent = tObj(siteData?.settings?.mapSectionDesc, 'تنقّل عبر الخريطة التفاعلية من العالم إلى مواقعنا الهندسية.', 'Fly seamlessly from the world map into our engineering sites.');
+
+    ensureMapInitialized();
+    mapStops = buildMapStops();
+
+    const listEl = document.getElementById('mapStopsList');
+    if (listEl) {
+      const visibleStops = mapStops.filter((s) => activeMapFilter === 'all' || s.kind === activeMapFilter);
+      listEl.innerHTML = visibleStops
+        .map(
+          (s) => `
+          <button type="button" class="map-stop-btn" data-stop-uid="${esc(s.uid)}" data-stop-kind="${esc(s.kind)}">
+            <span class="stop-pin-icon"><i data-lucide="${esc(s.icon)}" class="lucide-sm"></i></span>
+            <div class="stop-meta">
+              <small>${esc(s.tag)}</small>
+              <strong>${esc(s.title)}</strong>
+            </div>
+          </button>`
+        )
+        .join('');
+
+      listEl.querySelectorAll('.map-stop-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAutoTour();
+          focusMapStop(btn.dataset.stopUid, false);
+        });
+      });
+    }
+
+    if (mapMarkersLayer && window.L) {
+      mapMarkersLayer.clearLayers();
+      mapStops.forEach((s) => {
+        const icon = window.L.divIcon({
+          className: 'lb-marker-wrap',
+          html: `<div class="lb-pin ${s.kind === 'branch' ? 'branch' : ''}"><div class="lb-pin-inner"></div></div>`,
+          iconSize: [36, 36],
+          iconAnchor: [18, 36]
+        });
+        const marker = window.L.marker([s.lat, s.lng], { icon });
+        marker.on('click', () => {
+          stopAutoTour();
+          focusMapStop(s.uid, false);
+        });
+        mapMarkersLayer.addLayer(marker);
+      });
+    }
+  }
+
+  document.getElementById('mapCardClose')?.addEventListener('click', () => {
+    document.getElementById('mapActiveCard')?.classList.add('hidden');
+  });
+
+  document.getElementById('mapWorldViewBtn')?.addEventListener('click', () => {
+    stopAutoTour();
+    document.getElementById('mapActiveCard')?.classList.add('hidden');
+    mapInstance?.flyTo([24, 22], 2.5, { duration: 1.5 });
+  });
+
+  document.getElementById('mapRegionViewBtn')?.addEventListener('click', () => {
+    stopAutoTour();
+    document.getElementById('mapActiveCard')?.classList.add('hidden');
+    fitAllMapStops(true);
+  });
+
+  document.getElementById('mapAutoTourBtn')?.addEventListener('click', () => {
+    if (autoTourTimer) {
+      stopAutoTour();
+      return;
+    }
+    if (!mapStops.length) return;
+    const lbl = document.getElementById('mapAutoTourLabel');
+    if (lbl) lbl.textContent = uiStrings[currentLang].map_tour_stop;
+
+    focusMapStop(mapStops[autoTourIdx % mapStops.length].uid, false);
+    autoTourIdx = (autoTourIdx + 1) % mapStops.length;
+
+    autoTourTimer = setInterval(() => {
+      if (!mapStops.length) return;
+      focusMapStop(mapStops[autoTourIdx % mapStops.length].uid, false);
+      autoTourIdx = (autoTourIdx + 1) % mapStops.length;
+    }, 4200);
+  });
+
+  document.querySelectorAll('[data-map-filter]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-map-filter]').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeMapFilter = tab.dataset.mapFilter;
+      renderMapJourney();
+      refreshLucide();
+    });
+  });
+
+  // --- Main Render (100% Pure AR vs 100% Pure EN) ---
+  function renderAll() {
+    const dict = uiStrings[currentLang];
+    const html = document.documentElement;
+    html.lang = currentLang;
+    html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    const langLabel = document.getElementById('langLabel');
+    if (langLabel) langLabel.textContent = currentLang === 'ar' ? 'English' : 'العربية';
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+      const key = el.dataset.i18nPh;
+      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+
+    if (!siteData) {
+      refreshLucide();
+      return;
+    }
+
+    const {
+      settings = {},
+      journeySteps = [],
+      contact = {},
+      hero = {},
+      founder = {},
+      sectors = [],
+      services = [],
+      projects = [],
+      gallery = [],
+      branches = []
+    } = siteData;
+
+    // 1. Branding, Colors, Logo & Favicon
+    if (settings.primaryColor) document.documentElement.style.setProperty('--crimson', settings.primaryColor);
+    if (settings.secondaryColor) document.documentElement.style.setProperty('--slate', settings.secondaryColor);
+    if (settings.accentColor) document.documentElement.style.setProperty('--accent', settings.accentColor);
+
+    if (settings.logoUrl) {
+      document.getElementById('headerLogoImg')?.setAttribute('src', settings.logoUrl);
+      document.getElementById('footerLogoImg')?.setAttribute('src', settings.logoUrl);
+    }
+    const favUrl = settings.faviconUrl || settings.logoUrl;
+    if (favUrl) document.getElementById('siteFavicon')?.setAttribute('href', favUrl);
+
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    // Pure AR brand title ("لايف بيلدنج") vs Pure EN brand title ("LIFE BUILDING")
+    const brandTitleWrap = document.getElementById('brandTitleWrap');
+    if (brandTitleWrap) brandTitleWrap.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+    const part1 = settings.brandPart1
+      ? tObj(settings.brandPart1, 'لايف', 'LIFE')
+      : currentLang === 'ar'
+      ? 'لايف'
+      : settings.brandLifeText || 'LIFE';
+    const part2 = settings.brandPart2
+      ? tObj(settings.brandPart2, 'بيلدنج', 'BUILDING')
+      : currentLang === 'ar'
+      ? 'بيلدنج'
+      : settings.brandBuildingText || 'BUILDING';
+    const fullBrand = settings.brandName
+      ? tObj(settings.brandName, 'لايف بيلدنج', 'LIFE BUILDING')
+      : `${part1} ${part2}`;
+
+    setTxt('brandLifeSpan', part1);
+    setTxt('brandBuildingSpan', part2);
+    setTxt('brandSubSpan', tObj(settings.brandSub, 'للاستشارات الهندسية والتطوير', 'Engineering Consultations & Development'));
+    setTxt('topbarHqText', tObj(settings.topbarHq, 'المقر الرئيسي: العاشر من رمضان', 'HQ: 10th of Ramadan City'));
+    setTxt('sinceBadgeText', tObj(settings.sinceBadge, 'منذ ٢٠١٢', 'Since 2012'));
+    setTxt('footerBrandName', fullBrand);
+    setTxt('footerCopyBrand', fullBrand);
+    setTxt('footerTaglineText', tObj(settings.footerTagline));
+
+    if (settings.seoTitle) document.title = tObj(settings.seoTitle);
+    const metaDesc = document.getElementById('pageMetaDesc');
+    if (metaDesc && settings.seoDescription) metaDesc.setAttribute('content', tObj(settings.seoDescription));
+
+    // Toggle file attachment dropzones if controlled by Admin
+    const attachOn = settings.enableAttachments !== false;
+    document.getElementById('estAttachWrap')?.classList.toggle('hidden', !attachOn);
+    document.getElementById('contactAttachWrap')?.classList.toggle('hidden', !attachOn);
+
+    // 2. Journey Steps Bar
+    const journeyGrid = document.getElementById('journeyStepsGrid');
+    if (journeyGrid) {
+      journeyGrid.innerHTML = journeySteps
+        .map(
+          (js) => `
+          <a href="${esc(safeHref(js.target || '#projects'))}" class="journey-step-card">
+            <span class="journey-step-icon"><i data-lucide="${esc(js.icon || 'compass')}" class="lucide-md"></i></span>
+            <div class="journey-step-text">
+              <strong>${esc(tObj(js.title))}</strong>
+              <small>${esc(tObj(js.sub))}</small>
+            </div>
+          </a>`
+        )
+        .join('');
+    }
+
+    // 3. Contact Topbar + Dynamic Channels + Icon-Only Socials
+    const p1 = contact.primaryPhone || '01065188153';
+    const land = contact.landline || '0554370440';
+    const email = contact.email || 'lifebuilding@consultant.com';
+    const wa = (contact.whatsappNumber || '201065188153').replace(/[^\d]/g, '');
+
+    document.getElementById('topbarPhoneLink')?.setAttribute('href', `tel:${p1}`);
+    setTxt('topbarPhoneText', p1);
+    document.getElementById('topbarLandlineLink')?.setAttribute('href', `tel:${land}`);
+    setTxt('topbarLandlineText', land);
+    document.getElementById('topbarEmailBtn')?.setAttribute('data-copy', email);
+    setTxt('topbarEmailText', email);
+    document.getElementById('floatingWaBtn')?.setAttribute('href', `https://wa.me/${wa}`);
+
+    setTxt('contactSectionTitle', tObj(contact.sectionTitle, 'هل لديك مشروع أو مخطط هندسي؟', 'Have a Project or Blueprint to Discuss?'));
+    setTxt('contactSectionDesc', tObj(contact.sectionDesc, 'أرسل تفاصيلك أو أرفق ملفاتك مباشرة وسيتواصل معك فريقنا الهندسي.', 'Send your inquiry or attach project files directly for immediate engineering review.'));
+
+    const channels = Array.isArray(contact.channels) && contact.channels.length
+      ? contact.channels
+      : [
+          { id: 'c1', icon: 'smartphone', label: { ar: 'الجوال والواتساب', en: 'Mobile & WhatsApp' }, value: p1, href: `tel:${p1}` },
+          { id: 'c2', icon: 'phone', label: { ar: 'الهاتف الأرضي', en: 'Landline' }, value: land, href: `tel:${land}` },
+          { id: 'c3', icon: 'mail', label: { ar: 'البريد الرسمي', en: 'Official Email' }, value: email, href: '#contactForm', copyValue: email }
+        ];
+
+    const channelsEl = document.getElementById('contactChannelsList');
+    if (channelsEl) {
+      channelsEl.innerHTML = channels
+        .map(
+          (ch) => `
+          <div class="contact-item contact-item-split">
+            <a href="${esc(safeHref(ch.href))}" class="contact-email-link">
+              <span class="contact-icon-box"><i data-lucide="${esc(ch.icon || 'phone')}" class="lucide-md"></i></span>
+              <div>
+                <small>${esc(tObj(ch.label))}</small>
+                <strong dir="ltr">${esc(ch.value)}</strong>
+              </div>
+            </a>
+            ${
+              ch.copyValue
+                ? `<button type="button" class="btn-copy-pill" data-dyn-copy="${esc(ch.copyValue)}">
+                    <i data-lucide="copy" class="lucide-xs"></i>
+                    <span>${esc(dict.copy_btn)}</span>
+                  </button>`
+                : ''
+            }
+          </div>`
+        )
+        .join('');
+
+      channelsEl.querySelectorAll('[data-dyn-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.dataset.dynCopy;
+          await navigator.clipboard.writeText(val).catch(() => {});
+          showToast(currentLang === 'ar' ? `تم نسخ: ${val}` : `Copied: ${val}`);
+        });
+      });
+    }
+
+    // Dynamic Icon-Only Social Buttons (Clean Lucide icons, zero text clutter!)
+    const socials = Array.isArray(contact.socials) && contact.socials.length
+      ? contact.socials
+      : [
+          { id: 's1', icon: 'facebook', label: { ar: 'فيسبوك', en: 'Facebook' }, url: contact.facebookUrl || 'https://www.facebook.com/lifebuilding6/' },
+          { id: 's2', icon: 'instagram', label: { ar: 'إنستجرام', en: 'Instagram' }, url: contact.instagramUrl || 'https://www.instagram.com/lifebuilding2012/' }
+        ];
+
+    const socialBar = document.getElementById('socialIconsBar');
+    if (socialBar) {
+      socialBar.innerHTML = socials
+        .map((s) => {
+          const href = safeHref(s.url);
+          const isExternal = href.startsWith('http');
+          const lbl = tObj(s.label, 'تواصل', 'Social');
+          return `
+            <a href="${esc(href)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="social-icon-only" title="${esc(lbl)}" aria-label="${esc(lbl)}">
+              <i data-lucide="${esc(s.icon || 'globe')}" class="lucide-md"></i>
+            </a>`;
+        })
+        .join('');
+    }
+
+    // 4. Hero
+    if (hero.backgroundImage) document.getElementById('heroBgImg')?.setAttribute('src', hero.backgroundImage);
+    setTxt('heroEyebrowText', tObj(hero.eyebrow));
+    const heroTitleHeading = document.getElementById('heroTitleHeading');
+    if (heroTitleHeading) {
+      heroTitleHeading.innerHTML = `${esc(tObj(hero.titleLine1))}<br />${esc(tObj(hero.titlePrefix))} <span class="text-accent">${esc(tObj(hero.titleHighlight))}</span>`;
+    }
+    setTxt('heroDescText', tObj(hero.description));
+    setTxt('heroCtaPrimary', tObj(hero.ctaPrimary));
+    setTxt('heroCtaSecondary', tObj(hero.ctaSecondary));
+
+    const heroStatsGrid = document.getElementById('heroStatsGrid');
+    if (heroStatsGrid && Array.isArray(hero.stats)) {
+      heroStatsGrid.innerHTML = hero.stats
+        .map(
+          (st) => `
+          <div class="stat-card">
+            <strong class="stat-num" dir="ltr" data-target="${esc(st.num)}">${esc(st.num)}</strong>
+            <span class="stat-label">${esc(tObj(st.label))}</span>
+          </div>`
+        )
+        .join('');
+      animateStatNumbers();
+    }
+
+    // 5. Founder (Pure AR vs Pure EN!)
+    if (founder.image) document.getElementById('founderImg')?.setAttribute('src', founder.image);
+    setTxt('founderBadgeRole', tObj(founder.badgeRole));
+    const founderName = founder.cardName
+      ? tObj(founder.cardName, 'م. محمد ج. شلبي', 'ENG. MOHAMED G. SHALABY')
+      : currentLang === 'ar'
+      ? 'م. محمد ج. شلبي'
+      : founder.nameEn || 'ENG. MOHAMED G. SHALABY';
+    setTxt('founderCardName', founderName);
+    setTxt('founderBadgeSub', tObj(founder.badgeSub));
+    setTxt('founderTagText', tObj(founder.tag));
+    setTxt('founderTitleText', tObj(founder.title));
+    setTxt('founderQuoteText', tObj(founder.quote));
+    setTxt('founderP1Text', tObj(founder.paragraph1));
+    setTxt('founderP2Text', tObj(founder.paragraph2));
+    setTxt('founderSigName', tObj(founder.signatureName));
+    setTxt('founderSigRole', tObj(founder.signatureRole));
+
+    // 6. Sectors (Compact clean cards)
+    const sectorsGrid = document.getElementById('sectorsGrid');
+    if (sectorsGrid) {
+      sectorsGrid.innerHTML = sectors
+        .map(
+          (sec) => `
+          <article class="sector-card reveal-up">
+            <div class="card-lucide-box"><i data-lucide="${esc(sec.icon || 'building-2')}" class="lucide-sm"></i></div>
+            <div>
+              <h3>${esc(tObj(sec.title))}</h3>
+              <p>${esc(tObj(sec.desc))}</p>
+            </div>
+          </article>`
+        )
+        .join('');
+    }
+
+    const estSector = document.getElementById('estSector');
+    if (estSector) {
+      const prev = estSector.value;
+      estSector.innerHTML = sectors.map((sec) => `<option value="${esc(sec.id)}">${esc(tObj(sec.title))}</option>`).join('');
+      if (prev && [...estSector.options].some((o) => o.value === prev)) estSector.value = prev;
+    }
+
+    // 7. Services
+    setTxt('srvFilterAllBtn', currentLang === 'ar' ? `الكل (${services.length})` : `All (${services.length})`);
+    const servicesGrid = document.getElementById('servicesGrid');
+    if (servicesGrid) {
+      servicesGrid.innerHTML = services
+        .map((srv, i) => {
+          const hidden = activeServiceFilter !== 'all' && srv.category !== activeServiceFilter ? ' hidden' : '';
+          return `
+            <div class="service-card reveal-up${hidden}" data-category="${esc(srv.category)}">
+              <div class="card-head-row">
+                <div class="card-lucide-box"><i data-lucide="${esc(srv.icon || 'compass')}" class="lucide-md"></i></div>
+                <span class="service-index">${String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>${esc(tObj(srv.title))}</h3>
+              <p>${esc(tObj(srv.desc))}</p>
+            </div>`;
+        })
+        .join('');
+    }
+
+    const estService = document.getElementById('estService');
+    if (estService) {
+      const prev = estService.value;
+      estService.innerHTML = services.map((srv) => `<option value="${esc(srv.id)}">${esc(tObj(srv.title))}</option>`).join('');
+      if (prev && [...estService.options].some((o) => o.value === prev)) estService.value = prev;
+    }
+
+    // Helper: normalize project slides (up to 8 photos with individual AR/EN captions)
+    const getProjectSlides = (proj) => {
+      if (Array.isArray(proj.slides) && proj.slides.length) {
+        return proj.slides
+          .filter((sl) => sl && sl.image)
+          .slice(0, 8)
+          .map((sl) => ({
+            image: sl.image,
+            caption: sl.caption || proj.summary || { ar: '', en: '' }
+          }));
+      }
+      return [{ image: proj.image || 'assets/images/hero-architecture.jpg', caption: proj.summary || { ar: '', en: '' } }];
+    };
+
+    // Clear previous slideshow intervals before re-rendering
+    projectSlideTimers.forEach((t) => clearInterval(t));
+    projectSlideTimers = [];
+
+    // 8. Projects (Dynamic Multi-Photo Animated Cards — up to 8 images per project)
+    const projectsGrid = document.getElementById('projectsGrid');
+    if (projectsGrid) {
+      projectsGrid.innerHTML = projects
+        .map((proj) => {
+          const hidden = activeProjectFilter !== 'all' && proj.category !== activeProjectFilter ? ' hidden' : '';
+          const hasCoords = Number.isFinite(Number(proj.lat)) && Number.isFinite(Number(proj.lng)) && settings.enableMapJourney !== false;
+          const slides = getProjectSlides(proj);
+          const firstCaption = tObj(slides[0]?.caption, '');
+          return `
+            <article class="project-card reveal-up${hidden}" data-proj-cat="${esc(proj.category)}" data-proj-id="${esc(proj.id)}">
+              <div class="project-img-wrap">
+                ${slides
+                  .map(
+                    (sl, sIdx) =>
+                      `<img src="${esc(sl.image)}" alt="${esc(tObj(sl.caption) || tObj(proj.title))}" class="project-slide-img${sIdx === 0 ? ' active' : ''}" data-slide-idx="${sIdx}" data-caption="${esc(tObj(sl.caption, ''))}" loading="lazy" decoding="async" />`
+                  )
+                  .join('')}
+                <span class="project-badge">${esc(tObj(proj.badge))}</span>
+                ${
+                  slides.length > 1
+                    ? `<span class="project-slide-count" dir="ltr"><i data-lucide="images" class="lucide-xs"></i> <span class="slide-num-now">1</span> / ${slides.length}</span>`
+                    : ''
+                }
+              </div>
+              <div class="project-body">
+                <span class="project-loc"><i data-lucide="map-pin" class="lucide-xs"></i> ${esc(tObj(proj.location))}</span>
+                <h3>${esc(tObj(proj.title))}</h3>
+                ${firstCaption ? `<div class="project-slide-caption">${esc(firstCaption)}</div>` : ''}
+                ${
+                  slides.length > 1
+                    ? `<div class="project-slide-dots">
+                        ${slides
+                          .map(
+                            (_, dIdx) =>
+                              `<button type="button" class="project-slide-dot${dIdx === 0 ? ' active' : ''}" data-dot-idx="${dIdx}" aria-label="Slide ${dIdx + 1}"></button>`
+                          )
+                          .join('')}
+                      </div>`
+                    : ''
+                }
+                <div class="project-hover-reveal">
+                  <p>${esc(tObj(proj.summary))}</p>
+                  <div class="project-card-actions">
+                    <button type="button" class="btn btn-primary btn-sm project-detail-btn" data-project-id="${esc(proj.id)}">
+                      <span>${esc(dict.view_details)}</span>
+                      <i data-lucide="${currentLang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="lucide-xs"></i>
+                    </button>
+                    ${
+                      hasCoords
+                        ? `<button type="button" class="btn-fly-map" data-fly-uid="proj_${esc(proj.id)}">
+                            <i data-lucide="navigation" class="lucide-xs"></i>
+                            <span>${esc(dict.fly_on_map)}</span>
+                          </button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        })
+        .join('');
+
+      projectsGrid.querySelectorAll('.project-card').forEach((card, cardIdx) => {
+        const imgs = [...card.querySelectorAll('.project-slide-img')];
+        const dots = [...card.querySelectorAll('.project-slide-dot')];
+        const capEl = card.querySelector('.project-slide-caption');
+        const numEl = card.querySelector('.slide-num-now');
+        let idx = 0;
+        let paused = false;
+
+        const goToSlide = (nextIdx) => {
+          if (imgs.length <= 1) return;
+          idx = (nextIdx + imgs.length) % imgs.length;
+          imgs.forEach((im, i) => im.classList.toggle('active', i === idx));
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+          if (numEl) numEl.textContent = String(idx + 1);
+          if (capEl) {
+            const nextCap = imgs[idx]?.dataset.caption || '';
+            capEl.classList.add('fading');
+            setTimeout(() => {
+              capEl.textContent = nextCap;
+              capEl.classList.remove('fading');
+            }, 180);
+          }
+        };
+
+        dots.forEach((dot) => {
+          dot.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToSlide(Number(dot.dataset.dotIdx));
+          });
+        });
+
+        card.addEventListener('mouseenter', () => { paused = true; });
+        card.addEventListener('mouseleave', () => { paused = false; });
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          card.classList.toggle('touched');
+        });
+
+        if (imgs.length > 1 && settings.enableAnimations !== false) {
+          const timer = setInterval(() => {
+            if (!paused && document.visibilityState === 'visible') {
+              goToSlide(idx + 1);
+            }
+          }, 4200 + (cardIdx % 3) * 700);
+          projectSlideTimers.push(timer);
+        }
+      });
+
+      projectsGrid.querySelectorAll('.project-detail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+      });
+      projectsGrid.querySelectorAll('[data-fly-uid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAutoTour();
+          focusMapStop(btn.dataset.flyUid, true);
+        });
+      });
+    }
+
+    // 9. Gallery
+    const galleryGrid = document.getElementById('galleryGrid');
+    if (galleryGrid) {
+      galleryGrid.innerHTML = gallery
+        .map(
+          (item) => `
+          <figure class="gallery-item reveal-up" data-lightbox-src="${esc(item.image)}" data-lightbox-cap="${esc(tObj(item.caption))}">
+            <img src="${esc(item.image)}" alt="${esc(tObj(item.caption))}" loading="lazy" />
+            <figcaption>
+              <span class="gal-step">${esc(tObj(item.step))}</span>
+              <p>${esc(tObj(item.caption))}</p>
+            </figcaption>
+          </figure>`
+        )
+        .join('');
+
+      galleryGrid.querySelectorAll('.gallery-item').forEach((fig) => {
+        fig.addEventListener('click', () => openLightbox(fig.dataset.lightboxSrc, fig.dataset.lightboxCap));
+      });
+    }
+
+    // 10. Branches
+    const branchesGrid = document.getElementById('branchesGrid');
+    if (branchesGrid) {
+      branchesGrid.innerHTML = branches
+        .map((br) => {
+          const hasCoords = Number.isFinite(Number(br.lat)) && Number.isFinite(Number(br.lng)) && settings.enableMapJourney !== false;
+          return `
+          <div class="branch-card reveal-up${br.isHq ? ' branch-hq' : ''}">
+            <span class="branch-badge">${esc(tObj(br.badge))}</span>
+            <h3>${esc(tObj(br.city))}</h3>
+            <p class="branch-addr">${esc(tObj(br.address))}</p>
+            <div class="branch-foot">
+              <a href="tel:${esc(br.phone)}" class="branch-phone" dir="ltr">
+                <i data-lucide="phone-call" class="lucide-xs"></i>
+                <span>${esc(br.phone)}</span>
+              </a>
+              ${
+                hasCoords
+                  ? `<button type="button" class="branch-map-jump" data-fly-uid="br_${esc(br.id)}">
+                      <i data-lucide="map-pin" class="lucide-xs"></i>
+                      <span>${esc(dict.fly_on_map)}</span>
+                    </button>`
+                  : ''
+              }
+            </div>
+          </div>`;
+        })
+        .join('');
+
+      branchesGrid.querySelectorAll('[data-fly-uid]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopAutoTour();
+          focusMapStop(btn.dataset.flyUid, true);
+        });
+      });
+    }
+
+    const estBranch = document.getElementById('estBranch');
+    if (estBranch) {
+      const prev = estBranch.value;
+      estBranch.innerHTML = branches.map((br) => `<option value="${esc(br.id)}">${esc(tObj(br.city))}</option>`).join('');
+      if (prev && [...estBranch.options].some((o) => o.value === prev)) estBranch.value = prev;
+    }
+
+    renderMapJourney();
+    updateEstimatorSummary();
+    refreshLucide();
+    initScrollAnimations();
+  }
+
+  document.getElementById('langToggle')?.addEventListener('click', () => {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    renderAll();
+  });
+
+  // Filters
+  const servicePills = document.querySelectorAll('[data-service-filter]');
+  servicePills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      servicePills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeServiceFilter = pill.dataset.serviceFilter;
+      document.querySelectorAll('.service-card').forEach((card) => {
+        card.classList.toggle('hidden', activeServiceFilter !== 'all' && card.dataset.category !== activeServiceFilter);
+      });
+    });
+  });
+
+  const projectPills = document.querySelectorAll('[data-project-filter]');
+  projectPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      projectPills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeProjectFilter = pill.dataset.projectFilter;
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.classList.toggle('hidden', activeProjectFilter !== 'all' && card.dataset.projCat !== activeProjectFilter);
+      });
+    });
+  });
+
+  // Modals
+  const modal = document.getElementById('projectModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalImg = document.getElementById('modalImg');
+  const modalTag = document.getElementById('modalTag');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalSpecs = document.getElementById('modalSpecs');
+  const modalWhatsapp = document.getElementById('modalWhatsapp');
+  const modalEmail = document.getElementById('modalEmail');
+
+  const modalPrevBtn = document.getElementById('modalPrevBtn');
+  const modalNextBtn = document.getElementById('modalNextBtn');
+  const modalSlideCounter = document.getElementById('modalSlideCounter');
+  const modalSlideCaption = document.getElementById('modalSlideCaption');
+  const modalThumbs = document.getElementById('modalThumbs');
+
+  function renderModalSlide(idx) {
+    if (!modalSlides.length) return;
+    modalSlideIdx = (idx + modalSlides.length) % modalSlides.length;
+    const cur = modalSlides[modalSlideIdx];
+    modalImg.src = cur.image;
+    modalImg.alt = cur.captionText || modalTitle.textContent || '';
+    if (modalSlideCounter) modalSlideCounter.textContent = `${modalSlideIdx + 1} / ${modalSlides.length}`;
+    if (modalSlideCaption) {
+      modalSlideCaption.textContent = cur.captionText || '';
+      modalSlideCaption.classList.toggle('hidden', !cur.captionText);
+    }
+    if (modalThumbs) {
+      modalThumbs.querySelectorAll('.modal-thumb').forEach((th, i) => {
+        th.classList.toggle('active', i === modalSlideIdx);
+      });
+    }
+  }
+
+  modalPrevBtn?.addEventListener('click', () => renderModalSlide(modalSlideIdx - 1));
+  modalNextBtn?.addEventListener('click', () => renderModalSlide(modalSlideIdx + 1));
+
+  function openProjectModal(id) {
+    const proj = (siteData?.projects || []).find((p) => p.id === id);
+    if (!proj) return;
+
+    const title = tObj(proj.title);
+    const badge = tObj(proj.badge);
+    const loc = tObj(proj.location);
+    const desc = tObj(proj.fullDesc || proj.summary);
+    const specsList = proj.specs?.[currentLang] || proj.specs?.ar || [];
+    const wa = (siteData?.contact?.whatsappNumber || '201065188153').replace(/[^\d]/g, '');
+
+    const rawSlides = Array.isArray(proj.slides) && proj.slides.length
+      ? proj.slides.filter((s) => s && s.image).slice(0, 8)
+      : [{ image: proj.image, caption: proj.summary }];
+
+    modalSlides = rawSlides.map((s) => ({
+      image: s.image,
+      captionText: tObj(s.caption, '')
+    }));
+    modalSlideIdx = 0;
+
+    const multi = modalSlides.length > 1;
+    modalPrevBtn?.classList.toggle('hidden', !multi);
+    modalNextBtn?.classList.toggle('hidden', !multi);
+    modalSlideCounter?.classList.toggle('hidden', !multi);
+
+    if (modalThumbs) {
+      modalThumbs.classList.toggle('hidden', !multi);
+      modalThumbs.innerHTML = multi
+        ? modalSlides
+            .map(
+              (s, i) =>
+                `<button type="button" class="modal-thumb${i === 0 ? ' active' : ''}" data-mthumb="${i}"><img src="${esc(s.image)}" alt="" /></button>`
+            )
+            .join('')
+        : '';
+      modalThumbs.querySelectorAll('[data-mthumb]').forEach((b) => {
+        b.addEventListener('click', () => renderModalSlide(Number(b.dataset.mthumb)));
+      });
+    }
+
+    modalTag.textContent = `${badge} • ${loc}`;
+    modalTitle.textContent = title;
+    modalDesc.textContent = desc;
+    modalSpecs.innerHTML = specsList.map((s) => `<li>${esc(s)}</li>`).join('');
+    renderModalSlide(0);
+
+    const msg = currentLang === 'ar'
+      ? `مرحباً لايف بيلدنج، أرغب في الاستفسار عن مشروع مشابه لـ: ${title}`
+      : `Hello Life Building, I would like to inquire about a project similar to: ${title}`;
+    modalWhatsapp.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+
+    modalEmail.onclick = (e) => {
+      e.preventDefault();
+      closeProjectModal();
+      const cMessage = document.getElementById('cMessage');
+      if (cMessage) cMessage.value = msg;
+      document.getElementById('contactForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => document.getElementById('cName')?.focus(), 350);
+    };
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeProjectModal() {
+    modal?.classList.remove('open');
+    modal?.setAttribute('aria-hidden', 'true');
+  }
+
+  modalClose?.addEventListener('click', closeProjectModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeProjectModal();
+  });
+
+  const lightbox = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, caption) {
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || '';
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeLightbox() {
+    lightbox?.classList.remove('open');
+    lightbox?.setAttribute('aria-hidden', 'true');
+  }
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeProjectModal();
+      closeLightbox();
+    }
+  });
+
+  // Direct API Submission (Supports Attachments!)
+  async function sendInquiryToServer(payload) {
+    const res = await fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Submission failed');
+    return data;
+  }
+
+  // Estimator
+  const estSector = document.getElementById('estSector');
+  const estService = document.getElementById('estService');
+  const estArea = document.getElementById('estArea');
+  const estBranch = document.getElementById('estBranch');
+  const estClientName = document.getElementById('estClientName');
+  const estClientPhone = document.getElementById('estClientPhone');
+  const areaValue = document.getElementById('areaValue');
+  const estSummaryText = document.getElementById('estSummaryText');
+  const estimatorForm = document.getElementById('estimatorForm');
+  const estEmailBtn = document.getElementById('estEmailBtn');
+  const estEmailBtnLabel = document.getElementById('estEmailBtnLabel');
+
+  function getSelectedText(selectEl) {
+    return selectEl?.options[selectEl.selectedIndex]?.textContent || '';
+  }
+
+  function buildEstimatorPayload(channel = 'direct') {
+    const sector = getSelectedText(estSector);
+    const service = getSelectedText(estService);
+    const branch = getSelectedText(estBranch);
+    const area = estArea?.value || '200';
+    const name = estClientName?.value.trim() || '';
+    const phoneOrEmail = estClientPhone?.value.trim() || '';
+    const isEmail = phoneOrEmail.includes('@');
+
+    const text = currentLang === 'ar'
+      ? `السلام عليكم لايف بيلدنج،\nطلب معاينة هندسية:\n${name ? `- الاسم: ${name}\n` : ''}${phoneOrEmail ? `- التواصل: ${phoneOrEmail}\n` : ''}- القطاع: ${sector}\n- الخدمة: ${service}\n- المساحة: ${area} م²\n- الفرع: ${branch}`
+      : `Hello Life Building,\nConsultation Request:\n${name ? `- Name: ${name}\n` : ''}${phoneOrEmail ? `- Contact: ${phoneOrEmail}\n` : ''}- Sector: ${sector}\n- Service: ${service}\n- Area: ${area} m²\n- Branch: ${branch}`;
+
+    return {
+      type: 'estimator',
+      channel,
+      name,
+      phone: isEmail ? '' : phoneOrEmail,
+      email: isEmail ? phoneOrEmail : '',
+      sector,
+      service,
+      area,
+      branch,
+      files: estSelectedFiles,
+      message: text,
+      text
+    };
+  }
+
+  function updateEstimatorSummary() {
+    if (!estSector || !estSummaryText || !estArea) return;
+    areaValue.textContent = estArea.value;
+    const { sector, service, branch, area } = buildEstimatorPayload();
+    estSummaryText.textContent = currentLang === 'ar'
+      ? `${service} • قطاع (${sector}) • ${area} م² • ${branch}`
+      : `${service} • ${sector} • ${area} m² • ${branch}`;
+  }
+
+  [estSector, estService, estArea, estBranch].forEach((el) => {
+    el?.addEventListener('input', updateEstimatorSummary);
+    el?.addEventListener('change', updateEstimatorSummary);
+  });
+
+  estimatorForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const payload = buildEstimatorPayload('whatsapp');
+    const wa = (siteData?.contact?.whatsappNumber || '201065188153').replace(/[^\d]/g, '');
+    sendInquiryToServer(payload).catch(() => {});
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(payload.text)}`, '_blank', 'noopener');
+  });
+
+  estEmailBtn?.addEventListener('click', async () => {
+    const dict = uiStrings[currentLang];
+    const payload = buildEstimatorPayload('email');
+    if (!payload.name || (!payload.phone && !payload.email)) {
+      showToast(dict.est_need_contact);
+      (payload.name ? estClientPhone : estClientName)?.focus();
+      return;
+    }
+
+    const origLabel = estEmailBtnLabel ? estEmailBtnLabel.textContent : estEmailBtn.textContent;
+    estEmailBtn.disabled = true;
+    if (estEmailBtnLabel) estEmailBtnLabel.textContent = dict.sending;
+    const banner = ensureBanner(estimatorForm, 'estSuccessBanner');
+    banner?.classList.remove('visible');
+
+    try {
+      await sendInquiryToServer(payload);
+      estSelectedFiles = [];
+      refreshEstChips?.();
+      if (banner) {
+        banner.textContent = dict.est_sent_ok;
+        banner.classList.add('visible');
+      }
+      showToast(dict.est_sent_ok);
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      estEmailBtn.disabled = false;
+      if (estEmailBtnLabel) estEmailBtnLabel.textContent = origLabel;
+    }
+  });
+
+  // Contact Form
+  const contactForm = document.getElementById('contactForm');
+  const contactWaBtn = document.getElementById('contactWaBtn');
+  const contactEmailBtn = document.getElementById('contactEmailBtn');
+  const contactDirectBtnLabel = document.getElementById('contactDirectBtnLabel');
+
+  function getContactPayload(channel = 'email') {
+    const name = document.getElementById('cName').value.trim();
+    const phone = document.getElementById('cPhone').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const driveLink = document.getElementById('cDriveLink')?.value.trim() || '';
+    const message = document.getElementById('cMessage').value.trim();
+
+    const waText = currentLang === 'ar'
+      ? `استفسار جديد:\nالاسم: ${name}\nالهاتف: ${phone}${email ? `\nالبريد: ${email}` : ''}${driveLink ? `\nرابط ملفات: ${driveLink}` : ''}\nالتفاصيل: ${message}`
+      : `New Inquiry:\nName: ${name}\nPhone: ${phone}${email ? `\nEmail: ${email}` : ''}${driveLink ? `\nFiles Link: ${driveLink}` : ''}\nDetails: ${message}`;
+
+    return {
+      type: 'contact',
+      channel,
+      name,
+      phone,
+      email,
+      driveLink,
+      files: contactSelectedFiles,
+      message,
+      waText
+    };
+  }
+
+  async function handleDirectContactSend() {
+    if (!contactForm.reportValidity()) return;
+    const dict = uiStrings[currentLang];
+    const payload = getContactPayload('email');
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const origText = contactDirectBtnLabel ? contactDirectBtnLabel.textContent : submitBtn.textContent;
+    submitBtn.disabled = true;
+    if (contactEmailBtn) contactEmailBtn.disabled = true;
+    if (contactDirectBtnLabel) contactDirectBtnLabel.textContent = dict.sending;
+
+    const banner = ensureBanner(contactForm, 'contactSuccessBanner');
+    banner?.classList.remove('visible');
+
+    try {
+      await sendInquiryToServer(payload);
+      contactForm.reset();
+      contactSelectedFiles = [];
+      refreshContactChips?.();
+      if (banner) {
+        banner.textContent = dict.sent_ok;
+        banner.classList.add('visible');
+      }
+      showToast(dict.sent_ok);
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      submitBtn.disabled = false;
+      if (contactEmailBtn) contactEmailBtn.disabled = false;
+      if (contactDirectBtnLabel) contactDirectBtnLabel.textContent = origText;
+    }
+  }
+
+  contactForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleDirectContactSend();
+  });
+
+  contactEmailBtn?.addEventListener('click', handleDirectContactSend);
+
+  contactWaBtn?.addEventListener('click', () => {
+    if (!contactForm.reportValidity()) return;
+    const payload = getContactPayload('whatsapp');
+    const wa = (siteData?.contact?.whatsappNumber || '201065188153').replace(/[^\d]/g, '');
+    sendInquiryToServer(payload).catch(() => {});
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(payload.waText)}`, '_blank', 'noopener');
+  });
+
+  const yearNow = document.getElementById('yearNow');
+  if (yearNow) yearNow.textContent = String(new Date().getFullYear());
+
+  const FALLBACK_SITE_DATA = {
+  "settings": {
+    "brandName": {
+      "ar": "لايف بيلدنج",
+      "en": "LIFE BUILDING"
+    },
+    "brandPart1": {
+      "ar": "لايف",
+      "en": "LIFE"
+    },
+    "brandPart2": {
+      "ar": "بيلدنج",
+      "en": "BUILDING"
+    },
+    "brandSub": {
+      "ar": "للاستشارات الهندسية والتطوير",
+      "en": "Engineering Consultations & Development"
+    },
+    "logoUrl": "assets/images/logo-mark.svg",
+    "faviconUrl": "assets/images/logo-mark.svg",
+    "coverUrl": "assets/images/real/cover-official.jpg",
+    "primaryColor": "#A61C20",
+    "secondaryColor": "#1B282E",
+    "accentColor": "#FF575C",
+    "enableAnimations": true,
+    "enableMapJourney": true,
+    "enableAttachments": true,
+    "mapSectionTitle": {
+      "ar": "رحلة استكشاف مشروعاتنا وفروعنا",
+      "en": "Interactive Project & Branch Discovery Map"
+    },
+    "mapSectionDesc": {
+      "ar": "تنقّل عبر الخريطة التفاعلية من العالم إلى قلب مواقعنا الهندسية بضغطة واحدة.",
+      "en": "Fly seamlessly from the world map straight into our active engineering sites and offices."
+    },
+    "sinceBadge": {
+      "ar": "منذ ٢٠١٢",
+      "en": "Since 2012"
+    },
+    "topbarHq": {
+      "ar": "المقر الرئيسي: العاشر من رمضان — الأردنية",
+      "en": "HQ: 10th of Ramadan City — Al-Ordoneya"
+    },
+    "seoTitle": {
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير | نبني مستقبلك",
+      "en": "Life Building | Engineering Consultations & Development"
+    },
+    "seoDescription": {
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات.",
+      "en": "Life Building Engineering Consultations & Development since 2012 — Smart buildings, architectural & structural design, execution, and luxury finishing."
+    },
+    "footerTagline": {
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير — نبني مستقبلك منذ ٢٠١٢",
+      "en": "Life Building Engineering Consultations & Development — We build your future since 2012"
+    }
+  },
+  "journeySteps": [
+    {
+      "id": "js1",
+      "icon": "compass",
+      "target": "#founder",
+      "title": { "ar": "١. اكتشف رؤيتنا", "en": "1. Our Vision" },
+      "sub": { "ar": "خبرة وضمان منذ ٢٠١٢", "en": "Trusted Since 2012" }
+    },
+    {
+      "id": "js2",
+      "icon": "layers",
+      "target": "#services",
+      "title": { "ar": "٢. استكشف خدماتنا", "en": "2. Our Services" },
+      "sub": { "ar": "١١ خدمة هندسية متكاملة", "en": "11 Integrated Services" }
+    },
+    {
+      "id": "js3",
+      "icon": "globe-2",
+      "target": "#map-journey",
+      "title": { "ar": "٣. جولة الخريطة والموقع", "en": "3. Live Map Tour" },
+      "sub": { "ar": "شاهد مشاريعنا على الطبيعة", "en": "Explore Real Sites" }
+    },
+    {
+      "id": "js4",
+      "icon": "paperclip",
+      "target": "#estimator",
+      "title": { "ar": "٤. أرفق مخططك وابدأ", "en": "4. Attach & Start" },
+      "sub": { "ar": "إرسال مباشر للمكتب الهندسي", "en": "Direct Engineering Review" }
+    }
+  ],
+  "contact": {
+    "primaryPhone": "01065188153",
+    "secondaryPhone": "01022815819",
+    "landline": "0554370440",
+    "whatsappNumber": "201065188153",
+    "email": "lifebuilding@consultant.com",
+    "sectionTitle": {
+      "ar": "هل لديك مشروع أو مخطط هندسي؟",
+      "en": "Have a Project or Blueprint to Discuss?"
+    },
+    "sectionDesc": {
+      "ar": "أرسل تفاصيلك أو أرفق ملفات مشروعك مباشرة وسيتواصل معك فريقنا الهندسي فوراً.",
+      "en": "Send your inquiry or attach your project files directly for an immediate engineering review."
+    },
+    "channels": [
+      {
+        "id": "ch1",
+        "icon": "smartphone",
+        "label": { "ar": "الجوال والواتساب", "en": "Mobile & WhatsApp" },
+        "value": "01065188153 / 01022815819",
+        "href": "tel:01065188153",
+        "copyValue": ""
+      },
+      {
+        "id": "ch2",
+        "icon": "phone",
+        "label": { "ar": "الهاتف الأرضي", "en": "Landline Office" },
+        "value": "0554370440",
+        "href": "tel:0554370440",
+        "copyValue": ""
+      },
+      {
+        "id": "ch3",
+        "icon": "mail",
+        "label": { "ar": "البريد الرسمي", "en": "Official Email" },
+        "value": "lifebuilding@consultant.com",
+        "href": "#contactForm",
+        "copyValue": "lifebuilding@consultant.com"
+      }
+    ],
+    "socials": [
+      {
+        "id": "soc1",
+        "icon": "facebook",
+        "label": { "ar": "فيسبوك", "en": "Facebook" },
+        "url": "https://www.facebook.com/lifebuilding6/"
+      },
+      {
+        "id": "soc2",
+        "icon": "instagram",
+        "label": { "ar": "إنستجرام", "en": "Instagram" },
+        "url": "https://www.instagram.com/lifebuilding2012/"
+      },
+      {
+        "id": "soc3",
+        "icon": "message-circle",
+        "label": { "ar": "واتساب مباشر", "en": "WhatsApp" },
+        "url": "https://wa.me/201065188153"
+      },
+      {
+        "id": "soc4",
+        "icon": "map-pin",
+        "label": { "ar": "موقع المقر على الخريطة", "en": "Headquarters Location" },
+        "url": "#map-journey"
+      }
+    ]
+  },
+  "hero": {
+    "backgroundImage": "assets/images/hero-architecture.jpg",
+    "eyebrow": {
+      "ar": "منذ ٢٠١٢ • المباني الذكية والأنظمة البيئية",
+      "en": "Since 2012 • Smart Buildings & Environmental Systems"
+    },
+    "titleLine1": {
+      "ar": "نحن لا نبني مباني فقط…",
+      "en": "We Don’t Just Build Structures…"
+    },
+    "titlePrefix": {
+      "ar": "نحن",
+      "en": "We"
+    },
+    "titleHighlight": {
+      "ar": "نبني مستقبلك",
+      "en": "Build Your Future"
+    },
+    "description": {
+      "ar": "شريكك الهندسي المتكامل في التصميم المعماري والإنشائي، التنفيذ والإشراف، والتشطيبات الفاخرة للمشروعات السكنية والإدارية والصناعية والتجارية والطبية.",
+      "en": "Your integrated engineering partner for architectural & structural design, site supervision, and luxury finishing across residential, commercial, industrial, and medical developments."
+    },
+    "ctaPrimary": {
+      "ar": "ابدأ مشروعك الآن",
+      "en": "Start Your Project"
+    },
+    "ctaSecondary": {
+      "ar": "استكشف الخريطة التفاعلية",
+      "en": "Explore Live Map"
+    },
+    "stats": [
+      {
+        "id": "st1",
+        "icon": "award",
+        "num": "+14",
+        "label": {
+          "ar": "عاماً من الخبرة",
+          "en": "Years of Excellence"
+        }
+      },
+      {
+        "id": "st2",
+        "icon": "map-pinned",
+        "num": "4",
+        "label": {
+          "ar": "فروع رئيسية",
+          "en": "Regional Branches"
+        }
+      },
+      {
+        "id": "st3",
+        "icon": "briefcase",
+        "num": "11",
+        "label": {
+          "ar": "خدمة هندسية",
+          "en": "Engineering Services"
+        }
+      },
+      {
+        "id": "st4",
+        "icon": "building-2",
+        "num": "6",
+        "label": {
+          "ar": "قطاعات متخصصة",
+          "en": "Core Sectors"
+        }
+      }
+    ]
+  },
+  "founder": {
+    "image": "assets/images/real/model-276-1.jpg",
+    "badgeRole": {
+      "ar": "المؤسس والمدير التنفيذي",
+      "en": "Founder & Managing Director"
+    },
+    "cardName": {
+      "ar": "م. محمد ج. شلبي",
+      "en": "ENG. MOHAMED G. SHALABY"
+    },
+    "badgeSub": {
+      "ar": "رؤية هندسية مستدامة منذ ٢٠١٢",
+      "en": "Sustainable Engineering Vision Since 2012"
+    },
+    "tag": {
+      "ar": "رسالة من القلب",
+      "en": "A Word From the Heart"
+    },
+    "title": {
+      "ar": "المبنى عندنا مش طوب وأسمنت… ده حُلم عُمر وأمان عيلة",
+      "en": "A Building Isn’t Just Bricks & Mortar… It’s a Lifetime Dream and Family Security"
+    },
+    "quote": {
+      "ar": "«لما بدأنا رحلة لايف بيلدنج سنة ٢٠١٢ في العاشر من رمضان، كان عهدنا مع كل عميل بسيط وصادق: إننا نشتغل في مشروعك كأنه بيتنا الشخصي. كل عمود خرسانة، وكل حجر في الواجهة، وكل تفصيلة تشطيب وراها تعب سنين وأحلام ناس وثقت فينا.»",
+      "en": "“When we started Life Building in 2012 in 10th of Ramadan City, our promise to every client was simple and sincere: we build your project as if it were our own home. Behind every concrete column, every facade stone, and every detail lies the dreams of families who trusted us.”"
+    },
+    "paragraph1": {
+      "ar": "العميل اللي بيسلّمنا أرضه أو وحدته بيسلّمنا أمانة غالية. عشان كده نهتم بالأساس المتين، والخامة اللي تعيش العمر كله، والأنظمة الذكية والبيئية اللي توفّر راحة وأمان ليك ولأولادك النهاردة وبكره.",
+      "en": "Entrusting us with your land or property is a responsibility we honor deeply. We focus on solid structural foundations, enduring materials, and smart eco-systems engineered for generational comfort."
+    },
+    "paragraph2": {
+      "ar": "شعارنا «نبني مستقبلك» هو التزام يومي مني ومن كل مهندس وفني في الموقع إنك تستلم فخامة حقيقية تشرّفك وبأعلى معايير الضمير الهندسي.",
+      "en": "Our motto “We Build Your Future” is a daily commitment from me and every engineer on site to deliver timeless quality with uncompromising engineering integrity."
+    },
+    "signatureName": {
+      "ar": "م. محمد ج. شلبي",
+      "en": "Eng. Mohamed G. Shalaby"
+    },
+    "signatureRole": {
+      "ar": "مؤسس شركة لايف بيلدنج للاستشارات الهندسية والتطوير",
+      "en": "Founder, Life Building Engineering Consultations & Development"
+    }
+  },
+  "sectors": [
+    {
+      "id": "sec1",
+      "icon": "building-2",
+      "title": { "ar": "المشروعات السكنية", "en": "Residential" },
+      "desc": {
+        "ar": "فيلات وعمارات سكنية متكاملة من الأساسات حتى تسليم المفتاح.",
+        "en": "Villas and residential buildings delivered from foundations to turnkey handover."
+      }
+    },
+    {
+      "id": "sec2",
+      "icon": "briefcase",
+      "title": { "ar": "المشروعات الإدارية", "en": "Administrative" },
+      "desc": {
+        "ar": "مقار شركات ومبانٍ إدارية ذكية ببنية تقنية وبيئية متطورة.",
+        "en": "Corporate headquarters and smart office buildings with modern infrastructure."
+      }
+    },
+    {
+      "id": "sec3",
+      "icon": "factory",
+      "title": { "ar": "المشروعات الصناعية", "en": "Industrial" },
+      "desc": {
+        "ar": "مصانع وهياكل معدنية ومستودعات بالمدن الصناعية الكبرى.",
+        "en": "Factories, steel structures, and warehouses across major industrial zones."
+      }
+    },
+    {
+      "id": "sec4",
+      "icon": "store",
+      "title": { "ar": "المشروعات التجارية", "en": "Commercial" },
+      "desc": {
+        "ar": "مولات ومعارض ومراكز تجارية بواجهات عصرية جاذبة للاستثمار.",
+        "en": "Malls, showrooms, and retail hubs featuring contemporary architectural facades."
+      }
+    },
+    {
+      "id": "sec5",
+      "icon": "heart-pulse",
+      "title": { "ar": "المشروعات الطبية", "en": "Medical" },
+      "desc": {
+        "ar": "مراكز طبية وعيادات ومستشفيات وفق أدق الاشتراطات القياسية.",
+        "en": "Clinics, medical centers, and healthcare facilities built to strict standards."
+      }
+    },
+    {
+      "id": "sec6",
+      "icon": "landmark",
+      "title": { "ar": "المشروعات الخدمية", "en": "Public & Service" },
+      "desc": {
+        "ar": "منشآت تعليمية وخدمية وأعمال طرق وبنية تحتية ولاندسكيب.",
+        "en": "Educational facilities, road networks, utilities infrastructure, and landscaping."
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "srv1",
+      "category": "design",
+      "icon": "compass",
+      "title": { "ar": "الاستشارات الهندسية", "en": "Engineering Consultations" },
+      "desc": {
+        "ar": "دراسات جدوى فنية ومراجعة مخططات واستشارات للمباني الذكية والبيئية.",
+        "en": "Technical feasibility studies, blueprint reviews, and smart building consulting."
+      }
+    },
+    {
+      "id": "srv2",
+      "category": "design",
+      "icon": "pencil-ruler",
+      "title": { "ar": "التصميمات المعمارية والإنشائية", "en": "Architectural & Structural Design" },
+      "desc": {
+        "ar": "مخططات معمارية ثلاثية الأبعاد وحسابات إنشائية دقيقة تحقق الأمان والجمال.",
+        "en": "3D architectural concepts and precise structural engineering calculations."
+      }
+    },
+    {
+      "id": "srv3",
+      "category": "execution",
+      "icon": "hard-hat",
+      "title": { "ar": "التنفيذ والإشراف", "en": "Execution & Supervision" },
+      "desc": {
+        "ar": "تنفيذ كافة بنود الخرسانات والمباني تحت إشراف هندسي مباشر في الموقع.",
+        "en": "Full concrete and construction execution under dedicated on-site supervision."
+      }
+    },
+    {
+      "id": "srv4",
+      "category": "execution",
+      "icon": "paint-roller",
+      "title": { "ar": "التشطيبات والديكورات", "en": "Interior & Exterior Finishing" },
+      "desc": {
+        "ar": "تشطيبات داخلية فاخرة وواجهات حجر هاشمي وعصرية بأعلى جودة.",
+        "en": "Luxury interior fit-outs, Hashmi stone cladding, and modern facades."
+      }
+    },
+    {
+      "id": "srv5",
+      "category": "infra",
+      "icon": "file-check-2",
+      "title": { "ar": "التراخيص والمصالحات", "en": "Permits & Reconciliation" },
+      "desc": {
+        "ar": "إعداد الملفات الهندسية وتقارير السلامة وإنهاء إجراءات التراخيص والتصالح.",
+        "en": "Engineering dossiers, structural safety reports, and permit processing."
+      }
+    },
+    {
+      "id": "srv6",
+      "category": "infra",
+      "icon": "map-pinned",
+      "title": { "ar": "أعمال المساحة", "en": "Land Surveying" },
+      "desc": {
+        "ar": "الرفع المساحي الدقيق وتوقيع المحاور الهندسية بأحدث الأجهزة.",
+        "en": "High-precision land surveying and axis layout using modern instruments."
+      }
+    },
+    {
+      "id": "srv7",
+      "category": "execution",
+      "icon": "shield-check",
+      "title": { "ar": "تدعيم وترميم المنشآت", "en": "Structural Strengthening" },
+      "desc": {
+        "ar": "فحص العناصر الإنشائية ومعالجة الشروخ وتدعيم الأساسات والأعمدة.",
+        "en": "Structural diagnostics, crack remediation, and foundation strengthening."
+      }
+    },
+    {
+      "id": "srv8",
+      "category": "execution",
+      "icon": "layers",
+      "title": { "ar": "المنشآت المعدنية", "en": "Steel Structures" },
+      "desc": {
+        "ar": "تصميم وتصنيع وتركيب الهناجر والمصانع والمنشآت المعدنية.",
+        "en": "Design, fabrication, and erection of industrial hangars and steel structures."
+      }
+    },
+    {
+      "id": "srv9",
+      "category": "infra",
+      "icon": "wrench",
+      "title": { "ar": "البنية التحتية والمرافق", "en": "Utilities Infrastructure" },
+      "desc": {
+        "ar": "تنفيذ وصيانة شبكات المياه والصرف والكهرباء للمجمعات والمصانع.",
+        "en": "Water, sewage, and electrical network execution and maintenance."
+      }
+    },
+    {
+      "id": "srv10",
+      "category": "infra",
+      "icon": "route",
+      "title": { "ar": "رصف وصيانة الطرق", "en": "Road Paving & Works" },
+      "desc": {
+        "ar": "أعمال التسوية والأسفلت والإنترلوك والبردورات وصيانة الطرق.",
+        "en": "Grading, asphalt paving, interlock walkways, and road maintenance."
+      }
+    },
+    {
+      "id": "srv11",
+      "category": "design",
+      "icon": "trees",
+      "title": { "ar": "تصميم وتنفيذ اللاندسكيب", "en": "Landscape Architecture" },
+      "desc": {
+        "ar": "تنسيق الحدائق والمسطحات الخضراء والممرات والإضاءة الخارجية.",
+        "en": "Outdoor gardens, green courtyards, walkways, and architectural lighting."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "category": "residential",
+      "lat": 30.2985,
+      "lng": 31.7442,
+      "zoom": 14,
+      "image": "assets/images/real/model-276-1.jpg",
+      "badge": { "ar": "سكني", "en": "Residential" },
+      "location": { "ar": "العاشر من رمضان — مناطق المجاورة", "en": "10th of Ramadan City" },
+      "title": { "ar": "مشروع نموذج ٢٧٦ إسكان اجتماعي", "en": "Social Housing Model 276" },
+      "summary": {
+        "ar": "تنفيذ متكامل من الهيكل الخرساني والمباني وحتى الواجهات الكلاسيكية الفاخرة.",
+        "en": "Complete execution from reinforced concrete structure to classical stone facades."
+      },
+      "fullDesc": {
+        "ar": "تنفيذ متكامل لمشروع سكني بأراضي مناطق المجاورة في العاشر من رمضان، من مرحلة الحفر والأساسات والهيكل الخرساني وحتى التشطيبات الخارجية الكلاسيكية وتسليم الواجهات.",
+        "en": "End-to-end execution of a residential building in 10th of Ramadan City from excavation and concrete structure through classic-modern exterior facade finishing."
+      },
+      "specs": {
+        "ar": [
+          "تنفيذ كامل للهيكل الخرساني والمباني طبقاً للكود المصري",
+          "واجهات كلاسيكية فاخرة وأسوار مصممة بعناية مع إضاءة معمارية",
+          "إشراف هندسي مباشر في الموقع والتزام كامل بجدول التسليم"
+        ],
+        "en": [
+          "Full reinforced concrete structure & masonry per Egyptian Code",
+          "Classic architectural facades and perimeter walls with exterior lighting",
+          "Direct on-site engineering supervision and strict schedule compliance"
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "category": "finishing",
+      "lat": 30.311,
+      "lng": 31.758,
+      "zoom": 14,
+      "image": "assets/images/real/site-hashmi-2.jpg",
+      "badge": { "ar": "تشطيبات فاخرة", "en": "Luxury Finishing" },
+      "location": { "ar": "العاشر من رمضان — من قلب الموقع", "en": "10th of Ramadan — Live Site" },
+      "title": { "ar": "أعمال المحارة والواجهات بالحجر الهاشمي", "en": "Plastering & Hashmi Stone Facades" },
+      "summary": {
+        "ar": "محارة هندسية دقيقة وتكسيات حجر هاشمي للواجهات والأسوار بتسليم هندسي معتمد.",
+        "en": "Precision plastering and natural Hashmi stone cladding for facades and boundary walls."
+      },
+      "fullDesc": {
+        "ar": "الانتهاء من أعمال المحارة الهندسية الدقيقة وتركيب الحجر الهاشمي للواجهات والأسوار، بتسليم هندسي عالي الجودة يتحمل الظروف الجوية لسنوات طويلة.",
+        "en": "Precision engineering plastering and Hashmi stone facade cladding delivered on site with strict quality control."
+      },
+      "specs": {
+        "ar": [
+          "محارة هندسية على بؤج وأوتار لضمان استقامة الزوايا والأسطح",
+          "تكسيات حجر هاشمي وعقود معمارية للأسوار والمداخل",
+          "مراجعة فنية واستلام هندسي لكل بند قبل الانتقال للمرحلة التالية"
+        ],
+        "en": [
+          "Precision leveled plastering ensuring true architectural lines",
+          "Hashmi stone cladding and classical archways for boundary walls",
+          "Technical inspection and engineering sign-off at every stage"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "category": "commercial",
+      "lat": 29.9385,
+      "lng": 30.9135,
+      "zoom": 13,
+      "image": "assets/images/project-smart-commercial.jpg",
+      "badge": { "ar": "إداري / طبي", "en": "Admin & Medical" },
+      "location": { "ar": "السادس من أكتوبر — المدن الجديدة", "en": "6th of October City" },
+      "title": { "ar": "مجمع ذكي متعدد الاستخدامات", "en": "Smart Mixed-Use Complex" },
+      "summary": {
+        "ar": "مبنى ذكي يدمج الأنظمة البيئية والطاقة النظيفة مع واجهات الزجاج والمنشآت المعدنية.",
+        "en": "Smart complex integrating eco-systems, solar energy, and insulated glass curtain walls."
+      },
+      "fullDesc": {
+        "ar": "تصميم وتنفيذ مبنى إداري وطبي ذكي يدمج الأنظمة البيئية والطاقة الشمسية مع واجهات زجاجية مزدوجة العزل الحراري وهياكل معدنية حديثة.",
+        "en": "Design and build of a smart administrative & medical complex integrating environmental systems, rooftop solar power, and insulated glass/steel facades."
+      },
+      "specs": {
+        "ar": [
+          "أنظمة تحكم ذكية في الإضاءة والتكييف وإدارة الطاقة",
+          "تجهيز وحدات طبية وإدارية وفق اشتراطات السلامة والتهوية القياسية",
+          "استخدام ألواح طاقة شمسية وحلول مستدامة لتقليل تكاليف التشغيل"
+        ],
+        "en": [
+          "Building Management System (BMS) for smart lighting, HVAC, and energy control",
+          "Medical and office units engineered to strict ventilation and safety standards",
+          "Solar integration and sustainable materials reducing operational costs"
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "category": "commercial",
+      "lat": 29.9737,
+      "lng": 32.5263,
+      "zoom": 13,
+      "image": "assets/images/hero-architecture.jpg",
+      "badge": { "ar": "تطوير عمراني", "en": "Urban Development" },
+      "location": { "ar": "السويس والشرقية", "en": "Suez & Al-Sharqia" },
+      "title": { "ar": "تطوير عمراني ولاندسكيب مستدام", "en": "Sustainable Urban & Landscape Works" },
+      "summary": {
+        "ar": "تنسيق المسطحات الخضراء وشبكات البنية التحتية والطرق للمشروعات السكنية والتجارية.",
+        "en": "Green courtyards, utilities infrastructure, and internal road networks."
+      },
+      "fullDesc": {
+        "ar": "تخطيط وتنفيذ أعمال البنية التحتية، رصف الطرق الداخلية، وتصميم اللاندسكيب والمسطحات الخضراء للمجمعات السكنية والتجارية.",
+        "en": "Planning and execution of utilities infrastructure, internal road paving, and sustainable landscaping for residential and commercial developments."
+      },
+      "specs": {
+        "ar": [
+          "تصميم وتنفيذ شبكات المياه والصرف والكهرباء الخارجية",
+          "أعمال رصف الأسفلت والإنترلوك والبردورات وفق المواصفات القياسية",
+          "تنسيق حدائق ومناطق جلوس وإضاءة معمارية خارجية موفرة للطاقة"
+        ],
+        "en": [
+          "External water, sewage, and power infrastructure networks",
+          "Asphalt paving, interlock walkways, and curbs built to standard specs",
+          "Landscaped courtyards with energy-efficient architectural lighting"
+        ]
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "id": "g1",
+      "image": "assets/images/real/model-276-2.jpg",
+      "step": { "ar": "المرحلة ١: الهيكل والمباني", "en": "Phase 1: Structure & Masonry" },
+      "caption": {
+        "ar": "تنفيذ الخرسانات وأعمال الطوب الأحمر في مشروع نموذج ٢٧٦",
+        "en": "Reinforced concrete and red-brick masonry works at Model 276"
+      }
+    },
+    {
+      "id": "g2",
+      "image": "assets/images/real/site-hashmi-1.jpg",
+      "step": { "ar": "المرحلة ٢: المحارة والواجهات", "en": "Phase 2: Plastering & Facades" },
+      "caption": {
+        "ar": "تشطيب المحارة وتأسيس الحليات المعمارية للواجهات",
+        "en": "Precision plastering and architectural moldings preparation"
+      }
+    },
+    {
+      "id": "g3",
+      "image": "assets/images/real/site-hashmi-2.jpg",
+      "step": { "ar": "المرحلة ٣: الحجر الهاشمي", "en": "Phase 3: Hashmi Stone Cladding" },
+      "caption": {
+        "ar": "تكسيات الحجر الهاشمي والعقود المعمارية للأسوار والمداخل",
+        "en": "Hashmi stone facades and classical archways for boundary walls"
+      }
+    },
+    {
+      "id": "g4",
+      "image": "assets/images/real/site-hashmi-3.jpg",
+      "step": { "ar": "المرحلة ٤: دقة التسليم", "en": "Phase 4: Handover Precision" },
+      "caption": {
+        "ar": "إشراف هندسي مباشر في الموقع على أدق التفاصيل",
+        "en": "Direct on-site engineering supervision down to the finest detail"
+      }
+    }
+  ],
+  "branches": [
+    {
+      "id": "br1",
+      "isHq": true,
+      "lat": 30.2912,
+      "lng": 31.7419,
+      "badge": { "ar": "المقر الرئيسي", "en": "Headquarters" },
+      "city": { "ar": "العاشر من رمضان — الشرقية", "en": "10th of Ramadan City" },
+      "address": { "ar": "الأردنية — بجوار عتريس للسيراميك (٤٤٦٢٩)", "en": "Al-Ordoneya — Next to Etris Ceramics (44629)" },
+      "phone": "01065188153"
+    },
+    {
+      "id": "br2",
+      "isHq": false,
+      "lat": 30.5119,
+      "lng": 31.3536,
+      "badge": { "ar": "فرع الشرقية", "en": "Al-Sharqia Branch" },
+      "city": { "ar": "منيا القمح — الشرقية", "en": "Minya Al-Qamh" },
+      "address": { "ar": "شارع العمدة — منيا القمح", "en": "El-Omda Street — Minya Al-Qamh" },
+      "phone": "0554370440"
+    },
+    {
+      "id": "br3",
+      "isHq": false,
+      "lat": 29.9092,
+      "lng": 30.8924,
+      "badge": { "ar": "فرع الجيزة", "en": "Giza Branch" },
+      "city": { "ar": "السادس من أكتوبر", "en": "6th of October City" },
+      "address": { "ar": "٤٠ جابر بن حيان – زهراء أكتوبر الجديدة", "en": "40 Gaber Ibn Hayyan — Zahraa October El-Gadida" },
+      "phone": "01022815819"
+    },
+    {
+      "id": "br4",
+      "isHq": false,
+      "lat": 29.9982,
+      "lng": 32.5621,
+      "badge": { "ar": "فرع القناة", "en": "Suez Canal Branch" },
+      "city": { "ar": "السويس", "en": "Suez" },
+      "address": { "ar": "الجناين : الحسني — شارع صلاح شيبوب", "en": "El-Ganayen: El-Hasany — Salah Sheiboub St." },
+      "phone": "01065188153"
+    }
+  ]
+}
+;
+  async function loadContent() {
+    siteData = FALLBACK_SITE_DATA;
+    try {
+      const res = await fetch('/api/content', { cache: 'no-store' });
+      if (res.ok) siteData = await res.json();
+    } catch {}
+    renderAll();
+  }
+
+  loadContent();
+})();
+

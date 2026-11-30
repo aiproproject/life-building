@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">لايف بيلدنج للاستشارات الهندسية والتطوير</title>
+  <meta id="pageMetaDesc" name="description" content="لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات." />
+  <meta name="theme-color" content="#A61C20" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="لايف بيلدنج للاستشارات الهندسية والتطوير | نبني مستقبلك منذ ٢٠١٢" />
+  <meta property="og:description" content="شريكك الهندسي المتكامل في التصميم المعماري والإنشائي، التنفيذ والإشراف، والتشطيبات الفاخرة والمباني الذكية." />
+  <meta property="og:image" content="assets/images/real/cover-official.jpg" />
+  <meta property="og:locale" content="ar_EG" />
+
+  <link id="siteFavicon" rel="icon" href="assets/images/logo-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+  <!-- Thin Scroll Progress Line -->
+  <div class="journey-progress-track" aria-hidden="true">
+    <div class="journey-progress-fill" id="scrollJourneyBar"></div>
+  </div>
+
+  <!-- Clean Single-Row Header (5 Links Max — Uncluttered & Balanced) -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Home">
+        <img id="headerLogoImg" src="assets/images/logo-mark.svg" alt="" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title" id="brandTitleWrap">
+            <span id="brandLifeSpan" class="brand-life">لايف</span>
+            <span id="brandBuildingSpan" class="brand-building">بيلدنج</span>
+          </div>
+          <span id="brandSubSpan" class="brand-sub">للاستشارات الهندسية والتطوير</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="Primary">
+        <a href="#founder" class="nav-link" data-i18n="nav_founder">من نحن</a>
+        <a href="#services" class="nav-link" data-i18n="nav_services">خدماتنا</a>
+        <a href="#projects" class="nav-link" data-i18n="nav_projects">المشروعات</a>
+        <a href="#map-journey" class="nav-link" id="navMapLink" data-i18n="nav_map">الخريطة</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline-dark btn-sm" id="langToggle" type="button">
+          <i data-lucide="globe" class="lucide-xs"></i>
+          <span id="langLabel">English</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm hide-xs">
+          <i data-lucide="compass" class="lucide-xs"></i>
+          <span data-i18n="nav_cta">ابدأ مشروعك</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">
+          <i data-lucide="menu" class="lucide-sm"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section (Spacious, Properly Aligned, Never Clipped) -->
+  <section class="hero" id="hero">
+    <div class="hero-media">
+      <img id="heroBgImg" src="assets/images/hero-architecture.jpg" alt="" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span id="heroEyebrowText">منذ ٢٠١٢ • المباني الذكية والأنظمة البيئية</span>
+        </div>
+        <h1 id="heroTitleHeading" class="hero-title">
+          نحن لا نبني مباني فقط…<br />نحن <span class="text-accent">نبني مستقبلك</span>
+        </h1>
+        <p id="heroDescText" class="hero-desc"></p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary btn-lg">
+            <i data-lucide="sparkles" class="lucide-sm"></i>
+            <span id="heroCtaPrimary">ابدأ مشروعك الآن</span>
+          </a>
+          <a href="#map-journey" class="btn btn-outline-light btn-lg">
+            <i data-lucide="map-pin" class="lucide-sm"></i>
+            <span id="heroCtaSecondary">استكشف مواقعنا</span>
+          </a>
+        </div>
+
+        <div class="hero-stats" id="heroStatsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Founder Story & Integrated Sectors Strip -->
+  <section class="section" id="founder">
+    <div class="container">
+      <div class="founder-grid">
+        <div class="founder-visual reveal-up">
+          <div class="founder-card-frame">
+            <img id="founderImg" src="assets/images/real/model-276-1.jpg" alt="" class="founder-img" />
+            <div class="founder-quote-badge">
+              <span id="founderBadgeRole" class="badge-tag"></span>
+              <strong id="founderCardName" class="badge-name"></strong>
+              <span id="founderBadgeSub" class="badge-sub"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="founder-body reveal-up">
+          <span class="section-tag">
+            <i data-lucide="heart-handshake" class="lucide-xs"></i>
+            <span id="founderTagText"></span>
+          </span>
+          <h2 id="founderTitleText" class="section-title"></h2>
+          <blockquote id="founderQuoteText" class="founder-quote"></blockquote>
+          <p id="founderP1Text" class="founder-text"></p>
+          <p id="founderP2Text" class="founder-text"></p>
+
+          <div class="founder-signature">
+            <div class="sig-line">
+              <strong id="founderSigName"></strong>
+              <span id="founderSigRole"></span>
+            </div>
+            <a href="#contact" class="btn btn-outline-dark btn-md">
+              <i data-lucide="message-square" class="lucide-xs"></i>
+              <span data-i18n="founder_cta">تواصل مع المكتب</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact, Elegant Sectors Bar (Integrated instead of cluttered separate section) -->
+      <div class="sectors-strip reveal-up" id="sectors">
+        <div class="sectors-strip-head">
+          <span class="section-tag">
+            <i data-lucide="layers" class="lucide-xs"></i>
+            <span data-i18n="sectors_tag">قطاعاتنا</span>
+          </span>
+          <h3 data-i18n="sectors_title">نعمل في كافة القطاعات الهندسية</h3>
+        </div>
+        <div class="sectors-grid" id="sectorsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Services Section -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-header-row reveal-up">
+        <div>
+          <span class="section-tag">
+            <i data-lucide="briefcase" class="lucide-xs"></i>
+            <span data-i18n="services_tag">خدماتنا</span>
+          </span>
+          <h2 id="servicesMainTitle" class="section-title" data-i18n="services_title"></h2>
+        </div>
+        <div class="filter-pills" role="tablist">
+          <button class="filter-pill active" id="srvFilterAllBtn" data-service-filter="all"></button>
+          <button class="filter-pill" data-service-filter="design" data-i18n="filter_design"></button>
+          <button class="filter-pill" data-service-filter="execution" data-i18n="filter_exec"></button>
+          <button class="filter-pill" data-service-filter="infra" data-i18n="filter_infra"></button>
+        </div>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Projects Portfolio + Real Site Progress Strip -->
+  <section class="section section-dark" id="projects">
+    <div class="container">
+      <div class="section-header-row reveal-up">
+        <div>
+          <span class="section-tag tag-light">
+            <i data-lucide="building-2" class="lucide-xs"></i>
+            <span data-i18n="projects_tag">سابقة الأعمال</span>
+          </span>
+          <h2 class="section-title text-white" data-i18n="projects_title"></h2>
+        </div>
+        <div class="filter-pills pills-dark" role="tablist">
+          <button class="filter-pill active" data-project-filter="all" data-i18n="proj_all"></button>
+          <button class="filter-pill" data-project-filter="residential" data-i18n="proj_res"></button>
+          <button class="filter-pill" data-project-filter="commercial" data-i18n="proj_com"></button>
+          <button class="filter-pill" data-project-filter="finishing" data-i18n="proj_fin"></button>
+        </div>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+
+      <!-- Integrated Real Site Photos Strip -->
+      <div class="live-site-block reveal-up" id="field-gallery">
+        <div class="live-site-head">
+          <span class="section-tag tag-light">
+            <i data-lucide="camera" class="lucide-xs"></i>
+            <span data-i18n="gal_tag"></span>
+          </span>
+          <h3 class="text-white" data-i18n="gal_title"></h3>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Clean Minimalist Interactive Map with View Style Switcher -->
+  <section class="section" id="map-journey">
+    <div class="container">
+      <div class="section-header-row reveal-up">
+        <div>
+          <span class="section-tag">
+            <i data-lucide="globe-2" class="lucide-xs"></i>
+            <span data-i18n="map_tag">الخريطة التفاعلية</span>
+          </span>
+          <h2 id="mapJourneyTitle" class="section-title"></h2>
+          <p id="mapJourneyDesc" class="section-desc"></p>
+        </div>
+
+        <div class="map-controls-bar">
+          <button type="button" class="btn btn-outline-dark btn-sm" id="mapWorldViewBtn">
+            <i data-lucide="globe" class="lucide-xs"></i>
+            <span data-i18n="map_world_btn">العالم</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="mapAutoTourBtn">
+            <i data-lucide="play" class="lucide-xs"></i>
+            <span id="mapAutoTourLabel" data-i18n="map_tour_btn">جولة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="map-journey-shell reveal-up">
+        <aside class="map-stops-panel">
+          <div class="map-stops-tabs">
+            <button type="button" class="map-tab active" data-map-filter="all" data-i18n="map_tab_all"></button>
+            <button type="button" class="map-tab" data-map-filter="project" data-i18n="map_tab_proj"></button>
+            <button type="button" class="map-tab" data-map-filter="branch" data-i18n="map_tab_br"></button>
+          </div>
+          <div class="map-stops-list" id="mapStopsList"></div>
+        </aside>
+
+        <div class="map-stage-wrap">
+          <div id="interactiveMap" class="interactive-map map-mode-soft"></div>
+
+          <!-- Compact In-Map Style Switcher (4 Modes) -->
+          <div class="map-layers-control" id="mapLayersControl">
+            <button type="button" class="map-layers-fab" id="mapLayersToggleBtn" aria-expanded="false" aria-label="Map Styles" title="Map Styles">
+              <i data-lucide="layers" class="lucide-sm"></i>
+            </button>
+            <div class="map-layers-popover hidden" id="mapLayersPopover" role="menu">
+              <button type="button" class="map-layer-opt active" data-map-style="soft" role="menuitem">
+                <i data-lucide="sparkles" class="lucide-xs"></i>
+                <span data-i18n="map_style_soft">كرتوني مبسط</span>
+              </button>
+              <button type="button" class="map-layer-opt" data-map-style="minimal" role="menuitem">
+                <i data-lucide="map" class="lucide-xs"></i>
+                <span data-i18n="map_style_minimal">معماري هادئ</span>
+              </button>
+              <button type="button" class="map-layer-opt" data-map-style="streets" role="menuitem">
+                <i data-lucide="navigation-2" class="lucide-xs"></i>
+                <span data-i18n="map_style_streets">شوارع وتفاصيل</span>
+              </button>
+              <button type="button" class="map-layer-opt" data-map-style="satellite" role="menuitem">
+                <i data-lucide="satellite" class="lucide-xs"></i>
+                <span data-i18n="map_style_sat">قمر صناعي</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="map-active-card hidden" id="mapActiveCard">
+            <button type="button" class="map-card-close" id="mapCardClose" aria-label="Close">
+              <i data-lucide="x" class="lucide-xs"></i>
+            </button>
+            <div class="map-card-inner" id="mapCardContent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Unified Contact, Project Planner & Branches Hub -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="contact-hub-grid">
+        <!-- Left/Start Column: Contact Info, Icon Socials & Branches -->
+        <div class="contact-info-col reveal-up">
+          <span class="section-tag">
+            <i data-lucide="headset" class="lucide-xs"></i>
+            <span data-i18n="contact_tag"></span>
+          </span>
+          <h2 id="contactSectionTitle" class="section-title"></h2>
+          <p id="contactSectionDesc" class="section-desc"></p>
+
+          <div class="contact-methods" id="contactChannelsList"></div>
+
+          <!-- Icon-only Socials -->
+          <div class="social-icons-bar" id="socialIconsBar" aria-label="Social Media"></div>
+
+          <!-- Compact Branches List -->
+          <div class="branches-compact-wrap" id="branches">
+            <h4 class="branches-mini-title">
+              <i data-lucide="map-pinned" class="lucide-xs"></i>
+              <span data-i18n="branches_tag">فروعنا</span>
+            </h4>
+            <div class="branches-compact-grid" id="branchesGrid"></div>
+          </div>
+        </div>
+
+        <!-- Right/End Column: Unified Tabbed Card (Quick Message | Project Planner) -->
+        <div class="unified-form-card reveal-up" id="estimator">
+          <div class="form-mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-form-tab="quick">
+              <i data-lucide="send" class="lucide-xs"></i>
+              <span data-i18n="tab_quick_msg">رسالة سريعة</span>
+            </button>
+            <button type="button" class="mode-tab" data-form-tab="planner">
+              <i data-lucide="sliders-horizontal" class="lucide-xs"></i>
+              <span data-i18n="tab_planner">تخطيط مشروع ومعاينة</span>
+            </button>
+          </div>
+
+          <!-- Pane A: Direct Contact Form -->
+          <form class="form-tab-pane active" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cName" data-i18n="lbl_name"></label>
+                <input type="text" id="cName" required data-i18n-ph="ph_name" />
+              </div>
+              <div class="form-group">
+                <label for="cPhone" data-i18n="lbl_phone"></label>
+                <input type="tel" id="cPhone" required dir="ltr" data-i18n-ph="ph_phone" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cEmail" data-i18n="lbl_cemail"></label>
+              <input type="email" id="cEmail" dir="ltr" data-i18n-ph="ph_email" />
+            </div>
+            <div class="form-group">
+              <label for="cMessage" data-i18n="lbl_msg"></label>
+              <textarea id="cMessage" rows="3" required data-i18n-ph="ph_msg"></textarea>
+            </div>
+
+            <div class="attachment-zone-wrap" id="contactAttachWrap">
+              <label class="attach-dropzone">
+                <input type="file" id="contactFilesInput" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.dwg,.zip,.docx" hidden />
+                <i data-lucide="paperclip" class="lucide-sm"></i>
+                <div>
+                  <strong data-i18n="attach_title"></strong>
+                  <small data-i18n="attach_hint"></small>
+                </div>
+              </label>
+              <div class="attached-chips" id="contactAttachedList"></div>
+            </div>
+
+            <div class="action-pair">
+              <button type="submit" class="btn btn-primary btn-md">
+                <i data-lucide="send" class="lucide-xs"></i>
+                <span id="contactDirectBtnLabel" data-i18n="form_submit_direct"></span>
+              </button>
+              <button type="button" id="contactWaBtn" class="btn btn-outline-dark btn-md">
+                <i data-lucide="message-circle" class="lucide-xs"></i>
+                <span data-i18n="form_submit_wa"></span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Pane B: Project Planner / Estimator -->
+          <form class="form-tab-pane" id="estimatorForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="estSector" data-i18n="lbl_sector"></label>
+                <select id="estSector" required></select>
+              </div>
+              <div class="form-group">
+                <label for="estService" data-i18n="lbl_service"></label>
+                <select id="estService" required></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="estArea"><span data-i18n="lbl_area"></span> (<span id="areaValue" dir="ltr">200</span> <span data-i18n="sqm"></span>)</label>
+                <input type="range" id="estArea" min="60" max="2500" step="20" value="200" />
+              </div>
+              <div class="form-group">
+                <label for="estBranch" data-i18n="lbl_branch"></label>
+                <select id="estBranch" required></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="estClientName" data-i18n="lbl_opt_name"></label>
+                <input type="text" id="estClientName" data-i18n-ph="ph_name" />
+              </div>
+              <div class="form-group">
+                <label for="estClientPhone" data-i18n="lbl_opt_phone"></label>
+                <input type="text" id="estClientPhone" dir="ltr" data-i18n-ph="ph_phone" />
+              </div>
+            </div>
+
+            <div class="attachment-zone-wrap" id="estAttachWrap">
+              <label class="attach-dropzone">
+                <input type="file" id="estFilesInput" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.dwg,.zip,.docx" hidden />
+                <i data-lucide="upload-cloud" class="lucide-sm"></i>
+                <div>
+                  <strong data-i18n="attach_title"></strong>
+                  <small data-i18n="attach_hint"></small>
+                </div>
+              </label>
+              <div class="attached-chips" id="estAttachedList"></div>
+            </div>
+
+            <div class="estimator-summary" id="estSummary">
+              <span class="summary-label" data-i18n="est_summary_lbl"></span>
+              <p id="estSummaryText"></p>
+            </div>
+
+            <div class="action-pair">
+              <button type="button" id="estEmailBtn" class="btn btn-primary btn-md">
+                <i data-lucide="send" class="lucide-xs"></i>
+                <span id="estEmailBtnLabel" data-i18n="est_email_btn"></span>
+              </button>
+              <button type="submit" class="btn btn-outline-dark btn-md">
+                <i data-lucide="message-circle" class="lucide-xs"></i>
+                <span data-i18n="est_submit"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Clean Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img id="footerLogoImg" src="assets/images/logo-mark.svg" alt="" class="footer-logo" />
+        <div>
+          <strong id="footerBrandName">لايف بيلدنج</strong>
+          <p id="footerTaglineText"></p>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>© <span id="yearNow">2026</span> <span id="footerCopyBrand"></span> — <span data-i18n="rights"></span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a id="floatingWaBtn" href="https://wa.me/201065188153" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="WhatsApp">
+    <i data-lucide="message-circle" class="lucide-md"></i>
+  </a>
+
+  <!-- Project Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">
+        <i data-lucide="x" class="lucide-sm"></i>
+      </button>
+      <div class="modal-slider-wrap" id="modalSliderWrap">
+        <img id="modalImg" src="" alt="" class="modal-img" />
+        <button type="button" class="modal-slide-nav modal-prev hidden" id="modalPrevBtn" aria-label="Previous">
+          <i data-lucide="chevron-right" class="lucide-sm"></i>
+        </button>
+        <button type="button" class="modal-slide-nav modal-next hidden" id="modalNextBtn" aria-label="Next">
+          <i data-lucide="chevron-left" class="lucide-sm"></i>
+        </button>
+        <span class="modal-slide-counter hidden" id="modalSlideCounter">1 / 1</span>
+      </div>
+      <div class="modal-slide-caption hidden" id="modalSlideCaption"></div>
+      <div class="modal-thumbs hidden" id="modalThumbs"></div>
+      <div class="modal-body">
+        <span id="modalTag" class="section-tag"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul id="modalSpecs" class="check-list"></ul>
+        <div class="action-pair modal-actions">
+          <a id="modalWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md">
+            <i data-lucide="message-circle" class="lucide-xs"></i>
+            <span data-i18n="modal_cta"></span>
+          </a>
+          <a id="modalEmail" href="#contact" class="btn btn-outline-dark btn-md">
+            <i data-lucide="send" class="lucide-xs"></i>
+            <span data-i18n="modal_email_cta"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+      <button class="modal-close" id="lightboxClose" type="button" aria-label="Close">
+        <i data-lucide="x" class="lucide-sm"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/vendor/lucide.min.js?v=6"></script>
+  <script src="assets/vendor/leaflet.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

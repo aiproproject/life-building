@@ -1,0 +1,8 @@
+node_modules/
+.env
+tools/
+data/admin-auth.json
+data/mail-config.json
+data/inquiries.json
+data/inquiry-attachments/
+data/backups/

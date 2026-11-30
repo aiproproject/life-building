@@ -1,0 +1,718 @@
+{
+  "settings": {
+    "brandName": {
+      "ar": "لايف بيلدنج",
+      "en": "LIFE BUILDING"
+    },
+    "brandPart1": {
+      "ar": "لايف",
+      "en": "LIFE"
+    },
+    "brandPart2": {
+      "ar": "بيلدنج",
+      "en": "BUILDING"
+    },
+    "brandSub": {
+      "ar": "للاستشارات الهندسية والتطوير",
+      "en": "Engineering Consultations & Development"
+    },
+    "logoUrl": "assets/images/logo-mark.svg",
+    "faviconUrl": "assets/images/logo-mark.svg",
+    "coverUrl": "assets/images/real/cover-official.jpg",
+    "primaryColor": "#A61C20",
+    "secondaryColor": "#1B282E",
+    "accentColor": "#FF575C",
+    "enableAnimations": true,
+    "enableMapJourney": true,
+    "enableAttachments": true,
+    "mapSectionTitle": {
+      "ar": "رحلة استكشاف مشروعاتنا وفروعنا",
+      "en": "Interactive Project & Branch Discovery Map"
+    },
+    "mapSectionDesc": {
+      "ar": "تنقّل عبر الخريطة التفاعلية من العالم إلى قلب مواقعنا الهندسية بضغطة واحدة.",
+      "en": "Fly seamlessly from the world map straight into our active engineering sites and offices."
+    },
+    "sinceBadge": {
+      "ar": "منذ ٢٠١٢",
+      "en": "Since 2012"
+    },
+    "topbarHq": {
+      "ar": "المقر الرئيسي: العاشر من رمضان — الأردنية",
+      "en": "HQ: 10th of Ramadan City — Al-Ordoneya"
+    },
+    "seoTitle": {
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير | نبني مستقبلك",
+      "en": "Life Building | Engineering Consultations & Development"
+    },
+    "seoDescription": {
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات.",
+      "en": "Life Building Engineering Consultations & Development since 2012 — Smart buildings, architectural & structural design, execution, and luxury finishing."
+    },
+    "footerTagline": {
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير — نبني مستقبلك منذ ٢٠١٢",
+      "en": "Life Building Engineering Consultations & Development — We build your future since 2012"
+    }
+  },
+  "journeySteps": [
+    {
+      "id": "js1",
+      "icon": "compass",
+      "target": "#founder",
+      "title": { "ar": "١. اكتشف رؤيتنا", "en": "1. Our Vision" },
+      "sub": { "ar": "خبرة وضمان منذ ٢٠١٢", "en": "Trusted Since 2012" }
+    },
+    {
+      "id": "js2",
+      "icon": "layers",
+      "target": "#services",
+      "title": { "ar": "٢. استكشف خدماتنا", "en": "2. Our Services" },
+      "sub": { "ar": "١١ خدمة هندسية متكاملة", "en": "11 Integrated Services" }
+    },
+    {
+      "id": "js3",
+      "icon": "globe-2",
+      "target": "#map-journey",
+      "title": { "ar": "٣. جولة الخريطة والموقع", "en": "3. Live Map Tour" },
+      "sub": { "ar": "شاهد مشاريعنا على الطبيعة", "en": "Explore Real Sites" }
+    },
+    {
+      "id": "js4",
+      "icon": "paperclip",
+      "target": "#estimator",
+      "title": { "ar": "٤. أرفق مخططك وابدأ", "en": "4. Attach & Start" },
+      "sub": { "ar": "إرسال مباشر للمكتب الهندسي", "en": "Direct Engineering Review" }
+    }
+  ],
+  "contact": {
+    "primaryPhone": "01065188153",
+    "secondaryPhone": "01022815819",
+    "landline": "0554370440",
+    "whatsappNumber": "201065188153",
+    "email": "lifebuilding@consultant.com",
+    "sectionTitle": {
+      "ar": "هل لديك مشروع أو مخطط هندسي؟",
+      "en": "Have a Project or Blueprint to Discuss?"
+    },
+    "sectionDesc": {
+      "ar": "أرسل تفاصيلك أو أرفق ملفات مشروعك مباشرة وسيتواصل معك فريقنا الهندسي فوراً.",
+      "en": "Send your inquiry or attach your project files directly for an immediate engineering review."
+    },
+    "channels": [
+      {
+        "id": "ch1",
+        "icon": "smartphone",
+        "label": { "ar": "الجوال والواتساب", "en": "Mobile & WhatsApp" },
+        "value": "01065188153 / 01022815819",
+        "href": "tel:01065188153",
+        "copyValue": ""
+      },
+      {
+        "id": "ch2",
+        "icon": "phone",
+        "label": { "ar": "الهاتف الأرضي", "en": "Landline Office" },
+        "value": "0554370440",
+        "href": "tel:0554370440",
+        "copyValue": ""
+      },
+      {
+        "id": "ch3",
+        "icon": "mail",
+        "label": { "ar": "البريد الرسمي", "en": "Official Email" },
+        "value": "lifebuilding@consultant.com",
+        "href": "#contactForm",
+        "copyValue": "lifebuilding@consultant.com"
+      }
+    ],
+    "socials": [
+      {
+        "id": "soc1",
+        "icon": "facebook",
+        "label": { "ar": "فيسبوك", "en": "Facebook" },
+        "url": "https://www.facebook.com/lifebuilding6/"
+      },
+      {
+        "id": "soc2",
+        "icon": "instagram",
+        "label": { "ar": "إنستجرام", "en": "Instagram" },
+        "url": "https://www.instagram.com/lifebuilding2012/"
+      },
+      {
+        "id": "soc3",
+        "icon": "message-circle",
+        "label": { "ar": "واتساب مباشر", "en": "WhatsApp" },
+        "url": "https://wa.me/201065188153"
+      },
+      {
+        "id": "soc4",
+        "icon": "map-pin",
+        "label": { "ar": "موقع المقر على الخريطة", "en": "Headquarters Location" },
+        "url": "#map-journey"
+      }
+    ]
+  },
+  "hero": {
+    "backgroundImage": "assets/images/hero-architecture.jpg",
+    "eyebrow": {
+      "ar": "منذ ٢٠١٢ • المباني الذكية والأنظمة البيئية",
+      "en": "Since 2012 • Smart Buildings & Environmental Systems"
+    },
+    "titleLine1": {
+      "ar": "نحن لا نبني مباني فقط…",
+      "en": "We Don’t Just Build Structures…"
+    },
+    "titlePrefix": {
+      "ar": "نحن",
+      "en": "We"
+    },
+    "titleHighlight": {
+      "ar": "نبني مستقبلك",
+      "en": "Build Your Future"
+    },
+    "description": {
+      "ar": "شريكك الهندسي المتكامل في التصميم المعماري والإنشائي، التنفيذ والإشراف، والتشطيبات الفاخرة للمشروعات السكنية والإدارية والصناعية والتجارية والطبية.",
+      "en": "Your integrated engineering partner for architectural & structural design, site supervision, and luxury finishing across residential, commercial, industrial, and medical developments."
+    },
+    "ctaPrimary": {
+      "ar": "ابدأ مشروعك الآن",
+      "en": "Start Your Project"
+    },
+    "ctaSecondary": {
+      "ar": "استكشف الخريطة التفاعلية",
+      "en": "Explore Live Map"
+    },
+    "stats": [
+      {
+        "id": "st1",
+        "icon": "award",
+        "num": "+14",
+        "label": {
+          "ar": "عاماً من الخبرة",
+          "en": "Years of Excellence"
+        }
+      },
+      {
+        "id": "st2",
+        "icon": "map-pinned",
+        "num": "4",
+        "label": {
+          "ar": "فروع رئيسية",
+          "en": "Regional Branches"
+        }
+      },
+      {
+        "id": "st3",
+        "icon": "briefcase",
+        "num": "11",
+        "label": {
+          "ar": "خدمة هندسية",
+          "en": "Engineering Services"
+        }
+      },
+      {
+        "id": "st4",
+        "icon": "building-2",
+        "num": "6",
+        "label": {
+          "ar": "قطاعات متخصصة",
+          "en": "Core Sectors"
+        }
+      }
+    ]
+  },
+  "founder": {
+    "image": "assets/images/real/model-276-1.jpg",
+    "badgeRole": {
+      "ar": "المؤسس والمدير التنفيذي",
+      "en": "Founder & Managing Director"
+    },
+    "cardName": {
+      "ar": "م. محمد ج. شلبي",
+      "en": "ENG. MOHAMED G. SHALABY"
+    },
+    "badgeSub": {
+      "ar": "رؤية هندسية مستدامة منذ ٢٠١٢",
+      "en": "Sustainable Engineering Vision Since 2012"
+    },
+    "tag": {
+      "ar": "رسالة من القلب",
+      "en": "A Word From the Heart"
+    },
+    "title": {
+      "ar": "المبنى عندنا مش طوب وأسمنت… ده حُلم عُمر وأمان عيلة",
+      "en": "A Building Isn’t Just Bricks & Mortar… It’s a Lifetime Dream and Family Security"
+    },
+    "quote": {
+      "ar": "«لما بدأنا رحلة لايف بيلدنج سنة ٢٠١٢ في العاشر من رمضان، كان عهدنا مع كل عميل بسيط وصادق: إننا نشتغل في مشروعك كأنه بيتنا الشخصي. كل عمود خرسانة، وكل حجر في الواجهة، وكل تفصيلة تشطيب وراها تعب سنين وأحلام ناس وثقت فينا.»",
+      "en": "“When we started Life Building in 2012 in 10th of Ramadan City, our promise to every client was simple and sincere: we build your project as if it were our own home. Behind every concrete column, every facade stone, and every detail lies the dreams of families who trusted us.”"
+    },
+    "paragraph1": {
+      "ar": "العميل اللي بيسلّمنا أرضه أو وحدته بيسلّمنا أمانة غالية. عشان كده نهتم بالأساس المتين، والخامة اللي تعيش العمر كله، والأنظمة الذكية والبيئية اللي توفّر راحة وأمان ليك ولأولادك النهاردة وبكره.",
+      "en": "Entrusting us with your land or property is a responsibility we honor deeply. We focus on solid structural foundations, enduring materials, and smart eco-systems engineered for generational comfort."
+    },
+    "paragraph2": {
+      "ar": "شعارنا «نبني مستقبلك» هو التزام يومي مني ومن كل مهندس وفني في الموقع إنك تستلم فخامة حقيقية تشرّفك وبأعلى معايير الضمير الهندسي.",
+      "en": "Our motto “We Build Your Future” is a daily commitment from me and every engineer on site to deliver timeless quality with uncompromising engineering integrity."
+    },
+    "signatureName": {
+      "ar": "م. محمد ج. شلبي",
+      "en": "Eng. Mohamed G. Shalaby"
+    },
+    "signatureRole": {
+      "ar": "مؤسس شركة لايف بيلدنج للاستشارات الهندسية والتطوير",
+      "en": "Founder, Life Building Engineering Consultations & Development"
+    }
+  },
+  "sectors": [
+    {
+      "id": "sec1",
+      "icon": "building-2",
+      "title": { "ar": "المشروعات السكنية", "en": "Residential" },
+      "desc": {
+        "ar": "فيلات وعمارات سكنية متكاملة من الأساسات حتى تسليم المفتاح.",
+        "en": "Villas and residential buildings delivered from foundations to turnkey handover."
+      }
+    },
+    {
+      "id": "sec2",
+      "icon": "briefcase",
+      "title": { "ar": "المشروعات الإدارية", "en": "Administrative" },
+      "desc": {
+        "ar": "مقار شركات ومبانٍ إدارية ذكية ببنية تقنية وبيئية متطورة.",
+        "en": "Corporate headquarters and smart office buildings with modern infrastructure."
+      }
+    },
+    {
+      "id": "sec3",
+      "icon": "factory",
+      "title": { "ar": "المشروعات الصناعية", "en": "Industrial" },
+      "desc": {
+        "ar": "مصانع وهياكل معدنية ومستودعات بالمدن الصناعية الكبرى.",
+        "en": "Factories, steel structures, and warehouses across major industrial zones."
+      }
+    },
+    {
+      "id": "sec4",
+      "icon": "store",
+      "title": { "ar": "المشروعات التجارية", "en": "Commercial" },
+      "desc": {
+        "ar": "مولات ومعارض ومراكز تجارية بواجهات عصرية جاذبة للاستثمار.",
+        "en": "Malls, showrooms, and retail hubs featuring contemporary architectural facades."
+      }
+    },
+    {
+      "id": "sec5",
+      "icon": "heart-pulse",
+      "title": { "ar": "المشروعات الطبية", "en": "Medical" },
+      "desc": {
+        "ar": "مراكز طبية وعيادات ومستشفيات وفق أدق الاشتراطات القياسية.",
+        "en": "Clinics, medical centers, and healthcare facilities built to strict standards."
+      }
+    },
+    {
+      "id": "sec6",
+      "icon": "landmark",
+      "title": { "ar": "المشروعات الخدمية", "en": "Public & Service" },
+      "desc": {
+        "ar": "منشآت تعليمية وخدمية وأعمال طرق وبنية تحتية ولاندسكيب.",
+        "en": "Educational facilities, road networks, utilities infrastructure, and landscaping."
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "srv1",
+      "category": "design",
+      "icon": "compass",
+      "title": { "ar": "الاستشارات الهندسية", "en": "Engineering Consultations" },
+      "desc": {
+        "ar": "دراسات جدوى فنية ومراجعة مخططات واستشارات للمباني الذكية والبيئية.",
+        "en": "Technical feasibility studies, blueprint reviews, and smart building consulting."
+      }
+    },
+    {
+      "id": "srv2",
+      "category": "design",
+      "icon": "pencil-ruler",
+      "title": { "ar": "التصميمات المعمارية والإنشائية", "en": "Architectural & Structural Design" },
+      "desc": {
+        "ar": "مخططات معمارية ثلاثية الأبعاد وحسابات إنشائية دقيقة تحقق الأمان والجمال.",
+        "en": "3D architectural concepts and precise structural engineering calculations."
+      }
+    },
+    {
+      "id": "srv3",
+      "category": "execution",
+      "icon": "hard-hat",
+      "title": { "ar": "التنفيذ والإشراف", "en": "Execution & Supervision" },
+      "desc": {
+        "ar": "تنفيذ كافة بنود الخرسانات والمباني تحت إشراف هندسي مباشر في الموقع.",
+        "en": "Full concrete and construction execution under dedicated on-site supervision."
+      }
+    },
+    {
+      "id": "srv4",
+      "category": "execution",
+      "icon": "paint-roller",
+      "title": { "ar": "التشطيبات والديكورات", "en": "Interior & Exterior Finishing" },
+      "desc": {
+        "ar": "تشطيبات داخلية فاخرة وواجهات حجر هاشمي وعصرية بأعلى جودة.",
+        "en": "Luxury interior fit-outs, Hashmi stone cladding, and modern facades."
+      }
+    },
+    {
+      "id": "srv5",
+      "category": "infra",
+      "icon": "file-check-2",
+      "title": { "ar": "التراخيص والمصالحات", "en": "Permits & Reconciliation" },
+      "desc": {
+        "ar": "إعداد الملفات الهندسية وتقارير السلامة وإنهاء إجراءات التراخيص والتصالح.",
+        "en": "Engineering dossiers, structural safety reports, and permit processing."
+      }
+    },
+    {
+      "id": "srv6",
+      "category": "infra",
+      "icon": "map-pinned",
+      "title": { "ar": "أعمال المساحة", "en": "Land Surveying" },
+      "desc": {
+        "ar": "الرفع المساحي الدقيق وتوقيع المحاور الهندسية بأحدث الأجهزة.",
+        "en": "High-precision land surveying and axis layout using modern instruments."
+      }
+    },
+    {
+      "id": "srv7",
+      "category": "execution",
+      "icon": "shield-check",
+      "title": { "ar": "تدعيم وترميم المنشآت", "en": "Structural Strengthening" },
+      "desc": {
+        "ar": "فحص العناصر الإنشائية ومعالجة الشروخ وتدعيم الأساسات والأعمدة.",
+        "en": "Structural diagnostics, crack remediation, and foundation strengthening."
+      }
+    },
+    {
+      "id": "srv8",
+      "category": "execution",
+      "icon": "layers",
+      "title": { "ar": "المنشآت المعدنية", "en": "Steel Structures" },
+      "desc": {
+        "ar": "تصميم وتصنيع وتركيب الهناجر والمصانع والمنشآت المعدنية.",
+        "en": "Design, fabrication, and erection of industrial hangars and steel structures."
+      }
+    },
+    {
+      "id": "srv9",
+      "category": "infra",
+      "icon": "wrench",
+      "title": { "ar": "البنية التحتية والمرافق", "en": "Utilities Infrastructure" },
+      "desc": {
+        "ar": "تنفيذ وصيانة شبكات المياه والصرف والكهرباء للمجمعات والمصانع.",
+        "en": "Water, sewage, and electrical network execution and maintenance."
+      }
+    },
+    {
+      "id": "srv10",
+      "category": "infra",
+      "icon": "route",
+      "title": { "ar": "رصف وصيانة الطرق", "en": "Road Paving & Works" },
+      "desc": {
+        "ar": "أعمال التسوية والأسفلت والإنترلوك والبردورات وصيانة الطرق.",
+        "en": "Grading, asphalt paving, interlock walkways, and road maintenance."
+      }
+    },
+    {
+      "id": "srv11",
+      "category": "design",
+      "icon": "trees",
+      "title": { "ar": "تصميم وتنفيذ اللاندسكيب", "en": "Landscape Architecture" },
+      "desc": {
+        "ar": "تنسيق الحدائق والمسطحات الخضراء والممرات والإضاءة الخارجية.",
+        "en": "Outdoor gardens, green courtyards, walkways, and architectural lighting."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "category": "residential",
+      "lat": 30.2985,
+      "lng": 31.7442,
+      "zoom": 14,
+      "image": "assets/images/real/model-276-1.jpg",
+      "slides": [
+        {
+          "image": "assets/images/real/model-276-1.jpg",
+          "caption": {
+            "ar": "الواجهة الكلاسيكية النهائية بعد التشطيب والإضاءة المعمارية",
+            "en": "Final classical facade after exterior finishing and lighting"
+          }
+        },
+        {
+          "image": "assets/images/real/model-276-2.jpg",
+          "caption": {
+            "ar": "مرحلة الهيكل الخرساني والمباني طبقاً للكود المصري",
+            "en": "Reinforced concrete structure & masonry per Egyptian Code"
+          }
+        },
+        {
+          "image": "assets/images/project-housing-276.jpg",
+          "caption": {
+            "ar": "التصور المعماري المعتمد قبل بدء أعمال التنفيذ",
+            "en": "Approved architectural visualization prior to execution"
+          }
+        }
+      ],
+      "badge": { "ar": "سكني", "en": "Residential" },
+      "location": { "ar": "العاشر من رمضان — مناطق المجاورة", "en": "10th of Ramadan City" },
+      "title": { "ar": "مشروع نموذج ٢٧٦ إسكان اجتماعي", "en": "Social Housing Model 276" },
+      "summary": {
+        "ar": "تنفيذ متكامل من الهيكل الخرساني والمباني وحتى الواجهات الكلاسيكية الفاخرة.",
+        "en": "Complete execution from reinforced concrete structure to classical stone facades."
+      },
+      "fullDesc": {
+        "ar": "تنفيذ متكامل لمشروع سكني بأراضي مناطق المجاورة في العاشر من رمضان، من مرحلة الحفر والأساسات والهيكل الخرساني وحتى التشطيبات الخارجية الكلاسيكية وتسليم الواجهات.",
+        "en": "End-to-end execution of a residential building in 10th of Ramadan City from excavation and concrete structure through classic-modern exterior facade finishing."
+      },
+      "specs": {
+        "ar": [
+          "تنفيذ كامل للهيكل الخرساني والمباني طبقاً للكود المصري",
+          "واجهات كلاسيكية فاخرة وأسوار مصممة بعناية مع إضاءة معمارية",
+          "إشراف هندسي مباشر في الموقع والتزام كامل بجدول التسليم"
+        ],
+        "en": [
+          "Full reinforced concrete structure & masonry per Egyptian Code",
+          "Classic architectural facades and perimeter walls with exterior lighting",
+          "Direct on-site engineering supervision and strict schedule compliance"
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "category": "finishing",
+      "lat": 30.311,
+      "lng": 31.758,
+      "zoom": 14,
+      "image": "assets/images/real/site-hashmi-2.jpg",
+      "slides": [
+        {
+          "image": "assets/images/real/site-hashmi-2.jpg",
+          "caption": {
+            "ar": "تكسيات الحجر الهاشمي والعقود المعمارية للأسوار والمداخل",
+            "en": "Hashmi stone cladding and classical archways for perimeter walls"
+          }
+        },
+        {
+          "image": "assets/images/real/site-hashmi-1.jpg",
+          "caption": {
+            "ar": "تأسيس المحارة الهندسية والحليات المعمارية بدقة عالية",
+            "en": "Precision leveled plastering and architectural facade moldings"
+          }
+        },
+        {
+          "image": "assets/images/real/site-hashmi-3.jpg",
+          "caption": {
+            "ar": "استلام هندسي مباشر في الموقع على كل تفصيلة تشطيب",
+            "en": "Direct on-site engineering inspection on every finishing detail"
+          }
+        }
+      ],
+      "badge": { "ar": "تشطيبات فاخرة", "en": "Luxury Finishing" },
+      "location": { "ar": "العاشر من رمضان — من قلب الموقع", "en": "10th of Ramadan — Live Site" },
+      "title": { "ar": "أعمال المحارة والواجهات بالحجر الهاشمي", "en": "Plastering & Hashmi Stone Facades" },
+      "summary": {
+        "ar": "محارة هندسية دقيقة وتكسيات حجر هاشمي للواجهات والأسوار بتسليم هندسي معتمد.",
+        "en": "Precision plastering and natural Hashmi stone cladding for facades and boundary walls."
+      },
+      "fullDesc": {
+        "ar": "الانتهاء من أعمال المحارة الهندسية الدقيقة وتركيب الحجر الهاشمي للواجهات والأسوار، بتسليم هندسي عالي الجودة يتحمل الظروف الجوية لسنوات طويلة.",
+        "en": "Precision engineering plastering and Hashmi stone facade cladding delivered on site with strict quality control."
+      },
+      "specs": {
+        "ar": [
+          "محارة هندسية على بؤج وأوتار لضمان استقامة الزوايا والأسطح",
+          "تكسيات حجر هاشمي وعقود معمارية للأسوار والمداخل",
+          "مراجعة فنية واستلام هندسي لكل بند قبل الانتقال للمرحلة التالية"
+        ],
+        "en": [
+          "Precision leveled plastering ensuring true architectural lines",
+          "Hashmi stone cladding and classical archways for boundary walls",
+          "Technical inspection and engineering sign-off at every stage"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "category": "commercial",
+      "lat": 29.9385,
+      "lng": 30.9135,
+      "zoom": 13,
+      "image": "assets/images/project-smart-commercial.jpg",
+      "slides": [
+        {
+          "image": "assets/images/project-smart-commercial.jpg",
+          "caption": {
+            "ar": "واجهات زجاجية مزدوجة العزل وأنظمة مباني ذكية BMS",
+            "en": "Double-glazed curtain walls integrated with smart BMS controls"
+          }
+        },
+        {
+          "image": "assets/images/hero-architecture.jpg",
+          "caption": {
+            "ar": "تصميم معماري عصري مستدام يدمج الإضاءة والتهوية الطبيعية",
+            "en": "Modern sustainable architecture integrating daylight & ventilation"
+          }
+        }
+      ],
+      "badge": { "ar": "إداري / طبي", "en": "Admin & Medical" },
+      "location": { "ar": "السادس من أكتوبر — المدن الجديدة", "en": "6th of October City" },
+      "title": { "ar": "مجمع ذكي متعدد الاستخدامات", "en": "Smart Mixed-Use Complex" },
+      "summary": {
+        "ar": "مبنى ذكي يدمج الأنظمة البيئية والطاقة النظيفة مع واجهات الزجاج والمنشآت المعدنية.",
+        "en": "Smart complex integrating eco-systems, solar energy, and insulated glass curtain walls."
+      },
+      "fullDesc": {
+        "ar": "تصميم وتنفيذ مبنى إداري وطبي ذكي يدمج الأنظمة البيئية والطاقة الشمسية مع واجهات زجاجية مزدوجة العزل الحراري وهياكل معدنية حديثة.",
+        "en": "Design and build of a smart administrative & medical complex integrating environmental systems, rooftop solar power, and insulated glass/steel facades."
+      },
+      "specs": {
+        "ar": [
+          "أنظمة تحكم ذكية في الإضاءة والتكييف وإدارة الطاقة",
+          "تجهيز وحدات طبية وإدارية وفق اشتراطات السلامة والتهوية القياسية",
+          "استخدام ألواح طاقة شمسية وحلول مستدامة لتقليل تكاليف التشغيل"
+        ],
+        "en": [
+          "Building Management System (BMS) for smart lighting, HVAC, and energy control",
+          "Medical and office units engineered to strict ventilation and safety standards",
+          "Solar integration and sustainable materials reducing operational costs"
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "category": "commercial",
+      "lat": 29.9737,
+      "lng": 32.5263,
+      "zoom": 13,
+      "image": "assets/images/hero-architecture.jpg",
+      "slides": [
+        {
+          "image": "assets/images/hero-architecture.jpg",
+          "caption": {
+            "ar": "تطوير عمراني متكامل ومساحات خضراء وإضاءة ليلية راقية",
+            "en": "Integrated urban development with green spaces and night lighting"
+          }
+        },
+        {
+          "image": "assets/images/project-housing-276.jpg",
+          "caption": {
+            "ar": "تنسيق محاور الحركة واللاندسكيب الخارجي للمجمعات السكنية",
+            "en": "Outdoor walkways and landscape architecture for residential blocks"
+          }
+        }
+      ],
+      "badge": { "ar": "تطوير عمراني", "en": "Urban Development" },
+      "location": { "ar": "السويس والشرقية", "en": "Suez & Al-Sharqia" },
+      "title": { "ar": "تطوير عمراني ولاندسكيب مستدام", "en": "Sustainable Urban & Landscape Works" },
+      "summary": {
+        "ar": "تنسيق المسطحات الخضراء وشبكات البنية التحتية والطرق للمشروعات السكنية والتجارية.",
+        "en": "Green courtyards, utilities infrastructure, and internal road networks."
+      },
+      "fullDesc": {
+        "ar": "تخطيط وتنفيذ أعمال البنية التحتية، رصف الطرق الداخلية، وتصميم اللاندسكيب والمسطحات الخضراء للمجمعات السكنية والتجارية.",
+        "en": "Planning and execution of utilities infrastructure, internal road paving, and sustainable landscaping for residential and commercial developments."
+      },
+      "specs": {
+        "ar": [
+          "تصميم وتنفيذ شبكات المياه والصرف والكهرباء الخارجية",
+          "أعمال رصف الأسفلت والإنترلوك والبردورات وفق المواصفات القياسية",
+          "تنسيق حدائق ومناطق جلوس وإضاءة معمارية خارجية موفرة للطاقة"
+        ],
+        "en": [
+          "External water, sewage, and power infrastructure networks",
+          "Asphalt paving, interlock walkways, and curbs built to standard specs",
+          "Landscaped courtyards with energy-efficient architectural lighting"
+        ]
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "id": "g1",
+      "image": "assets/images/real/model-276-2.jpg",
+      "step": { "ar": "المرحلة ١: الهيكل والمباني", "en": "Phase 1: Structure & Masonry" },
+      "caption": {
+        "ar": "تنفيذ الخرسانات وأعمال الطوب الأحمر في مشروع نموذج ٢٧٦",
+        "en": "Reinforced concrete and red-brick masonry works at Model 276"
+      }
+    },
+    {
+      "id": "g2",
+      "image": "assets/images/real/site-hashmi-1.jpg",
+      "step": { "ar": "المرحلة ٢: المحارة والواجهات", "en": "Phase 2: Plastering & Facades" },
+      "caption": {
+        "ar": "تشطيب المحارة وتأسيس الحليات المعمارية للواجهات",
+        "en": "Precision plastering and architectural moldings preparation"
+      }
+    },
+    {
+      "id": "g3",
+      "image": "assets/images/real/site-hashmi-2.jpg",
+      "step": { "ar": "المرحلة ٣: الحجر الهاشمي", "en": "Phase 3: Hashmi Stone Cladding" },
+      "caption": {
+        "ar": "تكسيات الحجر الهاشمي والعقود المعمارية للأسوار والمداخل",
+        "en": "Hashmi stone facades and classical archways for boundary walls"
+      }
+    },
+    {
+      "id": "g4",
+      "image": "assets/images/real/site-hashmi-3.jpg",
+      "step": { "ar": "المرحلة ٤: دقة التسليم", "en": "Phase 4: Handover Precision" },
+      "caption": {
+        "ar": "إشراف هندسي مباشر في الموقع على أدق التفاصيل",
+        "en": "Direct on-site engineering supervision down to the finest detail"
+      }
+    }
+  ],
+  "branches": [
+    {
+      "id": "br1",
+      "isHq": true,
+      "lat": 30.2912,
+      "lng": 31.7419,
+      "badge": { "ar": "المقر الرئيسي", "en": "Headquarters" },
+      "city": { "ar": "العاشر من رمضان — الشرقية", "en": "10th of Ramadan City" },
+      "address": { "ar": "الأردنية — بجوار عتريس للسيراميك (٤٤٦٢٩)", "en": "Al-Ordoneya — Next to Etris Ceramics (44629)" },
+      "phone": "01065188153"
+    },
+    {
+      "id": "br2",
+      "isHq": false,
+      "lat": 30.5119,
+      "lng": 31.3536,
+      "badge": { "ar": "فرع الشرقية", "en": "Al-Sharqia Branch" },
+      "city": { "ar": "منيا القمح — الشرقية", "en": "Minya Al-Qamh" },
+      "address": { "ar": "شارع العمدة — منيا القمح", "en": "El-Omda Street — Minya Al-Qamh" },
+      "phone": "0554370440"
+    },
+    {
+      "id": "br3",
+      "isHq": false,
+      "lat": 29.9092,
+      "lng": 30.8924,
+      "badge": { "ar": "فرع الجيزة", "en": "Giza Branch" },
+      "city": { "ar": "السادس من أكتوبر", "en": "6th of October City" },
+      "address": { "ar": "٤٠ جابر بن حيان – زهراء أكتوبر الجديدة", "en": "40 Gaber Ibn Hayyan — Zahraa October El-Gadida" },
+      "phone": "01022815819"
+    },
+    {
+      "id": "br4",
+      "isHq": false,
+      "lat": 29.9982,
+      "lng": 32.5621,
+      "badge": { "ar": "فرع القناة", "en": "Suez Canal Branch" },
+      "city": { "ar": "السويس", "en": "Suez" },
+      "address": { "ar": "الجناين : الحسني — شارع صلاح شيبوب", "en": "El-Ganayen: El-Hasany — Salah Sheiboub St." },
+      "phone": "01065188153"
+    }
+  ]
+}

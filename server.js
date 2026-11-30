@@ -1,0 +1,1355 @@
+const http = require('node:http');
+const fs = require('node:fs');
+const fsp = require('node:fs/promises');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const net = require('node:net');
+const tls = require('node:tls');
+const zlib = require('node:zlib');
+
+const PORT = Number(process.env.PORT) || 4173;
+const HOST = process.env.HOST || '0.0.0.0';
+const ROOT_DIR = __dirname;
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+const BACKUP_DIR = path.join(DATA_DIR, 'backups');
+const ATTACHMENTS_DIR = path.join(DATA_DIR, 'inquiry-attachments');
+const UPLOADS_DIR = path.join(ROOT_DIR, 'assets', 'images', 'uploads');
+
+const CONTENT_FILE = path.join(DATA_DIR, 'site-content.json');
+const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
+const AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
+const MAIL_CONFIG_FILE = path.join(DATA_DIR, 'mail-config.json');
+
+const SESSION_COOKIE = 'lb_admin_sid';
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+const MAX_ADMIN_JSON_BYTES = 14 * 1024 * 1024; // 14MB
+const MAX_INQUIRY_JSON_BYTES = 22 * 1024 * 1024; // Supports up to 15MB base64 attachments
+const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // 8MB per admin image
+const MAX_ATTACHMENT_BYTES = 15 * 1024 * 1024; // 15MB total inquiry attachments
+const MAX_ATTACHMENTS_COUNT = 4;
+
+const sessions = new Map();
+const loginAttempts = new Map();
+const inquiryRate = new Map();
+
+// Periodic cleanup of expired sessions & rate-limit records (prevents memory leaks)
+setInterval(() => {
+  const now = Date.now();
+  for (const [sid, sess] of sessions.entries()) {
+    if (now > sess.expiresAt) sessions.delete(sid);
+  }
+  for (const [ip, rec] of loginAttempts.entries()) {
+    if (now > rec.resetAt) loginAttempts.delete(ip);
+  }
+  for (const [ip, rec] of inquiryRate.entries()) {
+    if (now > rec.resetAt) inquiryRate.delete(ip);
+  }
+}, 10 * 60 * 1000).unref();
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.pdf': 'application/pdf',
+  '.zip': 'application/zip',
+  '.dwg': 'application/acad',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8'
+};
+
+const BLOCKED_PREFIXES = ['/data', '/node_modules', '/tools', '/.'];
+const BLOCKED_FILES = new Set([
+  '/server.js',
+  '/package.json',
+  '/package-lock.json',
+  '/dockerfile',
+  '/render.yaml',
+  '/start-global.bat'
+]);
+
+function hashPassword(password, saltHex = crypto.randomBytes(16).toString('hex')) {
+  const derived = crypto.scryptSync(String(password), Buffer.from(saltHex, 'hex'), 64);
+  return { salt: saltHex, hash: derived.toString('hex') };
+}
+
+function verifyPassword(password, saltHex, expectedHashHex) {
+  try {
+    const derived = crypto.scryptSync(String(password), Buffer.from(saltHex, 'hex'), 64);
+    const expected = Buffer.from(expectedHashHex, 'hex');
+    if (derived.length !== expected.length) return false;
+    return crypto.timingSafeEqual(derived, expected);
+  } catch {
+    return false;
+  }
+}
+
+function safeEqualStr(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+// Deep strip prototype pollution keys (__proto__, constructor, prototype)
+function stripDangerousKeys(value) {
+  if (Array.isArray(value)) {
+    return value.map(stripDangerousKeys);
+  }
+  if (value && typeof value === 'object') {
+    const clean = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+      clean[k] = stripDangerousKeys(v);
+    }
+    return clean;
+  }
+  return value;
+}
+
+async function atomicWriteJson(filePath, data) {
+  const tmpPath = `${filePath}.${crypto.randomBytes(6).toString('hex')}.tmp`;
+  await fsp.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf8');
+  await fsp.rename(tmpPath, filePath);
+}
+
+async function readJsonSafe(filePath, fallback) {
+  try {
+    const raw = await fsp.readFile(filePath, 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+async function ensureStorageInitialized() {
+  await fsp.mkdir(DATA_DIR, { recursive: true });
+  await fsp.mkdir(BACKUP_DIR, { recursive: true });
+  await fsp.mkdir(ATTACHMENTS_DIR, { recursive: true });
+  await fsp.mkdir(UPLOADS_DIR, { recursive: true });
+
+  if (!fs.existsSync(INQUIRIES_FILE)) {
+    await atomicWriteJson(INQUIRIES_FILE, []);
+  }
+
+  if (!fs.existsSync(AUTH_FILE)) {
+    const initUser = process.env.ADMIN_USERNAME || 'admin';
+    const initPass = process.env.ADMIN_PASSWORD || 'LifeBuilding@2026!';
+    const { salt, hash } = hashPassword(initPass);
+    await atomicWriteJson(AUTH_FILE, {
+      username: initUser,
+      salt,
+      hash,
+      updatedAt: new Date().toISOString()
+    });
+  }
+
+  if (!fs.existsSync(MAIL_CONFIG_FILE)) {
+    await atomicWriteJson(MAIL_CONFIG_FILE, {
+      enabled: false,
+      provider: 'smtp',
+      receiverEmail: process.env.MAIL_TO || 'lifebuilding@consultant.com',
+      senderName: 'Life Building Website',
+      smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
+      smtpPort: Number(process.env.SMTP_PORT) || 465,
+      smtpSecure: true,
+      smtpUser: process.env.SMTP_USER || '',
+      smtpPass: process.env.SMTP_PASS || '',
+      resendApiKey: process.env.RESEND_API_KEY || '',
+      resendFrom: process.env.RESEND_FROM || 'onboarding@resend.dev',
+      web3formsKey: process.env.WEB3FORMS_KEY || '',
+      gdriveEnabled: false,
+      gdriveMode: 'webhook', // 'webhook' (Apps Script Web App) | 'oauth' (Drive REST API)
+      gdriveWebhookUrl: process.env.GDRIVE_WEBHOOK_URL || '',
+      gdriveWebhookSecret: process.env.GDRIVE_WEBHOOK_SECRET || '',
+      gdriveFolderId: process.env.GDRIVE_FOLDER_ID || '',
+      gdriveAccessToken: process.env.GDRIVE_ACCESS_TOKEN || ''
+    });
+  }
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function sanitizeSafeUrl(url, allowRelative = true) {
+  const s = String(url ?? '').trim();
+  if (!s) return '';
+  if (/^(javascript|vbscript|data):/i.test(s)) return '';
+  if (/^(https?:|tel:|mailto:)/i.test(s)) return s;
+  if (allowRelative && (s.startsWith('assets/') || s.startsWith('/assets/') || s.startsWith('#'))) return s;
+  return '';
+}
+
+function setSecurityHeaders(res, isNoIndex = false) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), payment=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://nominatim.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+  );
+  if (isNoIndex) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+}
+
+function sendJson(res, statusCode, payload) {
+  setSecurityHeaders(res, true);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store'
+  });
+  res.end(JSON.stringify(payload));
+}
+
+function parseCookies(req) {
+  const header = req.headers.cookie || '';
+  const out = {};
+  header.split(';').forEach((part) => {
+    const idx = part.indexOf('=');
+    if (idx > 0) {
+      const k = part.slice(0, idx).trim();
+      const v = part.slice(idx + 1).trim();
+      try {
+        out[k] = decodeURIComponent(v);
+      } catch {
+        out[k] = v;
+      }
+    }
+  });
+  return out;
+}
+
+function getClientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    return xff.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function getActiveSession(req) {
+  const cookies = parseCookies(req);
+  const sid = cookies[SESSION_COOKIE];
+  if (!sid) return null;
+  const session = sessions.get(sid);
+  if (!session) return null;
+  if (Date.now() > session.expiresAt) {
+    sessions.delete(sid);
+    return null;
+  }
+  return { sid, ...session };
+}
+
+function requireAdmin(req, res, checkCsrf = true) {
+  const session = getActiveSession(req);
+  if (!session) {
+    sendJson(res, 401, { error: 'Unauthorized session. Please sign in.' });
+    return null;
+  }
+  if (checkCsrf) {
+    const headerToken = req.headers['x-csrf-token'];
+    if (!safeEqualStr(String(headerToken || ''), session.csrfToken)) {
+      sendJson(res, 403, { error: 'Invalid CSRF token. Please reload the page.' });
+      return null;
+    }
+  }
+  return session;
+}
+
+function readRequestBody(req, maxBytes = MAX_ADMIN_JSON_BYTES) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try {
+        const raw = Buffer.concat(chunks).toString('utf8');
+        const parsed = raw ? JSON.parse(raw) : {};
+        resolve(stripDangerousKeys(parsed));
+      } catch {
+        reject(new Error('INVALID_JSON'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+// Strict magic-byte validation for Admin images
+function detectImageExtension(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 12) return null;
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return '.jpg';
+  if (
+    buffer[0] === 0x89 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x4e &&
+    buffer[3] === 0x47 &&
+    buffer[4] === 0x0d &&
+    buffer[5] === 0x0a &&
+    buffer[6] === 0x1a &&
+    buffer[7] === 0x0a
+  ) {
+    return '.png';
+  }
+  if (buffer.subarray(0, 4).toString('ascii') === 'RIFF' && buffer.subarray(8, 12).toString('ascii') === 'WEBP') {
+    return '.webp';
+  }
+  if (buffer[0] === 0x00 && buffer[1] === 0x00 && buffer[2] === 0x01 && buffer[3] === 0x00) {
+    return '.ico';
+  }
+  return null;
+}
+
+// Strict magic-byte validation for Client Inquiry Attachments (Images, PDF, AutoCAD DWG, ZIP/DOCX)
+function detectSafeAttachmentType(buffer, originalName = '') {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 8) return null;
+  const imgExt = detectImageExtension(buffer);
+  if (imgExt) {
+    return { ext: imgExt, mime: MIME_TYPES[imgExt] || 'image/jpeg' };
+  }
+  // PDF: %PDF-
+  if (buffer.subarray(0, 5).toString('ascii') === '%PDF-') {
+    return { ext: '.pdf', mime: 'application/pdf' };
+  }
+  // AutoCAD DWG: AC10..
+  if (buffer.subarray(0, 4).toString('ascii') === 'AC10') {
+    return { ext: '.dwg', mime: 'application/acad' };
+  }
+  // ZIP / Office OpenXML (PK\x03\x04)
+  if (buffer[0] === 0x50 && buffer[1] === 0x4b && buffer[2] === 0x03 && buffer[3] === 0x04) {
+    const lower = String(originalName).toLowerCase();
+    if (lower.endsWith('.docx')) {
+      return { ext: '.docx', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+    }
+    if (lower.endsWith('.xlsx')) {
+      return { ext: '.xlsx', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+    }
+    return { ext: '.zip', mime: 'application/zip' };
+  }
+  return null;
+}
+
+// --- Google Drive Cloud Sync (Apps Script Webhook OR Drive v3 REST API) ---
+async function syncAttachmentsToGoogleDrive(inquiry, savedFiles, cfgOverride = null) {
+  const cfg = cfgOverride || (await readJsonSafe(MAIL_CONFIG_FILE, {}));
+  if (!cfg.gdriveEnabled || !savedFiles.length) {
+    return { synced: false, driveLinks: [] };
+  }
+
+  // Mode 1: Google Apps Script Web App Webhook (Zero OAuth expiration, creates client subfolder in Drive!)
+  if (cfg.gdriveMode === 'webhook' && cfg.gdriveWebhookUrl) {
+    const url = sanitizeSafeUrl(cfg.gdriveWebhookUrl, false);
+    if (!url.startsWith('https://script.google.com/')) {
+      throw new Error('رابط Google Drive Apps Script يجب أن يبدأ بـ https://script.google.com/');
+    }
+
+    const payload = {
+      secret: cfg.gdriveWebhookSecret || '',
+      folderId: cfg.gdriveFolderId || '',
+      clientName: inquiry.name,
+      clientPhone: inquiry.phone,
+      inquiryId: inquiry.id,
+      files: savedFiles.map((f) => ({
+        name: f.originalName,
+        mimeType: f.mime,
+        base64: f.buffer.toString('base64')
+      }))
+    };
+
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      redirect: 'follow',
+      body: JSON.stringify(payload)
+    });
+    if (!resp.ok) {
+      throw new Error(`Google Drive Webhook HTTP ${resp.status}`);
+    }
+    const result = await resp.json().catch(() => ({}));
+    return {
+      synced: Boolean(result.ok !== false),
+      folderUrl: sanitizeSafeUrl(result.folderUrl || '', false),
+      driveLinks: Array.isArray(result.files)
+        ? result.files.map((x) => ({ name: cleanText(x.name, 120), url: sanitizeSafeUrl(x.url, false) }))
+        : []
+    };
+  }
+
+  // Mode 2: Direct Google Drive v3 API with Bearer Token + Folder ID
+  if (cfg.gdriveMode === 'oauth' && cfg.gdriveAccessToken) {
+    const driveLinks = [];
+    for (const f of savedFiles) {
+      const boundary = `lb_drive_${crypto.randomBytes(8).toString('hex')}`;
+      const meta = {
+        name: `${inquiry.name} - ${f.originalName}`,
+        parents: cfg.gdriveFolderId ? [cfg.gdriveFolderId.trim()] : undefined
+      };
+      const preamble = Buffer.from(
+        `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: ${f.mime}\r\n\r\n`,
+        'utf8'
+      );
+      const ending = Buffer.from(`\r\n--${boundary}--`, 'utf8');
+      const multipartBody = Buffer.concat([preamble, f.buffer, ending]);
+
+      const resp = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${cfg.gdriveAccessToken.trim()}`,
+          'Content-Type': `multipart/related; boundary=${boundary}`
+        },
+        body: multipartBody
+      });
+      if (!resp.ok) {
+        const txt = await resp.text();
+        throw new Error(`Google Drive API Error: ${txt.slice(0, 180)}`);
+      }
+      const data = await resp.json();
+      driveLinks.push({
+        name: f.originalName,
+        url: data.webViewLink || `https://drive.google.com/file/d/${data.id}/view`
+      });
+    }
+    return { synced: true, folderUrl: cfg.gdriveFolderId ? `https://drive.google.com/drive/folders/${cfg.gdriveFolderId}` : '', driveLinks };
+  }
+
+  return { synced: false, driveLinks: [] };
+}
+
+// --- Native Direct SMTP Client ---
+function sendSmtpMail({ host, port, secure, user, pass, fromEmail, fromName, toEmail, replyTo, subject, htmlBody }) {
+  return new Promise((resolve, reject) => {
+    let socket = null;
+    let buffer = '';
+    let settled = false;
+    let currentWaiter = null;
+
+    const finish = (err, res) => {
+      if (settled) return;
+      settled = true;
+      try {
+        socket?.destroy();
+      } catch {}
+      if (err) reject(err);
+      else resolve(res);
+    };
+
+    const timeout = setTimeout(() => finish(new Error('SMTP connection timed out.')), 15000);
+
+    const onData = (chunk) => {
+      buffer += chunk.toString('utf8');
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || '';
+      for (const line of lines) {
+        if (!line) continue;
+        if (/^\d{3} /.test(line) || /^\d{3}$/.test(line)) {
+          const code = Number(line.slice(0, 3));
+          const waiter = currentWaiter;
+          currentWaiter = null;
+          if (waiter) waiter({ code, line });
+        }
+      }
+    };
+
+    const waitReply = () =>
+      new Promise((res, rej) => {
+        currentWaiter = ({ code, line }) => {
+          if (code >= 400) rej(new Error(`SMTP Error (${code}): ${line}`));
+          else res({ code, line });
+        };
+      });
+
+    const sendCmd = async (cmd) => {
+      const p = waitReply();
+      socket.write(`${cmd}\r\n`);
+      return p;
+    };
+
+    const attachListeners = (sock) => {
+      sock.on('data', onData);
+      sock.on('error', (err) => {
+        clearTimeout(timeout);
+        finish(err);
+      });
+      sock.on('close', () => {
+        clearTimeout(timeout);
+        if (!settled) finish(new Error('SMTP connection closed unexpectedly.'));
+      });
+    };
+
+    const runConversation = async () => {
+      try {
+        await waitReply();
+        await sendCmd('EHLO lifebuilding.local');
+
+        if (!secure) {
+          await sendCmd('STARTTLS');
+          socket.removeAllListeners('data');
+          socket.removeAllListeners('error');
+          socket.removeAllListeners('close');
+          socket = await new Promise((resTls, rejTls) => {
+            const tlsSock = tls.connect({ socket, servername: host }, () => resTls(tlsSock));
+            tlsSock.once('error', rejTls);
+          });
+          attachListeners(socket);
+          await sendCmd('EHLO lifebuilding.local');
+        }
+
+        await sendCmd('AUTH LOGIN');
+        await sendCmd(Buffer.from(user, 'utf8').toString('base64'));
+        await sendCmd(Buffer.from(pass, 'utf8').toString('base64'));
+
+        await sendCmd(`MAIL FROM:<${fromEmail}>`);
+        await sendCmd(`RCPT TO:<${toEmail}>`);
+        await sendCmd('DATA');
+
+        const encodedSubject = `=?UTF-8?B?${Buffer.from(subject, 'utf8').toString('base64')}?=`;
+        const encodedFromName = `=?UTF-8?B?${Buffer.from(fromName || 'Life Building', 'utf8').toString('base64')}?=`;
+        const bodyBase64 = Buffer.from(htmlBody, 'utf8').toString('base64').replace(/(.{76})/g, '$1\r\n');
+
+        const headers = [
+          `From: ${encodedFromName} <${fromEmail}>`,
+          `To: <${toEmail}>`,
+          replyTo ? `Reply-To: <${replyTo}>` : null,
+          `Subject: ${encodedSubject}`,
+          `Date: ${new Date().toUTCString()}`,
+          `Message-ID: <${Date.now()}.${crypto.randomBytes(6).toString('hex')}@lifebuilding>`,
+          'MIME-Version: 1.0',
+          'Content-Type: text/html; charset=UTF-8',
+          'Content-Transfer-Encoding: base64',
+          '',
+          bodyBase64,
+          '.'
+        ]
+          .filter((x) => x !== null)
+          .join('\r\n');
+
+        await sendCmd(headers);
+        try {
+          await sendCmd('QUIT');
+        } catch {}
+        clearTimeout(timeout);
+        finish(null, { ok: true });
+      } catch (err) {
+        clearTimeout(timeout);
+        finish(err);
+      }
+    };
+
+    socket = secure ? tls.connect({ host, port, servername: host }) : net.connect({ host, port });
+    attachListeners(socket);
+    runConversation();
+  });
+}
+
+function buildInquiryEmailHtml(inquiry) {
+  const isEst = inquiry.type === 'estimator';
+  const badge = isEst ? 'طلب معاينة / حاسبة مشروعات' : 'رسالة تواصل مباشر';
+  const attachmentsHtml =
+    Array.isArray(inquiry.attachments) && inquiry.attachments.length
+      ? `<div style="margin-top:16px;padding:12px 16px;background:#F0F7FF;border-radius:8px">
+          <strong>المرفقات (${inquiry.attachments.length}):</strong>
+          <ul style="margin:6px 0 0;padding-right:18px">
+            ${inquiry.attachments
+              .map(
+                (a) =>
+                  `<li>${escapeHtml(a.originalName)} (${Math.round((a.size || 0) / 1024)} KB) ${
+                    a.driveUrl ? `— <a href="${escapeHtml(a.driveUrl)}">فتح في Google Drive</a>` : ''
+                  }</li>`
+              )
+              .join('')}
+          </ul>
+          ${inquiry.driveLink ? `<p style="margin-top:6px"><strong>رابط Google Drive المرفق من العميل:</strong> <a href="${escapeHtml(inquiry.driveLink)}">${escapeHtml(inquiry.driveLink)}</a></p>` : ''}
+        </div>`
+      : inquiry.driveLink
+      ? `<p style="margin-top:14px"><strong>رابط ملفات خارجي (Google Drive):</strong> <a href="${escapeHtml(inquiry.driveLink)}">${escapeHtml(inquiry.driveLink)}</a></p>`
+      : '';
+
+  return `
+  <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e7ee;border-radius:12px;overflow:hidden;background:#ffffff">
+    <div style="background:#1B282E;color:#ffffff;padding:20px 24px;border-bottom:4px solid #A61C20">
+      <h2 style="margin:0;font-size:18px">لايف بيلدنج للاستشارات الهندسية والتطوير</h2>
+      <p style="margin:4px 0 0;color:#FF8A8E;font-size:13px">${escapeHtml(badge)}</p>
+    </div>
+    <div style="padding:24px;color:#1B282E;line-height:1.8">
+      <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <tr><td style="padding:8px 0;color:#52616B;width:140px"><strong>الاسم:</strong></td><td>${escapeHtml(inquiry.name)}</td></tr>
+        ${inquiry.phone ? `<tr><td style="padding:8px 0;color:#52616B"><strong>رقم الهاتف:</strong></td><td dir="ltr">${escapeHtml(inquiry.phone)}</td></tr>` : ''}
+        ${inquiry.email ? `<tr><td style="padding:8px 0;color:#52616B"><strong>البريد الإلكتروني:</strong></td><td dir="ltr">${escapeHtml(inquiry.email)}</td></tr>` : ''}
+        ${inquiry.sector ? `<tr><td style="padding:8px 0;color:#52616B"><strong>القطاع:</strong></td><td>${escapeHtml(inquiry.sector)}</td></tr>` : ''}
+        ${inquiry.service ? `<tr><td style="padding:8px 0;color:#52616B"><strong>الخدمة المطلوبة:</strong></td><td>${escapeHtml(inquiry.service)}</td></tr>` : ''}
+        ${inquiry.area ? `<tr><td style="padding:8px 0;color:#52616B"><strong>المساحة التقريبية:</strong></td><td>${escapeHtml(inquiry.area)} م²</td></tr>` : ''}
+        ${inquiry.branch ? `<tr><td style="padding:8px 0;color:#52616B"><strong>الفرع / النطاق:</strong></td><td>${escapeHtml(inquiry.branch)}</td></tr>` : ''}
+      </table>
+      ${inquiry.message ? `<div style="margin-top:16px;padding:14px;background:#F6F8FA;border-right:4px solid #A61C20;border-radius:6px"><strong>التفاصيل / الرسالة:</strong><br/>${escapeHtml(inquiry.message).replace(/\n/g, '<br/>')}</div>` : ''}
+      ${attachmentsHtml}
+      <p style="margin-top:20px;font-size:12px;color:#7B8794">تاريخ الطلب: ${new Date(inquiry.createdAt).toLocaleString('ar-EG')}</p>
+    </div>
+  </div>`;
+}
+
+async function dispatchDirectEmail(inquiry, overrideConfig = null) {
+  const cfg = overrideConfig || (await readJsonSafe(MAIL_CONFIG_FILE, {}));
+  const content = await readJsonSafe(CONTENT_FILE, {});
+  const toEmail = cleanText(cfg.receiverEmail || content?.contact?.email || 'lifebuilding@consultant.com', 150);
+
+  if (!cfg.enabled) {
+    return { sent: false, reason: 'MAIL_NOT_CONFIGURED_YET' };
+  }
+
+  const subject =
+    inquiry.type === 'estimator'
+      ? `طلب معاينة هندسية جديد: ${inquiry.service || inquiry.sector || inquiry.name}`
+      : `رسالة تواصل جديدة من الموقع: ${inquiry.name}`;
+  const htmlBody = buildInquiryEmailHtml(inquiry);
+
+  if (cfg.provider === 'smtp') {
+    if (!cfg.smtpHost || !cfg.smtpUser || !cfg.smtpPass) {
+      throw new Error('بيانات خادم SMTP غير مكتملة.');
+    }
+    await sendSmtpMail({
+      host: cfg.smtpHost.trim(),
+      port: Number(cfg.smtpPort) || 465,
+      secure: Boolean(cfg.smtpSecure),
+      user: cfg.smtpUser.trim(),
+      pass: cfg.smtpPass,
+      fromEmail: cfg.smtpUser.trim(),
+      fromName: cfg.senderName || 'Life Building Website',
+      toEmail,
+      replyTo: inquiry.email || undefined,
+      subject,
+      htmlBody
+    });
+    return { sent: true, provider: 'smtp' };
+  }
+
+  if (cfg.provider === 'resend') {
+    if (!cfg.resendApiKey) throw new Error('مفتاح Resend API غير مُدخل.');
+    const resp = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${cfg.resendApiKey.trim()}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        from: cfg.resendFrom || 'Life Building <onboarding@resend.dev>',
+        to: [toEmail],
+        reply_to: inquiry.email || undefined,
+        subject,
+        html: htmlBody
+      })
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text();
+      throw new Error(`Resend API Error: ${errTxt.slice(0, 180)}`);
+    }
+    return { sent: true, provider: 'resend' };
+  }
+
+  if (cfg.provider === 'web3forms') {
+    if (!cfg.web3formsKey) throw new Error('مفتاح Web3Forms غير مُدخل.');
+    const resp = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: cfg.web3formsKey.trim(),
+        subject,
+        from_name: cfg.senderName || 'Life Building Website',
+        name: inquiry.name,
+        phone: inquiry.phone,
+        email: inquiry.email || toEmail,
+        sector: inquiry.sector,
+        service: inquiry.service,
+        area: inquiry.area,
+        branch: inquiry.branch,
+        drive_link: inquiry.driveLink || '',
+        message: inquiry.message || `${inquiry.service} - ${inquiry.sector} (${inquiry.area}m²)`
+      })
+    });
+    if (!resp.ok) throw new Error('تعذر الإرسال عبر Web3Forms.');
+    return { sent: true, provider: 'web3forms' };
+  }
+
+  return { sent: false, reason: 'UNKNOWN_PROVIDER' };
+}
+
+function validateSiteContent(body) {
+  if (!body || typeof body !== 'object') return 'Invalid site content object.';
+  const requiredObjKeys = ['settings', 'contact', 'hero', 'founder'];
+  for (const key of requiredObjKeys) {
+    if (!body[key] || typeof body[key] !== 'object') {
+      return `Missing or invalid section (${key}).`;
+    }
+  }
+  const requiredArrKeys = ['sectors', 'services', 'projects', 'gallery', 'branches'];
+  for (const key of requiredArrKeys) {
+    if (!Array.isArray(body[key])) {
+      return `List (${key}) must be an array.`;
+    }
+  }
+  return null;
+}
+
+async function listMediaFiles() {
+  const dirs = [
+    { dir: path.join(ROOT_DIR, 'assets', 'images', 'uploads'), prefix: 'assets/images/uploads/' },
+    { dir: path.join(ROOT_DIR, 'assets', 'images', 'real'), prefix: 'assets/images/real/' },
+    { dir: path.join(ROOT_DIR, 'assets', 'images'), prefix: 'assets/images/' }
+  ];
+  const allowedExts = new Set(['.jpg', '.jpeg', '.png', '.webp', '.svg', '.ico']);
+  const results = [];
+
+  for (const { dir, prefix } of dirs) {
+    try {
+      const entries = await fsp.readdir(dir, { withFileTypes: true });
+      for (const entry of entries) {
+        if (!entry.isFile()) continue;
+        const ext = path.extname(entry.name).toLowerCase();
+        if (!allowedExts.has(ext)) continue;
+        const stat = await fsp.stat(path.join(dir, entry.name));
+        results.push({
+          name: entry.name,
+          url: `${prefix}${entry.name}`,
+          size: stat.size,
+          mtime: stat.mtimeMs
+        });
+      }
+    } catch {}
+  }
+  return results.sort((a, b) => b.mtime - a.mtime);
+}
+
+function cleanText(val, maxLen = 1000) {
+  return String(val ?? '').trim().slice(0, maxLen);
+}
+
+function sanitizeFilenameDisplay(name) {
+  return String(name ?? 'attachment')
+    .replace(/[^\w\u0600-\u06FF.\- ()]/g, '_')
+    .slice(0, 90);
+}
+
+async function handleApi(req, res, pathname) {
+  // 1. Public: Get live site content
+  if (req.method === 'GET' && pathname === '/api/content') {
+    const content = await readJsonSafe(CONTENT_FILE, {});
+    return sendJson(res, 200, content);
+  }
+
+  // 2. Public: Submit inquiry + Secure File Attachments + Google Drive Sync + Direct Email
+  if (req.method === 'POST' && pathname === '/api/inquiries') {
+    const ip = getClientIp(req);
+    const now = Date.now();
+    const rate = inquiryRate.get(ip);
+    if (rate && now < rate.resetAt && rate.count >= 15) {
+      return sendJson(res, 429, { error: 'Too many requests. Please wait a few minutes.' });
+    }
+    if (!rate || now >= rate.resetAt) {
+      inquiryRate.set(ip, { count: 1, resetAt: now + 10 * 60 * 1000 });
+    } else {
+      rate.count += 1;
+    }
+
+    const body = await readRequestBody(req, MAX_INQUIRY_JSON_BYTES);
+    const type = body.type === 'estimator' ? 'estimator' : 'contact';
+    const channel = cleanText(body.channel || 'direct', 30);
+    const driveLinkRaw = cleanText(body.driveLink || '', 400);
+    const safeDriveLink = driveLinkRaw ? sanitizeSafeUrl(driveLinkRaw, false) : '';
+
+    // Validate & store client file attachments securely inside isolated data/inquiry-attachments
+    const incomingFiles = Array.isArray(body.files) ? body.files.slice(0, MAX_ATTACHMENTS_COUNT) : [];
+    const savedAttachments = [];
+    const memoryBuffersForDrive = [];
+    let totalBytes = 0;
+
+    for (const f of incomingFiles) {
+      const dataUrl = String(f?.dataUrl || '');
+      const b64Idx = dataUrl.indexOf(';base64,');
+      if (b64Idx === -1) continue;
+      const b64Data = dataUrl.slice(b64Idx + 8);
+      if (!/^[A-Za-z0-9+/=\r\n]+$/.test(b64Data)) continue;
+
+      const buf = Buffer.from(b64Data, 'base64');
+      totalBytes += buf.length;
+      if (totalBytes > MAX_ATTACHMENT_BYTES) {
+        return sendJson(res, 400, { error: 'Total attachment size exceeds 15MB limit.' });
+      }
+
+      const safeName = sanitizeFilenameDisplay(f.name || 'file');
+      const detected = detectSafeAttachmentType(buf, safeName);
+      if (!detected) {
+        return sendJson(res, 400, {
+          error: 'Unsupported attachment format. Allowed: PDF, JPG, PNG, WebP, AutoCAD DWG, ZIP, DOCX.'
+        });
+      }
+
+      const storedName = `att_${Date.now()}_${crypto.randomBytes(6).toString('hex')}${detected.ext}`;
+      await fsp.writeFile(path.join(ATTACHMENTS_DIR, storedName), buf);
+
+      savedAttachments.push({
+        storedName,
+        originalName: safeName,
+        mime: detected.mime,
+        size: buf.length,
+        driveUrl: ''
+      });
+      memoryBuffersForDrive.push({
+        originalName: safeName,
+        mime: detected.mime,
+        buffer: buf
+      });
+    }
+
+    const inquiry = {
+      id: `inq_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`,
+      type,
+      channel,
+      status: 'new',
+      createdAt: new Date().toISOString(),
+      name: cleanText(body.name, 120) || (type === 'estimator' ? 'Project Estimator Client' : 'Website Visitor'),
+      phone: cleanText(body.phone, 40),
+      email: cleanText(body.email, 120),
+      sector: cleanText(body.sector, 100),
+      service: cleanText(body.service, 140),
+      area: cleanText(body.area, 40),
+      branch: cleanText(body.branch, 100),
+      message: cleanText(body.message, 2000),
+      driveLink: safeDriveLink,
+      driveFolderUrl: '',
+      attachments: savedAttachments,
+      driveSynced: false,
+      emailDispatched: false,
+      emailError: '',
+      adminNote: ''
+    };
+
+    if (type === 'contact' && (!inquiry.name || !inquiry.phone || !inquiry.message)) {
+      return sendJson(res, 400, { error: 'Name, phone, and message are required.' });
+    }
+
+    // 1. Sync attachments to Google Drive if configured
+    if (memoryBuffersForDrive.length > 0) {
+      try {
+        const driveRes = await syncAttachmentsToGoogleDrive(inquiry, memoryBuffersForDrive);
+        inquiry.driveSynced = Boolean(driveRes.synced);
+        inquiry.driveFolderUrl = driveRes.folderUrl || '';
+        if (Array.isArray(driveRes.driveLinks)) {
+          driveRes.driveLinks.forEach((dl, idx) => {
+            if (inquiry.attachments[idx] && dl.url) {
+              inquiry.attachments[idx].driveUrl = dl.url;
+            }
+          });
+        }
+      } catch (driveErr) {
+        inquiry.driveSynced = false;
+        inquiry.emailError = cleanText(`Drive: ${driveErr.message}`, 200);
+      }
+    }
+
+    // 2. Dispatch direct server-side email
+    try {
+      const mailResult = await dispatchDirectEmail(inquiry);
+      inquiry.emailDispatched = Boolean(mailResult.sent);
+    } catch (mailErr) {
+      inquiry.emailDispatched = false;
+      inquiry.emailError = cleanText(mailErr.message, 300);
+    }
+
+    const inquiries = await readJsonSafe(INQUIRIES_FILE, []);
+    inquiries.unshift(inquiry);
+    await atomicWriteJson(INQUIRIES_FILE, inquiries.slice(0, 1000));
+
+    return sendJson(res, 201, {
+      ok: true,
+      id: inquiry.id,
+      attachmentsCount: savedAttachments.length,
+      driveSynced: inquiry.driveSynced,
+      emailDispatched: inquiry.emailDispatched
+    });
+  }
+
+  // 3. Auth: Check session
+  if (req.method === 'GET' && pathname === '/api/auth/me') {
+    const session = getActiveSession(req);
+    if (!session) return sendJson(res, 200, { authenticated: false });
+    return sendJson(res, 200, {
+      authenticated: true,
+      username: session.username,
+      csrfToken: session.csrfToken
+    });
+  }
+
+  // 4. Auth: Login
+  if (req.method === 'POST' && pathname === '/api/auth/login') {
+    const ip = getClientIp(req);
+    const now = Date.now();
+    const record = loginAttempts.get(ip);
+    if (record && now < record.resetAt && record.count >= 5) {
+      const waitSec = Math.ceil((record.resetAt - now) / 1000);
+      return sendJson(res, 429, {
+        error: `Account temporarily locked against brute-force. Retry in ${waitSec}s.`
+      });
+    }
+
+    const body = await readRequestBody(req, 16 * 1024);
+    const username = cleanText(body.username, 80);
+    const password = String(body.password ?? '');
+
+    const auth = await readJsonSafe(AUTH_FILE, null);
+    const userOk = auth && safeEqualStr(username, auth.username);
+    const passOk = auth && verifyPassword(password, auth.salt, auth.hash);
+
+    if (!userOk || !passOk) {
+      if (!record || now >= record.resetAt) {
+        loginAttempts.set(ip, { count: 1, resetAt: now + 15 * 60 * 1000 });
+      } else {
+        record.count += 1;
+      }
+      return sendJson(res, 401, { error: 'Invalid username or password / اسم المستخدم أو كلمة المرور غير صحيحة' });
+    }
+
+    loginAttempts.delete(ip);
+    const sid = crypto.randomBytes(32).toString('hex');
+    const csrfToken = crypto.randomBytes(24).toString('hex');
+    sessions.set(sid, {
+      username: auth.username,
+      csrfToken,
+      expiresAt: now + SESSION_TTL_MS
+    });
+
+    const isSecure = req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
+    const cookieParts = [
+      `${SESSION_COOKIE}=${sid}`,
+      'HttpOnly',
+      'SameSite=Strict',
+      'Path=/',
+      `Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`
+    ];
+    if (isSecure) cookieParts.push('Secure');
+
+    setSecurityHeaders(res, true);
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Set-Cookie': cookieParts.join('; ')
+    });
+    return res.end(JSON.stringify({ ok: true, username: auth.username, csrfToken }));
+  }
+
+  // 5. Auth: Logout
+  if (req.method === 'POST' && pathname === '/api/auth/logout') {
+    const session = getActiveSession(req);
+    if (session) sessions.delete(session.sid);
+    setSecurityHeaders(res, true);
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Set-Cookie': `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`
+    });
+    return res.end(JSON.stringify({ ok: true }));
+  }
+
+  // --- Admin Protected Endpoints ---
+
+  // 6. Secure Admin-Only Attachment Download
+  if (req.method === 'GET' && pathname.startsWith('/api/admin/attachments/')) {
+    if (!requireAdmin(req, res, false)) return;
+    const requested = path.basename(decodeURIComponent(pathname.slice('/api/admin/attachments/'.length)));
+    if (!/^att_\d+_[a-f0-9]+\.[a-z0-9]+$/i.test(requested)) {
+      return sendJson(res, 400, { error: 'Invalid attachment identifier.' });
+    }
+    const fullPath = path.join(ATTACHMENTS_DIR, requested);
+    if (!fs.existsSync(fullPath)) {
+      return sendJson(res, 404, { error: 'Attachment file not found.' });
+    }
+
+    const ext = path.extname(requested).toLowerCase();
+    setSecurityHeaders(res, true);
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Content-Disposition': `attachment; filename="${requested}"`,
+      'Cache-Control': 'private, no-store'
+    });
+    return fs.createReadStream(fullPath).pipe(res);
+  }
+
+  // 7. Save full site content
+  if (req.method === 'PUT' && pathname === '/api/admin/content') {
+    if (!requireAdmin(req, res, true)) return;
+    const body = await readRequestBody(req, MAX_ADMIN_JSON_BYTES);
+    const validationErr = validateSiteContent(body);
+    if (validationErr) return sendJson(res, 400, { error: validationErr });
+
+    try {
+      const current = await readJsonSafe(CONTENT_FILE, null);
+      if (current) {
+        await atomicWriteJson(path.join(BACKUP_DIR, 'site-content-latest.bak.json'), current);
+      }
+    } catch {}
+
+    await atomicWriteJson(CONTENT_FILE, body);
+    return sendJson(res, 200, { ok: true, savedAt: new Date().toISOString() });
+  }
+
+  // 8. Restore last backup
+  if (req.method === 'POST' && pathname === '/api/admin/restore-backup') {
+    if (!requireAdmin(req, res, true)) return;
+    const backup = await readJsonSafe(path.join(BACKUP_DIR, 'site-content-latest.bak.json'), null);
+    if (!backup) return sendJson(res, 404, { error: 'No automatic backup found.' });
+    await atomicWriteJson(CONTENT_FILE, backup);
+    return sendJson(res, 200, { ok: true, content: backup });
+  }
+
+  // 9. Mail & Google Drive Configuration
+  if (req.method === 'GET' && pathname === '/api/admin/mail-config') {
+    if (!requireAdmin(req, res, false)) return;
+    const cfg = await readJsonSafe(MAIL_CONFIG_FILE, {});
+    return sendJson(res, 200, {
+      enabled: Boolean(cfg.enabled),
+      provider: cfg.provider || 'smtp',
+      receiverEmail: cfg.receiverEmail || '',
+      senderName: cfg.senderName || 'Life Building Website',
+      smtpHost: cfg.smtpHost || 'smtp.gmail.com',
+      smtpPort: Number(cfg.smtpPort) || 465,
+      smtpSecure: cfg.smtpSecure !== false,
+      smtpUser: cfg.smtpUser || '',
+      hasSmtpPass: Boolean(cfg.smtpPass),
+      resendFrom: cfg.resendFrom || 'onboarding@resend.dev',
+      hasResendKey: Boolean(cfg.resendApiKey),
+      hasWeb3formsKey: Boolean(cfg.web3formsKey),
+      gdriveEnabled: Boolean(cfg.gdriveEnabled),
+      gdriveMode: cfg.gdriveMode || 'webhook',
+      gdriveWebhookUrl: cfg.gdriveWebhookUrl || '',
+      hasGdriveSecret: Boolean(cfg.gdriveWebhookSecret),
+      gdriveFolderId: cfg.gdriveFolderId || '',
+      hasGdriveToken: Boolean(cfg.gdriveAccessToken)
+    });
+  }
+
+  if (req.method === 'PUT' && pathname === '/api/admin/mail-config') {
+    if (!requireAdmin(req, res, true)) return;
+    const body = await readRequestBody(req, 32 * 1024);
+    const existing = await readJsonSafe(MAIL_CONFIG_FILE, {});
+
+    const updated = {
+      enabled: Boolean(body.enabled),
+      provider: ['smtp', 'resend', 'web3forms'].includes(body.provider) ? body.provider : 'smtp',
+      receiverEmail: cleanText(body.receiverEmail, 150) || existing.receiverEmail || 'lifebuilding@consultant.com',
+      senderName: cleanText(body.senderName, 100) || 'Life Building Website',
+      smtpHost: cleanText(body.smtpHost, 120) || 'smtp.gmail.com',
+      smtpPort: Number(body.smtpPort) || 465,
+      smtpSecure: Boolean(body.smtpSecure),
+      smtpUser: cleanText(body.smtpUser, 150),
+      smtpPass: body.smtpPass ? String(body.smtpPass) : existing.smtpPass || '',
+      resendFrom: cleanText(body.resendFrom, 150) || 'onboarding@resend.dev',
+      resendApiKey: body.resendApiKey ? String(body.resendApiKey).trim() : existing.resendApiKey || '',
+      web3formsKey: body.web3formsKey ? String(body.web3formsKey).trim() : existing.web3formsKey || '',
+      gdriveEnabled: Boolean(body.gdriveEnabled),
+      gdriveMode: body.gdriveMode === 'oauth' ? 'oauth' : 'webhook',
+      gdriveWebhookUrl: cleanText(body.gdriveWebhookUrl, 400),
+      gdriveWebhookSecret: body.gdriveWebhookSecret ? String(body.gdriveWebhookSecret).trim() : existing.gdriveWebhookSecret || '',
+      gdriveFolderId: cleanText(body.gdriveFolderId, 120),
+      gdriveAccessToken: body.gdriveAccessToken ? String(body.gdriveAccessToken).trim() : existing.gdriveAccessToken || ''
+    };
+
+    await atomicWriteJson(MAIL_CONFIG_FILE, updated);
+    return sendJson(res, 200, { ok: true });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/admin/test-email') {
+    if (!requireAdmin(req, res, true)) return;
+    const cfg = await readJsonSafe(MAIL_CONFIG_FILE, {});
+    const testCfg = { ...cfg, enabled: true };
+    try {
+      await dispatchDirectEmail(
+        {
+          type: 'contact',
+          createdAt: new Date().toISOString(),
+          name: 'Life Building Direct Email Test',
+          phone: '01065188153',
+          email: cfg.receiverEmail || 'lifebuilding@consultant.com',
+          message: 'اختبار ناجح لنظام البريد المباشر من لوحة تحكم لايف بيلدنج / Direct email test succeeded!'
+        },
+        testCfg
+      );
+      return sendJson(res, 200, { ok: true, message: `Test email sent to ${testCfg.receiverEmail}` });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message || 'Test email failed.' });
+    }
+  }
+
+  if (req.method === 'POST' && pathname === '/api/admin/test-gdrive') {
+    if (!requireAdmin(req, res, true)) return;
+    const cfg = await readJsonSafe(MAIL_CONFIG_FILE, {});
+    const testCfg = { ...cfg, gdriveEnabled: true };
+    try {
+      const sampleBuf = Buffer.from('%PDF-1.4\n%Life Building Google Drive Sync Test\n%%EOF', 'utf8');
+      const driveRes = await syncAttachmentsToGoogleDrive(
+        { id: 'test_drive', name: 'اختبار ربط جوجل درايف', phone: '01065188153' },
+        [{ originalName: 'lifebuilding-drive-test.pdf', mime: 'application/pdf', buffer: sampleBuf }],
+        testCfg
+      );
+      if (!driveRes.synced) {
+        return sendJson(res, 400, { error: 'لم يتم الربط — تأكد من إدخال رابط Apps Script أو رمز الوصول.' });
+      }
+      return sendJson(res, 200, { ok: true, folderUrl: driveRes.folderUrl, files: driveRes.driveLinks });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message || 'Google Drive test failed.' });
+    }
+  }
+
+  // 10. Upload image (Admin Media & Favicon)
+  if (req.method === 'POST' && pathname === '/api/admin/upload') {
+    if (!requireAdmin(req, res, true)) return;
+    const body = await readRequestBody(req, MAX_ADMIN_JSON_BYTES);
+    const dataUrl = String(body.dataUrl || '');
+    const match = dataUrl.match(/^data:image\/[a-zA-Z0-9.+-]+;base64,([A-Za-z0-9+/=]+)$/);
+    if (!match) {
+      return sendJson(res, 400, { error: 'Unsupported format. Please upload JPG, PNG, WebP, or ICO.' });
+    }
+
+    const buffer = Buffer.from(match[1], 'base64');
+    if (buffer.length > MAX_IMAGE_BYTES) {
+      return sendJson(res, 400, { error: 'Image size exceeds 8MB limit.' });
+    }
+
+    const ext = detectImageExtension(buffer);
+    if (!ext) {
+      return sendJson(res, 400, { error: 'Security magic-byte check failed (only real JPG, PNG, WebP, ICO allowed).' });
+    }
+
+    const filename = `img_${Date.now()}_${crypto.randomBytes(4).toString('hex')}${ext}`;
+    const targetPath = path.join(UPLOADS_DIR, filename);
+    await fsp.writeFile(targetPath, buffer);
+
+    return sendJson(res, 201, {
+      ok: true,
+      url: `assets/images/uploads/${filename}`,
+      name: filename,
+      size: buffer.length
+    });
+  }
+
+  // 11. Media Library
+  if (req.method === 'GET' && pathname === '/api/admin/media') {
+    if (!requireAdmin(req, res, false)) return;
+    const files = await listMediaFiles();
+    return sendJson(res, 200, { files });
+  }
+
+  if (req.method === 'DELETE' && pathname === '/api/admin/media') {
+    if (!requireAdmin(req, res, true)) return;
+    const body = await readRequestBody(req, 16 * 1024);
+    const relUrl = String(body.url || '');
+    const allowedDirs = ['assets/images/uploads/', 'assets/images/real/', 'assets/images/'];
+    const matchedDir = allowedDirs.find((d) => relUrl.startsWith(d));
+    if (!matchedDir) {
+      return sendJson(res, 400, { error: 'مسار الملف غير مسموح بحذفه.' });
+    }
+    const baseName = path.basename(relUrl);
+    if (baseName === 'logo-mark.svg') {
+      return sendJson(res, 400, { error: 'لا يمكن حذف ملف الشعار الافتراضي.' });
+    }
+    const fullPath = path.resolve(ROOT_DIR, matchedDir, baseName);
+    if (!fullPath.startsWith(path.join(ROOT_DIR, 'assets', 'images'))) {
+      return sendJson(res, 403, { error: 'Forbidden path.' });
+    }
+    if (fs.existsSync(fullPath)) {
+      await fsp.unlink(fullPath);
+    }
+    return sendJson(res, 200, { ok: true });
+  }
+
+  // 12. Inquiries management
+  if (req.method === 'GET' && pathname === '/api/admin/inquiries') {
+    if (!requireAdmin(req, res, false)) return;
+    const inquiries = await readJsonSafe(INQUIRIES_FILE, []);
+    return sendJson(res, 200, { inquiries });
+  }
+
+  if (pathname.startsWith('/api/admin/inquiries/')) {
+    const id = decodeURIComponent(pathname.slice('/api/admin/inquiries/'.length));
+    if (req.method === 'PATCH') {
+      if (!requireAdmin(req, res, true)) return;
+      const body = await readRequestBody(req, 32 * 1024);
+      const inquiries = await readJsonSafe(INQUIRIES_FILE, []);
+      const idx = inquiries.findIndex((item) => item.id === id);
+      if (idx === -1) return sendJson(res, 404, { error: 'Inquiry not found.' });
+
+      const allowedStatuses = new Set(['new', 'contacted', 'archived']);
+      if (body.status && allowedStatuses.has(body.status)) {
+        inquiries[idx].status = body.status;
+      }
+      if (typeof body.adminNote === 'string') {
+        inquiries[idx].adminNote = cleanText(body.adminNote, 1000);
+      }
+      await atomicWriteJson(INQUIRIES_FILE, inquiries);
+      return sendJson(res, 200, { ok: true, inquiry: inquiries[idx] });
+    }
+
+    if (req.method === 'DELETE') {
+      if (!requireAdmin(req, res, true)) return;
+      const inquiries = await readJsonSafe(INQUIRIES_FILE, []);
+      const target = inquiries.find((item) => item.id === id);
+      if (target && Array.isArray(target.attachments)) {
+        for (const att of target.attachments) {
+          if (att.storedName) {
+            const p = path.join(ATTACHMENTS_DIR, path.basename(att.storedName));
+            if (fs.existsSync(p)) await fsp.unlink(p).catch(() => {});
+          }
+        }
+      }
+      const next = inquiries.filter((item) => item.id !== id);
+      await atomicWriteJson(INQUIRIES_FILE, next);
+      return sendJson(res, 200, { ok: true });
+    }
+  }
+
+  // 13. Change Admin Password & Username
+  if (req.method === 'POST' && pathname === '/api/admin/change-password') {
+    const session = requireAdmin(req, res, true);
+    if (!session) return;
+
+    const body = await readRequestBody(req, 16 * 1024);
+    const currentPassword = String(body.currentPassword || '');
+    const newUsername = cleanText(body.newUsername, 60) || session.username;
+    const newPassword = String(body.newPassword || '');
+
+    if (newPassword.length < 8) {
+      return sendJson(res, 400, { error: 'Password must be at least 8 characters.' });
+    }
+
+    const auth = await readJsonSafe(AUTH_FILE, null);
+    if (!auth || !verifyPassword(currentPassword, auth.salt, auth.hash)) {
+      return sendJson(res, 401, { error: 'Current password is incorrect.' });
+    }
+
+    const { salt, hash } = hashPassword(newPassword);
+    await atomicWriteJson(AUTH_FILE, {
+      username: newUsername,
+      salt,
+      hash,
+      updatedAt: new Date().toISOString()
+    });
+
+    const currentSessionData = sessions.get(session.sid);
+    sessions.clear();
+    if (currentSessionData) {
+      currentSessionData.username = newUsername;
+      sessions.set(session.sid, currentSessionData);
+    }
+
+    return sendJson(res, 200, { ok: true, username: newUsername });
+  }
+
+  return sendJson(res, 404, { error: 'Endpoint not found.' });
+}
+
+async function handleStatic(req, res, pathname) {
+  let cleanPath = pathname;
+  if (cleanPath === '/') cleanPath = '/index.html';
+  if (cleanPath === '/admin' || cleanPath === '/admin/') cleanPath = '/admin.html';
+
+  const lower = cleanPath.toLowerCase();
+  if (BLOCKED_FILES.has(lower) || BLOCKED_PREFIXES.some((prefix) => lower.startsWith(prefix))) {
+    setSecurityHeaders(res, true);
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Forbidden');
+  }
+
+  const resolvedPath = path.resolve(ROOT_DIR, `.${cleanPath}`);
+  if (!resolvedPath.startsWith(ROOT_DIR)) {
+    setSecurityHeaders(res, true);
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Forbidden');
+  }
+
+  try {
+    const stat = await fsp.stat(resolvedPath);
+    if (!stat.isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      return res.end('Not Found');
+    }
+
+    const ext = path.extname(resolvedPath).toLowerCase();
+    const isAdminPage = path.basename(resolvedPath).toLowerCase() === 'admin.html';
+    setSecurityHeaders(res, isAdminPage);
+
+    const isCodeAsset = ext === '.html' || ext === '.js' || ext === '.css' || ext === '.svg';
+    const cacheHeader = ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache, must-revalidate' : 'public, max-age=86400';
+    const acceptsGzip = /\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''));
+
+    if (isCodeAsset && acceptsGzip) {
+      res.writeHead(200, {
+        'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+        'Content-Encoding': 'gzip',
+        'Vary': 'Accept-Encoding',
+        'Cache-Control': cacheHeader
+      });
+      return fs.createReadStream(resolvedPath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+    }
+
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Cache-Control': cacheHeader
+    });
+    fs.createReadStream(resolvedPath).pipe(res);
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not Found');
+  }
+}
+
+async function start() {
+  await ensureStorageInitialized();
+
+  const server = http.createServer(async (req, res) => {
+    try {
+      const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+      const pathname = decodeURIComponent(urlObj.pathname);
+
+      if (pathname.startsWith('/api/')) {
+        await handleApi(req, res, pathname);
+      } else {
+        await handleStatic(req, res, pathname);
+      }
+    } catch (err) {
+      if (err && err.message === 'PAYLOAD_TOO_LARGE') {
+        return sendJson(res, 413, { error: 'Payload size exceeds maximum limit.' });
+      }
+      if (err && err.message === 'INVALID_JSON') {
+        return sendJson(res, 400, { error: 'Malformed JSON request.' });
+      }
+      console.error('Server error:', err.message);
+      if (!res.headersSent) {
+        sendJson(res, 500, { error: 'Internal server error.' });
+      }
+    }
+  });
+
+  server.listen(PORT, HOST, () => {
+    console.log(`Life Building Server v3 running on http://127.0.0.1:${PORT}`);
+    console.log(`Admin Dashboard available at http://127.0.0.1:${PORT}/admin`);
+  });
+}
+
+start();
