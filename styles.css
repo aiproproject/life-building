@@ -1600,7 +1600,19 @@ html[data-animations="off"] .project-hover-reveal {
 @media (max-width: 1024px) {
   .sectors-grid, .services-grid, .gallery-grid, .branches-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .founder-grid, .contact-hub-grid, .map-journey-shell { grid-template-columns: minmax(0, 1fr); }
-  .map-stops-panel { max-height: 220px; border-inline-end: none; border-bottom: 1px solid var(--border); }
+  .map-stops-panel { max-height: 225px; border-inline-end: none; border-bottom: 1px solid var(--border); }
+  .map-stops-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+  }
+  .map-stop-btn {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .stop-meta strong { font-size: 0.8rem; }
+  .stop-meta small { font-size: 0.68rem; }
   .founder-img { height: 400px; }
 }
 
@@ -1645,31 +1657,36 @@ html[data-animations="off"] .project-hover-reveal {
   .service-card h3 { font-size: 0.9rem; line-height: 1.35; }
   .service-card p { font-size: 0.78rem; line-height: 1.5; }
   .gallery-item img { height: 150px; }
-  .projects-grid, .branches-full-grid, .form-row, .action-pair {
+  .projects-grid, .form-row, .action-pair {
     grid-template-columns: 1fr;
   }
-  /* Mobile Map: Sleek horizontal pill bar instead of cramped frozen vertical box */
+  .branches-full-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .branch-card { padding: 12px; }
+  .branch-card h3 { font-size: 0.84rem; }
+  .branch-addr { font-size: 0.74rem; }
+  .branch-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+  /* Mobile Map: Clean 2-column grid of stops above the map */
   .map-stops-panel {
-    max-height: none;
-    overflow: visible;
+    max-height: 210px;
+    overflow: hidden;
     border-inline-end: none;
     border-bottom: 1px solid var(--border);
   }
   .map-stops-list {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-y: auto;
     gap: 8px;
-    padding: 10px 12px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    padding: 10px;
   }
-  .map-stops-list::-webkit-scrollbar { display: none; }
   .map-stop-btn {
-    flex: 0 0 auto;
-    min-width: 175px;
-    max-width: 210px;
-    padding: 8px 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 8px 9px;
   }
   .unified-form-card { padding: 20px 16px; max-width: 100%; overflow: hidden; }
   .unified-form-card .btn {
