@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v24.7 (2026-11-30)
+- Admin: new Quick Add for projects. Add several projects at once with photo, name, location and category, then refine each one from the edit button.
+- Admin: the built-in Google Drive Apps Script template now checks a shared secret, so only the site can post to it.
+
 ## v24.6 (2026-11-30)
 - Performance: preconnect to the map tile server on home and project pages.
 - Consistency: all pages now share one asset version (?v=24.6); careers and admin were stuck on older versions and could serve stale CSS/JS.

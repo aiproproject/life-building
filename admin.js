@@ -51,6 +51,19 @@
       proj_heading: 'معرض المشروعات وإحداثيات الخريطة التفاعلية',
       proj_sub: 'أضف وعدّل المشروعات بالعربية والإنجليزية وحدد موقعها على الخريطة بضغطة واحدة.',
       btn_add_proj: 'إضافة مشروع جديد',
+      btn_quick_add: 'إضافة سريعة',
+      qa_heading: 'إضافة سريعة للمشاريع',
+      qa_sub: 'أضف كذا مشروع مرة واحدة بالصورة والاسم والمكان، وكمّل التفاصيل بعدها من زر التعديل. لازم تضغط حفظ الكل بعدها عشان التعديل يتنشر.',
+      qa_add_row: 'صف جديد',
+      qa_save: 'إضافة المشاريع',
+      qa_cancel: 'إلغاء',
+      qa_title_ar_ph: 'اسم المشروع بالعربي *',
+      qa_title_en_ph: 'اسم المشروع بالإنجليزي',
+      qa_loc_ar_ph: 'المكان بالعربي',
+      qa_loc_en_ph: 'المكان بالإنجليزي',
+      qa_photo: 'صورة',
+      qa_err_title: 'اكتب اسم المشروع بالعربي في كل صف فيه صورة أو بيانات',
+      qa_added: '✓ اتضافت المشاريع — اضغط حفظ الكل عشان تتنشر',
       gal_heading: 'معرض صور «من قلب الموقع»',
       btn_add_photo: 'إضافة صورة موقع',
       journey_heading: 'خطوات رحلة استكشاف الزائر (تظهر أسفل الواجهة الرئيسية)',
@@ -120,6 +133,19 @@
       proj_heading: 'Projects Portfolio & Map Coordinates',
       proj_sub: 'Add or edit bilingual projects and pin their exact locations on the world map.',
       btn_add_proj: 'Add New Project',
+      btn_quick_add: 'Quick Add',
+      qa_heading: 'Quick Add Projects',
+      qa_sub: 'Add several projects at once with photo, name and location, then refine details from the edit button. Press Save All afterwards to publish.',
+      qa_add_row: 'Add row',
+      qa_save: 'Add projects',
+      qa_cancel: 'Cancel',
+      qa_title_ar_ph: 'Project name (Arabic) *',
+      qa_title_en_ph: 'Project name (English)',
+      qa_loc_ar_ph: 'Location (Arabic)',
+      qa_loc_en_ph: 'Location (English)',
+      qa_photo: 'Photo',
+      qa_err_title: 'Enter the Arabic project name in every row that has a photo or data',
+      qa_added: '✓ Projects added — press Save All to publish',
       gal_heading: 'From the Site Gallery',
       btn_add_photo: 'Add Site Photo',
       journey_heading: 'Visitor Discovery Journey Steps',
@@ -188,11 +214,22 @@
     { v: 'map-pin', l: 'موقع (map-pin)' }
   ];
 
-  const APPS_SCRIPT_CODE = `function doPost(e) {
+  const APPS_SCRIPT_CODE = `// Life Building — Google Drive Sync (secure: checks a shared secret)
+// 1) انسخ الكود ده في script.google.com
+// 2) حط كود سري من عندك مكان YOUR-SECRET-HERE (ولازم نفس الكود يتحط في لوحة الإدارة)
+// 3) Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone
+var LB_SECRET = "YOUR-SECRET-HERE";
+var LB_FOLDER_ID = ""; // اختياري: ID فولدر أساسي في درايف
+
+function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
-    var parent = data.folderId ? DriveApp.getFolderById(data.folderId) : DriveApp.getRootFolder();
-    var subName = (data.clientName || "Client") + " - " + (data.inquiryId || Date.now());
+    if (String(data.secret || "") !== LB_SECRET) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "forbidden" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    var parent = data.folderId || LB_FOLDER_ID ? DriveApp.getFolderById(data.folderId || LB_FOLDER_ID) : DriveApp.getRootFolder();
+    var subName = ((data.clientName || "Client") + " - " + (data.inquiryId || Date.now())).replace(/[\\\\/:*?"<>|]/g, "-").slice(0, 120);
     var folder = parent.createFolder(subName);
     var outFiles = [];
     (data.files || []).forEach(function(f) {
@@ -1471,6 +1508,113 @@
   });
 
   document.getElementById('addProjectBtn')?.addEventListener('click', () => openProjectEditor(-1));
+
+  // Quick Add Projects (bulk intake)
+  const quickAddModal = document.getElementById('quickAddModal');
+  const qaRows = document.getElementById('qaRows');
+  const qaT = (k) => ADM_STRINGS[admLang]?.[k] || ADM_STRINGS.ar[k] || k;
+  const QA_CATS = [
+    { v: 'residential', ar: 'سكني', en: 'Residential' },
+    { v: 'commercial', ar: 'تجاري وإداري', en: 'Commercial & Admin' },
+    { v: 'finishing', ar: 'تشطيبات', en: 'Finishing' }
+  ];
+
+  function qaAddRow() {
+    const row = document.createElement('div');
+    row.className = 'qa-row';
+    row.innerHTML = `
+      <button type="button" class="qa-photo" title="${esc(qaT('qa_photo'))}">
+        <i data-lucide="image-plus"></i>
+        <input type="file" accept="image/jpeg,image/png,image/webp" hidden />
+      </button>
+      <div class="qa-fields">
+        <input type="text" class="qa-title-ar" placeholder="${esc(qaT('qa_title_ar_ph'))}" />
+        <input type="text" class="qa-title-en" dir="ltr" placeholder="${esc(qaT('qa_title_en_ph'))}" />
+        <input type="text" class="qa-loc-ar" placeholder="${esc(qaT('qa_loc_ar_ph'))}" />
+        <input type="text" class="qa-loc-en" dir="ltr" placeholder="${esc(qaT('qa_loc_en_ph'))}" />
+        <select class="qa-cat">${QA_CATS.map((c) => `<option value="${c.v}">${esc(admLang === 'ar' ? c.ar : c.en)}</option>`).join('')}</select>
+      </div>
+      <button type="button" class="qa-remove" aria-label="Remove">&times;</button>`;
+    const fileInput = row.querySelector('input[type=file]');
+    const photoBtn = row.querySelector('.qa-photo');
+    photoBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      if (!f) return;
+      row._file = f;
+      photoBtn.innerHTML = `<img src="${URL.createObjectURL(f)}" alt="" />`;
+      photoBtn.appendChild(fileInput);
+    });
+    row.querySelector('.qa-remove').addEventListener('click', () => row.remove());
+    qaRows.appendChild(row);
+    refreshIcons();
+  }
+
+  function openQuickAdd() {
+    qaRows.innerHTML = '';
+    qaAddRow();
+    qaAddRow();
+    qaAddRow();
+    quickAddModal.classList.add('open');
+  }
+
+  document.getElementById('quickAddProjectsBtn')?.addEventListener('click', openQuickAdd);
+  document.getElementById('qaAddRowBtn')?.addEventListener('click', qaAddRow);
+  document.getElementById('closeQuickAddModal')?.addEventListener('click', () => quickAddModal.classList.remove('open'));
+  document.getElementById('cancelQuickAddModal')?.addEventListener('click', () => quickAddModal.classList.remove('open'));
+
+  document.getElementById('qaSaveBtn')?.addEventListener('click', async () => {
+    const rows = [...qaRows.querySelectorAll('.qa-row')];
+    const newProjects = [];
+    for (const row of rows) {
+      const titleAr = row.querySelector('.qa-title-ar').value.trim();
+      const hasData = titleAr || row._file || row.querySelector('.qa-title-en').value.trim() || row.querySelector('.qa-loc-ar').value.trim();
+      if (!hasData) continue;
+      if (!titleAr) {
+        toast(qaT('qa_err_title'));
+        return;
+      }
+      let imageUrl = '';
+      if (row._file) {
+        try {
+          imageUrl = await uploadImageFile(row._file);
+        } catch (err) {
+          toast(err.message);
+          return;
+        }
+      }
+      const titleEn = row.querySelector('.qa-title-en').value.trim();
+      const locAr = row.querySelector('.qa-loc-ar').value.trim();
+      const locEn = row.querySelector('.qa-loc-en').value.trim();
+      const cat = QA_CATS.find((c) => c.v === row.querySelector('.qa-cat').value) || QA_CATS[0];
+      newProjects.push({
+        id: `p_${Date.now()}_${newProjects.length}`,
+        category: cat.v,
+        lat: 30.2985,
+        lng: 31.7442,
+        zoom: 14,
+        image: imageUrl || 'assets/images/hero-architecture.jpg',
+        badge: { ar: cat.ar, en: cat.en },
+        location: { ar: locAr, en: locEn },
+        country: { ar: 'مصر', en: 'Egypt' },
+        title: { ar: titleAr, en: titleEn },
+        summary: { ar: '', en: '' },
+        fullDesc: { ar: '', en: '' },
+        specs: { ar: [], en: [] },
+        slides: imageUrl ? [{ image: imageUrl, caption: { ar: titleAr, en: titleEn } }] : []
+      });
+    }
+    if (!newProjects.length) {
+      quickAddModal.classList.remove('open');
+      return;
+    }
+    contentData.projects = contentData.projects || [];
+    contentData.projects.push(...newProjects);
+    renderProjectsAdmin();
+    markDirty(true);
+    quickAddModal.classList.remove('open');
+    toast(qaT('qa_added'));
+  });
   document.getElementById('closeProjModal')?.addEventListener('click', () => projectEditorModal.classList.remove('open'));
   document.getElementById('cancelProjModal')?.addEventListener('click', () => projectEditorModal.classList.remove('open'));
   document.getElementById('peImage')?.addEventListener('input', (e) => { document.getElementById('pePreviewImg').src = e.target.value; });

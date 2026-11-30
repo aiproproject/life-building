@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=24.6" />
-  <link rel="stylesheet" href="admin.css?v=24.6" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=24.7" />
+  <link rel="stylesheet" href="admin.css?v=24.7" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -268,10 +268,16 @@
                 <h3 data-adm-i18n="proj_heading">معرض المشروعات وإحداثيات الخريطة التفاعلية</h3>
                 <p class="muted" data-adm-i18n="proj_sub">أضف وعدّل المشروعات بالعربية والإنجليزية وحدد موقعها على الخريطة بضغطة واحدة.</p>
               </div>
-              <button type="button" class="adm-btn adm-btn-primary" id="addProjectBtn">
-                <i data-lucide="plus" class="adm-ic"></i>
-                <span data-adm-i18n="btn_add_proj">إضافة مشروع جديد</span>
-              </button>
+              <div class="panel-head-actions">
+                <button type="button" class="adm-btn adm-btn-ghost" id="quickAddProjectsBtn">
+                  <i data-lucide="layers" class="adm-ic"></i>
+                  <span data-adm-i18n="btn_quick_add">إضافة سريعة</span>
+                </button>
+                <button type="button" class="adm-btn adm-btn-primary" id="addProjectBtn">
+                  <i data-lucide="plus" class="adm-ic"></i>
+                  <span data-adm-i18n="btn_add_proj">إضافة مشروع جديد</span>
+                </button>
+              </div>
             </div>
             <div id="projectsAdminList" class="cards-admin-grid"></div>
           </div>
@@ -1267,6 +1273,31 @@
     </div>
   </div>
 
+  <!-- Quick Add Projects Modal -->
+  <div class="adm-modal" id="quickAddModal">
+    <div class="adm-modal-box">
+      <div class="adm-modal-head">
+        <h3 data-adm-i18n="qa_heading">إضافة سريعة للمشاريع</h3>
+        <button type="button" class="close-x" id="closeQuickAddModal">&times;</button>
+      </div>
+      <div class="adm-modal-body">
+        <p class="muted" data-adm-i18n="qa_sub">أضف كذا مشروع مرة واحدة بالصورة والاسم والمكان، وكمّل التفاصيل بعدها من زر التعديل. لازم تضغط حفظ الكل بعدها عشان التعديل يتنشر.</p>
+        <div id="qaRows" class="qa-rows"></div>
+        <button type="button" class="adm-btn adm-btn-ghost" id="qaAddRowBtn">
+          <i data-lucide="plus" class="adm-ic"></i>
+          <span data-adm-i18n="qa_add_row">صف جديد</span>
+        </button>
+      </div>
+      <div class="adm-modal-foot">
+        <button type="button" class="adm-btn adm-btn-primary" id="qaSaveBtn">
+          <i data-lucide="check" class="adm-ic"></i>
+          <span data-adm-i18n="qa_save">إضافة المشاريع</span>
+        </button>
+        <button type="button" class="adm-btn adm-btn-ghost" id="cancelQuickAddModal" data-adm-i18n="qa_cancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Map Coordinate Picker Modal -->
   <div class="adm-modal" id="coordPickerModal">
     <div class="adm-modal-box">
@@ -1322,8 +1353,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=24.6"></script>
-  <script src="assets/vendor/leaflet.js?v=24.6"></script>
-  <script src="admin.js?v=24.6"></script>
+  <script src="assets/vendor/lucide.min.js?v=24.7"></script>
+  <script src="assets/vendor/leaflet.js?v=24.7"></script>
+  <script src="admin.js?v=24.7"></script>
 </body>
 </html>
