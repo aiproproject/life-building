@@ -2242,6 +2242,10 @@ html[dir="ltr"] .service-card::before { --start: left; }
     overflow: hidden;
   }
 
+  /* Even tile heights in both grids */
+  .sectors-grid, .services-grid { align-items: stretch; }
+  .sector-card p, .service-card p { min-height: 2.9em; }
+
   /* Founder: image and dark card stack cleanly, no overlap */
   .founder-card-frame {
     border: none;
