@@ -120,7 +120,7 @@
       lbl_drive_link: 'رابط ملفات خارجي / درايف (اختياري)',
       lbl_msg: 'تفاصيل المشروع',
       attach_title: 'أرفق مخططات أو صور المشروع (اختياري)',
-      attach_hint: 'PDF, صور, DWG, ZIP (حتى ٤ ملفات — ١٥ ميجابايت)',
+      attach_hint: 'PDF, صور, DWG, ZIP (حتى ٨ ملفات — ٥٠ ميجابايت)',
       form_submit_direct: 'إرسال مباشر للمكتب الهندسي (فوري)',
       form_submit_wa: 'عبر واتساب',
       form_submit_email: 'تأكيد الإرسال المباشر',
@@ -136,7 +136,7 @@
       sent_ok: '✓ تم إرسال رسالتك ومرفقاتك مباشرة إلى إدارة لايف بيلدنج بنجاح!',
       est_sent_ok: '✓ تم إرسال طلب المعاينة والمرفقات مباشرة إلى المكتب الهندسي بنجاح!',
       est_need_contact: 'يرجى كتابة الاسم ورقم الهاتف أو البريد ليتمكن فريقنا الهندسي من التواصل معك.',
-      file_limit_err: 'الحد الأقصى ٤ ملفات بإجمالي ١٥ ميجابايت.'
+      file_limit_err: 'الحد الأقصى ٨ ملفات بإجمالي ٥٠ ميجابايت.'
     },
     en: {
       nav_founder: 'About',
@@ -225,7 +225,7 @@
       lbl_drive_link: 'Google Drive / External Link (Optional)',
       lbl_msg: 'Project Details',
       attach_title: 'Attach Blueprints or Site Photos (Optional)',
-      attach_hint: 'PDF, Images, DWG, ZIP (Up to 4 files — 15MB max)',
+      attach_hint: 'PDF, Images, DWG, ZIP (Up to 8 files — 50MB total)',
       form_submit_direct: 'Send Directly to Engineering Office (Instant)',
       form_submit_wa: 'Via WhatsApp',
       form_submit_email: 'Confirm Direct Send',
@@ -241,7 +241,7 @@
       sent_ok: '✓ Your inquiry and attachments have been sent directly to Life Building!',
       est_sent_ok: '✓ Your inspection request and files were sent directly to our engineering office!',
       est_need_contact: 'Please enter your name and phone or email so our team can reach you.',
-      file_limit_err: 'Maximum 4 files allowed (up to 15MB total).'
+      file_limit_err: 'Maximum 8 files allowed (up to 50MB total).'
     }
   };
 
@@ -493,9 +493,9 @@
 
     const handleFiles = async (fileList) => {
       const incoming = Array.from(fileList || []);
-      const combined = [...getQueue(), ...incoming].slice(0, 4);
+      const combined = [...getQueue(), ...incoming].slice(0, 8);
       const totalBytes = combined.reduce((sum, f) => sum + (f.size || 0), 0);
-      if (totalBytes > 15 * 1024 * 1024 || getQueue().length + incoming.length > 4) {
+      if (totalBytes > 50 * 1024 * 1024 || getQueue().length + incoming.length > 8) {
         showToast(uiStrings[currentLang].file_limit_err);
         return;
       }

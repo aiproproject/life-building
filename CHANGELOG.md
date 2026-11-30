@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v25.2 (2026-11-30)
+- Uploads: 50MB total per inquiry, up to 8 files (site form and assistant). Email carries up to ~27MB of files (Resend caps near 40MB after encoding); anything beyond stays in admin Inquiries (and Drive when configured) with a note on the inquiry.
+- Assistant: robot launcher (crimson, blinking eyes, antenna glow), Minimize button next to End chat, shorter answers (1 to 3 lines), smooth message entrance, a persistent "send a request" chip, asks what the visitor wants to tell us.
+- A summary of the visitor's chat with the assistant is stored on the inquiry, shown in admin, and included in the email. The visitor is told before confirming.
+- Consistency pass: one radius scale (10 small, 16 cards, 22 large) applied across home, project, careers and assistant; buttons 44px, icon buttons 40px; shared border and shadow tokens.
+
 ## v25.1 (2026-11-30)
 - Assistant lead capture: the visitor taps "I want to send a request" (or the assistant suggests it for design/quote/visit questions). Guided steps: name, mobile (validated), service, location, area (digits), budget/timing/details, optional files (PDF, images, DWG, ZIP, DOCX, max 3 x 5MB). A summary is shown and nothing is sent until the visitor taps Confirm.
 - The request goes through the existing inquiry pipeline (admin Inquiries, Resend email, Drive sync if configured), tagged "Request from website assistant" with the page path. The model never handles personal data; the form logic is fixed code with validation and the existing per-IP inquiry rate limit.

@@ -43,3 +43,28 @@
 @media (prefers-reduced-motion: reduce) { .lba-typing i { animation: none; opacity: .6; } .lba-fab { transition: none; } }
 .lba-chip-main{background:var(--lba-c,#A61C20)!important;color:#fff!important;border-color:transparent!important}
 .lba-m{white-space:pre-line}
+
+/* v25.2 robot launcher, minimize, rhythm, tokens */
+.lba-fab { width: 58px; height: 58px; border-radius: 18px; box-shadow: 0 10px 26px rgba(166,28,32,.38); background: linear-gradient(145deg,#C0262B,#A61C20 55%,#8B1518); animation: lbaFloat 4s ease-in-out infinite; }
+.lba-fab svg { width: 38px; height: 38px; }
+.lba-fab::after { content:''; position:absolute; inset:-5px; border-radius:22px; border:2px solid rgba(166,28,32,.35); animation: lbaRing 2.6s ease-out infinite; pointer-events:none; }
+.lba-fab.lba-has::after { display:none; }
+.lba-eyes { animation: lbaBlink 5s infinite; transform-origin: 24px 25px; }
+.lba-ant { animation: lbaGlow 1.8s ease-in-out infinite; }
+.lba-spark { animation: lbaGlow 2.4s ease-in-out infinite .4s; transform-origin: 40px 9px; }
+@keyframes lbaFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes lbaRing { 0% { opacity:.8; transform: scale(.94); } 100% { opacity:0; transform: scale(1.18); } }
+@keyframes lbaBlink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes lbaGlow { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.lba-fab:hover { transform: scale(1.06); animation-play-state: paused; }
+.lba-min, .lba-close { background: rgba(255,255,255,.16); border: 0; color: #fff; width: 32px; height: 32px; border-radius: 10px; cursor: pointer; font-size: 20px; line-height: 1; padding: 0; display: grid; place-items: center; }
+.lba-min:hover, .lba-close:hover { background: rgba(255,255,255,.3); }
+.lba-panel { border-radius: 22px; box-shadow: 0 24px 56px rgba(14,21,25,.18); border: 1px solid #E4E8EE; }
+.lba-m { animation: lbaIn .22s ease-out both; padding: 9px 13px; font-size: .9rem; line-height: 1.55; border-radius: 16px; }
+@keyframes lbaIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lba-chip { border-radius: 999px; padding: 7px 13px; font-weight: 700; }
+.lba-form input, .lba-send, .lba-handoff a { border-radius: 10px; }
+.lba-send { width: 44px; }
+.lba-form input { height: 44px; padding-block: 0; }
+@media (max-width: 600px) { .lba-fab { width: 54px; height: 54px; border-radius: 16px; } .lba-fab svg { width: 34px; height: 34px; } .lba-panel { border-radius: 22px 22px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .lba-fab, .lba-fab::after, .lba-eyes, .lba-ant, .lba-spark, .lba-m { animation: none; } }

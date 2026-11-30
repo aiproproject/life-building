@@ -183,3 +183,11 @@ img { max-width: 100%; display: block; }
   .cr-search { min-width: 0; }
   .cr-nav .cr-btn-ghost span { display: none; }
 }
+
+/* v25.2 consistency tokens */
+:root{--radius-sm:10px}
+.cr-btn{height:44px;padding-inline:18px;border-radius:var(--radius-sm);font-size:.92rem}
+.cr-icon-btn{height:40px;width:40px;border-radius:var(--radius-sm)}
+.cr-job{border-radius:var(--radius-md)}
+.cr-job-meta span{border-radius:var(--radius-sm)}
+.cr-nav .cr-btn{height:40px}

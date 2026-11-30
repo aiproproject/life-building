@@ -1073,6 +1073,7 @@ function doPost(e) {
               : ''
           }
           ${item.message && item.message.trim() ? `<div class="inq-msg">${esc(item.message.trim())}</div>` : ''}
+          ${item.chatTranscript ? `<div class="inq-msg" style="background:#FBEFF0"><strong>محادثة المساعد:</strong><br>${esc(item.chatTranscript).replace(/\n/g, '<br>')}</div>` : ''}
           ${
             atts.length || item.driveLink || item.driveFolderUrl
               ? `<div class="inq-attachments-box">

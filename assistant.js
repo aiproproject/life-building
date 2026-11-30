@@ -8,18 +8,18 @@
   const lang = () => (localStorage.getItem('lb_lang') === 'en' ? 'en' : 'ar');
   const T = {
     ar: {
-      title: 'مساعد لايف بيلدنج', sub: 'اسألني عن خدماتنا ومشاريعنا ووظائفنا', ph: 'اكتب سؤالك هنا', send: 'إرسال', close: 'إغلاق', open: 'افتح المساعد',
+      title: 'مساعد لايف بيلدنج', sub: 'اسألني عن خدماتنا ومشاريعنا ووظائفنا', ph: 'اكتب سؤالك هنا', send: 'إرسال', close: 'إنهاء المحادثة', min: 'تصغير', open: 'افتح المساعد',
       hi: 'أهلاً بيك في لايف بيلدنج. أقدر أساعدك في معلومات عن خدماتنا ومشاريعنا والوظائف وطرق التواصل. تحب تسأل عن إيه؟',
       chips: ['إيه خدماتكم؟', 'ورّيني مشاريعكم', 'عايز أبعت طلب', 'في وظايف متاحة؟'],
       wa: 'واتساب', inq: 'ابعت استفسار', lead: 'سجّل طلبك', cancel: 'إلغاء', skip: 'تخطي', confirm: 'تأكيد وإرسال', attach: 'إرفاق ملفات', noFiles: 'من غير ملفات', edit: 'ابدأ من جديد',
-      L: { name: 'اسمك إيه؟', phone: 'رقم موبايلك للتواصل؟ (واتساب لو أمكن)', badPhone: 'الرقم مش واضح. اكتبه بالأرقام فقط، مثال: 01012345678', badName: 'اكتب اسمك بشكل واضح (حرفين على الأقل).', service: 'محتاج إيه بالظبط؟', loc: 'المشروع فين؟ (المدينة أو المنطقة)', area: 'المساحة التقريبية بالمتر؟ (أرقام فقط)', badArea: 'اكتب المساحة بالأرقام فقط، أو اضغط تخطي.', extra: 'الميزانية أو الموعد المتوقع، وأي تفاصيل تحب نعرفها؟', files: 'عندك صور أو مخططات؟ (PDF, صور, DWG, ZIP, DOCX، لحد 3 ملفات 5MB لكل ملف)', sum: 'ده ملخص طلبك:', ok: 'تمام، الطلب اتبعت لفريق لايف بيلدنج وهنكلمك قريب. شكراً ليك.', fail: 'معرفتش أبعت الطلب. ممكن تبعته على واتساب أو من نموذج التواصل.', big: 'الملف كبير أو نوعه مش مدعوم.', n: 'الاسم', p: 'الموبايل', s: 'الخدمة', lc: 'الموقع', ar: 'المساحة', ex: 'تفاصيل', fl: 'ملفات', svc: ['تصميم معماري', 'تنفيذ وبناء', 'تشطيبات', 'إشراف هندسي', 'استشارة هندسية', 'حاجة تانية'], tag: 'طلب من مساعد الموقع' }, err: 'المساعد مش متاح دلوقتي. ممكن تكلمنا على واتساب ونرد عليك بسرعة.', rate: 'الأسئلة كتير دلوقتي، جرّب بعد شوية أو كلمنا على واتساب.'
+      L: { name: 'اسمك إيه؟', phone: 'رقم موبايلك للتواصل؟ (واتساب لو أمكن)', badPhone: 'الرقم مش واضح. اكتبه بالأرقام فقط، مثال: 01012345678', badName: 'اكتب اسمك بشكل واضح (حرفين على الأقل).', service: 'محتاج إيه بالظبط؟', loc: 'المشروع فين؟ (المدينة أو المنطقة)', area: 'المساحة التقريبية بالمتر؟ (أرقام فقط)', badArea: 'اكتب المساحة بالأرقام فقط، أو اضغط تخطي.', extra: 'تحب تقول لنا إيه في الرسالة؟ (الميزانية، الموعد المتوقع، احتياجك بالتفصيل)', files: 'عندك صور أو مخططات؟ (PDF, صور, DWG, ZIP, DOCX، لحد 8 ملفات، 50MB إجمالي)', sum: 'ده ملخص طلبك (هيتبعت معاه ملخص محادثتنا):', ok: 'تمام، الطلب اتبعت لفريق لايف بيلدنج وهنكلمك قريب. شكراً ليك.', fail: 'معرفتش أبعت الطلب. ممكن تبعته على واتساب أو من نموذج التواصل.', big: 'الملف كبير أو نوعه مش مدعوم.', n: 'الاسم', p: 'الموبايل', s: 'الخدمة', lc: 'الموقع', ar: 'المساحة', ex: 'تفاصيل', fl: 'ملفات', svc: ['تصميم معماري', 'تنفيذ وبناء', 'تشطيبات', 'إشراف هندسي', 'استشارة هندسية', 'حاجة تانية'], tag: 'طلب من مساعد الموقع' }, err: 'المساعد مش متاح دلوقتي. ممكن تكلمنا على واتساب ونرد عليك بسرعة.', rate: 'الأسئلة كتير دلوقتي، جرّب بعد شوية أو كلمنا على واتساب.'
     },
     en: {
-      title: 'Life Building Assistant', sub: 'Ask about our services, projects and jobs', ph: 'Type your question', send: 'Send', close: 'Close', open: 'Open assistant',
+      title: 'Life Building Assistant', sub: 'Ask about our services, projects and jobs', ph: 'Type your question', send: 'Send', close: 'End chat', min: 'Minimize', open: 'Open assistant',
       hi: 'Welcome to Life Building. I can help with our services, projects, jobs and how to reach us. What would you like to know?',
       chips: ['What are your services?', 'Show me your projects', 'I want to send a request', 'Any open jobs?'],
       wa: 'WhatsApp', inq: 'Send an inquiry', lead: 'Request a quote', cancel: 'Cancel', skip: 'Skip', confirm: 'Confirm and send', attach: 'Attach files', noFiles: 'No files', edit: 'Start over',
-      L: { name: 'What is your name?', phone: 'Your mobile number? (WhatsApp if possible)', badPhone: 'That number looks wrong. Digits only, e.g. 01012345678', badName: 'Please type your name (2 letters at least).', service: 'What do you need?', loc: 'Where is the project? (city or area)', area: 'Approximate area in m2? (digits only)', badArea: 'Digits only please, or tap Skip.', extra: 'Budget or expected timing, and anything else we should know?', files: 'Any photos or drawings? (PDF, images, DWG, ZIP, DOCX, up to 3 files, 5MB each)', sum: 'Here is your request:', ok: 'Done. Your request was sent to the Life Building team and we will contact you soon. Thank you.', fail: 'Could not send it. Please use WhatsApp or the contact form.', big: 'File is too large or not supported.', n: 'Name', p: 'Mobile', s: 'Service', lc: 'Location', ar: 'Area', ex: 'Details', fl: 'Files', svc: ['Architectural design', 'Construction', 'Finishing', 'Engineering supervision', 'Consultation', 'Something else'], tag: 'Request from website assistant' }, err: 'The assistant is unavailable right now. Please reach us on WhatsApp and we will reply quickly.', rate: 'Too many questions right now. Please try again shortly or message us on WhatsApp.'
+      L: { name: 'What is your name?', phone: 'Your mobile number? (WhatsApp if possible)', badPhone: 'That number looks wrong. Digits only, e.g. 01012345678', badName: 'Please type your name (2 letters at least).', service: 'What do you need?', loc: 'Where is the project? (city or area)', area: 'Approximate area in m2? (digits only)', badArea: 'Digits only please, or tap Skip.', extra: 'What would you like to tell us? (budget, expected timing, what you need in detail)', files: 'Any photos or drawings? (PDF, images, DWG, ZIP, DOCX, up to 8 files, 50MB total)', sum: 'Here is your request (a summary of our chat is sent with it):', ok: 'Done. Your request was sent to the Life Building team and we will contact you soon. Thank you.', fail: 'Could not send it. Please use WhatsApp or the contact form.', big: 'File is too large or not supported.', n: 'Name', p: 'Mobile', s: 'Service', lc: 'Location', ar: 'Area', ex: 'Details', fl: 'Files', svc: ['Architectural design', 'Construction', 'Finishing', 'Engineering supervision', 'Consultation', 'Something else'], tag: 'Request from website assistant' }, err: 'The assistant is unavailable right now. Please reach us on WhatsApp and we will reply quickly.', rate: 'Too many questions right now. Please try again shortly or message us on WhatsApp.'
     }
   };
   let panel, fab, msgsEl, chipsEl, handoffEl, input, sendBtn, waNumber = '201065188153';
@@ -27,7 +27,7 @@
   let busy = false;
   try { history = JSON.parse(sessionStorage.getItem('lba_hist') || '[]').slice(-10); } catch { history = []; }
 
-  const svgChat = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  const svgChat = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><line x1="24" y1="5" x2="24" y2="11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle class="lba-ant" cx="24" cy="4.6" r="3" fill="#fff"/><rect x="8" y="12" width="32" height="25" rx="10" fill="#fff"/><rect x="3.5" y="21" width="4" height="8" rx="2" fill="#fff"/><rect x="40.5" y="21" width="4" height="8" rx="2" fill="#fff"/><rect x="12.5" y="17" width="23" height="15" rx="7" fill="#A61C20"/><g class="lba-eyes"><rect x="17" y="22" width="4.4" height="6" rx="2.2" fill="#fff"/><rect x="26.6" y="22" width="4.4" height="6" rx="2.2" fill="#fff"/></g><path d="M19 40.5c1.6 1.5 3.4 2.2 5 2.2s3.4-.7 5-2.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path class="lba-spark" d="M40 5l1.2 2.8L44 9l-2.8 1.2L40 13l-1.2-2.8L36 9l2.8-1.2z" fill="#fff"/></svg>';
   const svgSend = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>';
 
   function addMsg(role, text) {
@@ -108,14 +108,14 @@
     const t = T[lang()].L;
     const f = document.createElement('input'); f.type = 'file'; f.multiple = true; f.accept = '.pdf,.jpg,.jpeg,.png,.webp,.dwg,.zip,.docx';
     f.addEventListener('change', async () => {
-      const list = [...f.files].slice(0, 3);
+      const list = [...f.files];
+      let used = lead.files.reduce((n, x) => n + (x.size || 0), 0);
       for (const file of list) {
-        if (file.size > 5 * 1024 * 1024) { addMsg('bot', t.big + ' (' + file.name + ')'); continue; }
+        if (lead.files.length >= 8 || used + file.size > 50 * 1024 * 1024) { addMsg('bot', t.big + ' (' + file.name + ')'); continue; }
         const dataUrl = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(''); r.readAsDataURL(file); });
-        if (dataUrl) lead.files.push({ name: file.name, dataUrl });
+        if (dataUrl) { lead.files.push({ name: file.name, dataUrl, size: file.size }); used += file.size; }
       }
-      lead.files = lead.files.slice(0, 3);
-      leadNext('confirm');
+            leadNext('confirm');
     });
     f.click();
   }
@@ -138,7 +138,7 @@
     const message = [`[${L.tag}]`, d.loc ? `${L.lc}: ${d.loc}` : '', d.area ? `${L.ar}: ${d.area} m2` : '', d.extra ? `${L.ex}: ${d.extra}` : '', `Page: ${location.pathname}`].filter(Boolean).join('\n');
     const dots = typing();
     try {
-      const r = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'contact', channel: 'direct', name: d.name, phone: d.phone, service: d.service, area: d.area, message, files: lead.files }) });
+      const r = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'contact', channel: 'direct', name: d.name, phone: d.phone, service: d.service, area: d.area, message, chat: history.slice(-12).map((m) => ({ role: m.role, text: m.content })), files: lead.files.map((x) => ({ name: x.name, dataUrl: x.dataUrl })) }) });
       dots.remove();
       if (!r.ok) throw new Error('x');
       addMsg('bot', L.ok);
@@ -170,7 +170,7 @@
       addMsg('bot', j.reply);
       history.push({ role: 'assistant', content: j.reply }); save();
       showHandoff(j.handoff);
-      if (j.lead) actions([[t.lead, leadStart, 'lba-chip-main']]);
+      if (j.lead) actions([[t.lead, leadStart, 'lba-chip-main']]); else actions([[t.lead, leadStart]]);
     } catch {
       dots.remove();
       addMsg('bot', t.err);
@@ -186,6 +186,7 @@
     panel.querySelector('.lba-head-t b').textContent = t.title;
     panel.querySelector('.lba-head-t small').textContent = t.sub;
     panel.querySelector('.lba-close').setAttribute('aria-label', t.close);
+    panel.querySelector('.lba-min').setAttribute('aria-label', t.min);
     input.placeholder = t.ph; input.setAttribute('aria-label', t.ph);
     sendBtn.setAttribute('aria-label', t.send);
     fab.setAttribute('aria-label', t.open);
@@ -210,15 +211,18 @@
     if (document.getElementById('floatingWaBtn')) fab.classList.add('lba-raised');
     panel = document.createElement('div');
     panel.className = 'lba-panel'; panel.setAttribute('role', 'dialog');
-    panel.innerHTML = '<div class="lba-head"><div class="lba-head-t"><b></b><small></small></div><button type="button" class="lba-close">&times;</button></div><div class="lba-msgs" aria-live="polite"></div><div class="lba-chips"></div><div class="lba-handoff"></div><form class="lba-form"><input type="text" maxlength="500" autocomplete="off" /><button type="submit" class="lba-send"></button></form>';
+    panel.innerHTML = '<div class="lba-head"><div class="lba-head-t"><b></b><small></small></div><button type="button" class="lba-min" aria-label="Minimize"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button type="button" class="lba-close">&times;</button></div><div class="lba-msgs" aria-live="polite"></div><div class="lba-chips"></div><div class="lba-handoff"></div><form class="lba-form"><input type="text" maxlength="500" autocomplete="off" /><button type="submit" class="lba-send"></button></form>';
     msgsEl = panel.querySelector('.lba-msgs'); chipsEl = panel.querySelector('.lba-chips'); handoffEl = panel.querySelector('.lba-handoff');
     input = panel.querySelector('input'); sendBtn = panel.querySelector('.lba-send'); sendBtn.innerHTML = svgSend;
     document.body.append(fab, panel);
     render();
+    const minP = () => { panel.classList.remove('lba-open'); fab.style.display = ''; fab.classList.add('lba-has'); fab.focus(); };
+    const endP = () => { history = []; save(); leadCancel(); panel.classList.remove('lba-open'); fab.style.display = ''; fab.classList.remove('lba-has'); render(); };
     const openP = () => { panel.classList.add('lba-open'); fab.style.display = 'none'; input.focus(); };
-    const closeP = () => { panel.classList.remove('lba-open'); fab.style.display = ''; fab.focus(); };
+    const closeP = minP;
     fab.addEventListener('click', openP);
-    panel.querySelector('.lba-close').addEventListener('click', closeP);
+    panel.querySelector('.lba-min').addEventListener('click', minP);
+    panel.querySelector('.lba-close').addEventListener('click', endP);
     panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeP(); });
     panel.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
     let last = lang();

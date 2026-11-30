@@ -123,3 +123,19 @@ img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
 .pj-step .pj-mapbox{margin-top:6px}
 .pj-step{min-width:0}.pj-step>div{min-width:0}
 .pj-gallery button:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/9}
+
+/* v25.2 consistency tokens: radius 10/16/22, buttons 44, icon buttons 40, border 1px, soft shadows */
+:root{--r:16px;--r-sm:10px;--r-lg:22px;--shadow-sm:0 2px 12px rgba(24,35,41,.05);--shadow-md:0 10px 30px rgba(24,35,41,.08)}
+.pj-btn{height:44px;padding:0 18px;border-radius:var(--r-sm);font-size:.92rem;justify-content:center}
+.pj-btn-ghost{height:40px;padding:0 14px}
+.pj-icon-btn,.pj-lang{height:40px;border-radius:var(--r-sm)}
+.pj-lang{min-width:44px}
+.pj-np{border-radius:var(--r);box-shadow:var(--shadow-sm);transition:.25s}
+.pj-np:hover{box-shadow:var(--shadow-md)}
+.pj-np img{border-radius:var(--r-sm)}
+.pj-facts{border-radius:var(--r)}
+.pj-gallery button,#pjMap{border-radius:var(--r)}
+.pj-maplink{border-radius:var(--r-sm)}
+.pj-cta{border-radius:var(--r-lg)}
+.pj-chip{padding:4px 12px}
+.pj-lb-nav,.pj-lb-close{border-radius:var(--r-sm)}
