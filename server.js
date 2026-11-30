@@ -21,7 +21,8 @@ const AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 const MAIL_CONFIG_FILE = path.join(DATA_DIR, 'mail-config.json');
 
 const SESSION_COOKIE = 'lb_admin_sid';
-const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days persistent session
+let cachedAuthSnapshot = null;
 const MAX_ADMIN_JSON_BYTES = 14 * 1024 * 1024; // 14MB
 const MAX_INQUIRY_JSON_BYTES = 22 * 1024 * 1024; // Supports up to 15MB base64 attachments
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // 8MB per admin image
@@ -152,11 +153,16 @@ async function ensureStorageInitialized() {
       updatedAt: new Date().toISOString()
     });
   }
+  cachedAuthSnapshot = await readJsonSafe(AUTH_FILE, null);
 
   if (!fs.existsSync(MAIL_CONFIG_FILE)) {
+    const hasWeb3 = Boolean(process.env.WEB3FORMS_KEY);
+    const hasResend = Boolean(process.env.RESEND_API_KEY);
+    const hasSmtp = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+    const autoProvider = process.env.MAIL_PROVIDER || (hasWeb3 ? 'web3forms' : hasResend ? 'resend' : 'smtp');
     await atomicWriteJson(MAIL_CONFIG_FILE, {
-      enabled: false,
-      provider: 'smtp',
+      enabled: hasWeb3 || hasResend || hasSmtp,
+      provider: autoProvider,
       receiverEmail: process.env.MAIL_TO || 'lifebuilding@consultant.com',
       senderName: 'Life Building Website',
       smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
@@ -243,17 +249,53 @@ function getClientIp(req) {
   return req.socket?.remoteAddress || 'unknown';
 }
 
+function getSessionSigningKey() {
+  const secretBase = (cachedAuthSnapshot?.hash || '') + ':' + (cachedAuthSnapshot?.salt || '') + ':' + (process.env.ADMIN_PASSWORD || 'lb_default_k');
+  return crypto.createHash('sha256').update(secretBase).digest();
+}
+
+function signStatelessSession(username, csrfToken, expiresAt) {
+  const payload = Buffer.from(JSON.stringify({ u: username, c: csrfToken, e: expiresAt }), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', getSessionSigningKey()).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifyStatelessSession(token) {
+  if (!token || typeof token !== 'string') return null;
+  const dot = token.indexOf('.');
+  if (dot <= 0) return null;
+  const payload = token.slice(0, dot);
+  const sig = token.slice(dot + 1);
+  const expectedSig = crypto.createHmac('sha256', getSessionSigningKey()).update(payload).digest('base64url');
+  if (!safeEqualStr(sig, expectedSig)) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!data || !data.u || !data.c || Date.now() > Number(data.e)) return null;
+    return { sid: token, username: data.u, csrfToken: data.c, expiresAt: Number(data.e) };
+  } catch {
+    return null;
+  }
+}
+
 function getActiveSession(req) {
   const cookies = parseCookies(req);
   const sid = cookies[SESSION_COOKIE];
   if (!sid) return null;
-  const session = sessions.get(sid);
-  if (!session) return null;
-  if (Date.now() > session.expiresAt) {
-    sessions.delete(sid);
-    return null;
+  const memSession = sessions.get(sid);
+  if (memSession) {
+    if (Date.now() > memSession.expiresAt) {
+      sessions.delete(sid);
+      return null;
+    }
+    return { sid, ...memSession };
   }
-  return { sid, ...session };
+  // Stateless HMAC fallback so refreshing or Render restarts never kick out a valid logged-in admin
+  const verified = verifyStatelessSession(sid);
+  if (verified) {
+    sessions.set(sid, { username: verified.username, csrfToken: verified.csrfToken, expiresAt: verified.expiresAt });
+    return verified;
+  }
+  return null;
 }
 
 function requireAdmin(req, res, checkCsrf = true) {
@@ -931,19 +973,21 @@ async function handleApi(req, res, pathname, urlObj) {
     }
 
     loginAttempts.delete(ip);
-    const sid = crypto.randomBytes(32).toString('hex');
+    cachedAuthSnapshot = auth;
     const csrfToken = crypto.randomBytes(24).toString('hex');
+    const expiresAt = now + SESSION_TTL_MS;
+    const sid = signStatelessSession(auth.username, csrfToken, expiresAt);
     sessions.set(sid, {
       username: auth.username,
       csrfToken,
-      expiresAt: now + SESSION_TTL_MS
+      expiresAt
     });
 
     const isSecure = req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
     const cookieParts = [
       `${SESSION_COOKIE}=${sid}`,
       'HttpOnly',
-      'SameSite=Strict',
+      'SameSite=Lax',
       'Path=/',
       `Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`
     ];
@@ -1371,6 +1415,7 @@ async function handleApi(req, res, pathname, urlObj) {
     }
 
     await atomicWriteJson(AUTH_FILE, updatedAuth);
+    cachedAuthSnapshot = updatedAuth;
 
     const currentSessionData = sessions.get(session.sid);
     sessions.clear();
