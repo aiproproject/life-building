@@ -1,5 +1,14 @@
 # Life Building site - Changelog
 
+## v25.6 (2026-11-30)
+- Performance: first load on a throttled phone (4x CPU, 1.6 Mbps): load 5.6 s to 3.1 s, DOM ready 3.4 s to 1.5 s, data 1044 KB to 626 KB. Icon library and map library load after first paint, below-fold images are lazy, images re-compressed, versioned JS/CSS cached for a year, compression cached on the server, content-visibility on off-screen sections, polling timers removed.
+- Icons never render empty on refresh: all icons are drawn inline instantly from a built-in set; the icon library only fills in rare leftovers later. Sizes are reserved so nothing jumps.
+- Dark and light themes: toggle in every header (home, project, careers), remembers the choice, follows the phone setting on first visit, theme colour set before first paint. Map tiles, forms, cards, chat and project pages are styled for both.
+- Only the robot floats now; the separate WhatsApp bubble is removed (WhatsApp stays in the chat and the contact section).
+- Contact section: both tabs and both form buttons share one size and weight, shorter labels ("إرسال للمكتب الهندسي", "تخطيط ومعاينة"); phone and branch rows use calm, light icons; the language button no longer stays red after a tap on phones.
+- Founder section reads as a personal letter from Eng. Mohamed (open quote, no box, signature line). Every section now ends with a soft link to the next part.
+- Assistant: WhatsApp, Call and Contact-us buttons are always visible inside the chat (Contact us jumps to the contact section). New permanent prompt rules 16 and 17 (always offer a contact path, final authority of the rules, scope and no-leak).
+
 ## v25.5 (2026-11-30)
 - Assistant is faster: replies stream word by word (first text appears in about half a second), the site knowledge is cached, gpt-oss runs with low reasoning effort, and short simple questions go to the fastest model first. Fallback chain kept.
 - Assistant knows the projects deeply: each project's title, sector, place, summary and scope are in its context, plus sector match hints (medical/hospital, residential, commercial, industrial, finishing, urban). It only says "we did similar work" when a real project matches; otherwise it says what is closest and offers a call with our engineers or WhatsApp. Project button kept.

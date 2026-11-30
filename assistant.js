@@ -11,18 +11,18 @@
       title: 'مساعد لايف بيلدنج', sub: 'اسألني عن خدماتنا ومشاريعنا ووظائفنا', ph: 'اكتب سؤالك هنا', send: 'إرسال', close: 'إنهاء المحادثة', min: 'تصغير', open: 'افتح المساعد',
       hi: 'أهلاً بيك في لايف بيلدنج. أقدر أساعدك في معلومات عن خدماتنا ومشاريعنا والوظائف وطرق التواصل. تحب تسأل عن إيه؟',
       chips: ['إيه خدماتكم؟', 'ورّيني مشاريعكم', 'عايز أبعت طلب', 'في وظايف متاحة؟'],
-      view: 'شوف المشروع', wa: 'واتساب', inq: 'ابعت استفسار', lead: 'سجّل طلبك', cancel: 'إلغاء', skip: 'تخطي', confirm: 'تأكيد وإرسال', attach: 'إرفاق ملفات', noFiles: 'من غير ملفات', edit: 'ابدأ من جديد',
+      view: 'شوف المشروع', wa: 'واتساب', call: 'اتصال', contactUs: 'تواصل معانا', inq: 'ابعت استفسار', lead: 'سجّل طلبك', cancel: 'إلغاء', skip: 'تخطي', confirm: 'تأكيد وإرسال', attach: 'إرفاق ملفات', noFiles: 'من غير ملفات', edit: 'ابدأ من جديد',
       L: { name: 'اسمك إيه؟', phone: 'رقم موبايلك للتواصل؟ (واتساب لو أمكن)', badPhone: 'الرقم مش واضح. اكتبه بالأرقام فقط، مثال: 01012345678', badName: 'اكتب اسمك بشكل واضح (حرفين على الأقل).', service: 'محتاج إيه بالظبط؟', loc: 'المشروع فين؟ (المدينة أو المنطقة)', area: 'المساحة التقريبية بالمتر؟ (أرقام فقط)', badArea: 'اكتب المساحة بالأرقام فقط، أو اضغط تخطي.', extra: 'تحب تقول لنا إيه في الرسالة؟ (الميزانية، الموعد المتوقع، احتياجك بالتفصيل)', files: 'عندك صور أو مخططات؟ (PDF, صور, DWG, ZIP, DOCX، لحد 8 ملفات، 50MB إجمالي)', sum: 'ده ملخص طلبك (هيتبعت معاه ملخص محادثتنا):', ok: 'تمام، الطلب اتبعت لفريق لايف بيلدنج وهنكلمك قريب. شكراً ليك.', fail: 'الطلب ماتبعتش. بياناتك محفوظة هنا، جرّب تاني أو ابعته على واتساب.', failFile: 'الملف ده نوعه مش مدعوم أو فيه مشكلة.', failRate: 'طلبات كتير في وقت قصير. استنى كام دقيقة وجرّب تاني.', failNet: 'مشكلة في الاتصال.', okNoFiles: 'الطلب اتبعت من غير الملفات (', okNoFiles2: '). ابعتلنا الملفات على واتساب وهنكمل.', retry: 'جرّب تاني', noFilesSend: 'ابعت من غير ملفات', big: 'الملف كبير أو نوعه مش مدعوم.', n: 'الاسم', p: 'الموبايل', s: 'الخدمة', lc: 'الموقع', ar: 'المساحة', ex: 'تفاصيل', fl: 'ملفات', svc: ['تصميم معماري', 'تنفيذ وبناء', 'تشطيبات', 'إشراف هندسي', 'استشارة هندسية', 'حاجة تانية'], tag: 'طلب من مساعد الموقع' }, err: 'المساعد مش متاح دلوقتي. ممكن تكلمنا على واتساب ونرد عليك بسرعة.', rate: 'الأسئلة كتير دلوقتي، جرّب بعد شوية أو كلمنا على واتساب.'
     },
     en: {
       title: 'Life Building Assistant', sub: 'Ask about our services, projects and jobs', ph: 'Type your question', send: 'Send', close: 'End chat', min: 'Minimize', open: 'Open assistant',
       hi: 'Welcome to Life Building. I can help with our services, projects, jobs and how to reach us. What would you like to know?',
       chips: ['What are your services?', 'Show me your projects', 'I want to send a request', 'Any open jobs?'],
-      view: 'View project', wa: 'WhatsApp', inq: 'Send an inquiry', lead: 'Request a quote', cancel: 'Cancel', skip: 'Skip', confirm: 'Confirm and send', attach: 'Attach files', noFiles: 'No files', edit: 'Start over',
+      view: 'View project', wa: 'WhatsApp', call: 'Call', contactUs: 'Contact us', inq: 'Send an inquiry', lead: 'Request a quote', cancel: 'Cancel', skip: 'Skip', confirm: 'Confirm and send', attach: 'Attach files', noFiles: 'No files', edit: 'Start over',
       L: { name: 'What is your name?', phone: 'Your mobile number? (WhatsApp if possible)', badPhone: 'That number looks wrong. Digits only, e.g. 01012345678', badName: 'Please type your name (2 letters at least).', service: 'What do you need?', loc: 'Where is the project? (city or area)', area: 'Approximate area in m2? (digits only)', badArea: 'Digits only please, or tap Skip.', extra: 'What would you like to tell us? (budget, expected timing, what you need in detail)', files: 'Any photos or drawings? (PDF, images, DWG, ZIP, DOCX, up to 8 files, 50MB total)', sum: 'Here is your request (a summary of our chat is sent with it):', ok: 'Done. Your request was sent to the Life Building team and we will contact you soon. Thank you.', fail: 'The request was not sent. Your details are kept here, try again or use WhatsApp.', failFile: 'This file type is not supported or the file is damaged.', failRate: 'Too many requests in a short time. Please wait a few minutes and try again.', failNet: 'Connection problem.', okNoFiles: 'Your request was sent without the files (', okNoFiles2: '). Please send them on WhatsApp and we will continue.', retry: 'Try again', noFilesSend: 'Send without files', big: 'File is too large or not supported.', n: 'Name', p: 'Mobile', s: 'Service', lc: 'Location', ar: 'Area', ex: 'Details', fl: 'Files', svc: ['Architectural design', 'Construction', 'Finishing', 'Engineering supervision', 'Consultation', 'Something else'], tag: 'Request from website assistant' }, err: 'The assistant is unavailable right now. Please reach us on WhatsApp and we will reply quickly.', rate: 'Too many questions right now. Please try again shortly or message us on WhatsApp.'
     }
   };
-  let panel, fab, msgsEl, chipsEl, handoffEl, input, sendBtn, waNumber = '201065188153';
+  let panel, fab, msgsEl, chipsEl, handoffEl, input, sendBtn, waNumber = '201065188153', callNumber = '';
   let history = [];
   let busy = false;
   try { history = JSON.parse(sessionStorage.getItem('lba_hist') || '[]').slice(-12); } catch { history = []; }
@@ -66,14 +66,19 @@
   function showHandoff(show) {
     const t = T[lang()];
     handoffEl.innerHTML = '';
-    const wa = document.createElement('a');
-    wa.className = 'lba-wa'; wa.textContent = t.wa; wa.target = '_blank'; wa.rel = 'noopener noreferrer';
-    wa.href = 'https://wa.me/' + waNumber;
-    const inq = document.createElement('a');
-    inq.className = 'lba-inq'; inq.textContent = t.inq; inq.href = location.pathname === '/' ? '#contact' : '/#contact';
-    inq.addEventListener('click', () => panel.classList.remove('lba-open'));
-    handoffEl.append(wa, inq);
-    handoffEl.classList.toggle('lba-show', Boolean(show));
+    const mk = (cls, label, href, ext) => { const x = document.createElement('a'); x.className = cls; x.textContent = label; x.href = href; if (ext) { x.target = '_blank'; x.rel = 'noopener noreferrer'; } return x; };
+    const wa = mk('lba-wa', t.wa, 'https://wa.me/' + waNumber, true);
+    const items = [wa];
+    if (callNumber) items.push(mk('lba-call', t.call, 'tel:' + callNumber, false));
+    const inq = mk('lba-inq', t.contactUs, '/#contact', false);
+    inq.addEventListener('click', (e) => {
+      panel.classList.remove('lba-open'); try { sessionStorage.removeItem('lba_open'); } catch {} fab.style.display = '';
+      if (location.pathname === '/') { e.preventDefault(); const el = document.getElementById('contact'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    items.push(inq);
+    handoffEl.append(...items);
+    handoffEl.classList.add('lba-show');
+    handoffEl.classList.toggle('lba-strong', Boolean(show));
   }
 
   // ---- lead wizard (deterministic, explicit confirmation, no model involved) ----
@@ -282,14 +287,14 @@
     panel.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
     if (sessionStorage.getItem('lba_open') === '1') { panel.classList.add('lba-open'); fab.style.display = 'none'; msgsEl.scrollTop = msgsEl.scrollHeight; }
     let last = lang();
-    setInterval(() => { if (lang() !== last) { last = lang(); render(); } }, 800);
+    new MutationObserver(() => { if (lang() !== last) { last = lang(); render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
   async function init() {
     try {
       const s = await (await fetch('/api/assistant/status')).json();
       if (!s.enabled) return;
-      try { const c = await (await fetch('/api/content')).json(); const w = String(c?.contact?.whatsappNumber || '').replace(/\D/g, ''); if (w) waNumber = w; } catch {}
+      try { const c = await (await fetch('/api/content')).json(); const w = String(c?.contact?.whatsappNumber || '').replace(/\D/g, ''); if (w) waNumber = w; const ph = String(c?.contact?.primaryPhone || '').replace(/[^\d+]/g, ''); if (ph) callNumber = ph; } catch {}
       build();
     } catch {}
   }

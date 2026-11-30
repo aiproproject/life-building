@@ -1,0 +1,116 @@
+/* v25.6 theme layer: light + dark, calmer details, consistent controls */
+
+/* toggle icon: show moon in light, sun in dark */
+.theme-ico { width: 18px; height: 18px; flex: none; }
+.theme-sun { display: none; }
+html[data-theme="dark"] .theme-sun { display: block; }
+html[data-theme="dark"] .theme-moon { display: none; }
+[data-theme-toggle] { cursor: pointer; }
+
+/* reserve icon boxes so nothing jumps while icons load */
+i[data-lucide] { display: inline-block; width: 18px; height: 18px; flex: none; }
+.lucide-xs { width: 15px; height: 15px; }
+.lucide-sm { width: 18px; height: 18px; }
+.lucide-md { width: 22px; height: 22px; }
+svg.lucide { flex: none; }
+
+/* contact form: one size and weight for every action */
+.unified-form-card .btn,
+.action-pair .btn { height: 46px; min-height: 46px; padding-inline: 16px; font-size: 0.92rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; justify-content: center; }
+.action-pair .btn { flex: 1 1 0; min-width: 0; }
+.form-mode-tabs .mode-tab { height: 44px; white-space: nowrap; font-size: 0.9rem; padding-inline: 10px; }
+@media (max-width: 560px) {
+  .form-mode-tabs .mode-tab { font-size: 0.84rem; }
+  .action-pair { flex-direction: column; }
+  .action-pair .btn { width: 100%; flex: none; }
+}
+
+/* calmer phone rows */
+.num-call-link svg, .num-wa-link svg { stroke-width: 1.6; opacity: 0.5; width: 14px; height: 14px; }
+.num-wa-link { background: transparent; color: var(--text-muted); border-inline-start: 1px solid var(--border); }
+.num-wa-link:hover svg { opacity: 1; }
+.contact-num-pill { background: var(--surface); }
+.contact-icon-box { background: var(--bg-alt); color: var(--crimson); }
+.contact-icon-box svg { opacity: 0.7; stroke-width: 1.7; }
+.branch-phone { color: var(--ink); font-weight: 700; gap: 7px; }
+.branch-phone svg { color: var(--text-muted); opacity: 0.55; stroke-width: 1.6; width: 15px; height: 15px; }
+
+/* smooth theme change */
+body, .header, .section, .unified-form-card, .contact-num-pill, .project-card, .branch-card { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+
+/* ---------------- dark theme ---------------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-body: #0F171B;
+  --bg-alt: #131E23;
+  --surface: #172329;
+  --glass: rgba(15, 23, 27, 0.92);
+  --border: #26353C;
+  --text-main: #E9EEF1;
+  --text-muted: #9BAAB3;
+  --ink: #E9EEF1;
+  --slate: #2A3A43;
+  --slate-800: #2A3A43;
+  --crimson-soft: rgba(255, 87, 92, 0.12);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.5);
+  /* project + careers tokens */
+  --bg: #0F171B; --alt: #131E23; --bd: #26353C; --muted: #9BAAB3; --soft: rgba(255, 87, 92, 0.12);
+}
+html[data-theme="dark"] body { background: var(--bg-body); color: var(--text-main); }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { background: var(--bg-alt); color: var(--text-main); border-color: var(--border); }
+html[data-theme="dark"] ::placeholder { color: #6F808A; }
+html[data-theme="dark"] .section-dark, html[data-theme="dark"] .footer { background: #0A1013; }
+html[data-theme="dark"] .btn-outline-dark { color: var(--ink); border-color: var(--border); background: var(--surface); }
+html[data-theme="dark"] .btn-outline-dark:hover { background: var(--slate); color: #fff; }
+html[data-theme="dark"] .btn-primary { background: #B8242A; }
+html[data-theme="dark"] .mode-tab.active { color: #fff; background: var(--slate); }
+html[data-theme="dark"] .num-call-link { color: var(--ink); }
+html[data-theme="dark"] .contact-icon-box { background: rgba(255, 87, 92, 0.1); color: #FF7A7E; }
+html[data-theme="dark"] .branch-phone, html[data-theme="dark"] .pj-title { color: var(--ink); }
+html[data-theme="dark"] .text-crimson, html[data-theme="dark"] .section-eyebrow, html[data-theme="dark"] .eyebrow { color: #FF7A7E; }
+html[data-theme="dark"] .logo-text span, html[data-theme="dark"] .pj-brand span, html[data-theme="dark"] .cr-brand span { color: #FF5A5F; }
+html[data-theme="dark"] .pj-brand strong, html[data-theme="dark"] .cr-brand strong, html[data-theme="dark"] .logo-text { color: var(--ink); }
+html[data-theme="dark"] img[src*="logo-mark"] { background: #fff; border-radius: 8px; padding: 1px; }
+html[data-theme="dark"] .pj-lang { color: #FF7A7E; background: var(--surface); }
+html[data-theme="dark"] .pj-btn-wa { background: transparent; color: #FF7A7E; border-color: #FF7A7E; }
+html[data-theme="dark"] .pj-btn-ghost { background: var(--surface); color: var(--ink); }
+html[data-theme="dark"] .next-link { color: var(--ink); }
+html[data-theme="dark"] .pj-hero { background: #0A1013; }
+html[data-theme="dark"] .cr-hero { background: #0A1013; }
+html[data-theme="dark"] .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9); }
+html[data-theme="dark"] .leaflet-container { background: #141c20; }
+html[data-theme="dark"] img:not([src*="logo"]) { filter: brightness(0.92); }
+html[data-theme="dark"] .modal, html[data-theme="dark"] .modal-card { background: var(--surface); color: var(--ink); }
+html[data-theme="dark"] .menu-toggle { color: var(--ink); }
+html[data-theme="dark"] .nav-link { color: var(--text-main); }
+html[data-theme="dark"] .mobile-menu, html[data-theme="dark"] .nav-links, html[data-theme="dark"] .nav { background: var(--surface); }
+
+/* assistant widget */
+html[data-theme="dark"] .lba-panel { background: var(--surface); color: var(--text-main); border-color: var(--border); }
+html[data-theme="dark"] .lba-msgs { background: var(--bg-body); }
+html[data-theme="dark"] .lba-m.bot { background: var(--surface); color: var(--text-main); border-color: var(--border); }
+html[data-theme="dark"] .lba-form, html[data-theme="dark"] .lba-handoff, html[data-theme="dark"] .lba-chips { background: var(--surface); border-color: var(--border); }
+html[data-theme="dark"] .lba-form input { background: var(--bg-alt); color: var(--text-main); border-color: var(--border); }
+html[data-theme="dark"] .lba-chip { background: var(--bg-alt); color: var(--text-main); border-color: var(--border); }
+html[data-theme="dark"] .lba-inq { background: transparent; color: #FF7A7E; border-color: #FF7A7E; }
+html[data-theme="dark"] .lba-wa { background: rgba(255, 87, 92, 0.12); color: #FF9A9D; border-color: rgba(255, 122, 126, 0.35); }
+html[data-theme="dark"] .lba-call { background: var(--bg-alt); color: var(--text-main); border-color: var(--border); }
+html[data-theme="dark"] .lba-inq { background: #B8242A !important; color: #fff !important; border-color: #B8242A !important; }
+html[data-theme="dark"] .pj-facts { background: var(--surface); }
+html[data-theme="dark"] .pj-fact { background: transparent; border-color: var(--bd); }
+html[data-theme="dark"] .pj-fact b, html[data-theme="dark"] .pj-fact strong { color: var(--ink); }
+html[data-theme="dark"] .pj-cta, html[data-theme="dark"] .pj-np, html[data-theme="dark"] .pj-chip { background: var(--surface); color: var(--ink); border-color: var(--bd); }
+html[data-theme="dark"] .pj-header, html[data-theme="dark"] .cr-header { background: var(--glass); border-color: var(--bd); }
+html[data-theme="dark"] .pj-icon-btn, html[data-theme="dark"] .cr-icon-btn { background: var(--surface); color: var(--ink); border-color: var(--bd); }
+html[data-theme="dark"] .pj-dot { background: var(--surface); }
+html[data-theme="dark"] .pj-footer { color: var(--muted); }
+/* mobile: no blur on sticky bars (smoother scroll) */
+@media (max-width: 768px) { .pj-header, .cr-header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: var(--surface) !important; } }
+html[data-theme="dark"] .pj-desc, html[data-theme="dark"] .pj-lead { color: #C7D1D7; }
+html[data-theme="dark"] .pj-fact small { color: var(--muted); }
+html[data-theme="dark"] .pj-fact b { color: #FF9A9D; }
+.cr-brand strong, .pj-brand strong { white-space: nowrap; }
+.cr-btn { white-space: nowrap; }
+@media (max-width: 560px) { .cr-brand strong { font-size: 0.95rem; } .cr-nav { gap: 6px; } .cr-btn { padding-inline: 12px; } .cr-brand img { width: 28px; height: 28px; } }

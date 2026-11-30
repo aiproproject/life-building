@@ -6,6 +6,9 @@
   <title id="pageTitle">لايف بيلدنج للاستشارات الهندسية والتطوير</title>
   <meta id="pageMetaDesc" name="description" content="لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات." />
   <meta name="theme-color" content="#A61C20" />
+  <script src="/theme-boot.js?v=25.6"></script>
+  <script src="/assets/icons-inline.js?v=25.6"></script>
+  <script defer src="/theme.js?v=25.6"></script>
   <link rel="canonical" href="https://life-building.onrender.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -34,14 +37,15 @@
   <link rel="preconnect" href="https://tile.openstreetmap.org" />
   <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.5" />
-  <link rel="stylesheet" href="styles.css?v=25.5" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.6" />
+  <link rel="stylesheet" href="styles.css?v=25.6" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"Life Building | لايف بيلدنج","alternateName":"لايف بيلدنج للاستشارات الهندسية والتطوير","url":"https://life-building.onrender.com/","logo":"https://life-building.onrender.com/assets/images/logo-mark.svg","image":"https://life-building.onrender.com/assets/images/og-preview.jpg","foundingDate":"2012","email":"lifebuilding@consultant.com","telephone":"+201065188153","areaServed":"EG","sameAs":["https://www.facebook.com/lifebuilding6/","https://www.instagram.com/lifebuilding2012/"],
   "address":{"@type":"PostalAddress","streetAddress":"Al-Ordoneya, next to Etris Ceramics","addressLocality":"10th of Ramadan City","addressRegion":"Sharqia","addressCountry":"EG"},
   "geo":{"@type":"GeoCoordinates","latitude":30.2912,"longitude":31.7419}}
   </script>
   <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
+  <link rel="stylesheet" href="/theme.css?v=25.6" />
 </head>
 <body>
   <a href="#hero" class="skip-link">تخطي إلى المحتوى / Skip to content</a>
@@ -74,6 +78,7 @@
       </nav>
 
       <div class="header-actions">
+        <button class="btn btn-outline-dark btn-sm icon-only-btn" id="themeToggle" type="button" data-theme-toggle aria-label="Dark mode" title="Dark mode"><svg class="theme-ico theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="theme-ico theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
         <button class="btn btn-outline-dark btn-sm icon-only-btn" id="langToggle" type="button" aria-label="English" title="English">
           <i data-lucide="languages" class="lucide-sm"></i>
         </button>
@@ -131,7 +136,7 @@
       <div class="founder-grid">
         <div class="founder-visual reveal-up">
           <div class="founder-card-frame">
-            <img id="founderImg" src="assets/images/real/model-276-1.jpg" alt="" class="founder-img" />
+            <img id="founderImg" src="assets/images/real/model-276-1.jpg" alt="" class="founder-img" loading="lazy" decoding="async" width="600" height="490" />
             <div class="founder-quote-badge">
               <span id="founderBadgeRole" class="badge-tag"></span>
               <strong id="founderCardName" class="badge-name"></strong>
@@ -142,7 +147,7 @@
 
         <aside class="founder-hook reveal-up">
           <div class="hook-hero">
-            <img id="hookHeroImg" src="assets/images/project-smart-commercial.jpg" alt="" class="hook-hero-img" decoding="async" />
+            <img id="hookHeroImg" src="assets/images/project-smart-commercial.jpg" alt="" class="hook-hero-img" loading="lazy" decoding="async" />
             <div class="hook-head">
             <span class="hook-eyebrow">
               <i data-lucide="sparkles" class="lucide-xs"></i>
@@ -199,14 +204,15 @@
             <span id="founderTagText"></span>
           </span>
           <h2 id="founderTitleText" class="section-title"></h2>
-          <blockquote id="founderQuoteText" class="founder-quote"></blockquote>
+          <blockquote class="founder-quote"><p id="founderQuoteText"></p></blockquote>
           <p id="founderP1Text" class="founder-text"></p>
           <p id="founderP2Text" class="founder-text"></p>
 
           <div class="founder-signature">
             <div class="sig-line">
-              <strong id="founderSigName"></strong>
-              <span id="founderSigRole"></span>
+              <span class="sig-dash" aria-hidden="true"></span>
+              <div><strong id="founderSigName"></strong>
+              <span id="founderSigRole"></span></div>
             </div>
             <a href="#contact" class="btn btn-outline-dark btn-md">
               <i data-lucide="message-square" class="lucide-xs"></i>
@@ -227,6 +233,7 @@
         </div>
         <div class="sectors-grid" id="sectorsGrid"></div>
       </div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#services"><span data-i18n="next_services"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -249,6 +256,7 @@
         </div>
       </div>
       <div class="services-grid" id="servicesGrid"></div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#projects"><span data-i18n="next_projects"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -284,6 +292,7 @@
         </div>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#map-journey"><span data-i18n="next_map"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -358,6 +367,7 @@
           </div>
         </div>
       </div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#contact"><span data-i18n="next_contact"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -517,6 +527,7 @@
         </div>
         <div class="branches-full-grid" id="branchesGrid"></div>
       </div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#hero"><span data-i18n="next_top"></span><i data-lucide="arrow-up" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -542,9 +553,6 @@
   </footer>
 
   <!-- Floating WhatsApp -->
-  <a id="floatingWaBtn" href="https://wa.me/201065188153" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="WhatsApp">
-    <i data-lucide="message-circle" class="lucide-md"></i>
-  </a>
 
   <!-- Project Modal -->
   <div class="modal-backdrop" id="projectModal" aria-hidden="true">
@@ -595,11 +603,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script defer src="assets/vendor/lucide.min.js?v=25.5"></script>
-  <script defer src="assets/vendor/leaflet.js?v=25.5"></script>
-  <script defer src="app.js?v=25.5"></script>
-  <link rel="stylesheet" href="/assistant.css?v=25.5" />
-  <script defer src="/assistant.js?v=25.5"></script>
+  <script defer src="app.js?v=25.6"></script>
+  <link rel="stylesheet" href="/assistant.css?v=25.6" />
+  <script defer src="/assistant.js?v=25.6"></script>
 </body>
 </html>

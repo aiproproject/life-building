@@ -23,9 +23,11 @@
 .lba-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; background: #F7F8FA; }
 .lba-chip { border: 1px solid #A61C20; color: #A61C20; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .82rem; cursor: pointer; }
 .lba-chip:hover { background: #A61C20; color: #fff; }
+.lba-call { background: #fff; color: #182329; border: 1px solid #E4E8EE; }
+.lba-inq { background: #A61C20 !important; color: #fff !important; border-color: #A61C20 !important; }
 .lba-handoff { display: none; gap: 8px; padding: 8px 14px; background: #fff; border-top: 1px solid #E4E8EE; }
 .lba-handoff.lba-show { display: flex; }
-.lba-handoff a { flex: 1; text-align: center; padding: 9px 8px; border-radius: 10px; font-size: .85rem; font-weight: 700; text-decoration: none; }
+.lba-handoff a { flex: 1 1 0; min-width: 0; white-space: nowrap; display: flex; align-items: center; justify-content: center; min-height: 40px; text-align: center; padding: 9px 8px; border-radius: 10px; font-size: .85rem; font-weight: 700; text-decoration: none; }
 .lba-wa { background: rgba(166, 28, 32, 0.08); color: #A61C20; border: 1px solid rgba(166, 28, 32, 0.25); }
 .lba-inq { background: #fff; color: #A61C20; border: 1px solid #A61C20; }
 .lba-form { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid #E4E8EE; }

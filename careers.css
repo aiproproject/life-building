@@ -1,5 +1,8 @@
 /* Careers portal — brand-aligned, mobile first */
 :root {
+  --surface: #FFFFFF;
+  --glass: rgba(255, 255, 255, 0.94);
+  --ink: #182329;
   --crimson: #A61C20;
   --crimson-hover: #8B1518;
   --crimson-soft: rgba(166, 28, 32, 0.08);
@@ -31,7 +34,7 @@ img { max-width: 100%; display: block; }
 
 .cr-header {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--glass);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -53,11 +56,11 @@ img { max-width: 100%; display: block; }
 }
 .cr-btn-primary { background: var(--crimson); color: #fff; }
 .cr-btn-primary:hover { background: var(--crimson-hover); }
-.cr-btn-ghost { background: #fff; border-color: var(--border); color: var(--slate); }
+.cr-btn-ghost { background: var(--surface); border-color: var(--border); color: var(--ink); }
 .cr-btn-ghost:hover { border-color: var(--crimson); color: var(--crimson); }
 .cr-icon-btn {
   width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
-  background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--slate);
+  background: var(--surface); display: grid; place-items: center; cursor: pointer; color: var(--ink);
 }
 .cr-icon-btn:hover { border-color: var(--crimson); color: var(--crimson); }
 
@@ -88,7 +91,7 @@ img { max-width: 100%; display: block; }
 .cr-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
 .cr-section-head h2 { font-size: 1.2rem; letter-spacing: -0.01em; }
 .cr-search {
-  display: flex; align-items: center; gap: 8px; background: #fff;
+  display: flex; align-items: center; gap: 8px; background: var(--surface);
   border: 1.5px solid var(--border); border-radius: 999px; padding: 0 14px; height: 42px; min-width: 220px;
 }
 .cr-search input { border: 0; outline: 0; font-family: inherit; font-size: 0.86rem; width: 100%; background: transparent; }
@@ -96,14 +99,14 @@ img { max-width: 100%; display: block; }
 .cr-chips::-webkit-scrollbar { display: none; }
 .cr-chip {
   flex: 0 0 auto; height: 34px; padding-inline: 15px; border-radius: 999px;
-  border: 1.5px solid var(--border); background: #fff; color: var(--slate);
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--ink);
   font-family: inherit; font-weight: 700; font-size: 0.8rem; cursor: pointer;
 }
 .cr-chip.active, .cr-chip:hover { background: var(--crimson); border-color: var(--crimson); color: #fff; }
 
 .cr-jobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .cr-job {
-  background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
   display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm);
   transition: 0.2s ease;
 }
@@ -128,7 +131,7 @@ img { max-width: 100%; display: block; }
 
 .cr-apply { padding: 34px 0 60px; }
 .cr-card {
-  background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md); overflow: hidden;
 }
 .cr-card-head {
@@ -139,11 +142,11 @@ img { max-width: 100%; display: block; }
 .cr-form { padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .cr-field { display: flex; flex-direction: column; gap: 6px; }
 .cr-field.full { grid-column: 1 / -1; }
-.cr-field label { font-size: 0.8rem; font-weight: 700; color: var(--slate); }
+.cr-field label { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
 .cr-field label span { color: var(--crimson); }
 .cr-field input, .cr-field select, .cr-field textarea {
   font-family: inherit; font-size: 0.88rem; color: var(--text-main);
-  border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 13px; background: #fff;
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 13px; background: var(--surface);
   transition: border-color 0.2s ease;
 }
 .cr-field input:focus, .cr-field select:focus, .cr-field textarea:focus {

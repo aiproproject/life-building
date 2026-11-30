@@ -45,6 +45,7 @@
       nav_careers: 'الوظائف',
       nav_cta: 'ابدأ مشروعك',
       founder_cta: 'تواصل مع المكتب',
+      next_services: 'اكتشف خدماتنا', next_projects: 'شوف مشروعاتنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معانا', next_top: 'ارجع لأول الصفحة',
       hook_tag: 'لماذا لايف بيلدنج',
       hook_title: 'نصمم. ننفذ. نشرف. ونسلّم بجودة عالية',
       hook_b1_t: 'تصميم ومخططات 3D قبل التنفيذ',
@@ -88,7 +89,7 @@
       map_tab_proj: 'المشروعات',
       map_tab_br: 'الفروع',
       tab_quick_msg: 'رسالة سريعة',
-      tab_planner: 'تخطيط مشروع ومعاينة',
+      tab_planner: 'تخطيط ومعاينة',
       gal_tag: 'صور حقيقية ١٠٠٪',
       gal_title: 'من قلب الموقع — مراحل التنفيذ',
       gal_desc: 'لقطات فعلية موثقة من مواقع عمل لايف بيلدنج من التأسيس وحتى التسليم.',
@@ -121,7 +122,7 @@
       lbl_msg: 'تفاصيل المشروع',
       attach_title: 'أرفق مخططات أو صور المشروع (اختياري)',
       attach_hint: 'PDF, صور, DWG, ZIP (حتى ٨ ملفات — ٥٠ ميجابايت)',
-      form_submit_direct: 'إرسال مباشر للمكتب الهندسي (فوري)',
+      form_submit_direct: 'إرسال للمكتب الهندسي',
       form_submit_wa: 'عبر واتساب',
       form_submit_email: 'تأكيد الإرسال المباشر',
       rights: 'جميع الحقوق محفوظة.',
@@ -150,6 +151,7 @@
       nav_careers: 'Careers',
       nav_cta: 'Start Project',
       founder_cta: 'Contact Office',
+      next_services: 'Explore our services', next_projects: 'See our projects', next_map: 'Explore the map', next_contact: 'Start your project', next_top: 'Back to top',
       hook_tag: 'Why Life Building',
       hook_title: 'We design. We build. We supervise. We deliver quality.',
       hook_b1_t: '3D design and drawings before we build',
@@ -193,7 +195,7 @@
       map_tab_proj: 'Projects',
       map_tab_br: 'Branches',
       tab_quick_msg: 'Quick Message',
-      tab_planner: 'Project Planner',
+      tab_planner: 'Plan & Inspect',
       gal_tag: '100% Real Site Photos',
       gal_title: 'From the Site — Construction Progress',
       gal_desc: 'Authentic snapshots from Life Building sites from structure to final handover.',
@@ -226,7 +228,7 @@
       lbl_msg: 'Project Details',
       attach_title: 'Attach Blueprints or Site Photos (Optional)',
       attach_hint: 'PDF, Images, DWG, ZIP (Up to 8 files — 50MB total)',
-      form_submit_direct: 'Send Directly to Engineering Office (Instant)',
+      form_submit_direct: 'Send to Engineering Office',
       form_submit_wa: 'Via WhatsApp',
       form_submit_email: 'Confirm Direct Send',
       rights: 'All rights reserved.',
@@ -704,7 +706,8 @@
 
   function ensureMapInitialized() {
     const mapContainer = document.getElementById('interactiveMap');
-    if (!mapContainer || !window.L || mapInstance) return;
+    if (!mapContainer || mapInstance) return;
+    if (!window.L) { if (window.lbLoad) window.lbLoad('/assets/vendor/leaflet.js', ensureMapInitialized); return; }
 
     const isSmallScreen = window.matchMedia('(max-width: 768px)').matches;
     mapInstance = window.L.map(mapContainer, {
@@ -1060,7 +1063,6 @@
     setTxt('topbarLandlineText', land);
     document.getElementById('topbarEmailBtn')?.setAttribute('data-copy', email);
     setTxt('topbarEmailText', email);
-    document.getElementById('floatingWaBtn')?.setAttribute('href', `https://wa.me/${wa}`);
 
     setTxt('contactSectionTitle', tObj(contact.sectionTitle, 'هل لديك مشروع أو مخطط هندسي؟', 'Have a Project or Blueprint to Discuss?'));
     setTxt('contactSectionDesc', tObj(contact.sectionDesc, 'أرسل تفاصيلك أو أرفق ملفاتك مباشرة وسيتواصل معك فريقنا الهندسي.', 'Send your inquiry or attach project files directly for immediate engineering review.'));
