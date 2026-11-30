@@ -2423,3 +2423,8 @@ html[dir="ltr"] .service-card::before { --start: left; }
   .hook-actions .btn { flex: 1 1 100%; }
   .founder-grid { gap: 22px; }
 }
+
+.skip-link{position:absolute;inset-inline-start:-9999px;top:8px;z-index:200;background:#A61C20;color:#fff;padding:8px 14px;border-radius:8px;font-weight:700}
+.skip-link:focus{inset-inline-start:8px}
+:focus-visible{outline:3px solid #FF575C;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

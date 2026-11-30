@@ -2090,6 +2090,20 @@ const STATIC_EXT_ALLOW = new Set([
 ]);
 const BLOCKED_REL_PREFIXES = ['data', 'node_modules', 'tools', '.git', '.github', '.vscode'];
 
+async function sendNotFound(req, res) {
+  setSecurityHeaders(res, true);
+  const accept = String(req.headers.accept || '');
+  if (req.method === 'GET' && accept.includes('text/html')) {
+    try {
+      const page = await fsp.readFile(path.join(__dirname, '404.html'));
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Length': page.length });
+      return res.end(page);
+    } catch {}
+  }
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  return res.end('Not Found');
+}
+
 async function handleStatic(req, res, pathname) {
   let cleanPath = pathname;
   if (cleanPath === '/') cleanPath = '/index.html';
@@ -2155,19 +2169,11 @@ ${projectUrls}
     baseName.startsWith('.') ||
     !STATIC_EXT_ALLOW.has(ext);
 
-  if (isBlocked) {
-    setSecurityHeaders(res, true);
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('Not Found');
-  }
+  if (isBlocked) return sendNotFound(req, res);
 
   try {
     const stat = await fsp.stat(resolvedPath);
-    if (!stat.isFile()) {
-      setSecurityHeaders(res, true);
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      return res.end('Not Found');
-    }
+    if (!stat.isFile()) return sendNotFound(req, res);
 
     const isAdminPage = baseName === 'admin.html';
     const isCodeAsset = ext === '.html' || ext === '.js' || ext === '.css' || ext === '.svg';
@@ -2213,9 +2219,7 @@ ${projectUrls}
     });
     return fs.createReadStream(resolvedPath).pipe(res);
   } catch {
-    setSecurityHeaders(res, true);
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not Found');
+    return sendNotFound(req, res);
   }
 }
 

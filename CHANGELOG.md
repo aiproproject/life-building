@@ -1,5 +1,10 @@
 # Life Building site - Changelog
 
+## v24.4 (2026-11-30)
+- SEO: Organization (GeneralContractor) structured data with real address, phone, email and social links.
+- Branded 404 page (AR/EN) with links home, projects, careers.
+- Accessibility: skip-to-content link, visible keyboard focus ring, reduced-motion support.
+
 ## v24.3 (2026-11-30)
 - Each project now has its own detail page (/project/<id>): hero, key facts, full description, scope, photo gallery with lightbox, map, CTA, prev/next.
 - Project cards open the detail page. Admin project editor gets optional Year, Area, Status, Client fields.
