@@ -1378,6 +1378,7 @@ function safeStreamPrefix(raw) {
   return t;
 }
 function replyLangMismatch(reply, lang) {
+  if (String(reply).trim().length < 12) return true;
   const ar = (reply.match(/[\u0600-\u06FF]/g) || []).length;
   const la = (reply.match(/[A-Za-z]/g) || []).length;
   if (reply.length < 25) return false;

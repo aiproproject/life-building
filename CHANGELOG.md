@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.9.1
+Chat: topic chips re-offered after every reply; contact row shown once (inline only when the sticky bar is hidden); replies under 12 chars or wrong language use the local answer; deterministic local answers for jobs, sectors, services, branches (e.g. Alexandria) and project/location questions with project links; Arabic job-word regex fixed.
+
 ## v25.9
 Security: login lockout per IP+username with progressive delay (no global lock); recovery endpoint is generic (no masked email) with global rate cap; AI replies in the wrong language or JSON-looking replies are discarded; jobs knowledge cut by whole items. Chat: contact buttons now inline after every reply (hidden before when keyboard was open), local smart answers (services, projects, jobs, sectors, contact, request) used by chips and as fallback when the AI fails, never a dead error; chat no longer reopens across pages and the button hides while a form field is focused; chat button is draggable, snaps to an edge, remembers position (48px).
 

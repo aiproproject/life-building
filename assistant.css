@@ -111,3 +111,8 @@
 [data-theme="dark"] .lba-inline-actions a{background:#23232a;color:#eee;border-color:#3a3a44}
 [data-theme="dark"] .lba-inline-actions a.lba-inq{background:#A61C20;color:#fff}
 .lba-fab.lba-away{opacity:0;pointer-events:none;transform:scale(.8)}
+
+.lba-panel:not(.lba-kb) .lba-inline-actions{display:none}
+@media (max-height:520px){.lba-inline-actions{display:flex!important}}
+.lba-chips:not(.lba-chips-in){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.lba-chips:not(.lba-chips-in) .lba-chip{white-space:nowrap;flex:none}

@@ -213,17 +213,24 @@
   // ---- local smart answers (no model): used for chips and as a fallback when the AI is busy ----
   let siteC = null;
   const tr2 = (o) => (o && typeof o === 'object' ? o[lang()] || o.ar || o.en || '' : o || '');
+  function projectMatch(q) {
+    const toks = String(q).split(/[\s،,؟?.!]+/).map((x) => x.replace(/^ال/, '')).filter((x) => x.length >= 4 && !/^(مشروع|مشاريع|مشروعات|project|projects|عندكم|عايز|ورين|show|your|have|what|which)/i.test(x));
+    if (!toks.length) return [];
+    return ((siteC && siteC.projects) || []).filter((p) => { const hay = [tr2(p.title), tr2(p.location), tr2(p.badge), (p.title && p.title.en) || '', (p.location && p.location.en) || ''].join(' ').toLowerCase(); return toks.some((t) => hay.includes(t.toLowerCase())); });
+  }
   function intentOf(text) {
     const q = String(text || '').toLowerCase();
-    if (/وظيف|شغل|توظيف|تقديم|job|career|hiring|vacanc|apply|cv/.test(q)) return 'jobs';
+    if (/وظ\S{0,3}ف|شغل|توظيف|تقديم|job|career|hiring|vacanc|apply|cv/.test(q)) return 'jobs';
+    if (projectMatch(q).length) return 'projmatch';
     if (/مشروع|مشاريع|أعمال|اعمال|project|portfolio|work/.test(q)) return 'projects';
     if (/خدم|service|تصميم|تشطيب|إشراف|اشراف|design|finishing|supervis/.test(q)) return 'services';
     if (/قطاع|sector/.test(q)) return 'sectors';
     if (/طلب|عرض سعر|سعر|اسعار|أسعار|تكلف|quote|price|cost|request|estimate|معاينة/.test(q)) return 'request';
+    if (/فرع|فروع|branch|اسكندر|إسكندر|alexandria|مقر|عنوان|address|headquarter|فين|where are you|located/.test(q)) return 'branches';
     if (/تواصل|رقم|تليفون|موبايل|واتس|اتصال|عنوان|فرع|فروع|contact|phone|call|whatsapp|address|branch|location|email/.test(q)) return 'contact';
     return 'general';
   }
-  async function localAnswer(intent) {
+  async function localAnswer(intent, qtext) {
     const ar = lang() === 'ar';
     const c = siteC || {};
     if (intent === 'services') {
@@ -239,6 +246,17 @@
       const links = ps.slice(0, 6).map((p) => ({ id: String(p.id), title: tr2(p.title) })).filter((x) => x.title);
       return { reply: links.length ? (ar ? 'دي مشروعاتنا. اضغط على أي مشروع تشوف تفاصيله:' : 'Here are our projects. Tap one for details:') : (ar ? 'هنضيف مشروعاتنا هنا قريب. كلمنا ونفهم طلبك.' : 'Projects will appear here soon. Contact us and we will help.'), links };
     }
+    if (intent === 'projmatch') {
+      const ms = projectMatch(String(qtext || '').toLowerCase()).slice(0, 4);
+      return { reply: (ar ? 'ده اللي عندنا:\n' : 'Here is what we have:\n') + ms.map((p) => '- ' + tr2(p.title) + (tr2(p.location) ? ' (' + tr2(p.location) + ')' : '')).join('\n'), links: ms.map((p) => ({ id: String(p.id), title: tr2(p.title) })) };
+    }
+    if (intent === 'branches') {
+      const bs = (c.branches || []);
+      const q = String(qtext || '').toLowerCase();
+      const hit = bs.filter((b) => [tr2(b.city), tr2(b.badge), (b.city && b.city.en) || ''].join(' ').toLowerCase().split(/[\s—-]+/).some((w) => w.length > 3 && q.includes(w.replace(/^ال/, ''))));
+      const list = bs.map((b) => '- ' + tr2(b.badge) + ': ' + tr2(b.city)).join('\n');
+      return { reply: (hit.length ? (ar ? 'أيوه، عندنا:\n' + hit.map((b) => '- ' + tr2(b.badge) + ': ' + tr2(b.city) + ' - ' + tr2(b.address)).join('\n') : 'Yes:\n' + hit.map((b) => '- ' + tr2(b.badge) + ': ' + tr2(b.city) + ' - ' + tr2(b.address)).join('\n')) : (ar ? 'مفيش فرع في المكان ده حاليًا. دي أماكننا:\n' : 'We do not have a branch there right now. Our locations:\n') + list), links: [] };
+    }
     if (intent === 'jobs') {
       let jobs = [];
       try { jobs = (await (await fetch('/api/careers', { cache: 'no-store' })).json()).jobs || []; } catch {}
@@ -251,7 +269,7 @@
   }
   async function answerLocally(text, forced) {
     const intent = forced || intentOf(text);
-    const a = await localAnswer(intent);
+    const a = await localAnswer(intent, text);
     const ar = lang() === 'ar';
     const out = a || { reply: ar ? 'أقدر أساعدك في الخدمات والمشروعات والوظائف والتواصل. اختار من الأزرار أو اتواصل مع فريقنا مباشرة.' : 'I can help with services, projects, jobs and contact. Pick a button below or reach our team directly.', links: [] };
     addMsg('bot', out.reply, out.links);
@@ -260,6 +278,7 @@
     inlineActions(false);
     if (out.lead) actions([[T[lang()].lead, leadStart, 'lba-chip-main']]);
     else if (intent === 'general' || !a) showSuggest();
+    if (!lead) chipsEl.style.display = 'flex';
   }
   function showSuggest() {
     const ar = lang() === 'ar';
@@ -269,6 +288,7 @@
   async function ask(text) {
     if (lead && text.trim()) { leadInput(text); return; }
     if (busy || !text.trim()) return;
+    { const it = intentOf(text); if (['branches', 'projmatch', 'jobs', 'services', 'sectors'].includes(it) && text.trim().split(/\s+/).length <= 6) { chipsEl.style.display = 'none'; addMsg('user', text); history.push({ role: 'user', content: text }); save(); await answerLocally(text, it); return; } }
     busy = true; sendBtn.disabled = true;
     chipsEl.style.display = 'none';
     addMsg('user', text);
@@ -313,7 +333,7 @@
       }
       dots.remove();
       document.querySelectorAll('.lba-msgs .lba-typing').forEach((x) => x.remove());
-      if (j.local) { await answerLocally(text); return; }
+      if (j.local || !j.reply || String(j.reply).trim().length < 12) { await answerLocally(text); return; }
       addMsg('bot', j.reply, j.links);
       history.push({ role: 'assistant', content: j.reply, links: j.links || [] }); save();
       showHandoff(j.handoff);
@@ -323,7 +343,7 @@
       dots.remove();
       await answerLocally(text);
     } finally {
-      busy = false; sendBtn.disabled = false; input.focus();
+      busy = false; sendBtn.disabled = false; input.focus(); if (!lead) chipsEl.style.display = 'flex';
     }
   }
 
