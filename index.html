@@ -6,6 +6,8 @@
   <title id="pageTitle">لايف بيلدنج للاستشارات الهندسية والتطوير</title>
   <meta id="pageMetaDesc" name="description" content="لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات." />
   <meta name="theme-color" content="#A61C20" />
+  <link rel="canonical" href="https://life-building.onrender.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="لايف بيلدنج | Life Building" />
@@ -29,9 +31,11 @@
   <link rel="apple-touch-icon" href="assets/images/real/cover-official.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=23" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=23.1" />
+  <link rel="stylesheet" href="styles.css?v=23.1" />
+  <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
   <!-- Thin Scroll Progress Line -->
@@ -62,9 +66,8 @@
       </nav>
 
       <div class="header-actions">
-        <button class="btn btn-outline-dark btn-sm" id="langToggle" type="button">
-          <i data-lucide="globe" class="lucide-xs"></i>
-          <span id="langLabel">English</span>
+        <button class="btn btn-outline-dark btn-sm icon-only-btn" id="langToggle" type="button" aria-label="English" title="English">
+          <i data-lucide="languages" class="lucide-sm"></i>
         </button>
         <a href="#contact" class="btn btn-primary btn-sm hide-xs">
           <i data-lucide="compass" class="lucide-xs"></i>
@@ -80,7 +83,7 @@
   <!-- 1. Hero Section (Spacious, Properly Aligned, Never Clipped) -->
   <section class="hero" id="hero">
     <div class="hero-media">
-      <img id="heroBgImg" src="assets/images/hero-architecture.jpg" alt="" class="hero-img" />
+      <img id="heroBgImg" src="assets/images/hero-architecture.jpg" alt="" class="hero-img" fetchpriority="high" decoding="async" width="1376" height="768" />
       <div class="hero-overlay"></div>
     </div>
     <div class="container">
@@ -526,8 +529,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/vendor/lucide.min.js?v=23"></script>
-  <script src="assets/vendor/leaflet.js?v=23"></script>
-  <script src="app.js?v=23"></script>
+  <script defer src="assets/vendor/lucide.min.js?v=23.1"></script>
+  <script defer src="assets/vendor/leaflet.js?v=23.1"></script>
+  <script defer src="app.js?v=23.1"></script>
 </body>
 </html>

@@ -10,7 +10,8 @@ const zlib = require('node:zlib');
 const PORT = Number(process.env.PORT) || 4173;
 const HOST = process.env.HOST || '0.0.0.0';
 const ROOT_DIR = __dirname;
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+// DATA_DIR can point at a mounted persistent disk (Render Disk) via the DATA_DIR env var.
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT_DIR, 'data');
 const BACKUP_DIR = path.join(DATA_DIR, 'backups');
 const ATTACHMENTS_DIR = path.join(DATA_DIR, 'inquiry-attachments');
 const UPLOADS_DIR = path.join(ROOT_DIR, 'assets', 'images', 'uploads');
@@ -22,7 +23,12 @@ const MAIL_CONFIG_FILE = path.join(DATA_DIR, 'mail-config.json');
 
 const SESSION_COOKIE = 'lb_admin_sid';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days persistent session
+const SESSION_SECRET_FILE = path.join(DATA_DIR, 'session-secret');
+// Password that used to be hardcoded in this file. Kept only so the server can warn loudly
+// when a live install is still using it.
+const LEGACY_DEFAULT_PASSWORD = 'LifeBuilding@2026!';
 let cachedAuthSnapshot = null;
+let sessionSecret = null;
 const MAX_ADMIN_JSON_BYTES = 14 * 1024 * 1024; // 14MB
 const MAX_INQUIRY_JSON_BYTES = 22 * 1024 * 1024; // Supports up to 15MB base64 attachments
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // 8MB per admin image
@@ -30,6 +36,7 @@ const MAX_ATTACHMENT_BYTES = 15 * 1024 * 1024; // 15MB total inquiry attachments
 const MAX_ATTACHMENTS_COUNT = 4;
 
 const sessions = new Map();
+const revokedSessions = new Map(); // sid -> expiresAt (logout / password change revocation)
 const loginAttempts = new Map();
 const inquiryRate = new Map();
 const recoveryCodes = new Map(); // token -> { code, expiresAt }
@@ -46,6 +53,12 @@ setInterval(() => {
   }
   for (const [ip, rec] of inquiryRate.entries()) {
     if (now > rec.resetAt) inquiryRate.delete(ip);
+  }
+  for (const [sid, expiresAt] of revokedSessions.entries()) {
+    if (now > expiresAt) revokedSessions.delete(sid);
+  }
+  for (const [ip, rec] of recoveryRate.entries()) {
+    if (now > rec.resetAt) recoveryRate.delete(ip);
   }
 }, 10 * 60 * 1000).unref();
 
@@ -138,13 +151,30 @@ async function ensureStorageInitialized() {
   await fsp.mkdir(ATTACHMENTS_DIR, { recursive: true });
   await fsp.mkdir(UPLOADS_DIR, { recursive: true });
 
+  try {
+    await fsp.access(DATA_DIR, fs.constants.W_OK);
+  } catch {
+    console.warn(`[warn] ${DATA_DIR} is not writable. Inquiries and content saves will fail.`);
+  }
+  if (!process.env.DATA_DIR) {
+    console.log('[info] Data folder: ./data (inside the app). On Render this is wiped on every deploy and on restart after a spin-down.');
+    console.log('[info] For durable storage set DATA_DIR to a mounted disk, or INQUIRY_WEBHOOK_URL to forward every inquiry elsewhere.');
+  } else {
+    console.log(`[info] Data folder: ${DATA_DIR}`);
+  }
+
   if (!fs.existsSync(INQUIRIES_FILE)) {
     await atomicWriteJson(INQUIRIES_FILE, []);
   }
 
   if (!fs.existsSync(AUTH_FILE)) {
     const initUser = process.env.ADMIN_USERNAME || 'admin';
-    const initPass = process.env.ADMIN_PASSWORD || 'LifeBuilding@2026!';
+    let initPass = process.env.ADMIN_PASSWORD || '';
+    let generated = false;
+    if (initPass.length < 8) {
+      initPass = crypto.randomBytes(12).toString('base64url');
+      generated = true;
+    }
     const { salt, hash } = hashPassword(initPass);
     await atomicWriteJson(AUTH_FILE, {
       username: initUser,
@@ -152,8 +182,35 @@ async function ensureStorageInitialized() {
       hash,
       updatedAt: new Date().toISOString()
     });
+    if (generated) {
+      console.warn('==============================================================');
+      console.warn(' ADMIN PASSWORD NOT SET. A random one was generated for this install:');
+      console.warn(`   username: ${initUser}`);
+      console.warn(`   password: ${initPass}`);
+      console.warn(' It is shown only once. Set ADMIN_PASSWORD (or use the admin panel) to change it.');
+      console.warn('==============================================================');
+    }
   }
   cachedAuthSnapshot = await readJsonSafe(AUTH_FILE, null);
+  if (cachedAuthSnapshot && verifyPassword(LEGACY_DEFAULT_PASSWORD, cachedAuthSnapshot.salt, cachedAuthSnapshot.hash)) {
+    console.warn('[SECURITY] The admin password is still the old public default. Open /admin and change it now.');
+  }
+
+  // Session signing secret: env var, or a random secret stored next to the data.
+  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16) {
+    sessionSecret = Buffer.from(process.env.SESSION_SECRET, 'utf8');
+  } else {
+    try {
+      sessionSecret = await fsp.readFile(SESSION_SECRET_FILE);
+    } catch {
+      sessionSecret = crypto.randomBytes(32);
+      try {
+        await fsp.writeFile(SESSION_SECRET_FILE, sessionSecret, { mode: 0o600 });
+      } catch (err) {
+        console.warn('[warn] Could not persist session secret:', err.message);
+      }
+    }
+  }
 
   if (!fs.existsSync(MAIL_CONFIG_FILE)) {
     const hasWeb3 = Boolean(process.env.WEB3FORMS_KEY);
@@ -200,14 +257,19 @@ function sanitizeSafeUrl(url, allowRelative = true) {
   return '';
 }
 
-function setSecurityHeaders(res, isNoIndex = false) {
+function setSecurityHeaders(res, isNoIndex = false, isHttps = false) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), payment=()');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  if (isHttps) {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://nominatim.openstreetmap.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' https://nominatim.openstreetmap.org; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
   );
   if (isNoIndex) {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -250,8 +312,8 @@ function getClientIp(req) {
 }
 
 function getSessionSigningKey() {
-  const secretBase = (cachedAuthSnapshot?.hash || '') + ':' + (cachedAuthSnapshot?.salt || '') + ':' + (process.env.ADMIN_PASSWORD || 'lb_default_k');
-  return crypto.createHash('sha256').update(secretBase).digest();
+  const base = sessionSecret || Buffer.from('lb_unsafe_fallback_key', 'utf8');
+  return crypto.createHmac('sha256', base).update('lb_admin_session_v2').digest();
 }
 
 function signStatelessSession(username, csrfToken, expiresAt) {
@@ -262,6 +324,7 @@ function signStatelessSession(username, csrfToken, expiresAt) {
 
 function verifyStatelessSession(token) {
   if (!token || typeof token !== 'string') return null;
+  if (revokedSessions.has(token)) return null;
   const dot = token.indexOf('.');
   if (dot <= 0) return null;
   const payload = token.slice(0, dot);
@@ -318,16 +381,22 @@ function readRequestBody(req, maxBytes = MAX_ADMIN_JSON_BYTES) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
+    let tooLarge = false;
     req.on('data', (chunk) => {
+      if (tooLarge) return;
       total += chunk.length;
       if (total > maxBytes) {
-        reject(new Error('PAYLOAD_TOO_LARGE'));
-        req.destroy();
+        tooLarge = true;
+        chunks.length = 0;
         return;
       }
       chunks.push(chunk);
     });
     req.on('end', () => {
+      if (tooLarge) {
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+        return;
+      }
       try {
         const raw = Buffer.concat(chunks).toString('utf8');
         const parsed = raw ? JSON.parse(raw) : {};
@@ -817,7 +886,7 @@ async function handleApi(req, res, pathname, urlObj) {
 
     const body = await readRequestBody(req, MAX_INQUIRY_JSON_BYTES);
     const type = body.type === 'estimator' ? 'estimator' : 'contact';
-    const channel = cleanText(body.channel || 'direct', 30);
+    const channel = ['direct', 'email', 'whatsapp'].includes(body.channel) ? body.channel : 'direct';
     const driveLinkRaw = cleanText(body.driveLink || '', 400);
     const safeDriveLink = driveLinkRaw ? sanitizeSafeUrl(driveLinkRaw, false) : '';
 
@@ -924,6 +993,23 @@ async function handleApi(req, res, pathname, urlObj) {
     inquiries.unshift(inquiry);
     await atomicWriteJson(INQUIRIES_FILE, inquiries.slice(0, 1000));
 
+    // Optional durable copy: if INQUIRY_WEBHOOK_URL is set (e.g. a Google Apps Script
+    // endpoint writing to a Google Sheet), every inquiry is also pushed there so a
+    // redeploy or a Render spin-down cannot lose it.
+    if (process.env.INQUIRY_WEBHOOK_URL) {
+      try {
+        const hookUrl = sanitizeSafeUrl(process.env.INQUIRY_WEBHOOK_URL, false);
+        if (hookUrl) {
+          fetch(hookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...inquiry, files: undefined }),
+            signal: AbortSignal.timeout(6000)
+          }).catch(() => {});
+        }
+      } catch {}
+    }
+
     return sendJson(res, 201, {
       ok: true,
       id: inquiry.id,
@@ -1006,7 +1092,10 @@ async function handleApi(req, res, pathname, urlObj) {
   // 5. Auth: Logout
   if (req.method === 'POST' && pathname === '/api/auth/logout') {
     const session = getActiveSession(req);
-    if (session) sessions.delete(session.sid);
+    if (session) {
+      sessions.delete(session.sid);
+      revokedSessions.set(session.sid, session.expiresAt || Date.now() + SESSION_TTL_MS);
+    }
     const isSecure = req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production';
     const clearCookie = [`${SESSION_COOKIE}=`, 'HttpOnly', 'SameSite=Lax', 'Path=/', 'Max-Age=0'];
     if (isSecure) clearCookie.push('Secure');
@@ -1110,6 +1199,9 @@ async function handleApi(req, res, pathname, urlObj) {
       updatedAt: new Date().toISOString()
     });
     recoveryCodes.delete('active');
+    for (const [sid, sess] of sessions.entries()) {
+      revokedSessions.set(sid, sess.expiresAt || Date.now() + SESSION_TTL_MS);
+    }
     sessions.clear();
     loginAttempts.clear();
 
@@ -1419,6 +1511,9 @@ async function handleApi(req, res, pathname, urlObj) {
     cachedAuthSnapshot = updatedAuth;
 
     const currentSessionData = sessions.get(session.sid);
+    for (const [sid, sess] of sessions.entries()) {
+      if (sid !== session.sid) revokedSessions.set(sid, sess.expiresAt || Date.now() + SESSION_TTL_MS);
+    }
     sessions.clear();
     if (currentSessionData) {
       currentSessionData.username = newUsername;
@@ -1431,82 +1526,161 @@ async function handleApi(req, res, pathname, urlObj) {
   return sendJson(res, 404, { error: 'Endpoint not found.' });
 }
 
+function getRequestOrigin(req) {
+  const protoHeader = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+  const proto = protoHeader === 'http' ? 'http' : 'https';
+  let host = String(req.headers.host || 'life-building.onrender.com').trim().toLowerCase();
+  if (!/^[a-z0-9.-]+(:\d{2,5})?$/.test(host)) host = 'life-building.onrender.com';
+  return `${proto}://${host}`;
+}
+
+function pickEncoding(req) {
+  const ae = String(req.headers['accept-encoding'] || '');
+  if (/\bbr\b/i.test(ae)) return 'br';
+  if (/\bgzip\b/i.test(ae)) return 'gzip';
+  return null;
+}
+
+function compressBuffer(buf, encoding) {
+  if (encoding === 'br') return zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } });
+  if (encoding === 'gzip') return zlib.gzipSync(buf, { level: 6 });
+  return null;
+}
+
+function sendTextAsset(req, res, contentType, body, cacheControl) {
+  const buf = Buffer.isBuffer(body) ? body : Buffer.from(body, 'utf8');
+  const encoding = pickEncoding(req);
+  const payload = compressBuffer(buf, encoding);
+  setSecurityHeaders(res, false, String(req.headers['x-forwarded-proto'] || '').startsWith('https'));
+  if (payload) {
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Content-Encoding': encoding,
+      Vary: 'Accept-Encoding',
+      'Cache-Control': cacheControl,
+      'Content-Length': payload.length
+    });
+    return res.end(payload);
+  }
+  res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': cacheControl, 'Content-Length': buf.length });
+  return res.end(buf);
+}
+
+const STATIC_EXT_ALLOW = new Set([
+  '.html', '.css', '.js', '.svg', '.jpg', '.jpeg', '.png', '.webp', '.ico', '.pdf', '.txt', '.xml', '.woff2', '.woff'
+]);
+const BLOCKED_REL_PREFIXES = ['data', 'node_modules', 'tools', '.git', '.github', '.vscode'];
+
 async function handleStatic(req, res, pathname) {
   let cleanPath = pathname;
   if (cleanPath === '/') cleanPath = '/index.html';
   if (cleanPath === '/admin' || cleanPath === '/admin/') cleanPath = '/admin.html';
 
-  const lower = cleanPath.toLowerCase();
-  if (BLOCKED_FILES.has(lower) || BLOCKED_PREFIXES.some((prefix) => lower.startsWith(prefix))) {
-    setSecurityHeaders(res, true);
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('Forbidden');
+  const origin = getRequestOrigin(req);
+
+  // SEO files are generated per request so they always match the domain the site is served on.
+  if (cleanPath === '/robots.txt') {
+    const body = [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /admin',
+      'Disallow: /admin.html',
+      'Disallow: /api/',
+      '',
+      `Sitemap: ${origin}/sitemap.xml`,
+      ''
+    ].join('\n');
+    return sendTextAsset(req, res, 'text/plain; charset=utf-8', body, 'public, max-age=3600');
+  }
+
+  if (cleanPath === '/sitemap.xml') {
+    const today = new Date().toISOString().slice(0, 10);
+    const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${origin}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`;
+    return sendTextAsset(req, res, 'application/xml; charset=utf-8', body, 'public, max-age=3600');
   }
 
   const resolvedPath = path.resolve(ROOT_DIR, `.${cleanPath}`);
-  if (!resolvedPath.startsWith(ROOT_DIR)) {
+  const relative = path.relative(ROOT_DIR, resolvedPath);
+  const lowerRel = relative.toLowerCase();
+  const ext = path.extname(resolvedPath).toLowerCase();
+  const baseName = path.basename(lowerRel);
+
+  const isBlocked =
+    relative.startsWith('..') ||
+    path.isAbsolute(relative) ||
+    BLOCKED_REL_PREFIXES.some((prefix) => lowerRel === prefix || lowerRel.startsWith(`${prefix}${path.sep}`)) ||
+    BLOCKED_FILES.has(`/${lowerRel}`) ||
+    baseName.startsWith('.') ||
+    !STATIC_EXT_ALLOW.has(ext);
+
+  if (isBlocked) {
     setSecurityHeaders(res, true);
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    return res.end('Forbidden');
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Not Found');
   }
 
   try {
     const stat = await fsp.stat(resolvedPath);
     if (!stat.isFile()) {
+      setSecurityHeaders(res, true);
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end('Not Found');
     }
 
-    const ext = path.extname(resolvedPath).toLowerCase();
-    const isAdminPage = path.basename(resolvedPath).toLowerCase() === 'admin.html';
-    setSecurityHeaders(res, isAdminPage);
-
+    const isAdminPage = baseName === 'admin.html';
     const isCodeAsset = ext === '.html' || ext === '.js' || ext === '.css' || ext === '.svg';
-    const cacheHeader = ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache, must-revalidate' : 'public, max-age=86400';
-    const acceptsGzip = /\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''));
+    const isVersioned = Boolean(req.url && req.url.includes('?v='));
+    let cacheHeader = 'public, max-age=86400';
+    if (isCodeAsset) cacheHeader = 'no-cache, must-revalidate';
+    else if (isVersioned) cacheHeader = 'public, max-age=31536000, immutable';
 
-    const isIndexHtml = path.basename(resolvedPath).toLowerCase() === 'index.html';
-    if (isIndexHtml) {
-      let html = await fsp.readFile(resolvedPath, 'utf8');
-      const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
-      const host = String(req.headers.host || 'life-building.onrender.com').trim();
-      const liveOrigin = `${proto}://${host}`;
-      html = html.replace(/https:\/\/life-building\.onrender\.com/g, liveOrigin);
+    setSecurityHeaders(res, isAdminPage, String(req.headers['x-forwarded-proto'] || '').startsWith('https'));
 
-      const buf = Buffer.from(html, 'utf8');
-      if (acceptsGzip) {
-        const gz = zlib.gzipSync(buf, { level: 6 });
+    if (isCodeAsset) {
+      let body = await fsp.readFile(resolvedPath);
+      if (ext === '.html') {
+        let html = body.toString('utf8');
+        // Make absolute URLs match the domain the site is actually served on.
+        html = html.replace(/https:\/\/life-building\.onrender\.com/g, origin);
+        body = Buffer.from(html, 'utf8');
+      }
+      const encoding = pickEncoding(req);
+      const payload = compressBuffer(body, encoding);
+      if (payload) {
         res.writeHead(200, {
-          'Content-Type': MIME_TYPES['.html'],
-          'Content-Encoding': 'gzip',
-          'Vary': 'Accept-Encoding',
-          'Cache-Control': cacheHeader
+          'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+          'Content-Encoding': encoding,
+          Vary: 'Accept-Encoding',
+          'Cache-Control': cacheHeader,
+          'Content-Length': payload.length
         });
-        return res.end(gz);
+        return res.end(payload);
       }
       res.writeHead(200, {
-        'Content-Type': MIME_TYPES['.html'],
-        'Cache-Control': cacheHeader
-      });
-      return res.end(buf);
-    }
-
-    if (isCodeAsset && acceptsGzip) {
-      res.writeHead(200, {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-        'Content-Encoding': 'gzip',
-        'Vary': 'Accept-Encoding',
-        'Cache-Control': cacheHeader
+        'Cache-Control': cacheHeader,
+        'Content-Length': body.length
       });
-      return fs.createReadStream(resolvedPath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+      return res.end(body);
     }
 
     res.writeHead(200, {
       'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': cacheHeader
+      'Cache-Control': cacheHeader,
+      'Content-Length': stat.size
     });
-    fs.createReadStream(resolvedPath).pipe(res);
+    return fs.createReadStream(resolvedPath).pipe(res);
   } catch {
+    setSecurityHeaders(res, true);
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
   }

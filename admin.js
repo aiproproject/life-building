@@ -24,6 +24,8 @@
       btn_login: 'تسجيل الدخول الآمن',
       back_home: 'فتح الموقع الرئيسي',
       cms_sub: 'نظام الإدارة الشامل',
+      grp_content: 'المحتوى',
+      grp_system: 'الإعدادات',
       tab_inbox: 'الرسائل والمرفقات',
       tab_projects: 'إدارة المشروعات',
       tab_gallery: 'معرض قلب الموقع',
@@ -91,6 +93,8 @@
       btn_login: 'Secure Sign In',
       back_home: 'Open Main Website',
       cms_sub: 'Full Control CMS',
+      grp_content: 'Content',
+      grp_system: 'Settings',
       tab_inbox: 'Inbox & Attachments',
       tab_projects: 'Projects & Map',
       tab_gallery: 'Live Site Gallery',
@@ -254,8 +258,13 @@
       const k = el.dataset.admI18n;
       if (dict[k]) el.textContent = dict[k];
     });
-    document.querySelectorAll('.adm-lang-lbl').forEach((el) => {
-      el.textContent = lang === 'ar' ? 'English' : 'العربية';
+    const otherLang = lang === 'ar' ? 'English' : 'العربية';
+    ['authLangBtn', 'admLangToggle'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.setAttribute('aria-label', otherLang);
+        el.setAttribute('title', otherLang);
+      }
     });
 
     const activeSide = document.querySelector('.side-link.active');
@@ -777,7 +786,7 @@
               ? `<div class="muted"><strong>القطاع:</strong> ${esc(item.sector)} | <strong>الخدمة:</strong> ${esc(item.service)} | <strong>المساحة:</strong> ${esc(item.area)} م²</div>`
               : ''
           }
-          ${item.message ? `<div class="inq-msg">${esc(item.message)}</div>` : ''}
+          ${item.message && item.message.trim() ? `<div class="inq-msg">${esc(item.message.trim())}</div>` : ''}
           ${
             atts.length || item.driveLink || item.driveFolderUrl
               ? `<div class="inq-attachments-box">
@@ -1684,18 +1693,13 @@
           <div class="media-card-foot">
             <code dir="ltr" title="${esc(f.url)}">${esc(f.name)}</code>
             <div class="media-card-actions">
-              <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" data-copy-media="${esc(f.url)}"><i data-lucide="copy" class="adm-ic-xs"></i> نسخ</button>
-              <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-del-media="${esc(f.url)}" title="حذف"><i data-lucide="trash-2" class="adm-ic-xs"></i></button>
+              <button type="button" class="adm-icon-btn adm-icon-btn-danger" data-del-media="${esc(f.url)}" aria-label="${admLang === 'ar' ? 'حذف الصورة' : 'Delete image'}" title="${admLang === 'ar' ? 'حذف الصورة' : 'Delete image'}"><i data-lucide="trash-2" class="adm-ic"></i></button>
             </div>
           </div>
         </div>`;
       })
       .join('');
     refreshIcons();
-    grid.querySelectorAll('[data-copy-media]').forEach((b) => b.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(b.dataset.copyMedia).catch(() => {});
-      toast('تم نسخ المسار.');
-    }));
     grid.querySelectorAll('[data-del-media]').forEach((b) => b.addEventListener('click', async () => {
       if (!confirm('حذف هذه الصورة نهائياً؟')) return;
       await apiFetch('/api/admin/media', { method: 'DELETE', body: JSON.stringify({ url: b.dataset.delMedia }) });

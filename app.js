@@ -1,5 +1,12 @@
 ﻿(() => {
-  let currentLang = 'ar';
+  const savedLang = (() => {
+    try {
+      return localStorage.getItem('lb_lang');
+    } catch {
+      return null;
+    }
+  })();
+  let currentLang = savedLang === 'en' ? 'en' : 'ar';
   let activeServiceFilter = 'all';
   let activeProjectFilter = 'all';
   let activeMapFilter = 'all';
@@ -98,7 +105,7 @@
       lbl_msg: 'تفاصيل المشروع',
       attach_title: 'أرفق مخططات أو صور المشروع (اختياري)',
       attach_hint: 'PDF, صور, DWG, ZIP (حتى ٤ ملفات — ١٥ ميجابايت)',
-      form_submit_direct: 'إرسال مباشر للمكتب',
+      form_submit_direct: 'إرسال مباشر للمكتب الهندسي (فوري)',
       form_submit_wa: 'عبر واتساب',
       form_submit_email: 'تأكيد الإرسال المباشر',
       rights: 'جميع الحقوق محفوظة.',
@@ -189,7 +196,7 @@
       lbl_msg: 'Project Details',
       attach_title: 'Attach Blueprints or Site Photos (Optional)',
       attach_hint: 'PDF, Images, DWG, ZIP (Up to 4 files — 15MB max)',
-      form_submit_direct: 'Send Direct Inquiry',
+      form_submit_direct: 'Send Directly to Engineering Office (Instant)',
       form_submit_wa: 'Via WhatsApp',
       form_submit_email: 'Confirm Direct Send',
       rights: 'All rights reserved.',
@@ -312,6 +319,37 @@
 
   // Scroll Animations & Counters (Safe: visible elements never stay hidden)
   let revealObserver = null;
+  let revealEls = [];
+  let revealTicking = false;
+  let revealFallbackTimer = null;
+
+  function revealAllNow() {
+    revealEls.forEach((el) => el.classList.add('in-view'));
+  }
+
+  function revealVisibleNow() {
+    const vh = window.innerHeight || 900;
+    revealEls.forEach((el) => {
+      if (el.classList.contains('in-view')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.02 && rect.bottom > -60) el.classList.add('in-view');
+    });
+  }
+
+  // Fallback reveal path: works even if IntersectionObserver never fires.
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (revealTicking) return;
+      revealTicking = true;
+      requestAnimationFrame(() => {
+        revealVisibleNow();
+        revealTicking = false;
+      });
+    },
+    { passive: true }
+  );
+
   function initScrollAnimations() {
     const enabled = siteData?.settings?.enableAnimations !== false;
     document.documentElement.setAttribute('data-animations', enabled ? 'on' : 'off');
@@ -321,6 +359,7 @@
     }
 
     const els = document.querySelectorAll('.reveal-up');
+    revealEls = Array.from(els);
     const vh = window.innerHeight || 900;
     els.forEach((el) => {
       const rect = el.getBoundingClientRect();
@@ -349,7 +388,19 @@
         revealObserver?.observe(el);
       }
     });
+
+    // Safety net: if the observer never fires (prerender, older browser, fast jump),
+    // the page must never stay blank.
+    revealVisibleNow();
+    if (!('IntersectionObserver' in window)) revealAllNow();
+    clearTimeout(revealFallbackTimer);
+    revealFallbackTimer = setTimeout(revealAllNow, 2500);
   }
+
+  window.addEventListener('load', revealVisibleNow, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) revealVisibleNow();
+  });
 
   function animateStatNumbers() {
     if (siteData?.settings?.enableAnimations === false) return;
@@ -599,13 +650,36 @@
     });
   });
 
+  let mapInitObserver = null;
+  function scheduleMapInit() {
+    if (mapInstance) return;
+    const section = document.getElementById('map-journey');
+    if (!section) return;
+    if (!('IntersectionObserver' in window)) {
+      ensureMapInitialized();
+      return;
+    }
+    if (mapInitObserver) return;
+    mapInitObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        mapInitObserver?.disconnect();
+        mapInitObserver = null;
+        ensureMapInitialized();
+      },
+      { rootMargin: '500px 0px' }
+    );
+    mapInitObserver.observe(section);
+  }
+
   function ensureMapInitialized() {
     const mapContainer = document.getElementById('interactiveMap');
     if (!mapContainer || !window.L || mapInstance) return;
 
+    const isSmallScreen = window.matchMedia('(max-width: 768px)').matches;
     mapInstance = window.L.map(mapContainer, {
-      center: [26.5, 29.5],
-      zoom: 3,
+      center: isSmallScreen ? [30.25, 31.6] : [26.5, 29.5],
+      zoom: isSmallScreen ? 8 : 3,
       scrollWheelZoom: false,
       zoomControl: true
     });
@@ -620,7 +694,12 @@
         (entries) => {
           if (entries[0]?.isIntersecting && !greeted) {
             greeted = true;
-            setTimeout(() => fitAllMapStops(true), 250);
+            setTimeout(() => {
+              try {
+                mapInstance.invalidateSize();
+              } catch {}
+              fitAllMapStops(false);
+            }, 260);
             obs.disconnect();
           }
         },
@@ -628,13 +707,15 @@
       );
       obs.observe(mapContainer);
     }
+
+    renderMapMarkers();
   }
 
   function fitAllMapStops(animate = true) {
     if (!mapInstance || !mapStops.length) return;
     const bounds = window.L.latLngBounds(mapStops.map((s) => [s.lat, s.lng]));
     if (animate) {
-      mapInstance.flyToBounds(bounds.pad(0.28), { duration: 1.5, maxZoom: 12 });
+      mapInstance.flyToBounds(bounds.pad(0.28), { duration: 0.9, maxZoom: 12 });
     } else {
       mapInstance.fitBounds(bounds.pad(0.28), { maxZoom: 12 });
     }
@@ -661,7 +742,7 @@
     const content = document.getElementById('mapCardContent');
     if (card && content) {
       content.innerHTML = `
-        ${stop.image ? `<img src="${esc(stop.image)}" alt="${esc(stop.title)}" />` : ''}
+        ${stop.image ? `<img src="${esc(stop.image)}" alt="${esc(stop.title)}" loading="lazy" decoding="async" />` : ''}
         <div class="map-card-body">
           <span>${esc(stop.tag)}</span>
           <h4>${esc(stop.title)}</h4>
@@ -673,6 +754,14 @@
           }
         </div>`;
       card.classList.remove('hidden');
+
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        setTimeout(() => {
+          try {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } catch {}
+        }, 220);
+      }
 
       document.getElementById('mapCardOpenProjBtn')?.addEventListener('click', () => {
         openProjectModal(stop.refId);
@@ -693,8 +782,8 @@
     if (titleEl) titleEl.textContent = tObj(siteData?.settings?.mapSectionTitle, 'رحلة استكشاف مشروعاتنا وفروعنا', 'Interactive Project & Branch Discovery Map');
     if (descEl) descEl.textContent = tObj(siteData?.settings?.mapSectionDesc, 'تنقّل عبر الخريطة التفاعلية من العالم إلى مواقعنا الهندسية.', 'Fly seamlessly from the world map into our engineering sites.');
 
-    ensureMapInitialized();
     mapStops = buildMapStops();
+    scheduleMapInit();
 
     const listEl = document.getElementById('mapStopsList');
     if (listEl) {
@@ -720,23 +809,26 @@
       });
     }
 
-    if (mapMarkersLayer && window.L) {
-      mapMarkersLayer.clearLayers();
-      mapStops.forEach((s) => {
-        const icon = window.L.divIcon({
-          className: 'lb-marker-wrap',
-          html: `<div class="lb-pin ${s.kind === 'branch' ? 'branch' : ''}"><div class="lb-pin-inner"></div></div>`,
-          iconSize: [36, 36],
-          iconAnchor: [18, 36]
-        });
-        const marker = window.L.marker([s.lat, s.lng], { icon });
-        marker.on('click', () => {
-          stopAutoTour();
-          focusMapStop(s.uid, false);
-        });
-        mapMarkersLayer.addLayer(marker);
+    renderMapMarkers();
+  }
+
+  function renderMapMarkers() {
+    if (!mapMarkersLayer || !window.L) return;
+    mapMarkersLayer.clearLayers();
+    mapStops.forEach((s) => {
+      const icon = window.L.divIcon({
+        className: 'lb-marker-wrap',
+        html: `<div class="lb-pin ${s.kind === 'branch' ? 'branch' : ''}"><div class="lb-pin-inner"></div></div>`,
+        iconSize: [36, 36],
+        iconAnchor: [18, 36]
       });
-    }
+      const marker = window.L.marker([s.lat, s.lng], { icon });
+      marker.on('click', () => {
+        stopAutoTour();
+        focusMapStop(s.uid, false);
+      });
+      mapMarkersLayer.addLayer(marker);
+    });
   }
 
   document.getElementById('mapCardClose')?.addEventListener('click', () => {
@@ -790,8 +882,12 @@
     const html = document.documentElement;
     html.lang = currentLang;
     html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    const langLabel = document.getElementById('langLabel');
-    if (langLabel) langLabel.textContent = currentLang === 'ar' ? 'English' : 'العربية';
+    const langBtn = document.getElementById('langToggle');
+    if (langBtn) {
+      const otherLang = currentLang === 'ar' ? 'English' : 'العربية';
+      langBtn.setAttribute('aria-label', otherLang);
+      langBtn.setAttribute('title', otherLang);
+    }
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.dataset.i18n;
@@ -974,25 +1070,10 @@
                   <strong dir="ltr">${esc(valStr)}</strong>
                 </div>
               </a>
-              ${
-                ch.copyValue
-                  ? `<button type="button" class="btn-copy-pill" data-dyn-copy="${esc(ch.copyValue)}">
-                      <i data-lucide="copy" class="lucide-xs"></i>
-                      <span>${esc(dict.copy_btn)}</span>
-                    </button>`
-                  : ''
-              }
             </div>`;
         })
         .join('');
 
-      channelsEl.querySelectorAll('[data-dyn-copy]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const val = btn.dataset.dynCopy;
-          await navigator.clipboard.writeText(val).catch(() => {});
-          showToast(currentLang === 'ar' ? `تم نسخ: ${val}` : `Copied: ${val}`);
-        });
-      });
     }
 
     // Dynamic Icon-Only Social Buttons (Clean Lucide icons, zero text clutter!)
@@ -1315,9 +1396,8 @@
               </a>
               ${
                 hasCoords
-                  ? `<button type="button" class="branch-map-jump" data-fly-uid="br_${esc(br.id)}">
-                      <i data-lucide="map-pin" class="lucide-xs"></i>
-                      <span>${esc(dict.fly_on_map)}</span>
+                  ? `<button type="button" class="branch-map-jump icon-only-btn" data-fly-uid="br_${esc(br.id)}" aria-label="${esc(dict.fly_on_map)}" title="${esc(dict.fly_on_map)}">
+                      <i data-lucide="map-pin" class="lucide-sm"></i>
                     </button>`
                   : ''
               }
@@ -1349,6 +1429,9 @@
 
   document.getElementById('langToggle')?.addEventListener('click', () => {
     currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    try {
+      localStorage.setItem('lb_lang', currentLang);
+    } catch {}
     renderAll();
   });
 
@@ -1642,12 +1725,11 @@
     const name = document.getElementById('cName').value.trim();
     const phone = document.getElementById('cPhone').value.trim();
     const email = document.getElementById('cEmail').value.trim();
-    const driveLink = document.getElementById('cDriveLink')?.value.trim() || '';
     const message = document.getElementById('cMessage').value.trim();
 
     const waText = currentLang === 'ar'
-      ? `استفسار جديد:\nالاسم: ${name}\nالهاتف: ${phone}${email ? `\nالبريد: ${email}` : ''}${driveLink ? `\nرابط ملفات: ${driveLink}` : ''}\nالتفاصيل: ${message}`
-      : `New Inquiry:\nName: ${name}\nPhone: ${phone}${email ? `\nEmail: ${email}` : ''}${driveLink ? `\nFiles Link: ${driveLink}` : ''}\nDetails: ${message}`;
+      ? `استفسار جديد:\nالاسم: ${name}\nالهاتف: ${phone}${email ? `\nالبريد: ${email}` : ''}\nالتفاصيل: ${message}`
+      : `New Inquiry:\nName: ${name}\nPhone: ${phone}${email ? `\nEmail: ${email}` : ''}\nDetails: ${message}`;
 
     return {
       type: 'contact',
@@ -1655,7 +1737,6 @@
       name,
       phone,
       email,
-      driveLink,
       files: contactSelectedFiles,
       message,
       waText

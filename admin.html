@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=23" />
-  <link rel="stylesheet" href="admin.css?v=23" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=23.1" />
+  <link rel="stylesheet" href="admin.css?v=23.1" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -24,9 +24,8 @@
             <small data-adm-i18n="auth_portal">بوابة الإدارة والتحكم الآمنة</small>
           </div>
         </div>
-        <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="authLangBtn">
-          <i data-lucide="globe" class="adm-ic-xs"></i>
-          <span class="adm-lang-lbl">EN</span>
+        <button type="button" class="adm-icon-btn" id="authLangBtn" aria-label="English" title="English">
+          <i data-lucide="languages" class="adm-ic"></i>
         </button>
       </div>
       <h1 data-adm-i18n="auth_title">تسجيل دخول المسؤول</h1>
@@ -106,6 +105,7 @@
           <span class="side-lbl"><i data-lucide="inbox" class="adm-ic"></i> <span data-adm-i18n="tab_inbox">الرسائل والمرفقات</span></span>
           <span class="unread-pill hidden" id="unreadBadge">0</span>
         </button>
+        <div class="side-group-label" data-adm-i18n="grp_content">المحتوى</div>
         <button type="button" class="side-link" data-tab="projects" data-i18n-tab="tab_projects">
           <span class="side-lbl"><i data-lucide="building-2" class="adm-ic"></i> <span data-adm-i18n="tab_projects">إدارة المشروعات</span></span>
         </button>
@@ -121,6 +121,7 @@
         <button type="button" class="side-link" data-tab="contact-branches" data-i18n-tab="tab_contact">
           <span class="side-lbl"><i data-lucide="share-2" class="adm-ic"></i> <span data-adm-i18n="tab_contact">التواصل، السوشيال والفروع</span></span>
         </button>
+        <div class="side-group-label" data-adm-i18n="grp_system">الإعدادات</div>
         <button type="button" class="side-link" data-tab="direct-mail" data-i18n-tab="tab_mail">
           <span class="side-lbl"><i data-lucide="hard-drive-upload" class="adm-ic"></i> <span data-adm-i18n="tab_mail">البريد المباشر و Google Drive</span></span>
         </button>
@@ -156,9 +157,8 @@
           </div>
         </div>
         <div class="topbar-actions">
-          <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="admLangToggle">
-            <i data-lucide="globe" class="adm-ic-xs"></i>
-            <span class="adm-lang-lbl">English</span>
+          <button type="button" class="adm-icon-btn" id="admLangToggle" aria-label="English" title="English">
+            <i data-lucide="languages" class="adm-ic"></i>
           </button>
           <span class="admin-user-tag" id="adminUserLabel" dir="ltr">admin</span>
           <button type="button" class="adm-btn adm-btn-primary" id="saveAllBtn">
@@ -200,9 +200,8 @@
                   <option value="contacted" data-adm-i18n="flt_contacted">تم التواصل</option>
                   <option value="archived" data-adm-i18n="flt_archived">مؤرشف</option>
                 </select>
-                <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" id="refreshInqBtn">
-                  <i data-lucide="refresh-cw" class="adm-ic-xs"></i>
-                  <span data-adm-i18n="btn_refresh">تحديث</span>
+                <button type="button" class="adm-icon-btn" id="refreshInqBtn" aria-label="تحديث" title="تحديث">
+                  <i data-lucide="refresh-cw" class="adm-ic"></i>
                 </button>
               </div>
             </div>
@@ -1116,8 +1115,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=23"></script>
-  <script src="assets/vendor/leaflet.js?v=23"></script>
-  <script src="admin.js?v=23"></script>
+  <script src="assets/vendor/lucide.min.js?v=23.1"></script>
+  <script src="assets/vendor/leaflet.js?v=23.1"></script>
+  <script src="admin.js?v=23.1"></script>
 </body>
 </html>
