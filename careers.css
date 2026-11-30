@@ -203,3 +203,4 @@ img { max-width: 100%; display: block; }
 a.cr-back,.cr-chip,button.cr-chip,.cr-filter{min-height:44px;display:inline-flex;align-items:center}
 .cr-brand{min-height:44px;display:inline-flex;align-items:center}
 .cr-nav .cr-btn{height:44px}
+.cr-icon-btn{height:44px;width:44px}

@@ -105,7 +105,7 @@
       setTimeout(() => m.invalidateSize(), 200);
     }
   }
-  const langBtn = document.getElementById('pjLang'); const syncLang = () => { langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي'; }; syncLang();
+  const langBtn = document.getElementById('pjLang'); const syncLang = () => { langBtn.setAttribute('aria-label', lang === 'ar' ? 'English' : 'عربي'); langBtn.title = lang === 'ar' ? 'English' : 'عربي'; }; syncLang();
   document.getElementById('pjLang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lb_lang', lang); syncLang(); render(); });
   document.getElementById('pjLbClose').addEventListener('click', lbClose);
   document.getElementById('pjLbPrev').addEventListener('click', () => lb(lbIdx - 1));

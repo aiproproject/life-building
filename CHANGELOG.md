@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.9.3
+One header system: project and careers pages now share the same header controls (logo, theme icon, language icon, back arrow). Careers header has no second CTA.
+
 ## v25.9.2
 Careers: length caps on text inputs and the link field; touch targets 44px for brand links and header buttons on careers and project pages.
 
