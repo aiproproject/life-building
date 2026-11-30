@@ -20,6 +20,7 @@ const CONTENT_FILE = path.join(DATA_DIR, 'site-content.json');
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 const MAIL_CONFIG_FILE = path.join(DATA_DIR, 'mail-config.json');
+const DEFAULT_CC_EMAILS = ['Mostafa.Alaraby.Shalaby@gmail.com'];
 
 const SESSION_COOKIE = 'lb_admin_sid';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days persistent session
@@ -221,6 +222,7 @@ async function ensureStorageInitialized() {
       enabled: hasSmtp || hasWeb3 || hasResend,
       provider: autoProvider,
       receiverEmail: process.env.MAIL_TO || process.env.SMTP_USER || 'lifebuilding@consultant.com',
+      ccEmails: String(process.env.MAIL_CC || DEFAULT_CC_EMAILS.join(',')).split(',').map((x) => x.trim()).filter(Boolean),
       senderName: 'Life Building Website',
       smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
       smtpPort: Number(process.env.SMTP_PORT) || 465,
@@ -238,6 +240,19 @@ async function ensureStorageInitialized() {
       gdriveAccessToken: process.env.GDRIVE_ACCESS_TOKEN || ''
     });
   }
+}
+
+function normalizeEmailList(value) {
+  const arr = Array.isArray(value) ? value : String(value || '').split(/[,;\s]+/);
+  const out = [];
+  for (const raw of arr) {
+    const email = String(raw || '').trim().replace(/^<|>$/g, '');
+    if (!email) continue;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) continue;
+    if (out.some((x) => x.toLowerCase() === email.toLowerCase())) continue;
+    out.push(email);
+  }
+  return out;
 }
 
 function escapeHtml(str) {
@@ -550,7 +565,7 @@ async function syncAttachmentsToGoogleDrive(inquiry, savedFiles, cfgOverride = n
 }
 
 // --- Native Direct SMTP Client ---
-function sendSmtpMail({ host, port, secure, user, pass, fromEmail, fromName, toEmail, replyTo, subject, htmlBody }) {
+function sendSmtpMail({ host, port, secure, user, pass, fromEmail, fromName, toEmails, ccEmails = [], replyTo, subject, htmlBody }) {
   return new Promise((resolve, reject) => {
     let socket = null;
     let buffer = '';
@@ -632,8 +647,15 @@ function sendSmtpMail({ host, port, secure, user, pass, fromEmail, fromName, toE
         await sendCmd(Buffer.from(user, 'utf8').toString('base64'));
         await sendCmd(Buffer.from(pass, 'utf8').toString('base64'));
 
+        const toList = normalizeEmailList(toEmails);
+        const ccList = normalizeEmailList(ccEmails).filter((e) => !toList.some((t) => t.toLowerCase() === e.toLowerCase()));
+        const rcptList = [...new Set([...toList, ...ccList])];
+        if (!rcptList.length) throw new Error('لا يوجد بريد مستلم صالح.');
+
         await sendCmd(`MAIL FROM:<${fromEmail}>`);
-        await sendCmd(`RCPT TO:<${toEmail}>`);
+        for (const rcpt of rcptList) {
+          await sendCmd(`RCPT TO:<${rcpt}>`);
+        }
         await sendCmd('DATA');
 
         const encodedSubject = `=?UTF-8?B?${Buffer.from(subject, 'utf8').toString('base64')}?=`;
@@ -642,7 +664,8 @@ function sendSmtpMail({ host, port, secure, user, pass, fromEmail, fromName, toE
 
         const headers = [
           `From: ${encodedFromName} <${fromEmail}>`,
-          `To: <${toEmail}>`,
+          `To: ${toList.map((e) => `<${e}>`).join(', ')}`,
+          ccList.length ? `Cc: ${ccList.map((e) => `<${e}>`).join(', ')}` : null,
           replyTo ? `Reply-To: <${replyTo}>` : null,
           `Subject: ${encodedSubject}`,
           `Date: ${new Date().toUTCString()}`,
@@ -724,7 +747,11 @@ function buildInquiryEmailHtml(inquiry) {
 async function dispatchDirectEmail(inquiry, overrideConfig = null) {
   const cfg = overrideConfig || (await readJsonSafe(MAIL_CONFIG_FILE, {}));
   const content = await readJsonSafe(CONTENT_FILE, {});
-  const toEmail = cleanText(cfg.receiverEmail || content?.contact?.email || 'lifebuilding@consultant.com', 150);
+  const primaryEmail = cleanText(cfg.receiverEmail || content?.contact?.email || 'lifebuilding@consultant.com', 150);
+  const toEmails = normalizeEmailList([primaryEmail, ...normalizeEmailList(cfg.receiverEmails)]);
+  const ccEmails = normalizeEmailList(cfg.ccEmails ?? DEFAULT_CC_EMAILS).filter(
+    (e) => !toEmails.some((t) => t.toLowerCase() === e.toLowerCase())
+  );
 
   if (!cfg.enabled) {
     return { sent: false, reason: 'MAIL_NOT_CONFIGURED_YET' };
@@ -749,12 +776,13 @@ async function dispatchDirectEmail(inquiry, overrideConfig = null) {
       pass: cfg.smtpPass,
       fromEmail: cfg.smtpUser.trim(),
       fromName: cfg.senderName || 'Life Building Website',
-      toEmail,
+      toEmails,
+      ccEmails,
       replyTo: inquiry.email || undefined,
       subject,
       htmlBody
     });
-    return { sent: true, provider: 'smtp' };
+    return { sent: true, provider: 'smtp', to: toEmails, cc: ccEmails };
   }
 
   if (cfg.provider === 'resend') {
@@ -767,7 +795,8 @@ async function dispatchDirectEmail(inquiry, overrideConfig = null) {
       },
       body: JSON.stringify({
         from: cfg.resendFrom || 'Life Building <onboarding@resend.dev>',
-        to: [toEmail],
+        to: toEmails,
+        cc: ccEmails.length ? ccEmails : undefined,
         reply_to: inquiry.email || undefined,
         subject,
         html: htmlBody
@@ -777,7 +806,7 @@ async function dispatchDirectEmail(inquiry, overrideConfig = null) {
       const errTxt = await resp.text();
       throw new Error(`Resend API Error: ${errTxt.slice(0, 180)}`);
     }
-    return { sent: true, provider: 'resend' };
+    return { sent: true, provider: 'resend', to: toEmails, cc: ccEmails };
   }
 
   if (cfg.provider === 'web3forms') {
@@ -791,7 +820,7 @@ async function dispatchDirectEmail(inquiry, overrideConfig = null) {
         from_name: cfg.senderName || 'Life Building Website',
         name: inquiry.name,
         phone: inquiry.phone,
-        email: inquiry.email || toEmail,
+        email: inquiry.email || primaryEmail,
         sector: inquiry.sector,
         service: inquiry.service,
         area: inquiry.area,
@@ -984,6 +1013,8 @@ async function handleApi(req, res, pathname, urlObj) {
     try {
       const mailResult = await dispatchDirectEmail(inquiry);
       inquiry.emailDispatched = Boolean(mailResult.sent);
+      if (mailResult.to) inquiry.emailTo = mailResult.to;
+      if (mailResult.cc) inquiry.emailCc = mailResult.cc;
     } catch (mailErr) {
       inquiry.emailDispatched = false;
       inquiry.emailError = cleanText(mailErr.message, 300);
@@ -1272,6 +1303,7 @@ async function handleApi(req, res, pathname, urlObj) {
       enabled: Boolean(cfg.enabled),
       provider: cfg.provider || 'smtp',
       receiverEmail: cfg.receiverEmail || '',
+      ccEmails: Array.isArray(cfg.ccEmails) && cfg.ccEmails.length ? cfg.ccEmails : DEFAULT_CC_EMAILS,
       senderName: cfg.senderName || 'Life Building Website',
       smtpHost: cfg.smtpHost || 'smtp.gmail.com',
       smtpPort: Number(cfg.smtpPort) || 465,
@@ -1299,6 +1331,12 @@ async function handleApi(req, res, pathname, urlObj) {
       enabled: Boolean(body.enabled),
       provider: ['smtp', 'resend', 'web3forms'].includes(body.provider) ? body.provider : 'smtp',
       receiverEmail: cleanText(body.receiverEmail, 150) || existing.receiverEmail || 'lifebuilding@consultant.com',
+      ccEmails:
+        body.ccEmails !== undefined
+          ? normalizeEmailList(body.ccEmails)
+          : Array.isArray(existing.ccEmails) && existing.ccEmails.length
+            ? existing.ccEmails
+            : DEFAULT_CC_EMAILS,
       senderName: cleanText(body.senderName, 100) || 'Life Building Website',
       smtpHost: cleanText(body.smtpHost, 120) || 'smtp.gmail.com',
       smtpPort: Number(body.smtpPort) || 465,
@@ -1336,7 +1374,10 @@ async function handleApi(req, res, pathname, urlObj) {
         },
         testCfg
       );
-      return sendJson(res, 200, { ok: true, message: `Test email sent to ${testCfg.receiverEmail}` });
+      return sendJson(res, 200, {
+        ok: true,
+        message: `Test email sent to ${testCfg.receiverEmail}${(normalizeEmailList(testCfg.ccEmails).length ? ` (CC: ${normalizeEmailList(testCfg.ccEmails).join(', ')})` : '')}`
+      });
     } catch (err) {
       return sendJson(res, 400, { error: err.message || 'Test email failed.' });
     }

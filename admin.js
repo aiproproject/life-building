@@ -1602,6 +1602,7 @@
     const cfg = await apiFetch('/api/admin/mail-config');
     document.getElementById('mcEnabled').checked = Boolean(cfg.enabled);
     document.getElementById('mcReceiver').value = cfg.receiverEmail || '';
+    document.getElementById('mcCc').value = Array.isArray(cfg.ccEmails) ? cfg.ccEmails.join(', ') : '';
     document.getElementById('mcSenderName').value = cfg.senderName || 'Life Building Website';
     mcProvider.value = cfg.provider || 'smtp';
     document.getElementById('mcSmtpHost').value = cfg.smtpHost || 'smtp.gmail.com';
@@ -1632,6 +1633,7 @@
           enabled: document.getElementById('mcEnabled').checked,
           provider: mcProvider.value,
           receiverEmail: document.getElementById('mcReceiver').value.trim(),
+          ccEmails: document.getElementById('mcCc').value.trim(),
           senderName: document.getElementById('mcSenderName').value.trim(),
           smtpHost: document.getElementById('mcSmtpHost').value.trim(),
           smtpPort: Number(document.getElementById('mcSmtpPort').value) || 465,
