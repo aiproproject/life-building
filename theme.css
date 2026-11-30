@@ -114,3 +114,11 @@ html[data-theme="dark"] .pj-fact b { color: #FF9A9D; }
 .cr-brand strong, .pj-brand strong { white-space: nowrap; }
 .cr-btn { white-space: nowrap; }
 @media (max-width: 560px) { .cr-brand strong { font-size: 0.95rem; } .cr-nav { gap: 6px; } .cr-btn { padding-inline: 12px; } .cr-brand img { width: 28px; height: 28px; } }
+
+/* v25.7 dark map */
+html[data-theme="dark"] .leaflet-container img.leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.92); }
+html[data-theme="dark"] .interactive-map.map-mode-soft .leaflet-tile-pane { filter: none; }
+html[data-theme="dark"] .leaflet-container img:not(.leaflet-tile) { filter: none; }
+html[data-theme="dark"] .leaflet-bar a, html[data-theme="dark"] .leaflet-bar a:hover { background: var(--surface); color: var(--ink); border-color: var(--border); }
+html[data-theme="dark"] .leaflet-control-attribution { background: rgba(20,28,32,.75) !important; color: #9aa6ab; }
+html[data-theme="dark"] .leaflet-control-attribution a { color: #c9d1d4; }

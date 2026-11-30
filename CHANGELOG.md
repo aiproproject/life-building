@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.7.1
+- Dark theme: map tiles are now dark (the image brightness rule was overriding them), zoom and layers controls and attribution match the dark theme.
+
 ## v25.7
 - Branch cards all equal (no red highlight on the first).
 - Contact numbers merged into one tidy card; landline now has an icon like the mobiles.
