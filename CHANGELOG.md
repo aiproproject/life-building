@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.7.8
+- Review fixes: chat button 48px and 16px from the edge, extra bottom space so it does not cover content; hero visitor counter removed (footer keeps one); careers and project wordmark colors match home (dark mode uses a lighter rose); careers EN placeholder translated, no auto-focus on the name field, normal crimson focus ring; founder quote size 18px/1.8; dark service icon tiles brighter.
+
 ## v25.7.7
 - Safety: AI keys are bound to their provider host. Changing the base URL never reuses another provider's key; with no key saved for the new provider the assistant stays off and admin shows 'key needed'.
 

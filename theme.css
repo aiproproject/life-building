@@ -139,3 +139,17 @@ html[data-theme="dark"] .lba-tag { background: rgba(255,87,92,.12); color: #FF9A
 .pj-cta .pj-btn-wa { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.8) !important; }
 .pj-cta .pj-btn-wa:hover { background: rgba(255,255,255,.14) !important; }
 .pj-cta .pj-btn span { display: inline !important; }
+
+/* v25.7.8 review fixes */
+.lba-fab { width: 48px !important; height: 48px !important; border-radius: 15px !important; bottom: 16px !important; inset-inline-end: 16px !important; }
+.lba-fab svg { width: 30px !important; height: 30px !important; }
+.footer { padding-bottom: 84px; }
+.cr-footer, .pj-main, main { scroll-padding-bottom: 80px; }
+body.cr-body, .cr-page { padding-bottom: 80px; }
+.pj-brand strong, .cr-brand strong { color: var(--crimson); }
+.pj-brand strong span, .cr-brand strong span { color: var(--ink); }
+html[data-theme="dark"] .brand-building, html[data-theme="dark"] .pj-brand strong, html[data-theme="dark"] .cr-brand strong { color: #FF7A7E; }
+html[data-theme="dark"] .brand-life, html[data-theme="dark"] .pj-brand strong span, html[data-theme="dark"] .cr-brand strong span { color: #F2F5F6; }
+.founder-quote, .founder-body .founder-quote { font-size: 1.12rem !important; line-height: 1.8 !important; }
+html[data-theme="dark"] .service-icon, html[data-theme="dark"] .sector-icon { background: rgba(255,122,126,.16); color: #FF9A9D; }
+.cr-form input:focus, .cr-form textarea:focus, .cr-form select:focus { outline: 2px solid var(--crimson); outline-offset: 1px; box-shadow: none; border-color: var(--crimson); }

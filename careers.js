@@ -5,6 +5,7 @@
     ar: {
       back: 'رجوع للموقع', apply_now: 'قدّم الآن', eyebrow: 'وظائف متاحة',
       hero_title: 'اشتغل معانا وابني مستقبلك مع فريق لايف بيلدنج',
+      notice_ph: 'مثال: أسبوعين',
       hero_hook: 'فريق شغّال بشغف، وكل واحد فيه بيكبر مع كل مشروع. تعالى كبر معانا.',
       hero_sub: 'منذ 2012 وإحنا بننفذ مشروعات سكنية وتجارية وصناعية في 6 قطاعات. بندور على مهندسين ومصممين بيحبوا الشغل المظبوط — قدّم أونلاين وارفع الـ CV في دقيقة.',
       stat_jobs: 'وظيفة مفتوحة', stat_since: 'بنشتغل من', stat_sectors: 'قطاعات هندسية', stat_branches: 'فروع',
@@ -30,6 +31,7 @@
     en: {
       back: 'Back to site', apply_now: 'Apply now', eyebrow: 'Open positions',
       hero_title: 'Build your future with the Life Building team',
+      notice_ph: 'e.g. two weeks',
       hero_hook: 'A team that works with passion, where everyone grows with every project. Come grow with us.',
       hero_sub: 'Since 2012 we have delivered residential, commercial and industrial projects across six sectors. We are looking for engineers and designers who care about doing it right — apply online and upload your CV in a minute.',
       stat_jobs: 'open roles', stat_since: 'working since', stat_sectors: 'engineering sectors', stat_branches: 'branches',
@@ -135,7 +137,6 @@
         const sel = document.getElementById('crJob');
         if (sel) sel.value = b.dataset.apply;
         document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => document.getElementById('crName')?.focus(), 500);
       });
     });
     if (window.lucide) window.lucide.createIcons();
