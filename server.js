@@ -1463,6 +1463,35 @@ async function handleApi(req, res, pathname, urlObj) {
   }
 
   // 12. Inquiries management
+  if (req.method === 'GET' && pathname === '/api/admin/inquiries/export') {
+    if (!requireAdmin(req, res, false)) return;
+    const inquiries = await readJsonSafe(INQUIRIES_FILE, []);
+    res.setHeader('Content-Disposition', `attachment; filename="inquiries-${new Date().toISOString().slice(0, 10)}.json"`);
+    return sendJson(res, 200, { exportedAt: new Date().toISOString(), count: inquiries.length, inquiries });
+  }
+
+  if (req.method === 'POST' && pathname === '/api/admin/inquiries/import') {
+    if (!requireAdmin(req, res, true)) return;
+    const body = await readRequestBody(req, 5 * 1024 * 1024);
+    const incoming = Array.isArray(body) ? body : Array.isArray(body?.inquiries) ? body.inquiries : [];
+    if (!incoming.length) return sendJson(res, 400, { error: 'لا توجد بيانات للاستيراد.' });
+    const existing = await readJsonSafe(INQUIRIES_FILE, []);
+    const byId = new Map(existing.map((item) => [item.id, item]));
+    let added = 0;
+    for (const item of incoming) {
+      if (!item || typeof item !== 'object') continue;
+      const id = cleanText(item.id, 120) || `inq_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      if (byId.has(id)) continue;
+      byId.set(id, { ...item, id });
+      added += 1;
+    }
+    const merged = [...byId.values()]
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+      .slice(0, 1000);
+    await atomicWriteJson(INQUIRIES_FILE, merged);
+    return sendJson(res, 200, { ok: true, added, total: merged.length });
+  }
+
   if (req.method === 'GET' && pathname === '/api/admin/inquiries') {
     if (!requireAdmin(req, res, false)) return;
     const inquiries = await readJsonSafe(INQUIRIES_FILE, []);

@@ -891,6 +891,34 @@
   document.getElementById('inqFilterStatus')?.addEventListener('change', renderInquiries);
   document.getElementById('refreshInqBtn')?.addEventListener('click', loadInquiries);
 
+  document.getElementById('exportInqBtn')?.addEventListener('click', async () => {
+    try {
+      const data = await apiFetch('/api/admin/inquiries/export');
+      const blob = new Blob([JSON.stringify(data.inquiries || [], null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `inquiries-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } catch (err) { toast(err.message); }
+  });
+
+  document.getElementById('importInqBtn')?.addEventListener('click', () => document.getElementById('importInqFile')?.click());
+
+  document.getElementById('importInqFile')?.addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      const result = await apiFetch('/api/admin/inquiries/import', { method: 'POST', body: JSON.stringify(parsed) });
+      toast(`✓ تم استيراد ${result.added || 0} رسالة — الإجمالي ${result.total || 0}`);
+      await loadInquiries();
+    } catch (err) { toast(err.message); }
+    e.target.value = '';
+  });
+
   // --- 2. Journey Steps ---
   function renderJourneyStepsAdmin() {
     const list = contentData?.journeySteps || [];
