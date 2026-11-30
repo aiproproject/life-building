@@ -2189,56 +2189,53 @@ html[dir="ltr"] .service-card::before { --start: left; }
     overflow: hidden;
   }
 
-  /* Services: one divided card, hairline rows, no stacked boxes */
+  /* Services: same 2-up tile grid as sectors, icon on top */
   .services-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 1px 2px rgba(14, 21, 25, 0.04);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
   }
   .service-card {
-    display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    column-gap: 12px;
-    row-gap: 0;
-    align-items: start;
-    padding: 13px 14px;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 13px 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(14, 21, 25, 0.04);
   }
-  .service-card:last-child { border-bottom: 0; }
-  .service-card:hover { box-shadow: none; transform: none; background: rgba(200, 30, 44, 0.03); }
+  .service-card:hover {
+    background: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(14, 21, 25, 0.08);
+    transform: none;
+  }
   .service-card .card-head-row {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    margin: 0;
+    margin: 0 0 10px;
     display: block;
   }
   .service-card .service-index { display: none; }
   .service-card .card-lucide-box {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
   }
-  .service-card .card-lucide-box svg { width: 17px; height: 17px; }
+  .service-card .card-lucide-box svg { width: 19px; height: 19px; }
   .service-card h3 {
-    grid-column: 2;
-    font-size: 0.885rem;
-    line-height: 1.32;
-    margin: 1px 0 3px;
+    font-size: 0.855rem;
+    line-height: 1.34;
+    margin: 0;
     letter-spacing: -0.01em;
   }
   .service-card p {
-    grid-column: 2;
-    font-size: 0.75rem;
-    line-height: 1.5;
-    margin: 0;
+    font-size: 0.7rem;
+    line-height: 1.45;
+    margin: 5px 0 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
