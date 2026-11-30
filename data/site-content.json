@@ -203,7 +203,7 @@
       {
         "id": "st3",
         "icon": "briefcase",
-        "num": "11",
+        "num": "12",
         "label": {
           "ar": "خدمة هندسية",
           "en": "Engineering Services"
@@ -428,6 +428,16 @@
       "desc": {
         "ar": "تنسيق الحدائق والمسطحات الخضراء والممرات والإضاءة الخارجية.",
         "en": "Outdoor gardens, green courtyards, walkways, and architectural lighting."
+      }
+    },
+    {
+      "id": "srv12",
+      "category": "infra",
+      "icon": "clipboard-check",
+      "title": { "ar": "إدارة المشروعات وحصر الكميات", "en": "Project Management & BOQ" },
+      "desc": {
+        "ar": "إعداد المقايسات الهندسية، حصر الكميات بدقة، وإدارة الجداول الزمنية والتكاليف.",
+        "en": "Engineering cost estimation, accurate quantity surveying (BOQ), and schedule control."
       }
     }
   ],
