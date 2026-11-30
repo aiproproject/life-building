@@ -31,6 +31,8 @@ const MAX_ATTACHMENTS_COUNT = 4;
 const sessions = new Map();
 const loginAttempts = new Map();
 const inquiryRate = new Map();
+const recoveryCodes = new Map(); // token -> { code, expiresAt }
+const recoveryRate = new Map();
 
 // Periodic cleanup of expired sessions & rate-limit records (prevents memory leaks)
 setInterval(() => {
@@ -749,7 +751,7 @@ function sanitizeFilenameDisplay(name) {
     .slice(0, 90);
 }
 
-async function handleApi(req, res, pathname) {
+async function handleApi(req, res, pathname, urlObj) {
   // 1. Public: Get live site content
   if (req.method === 'GET' && pathname === '/api/content') {
     const content = await readJsonSafe(CONTENT_FILE, {});
@@ -966,6 +968,104 @@ async function handleApi(req, res, pathname) {
       'Set-Cookie': `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`
     });
     return res.end(JSON.stringify({ ok: true }));
+  }
+
+  // 5b. Public (Rate-Limited): Request 6-digit recovery code sent to company email
+  if (req.method === 'POST' && pathname === '/api/auth/request-recovery') {
+    const ip = getClientIp(req);
+    const now = Date.now();
+    const recRate = recoveryRate.get(ip);
+    if (recRate && now < recRate.resetAt && recRate.count >= 4) {
+      return sendJson(res, 429, { error: 'محاولات كثيرة. يرجى الانتظار 15 دقيقة.' });
+    }
+    recoveryRate.set(ip, {
+      count: recRate && now < recRate.resetAt ? recRate.count + 1 : 1,
+      resetAt: recRate && now < recRate.resetAt ? recRate.resetAt : now + 15 * 60 * 1000
+    });
+
+    const mailCfg = await readJsonSafe(MAIL_CONFIG_FILE, {});
+    const auth = await readJsonSafe(AUTH_FILE, { username: 'admin' });
+    if (!mailCfg.enabled || !mailCfg.receiverEmail) {
+      return sendJson(res, 400, {
+        error: 'البريد المباشر غير مفعّل بعد. يمكنك الاسترداد باستخدام «رمز الاسترداد الشخصي» أو عبر متغير ADMIN_PASSWORD في Render.'
+      });
+    }
+
+    const code = String(crypto.randomInt(100000, 999999));
+    recoveryCodes.set('active', { code, expiresAt: now + 15 * 60 * 1000 });
+
+    const htmlBody = `
+      <div style="font-family:Arial,sans-serif;direction:rtl;text-align:right;padding:20px;background:#f8fafc;">
+        <h2 style="color:#A61C20;">استرداد حساب لوحة تحكم لايف بيلدنج</h2>
+        <p>اسم المستخدم الحالي: <strong dir="ltr">${auth.username || 'admin'}</strong></p>
+        <p>رمز الاسترداد المؤقت (صالح لمدة 15 دقيقة):</p>
+        <div style="font-size:28px;font-weight:900;letter-spacing:6px;padding:12px 20px;background:#182329;color:#fff;display:inline-block;border-radius:8px;" dir="ltr">${code}</div>
+        <p style="color:#64748b;margin-top:16px;font-size:13px;">إذا لم تطلب هذا الرمز، تجاهل هذه الرسالة.</p>
+      </div>`;
+
+    try {
+      await dispatchDirectEmail({
+        name: 'Admin Recovery',
+        phone: '-',
+        email: mailCfg.receiverEmail,
+        message: `Admin Username: ${auth.username || 'admin'} | Recovery Code: ${code}`,
+        type: 'recovery',
+        customSubject: 'رمز استرداد لوحة تحكم لايف بيلدنج',
+        customHtml: htmlBody
+      });
+      const masked = mailCfg.receiverEmail.replace(/^(.{2})(.*)(@.*)$/, (_, a, b, c) => `${a}${'*'.repeat(Math.min(6, b.length))}${c}`);
+      return sendJson(res, 200, { ok: true, maskedEmail: masked });
+    } catch (err) {
+      return sendJson(res, 500, { error: 'تعذّر إرسال رمز البريد. استخدم «رمز الاسترداد الشخصي».' });
+    }
+  }
+
+  // 5c. Public (Rate-Limited): Reset Username & Password using Email Code OR Recovery Key
+  if (req.method === 'POST' && pathname === '/api/auth/reset-credentials') {
+    const ip = getClientIp(req);
+    const now = Date.now();
+    const recRate = recoveryRate.get(ip);
+    if (recRate && now < recRate.resetAt && recRate.count >= 6) {
+      return sendJson(res, 429, { error: 'محاولات كثيرة. يرجى الانتظار 15 دقيقة.' });
+    }
+    recoveryRate.set(ip, {
+      count: recRate && now < recRate.resetAt ? recRate.count + 1 : 1,
+      resetAt: recRate && now < recRate.resetAt ? recRate.resetAt : now + 15 * 60 * 1000
+    });
+
+    const body = await readRequestBody(req, 16 * 1024);
+    const token = String(body.recoveryToken || '').trim();
+    const newUsername = cleanText(body.newUsername, 60);
+    const newPassword = String(body.newPassword || '');
+
+    if (!token || !newUsername || newPassword.length < 8) {
+      return sendJson(res, 400, { error: 'يرجى إدخال رمز الاسترداد واسم المستخدم وكلمة مرور (8 أحرف على الأقل).' });
+    }
+
+    const auth = await readJsonSafe(AUTH_FILE, {});
+    const activeEmailCode = recoveryCodes.get('active');
+    const matchesEmailCode = !!(activeEmailCode && now < activeEmailCode.expiresAt && safeEqualStr(token, activeEmailCode.code));
+    const matchesPersonalKey = !!(auth.recoverySalt && auth.recoveryHash && verifyPassword(token, auth.recoverySalt, auth.recoveryHash));
+    const envRecoveryKey = process.env.ADMIN_RECOVERY_KEY ? String(process.env.ADMIN_RECOVERY_KEY) : '';
+    const matchesEnvKey = !!(envRecoveryKey && safeEqualStr(token, envRecoveryKey));
+
+    if (!matchesEmailCode && !matchesPersonalKey && !matchesEnvKey) {
+      return sendJson(res, 401, { error: 'رمز الاسترداد غير صحيح أو منتهي الصلاحية.' });
+    }
+
+    const { salt, hash } = hashPassword(newPassword);
+    await atomicWriteJson(AUTH_FILE, {
+      ...auth,
+      username: newUsername,
+      salt,
+      hash,
+      updatedAt: new Date().toISOString()
+    });
+    recoveryCodes.delete('active');
+    sessions.clear();
+    loginAttempts.clear();
+
+    return sendJson(res, 200, { ok: true, username: newUsername });
   }
 
   // --- Admin Protected Endpoints ---
@@ -1229,7 +1329,7 @@ async function handleApi(req, res, pathname) {
     }
   }
 
-  // 13. Change Admin Password & Username
+  // 13. Change Admin Username, Password & Personal Recovery Key
   if (req.method === 'POST' && pathname === '/api/admin/change-password') {
     const session = requireAdmin(req, res, true);
     if (!session) return;
@@ -1238,23 +1338,39 @@ async function handleApi(req, res, pathname) {
     const currentPassword = String(body.currentPassword || '');
     const newUsername = cleanText(body.newUsername, 60) || session.username;
     const newPassword = String(body.newPassword || '');
+    const newRecoveryKey = String(body.recoveryKey || '').trim();
 
-    if (newPassword.length < 8) {
-      return sendJson(res, 400, { error: 'Password must be at least 8 characters.' });
+    if (newPassword && newPassword.length < 8) {
+      return sendJson(res, 400, { error: 'كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل.' });
+    }
+    if (newRecoveryKey && newRecoveryKey.length < 6) {
+      return sendJson(res, 400, { error: 'رمز الاسترداد الشخصي يجب أن يكون 6 أحرف على الأقل.' });
     }
 
     const auth = await readJsonSafe(AUTH_FILE, null);
     if (!auth || !verifyPassword(currentPassword, auth.salt, auth.hash)) {
-      return sendJson(res, 401, { error: 'Current password is incorrect.' });
+      return sendJson(res, 401, { error: 'كلمة المرور الحالية غير صحيحة.' });
     }
 
-    const { salt, hash } = hashPassword(newPassword);
-    await atomicWriteJson(AUTH_FILE, {
+    const updatedAuth = {
+      ...auth,
       username: newUsername,
-      salt,
-      hash,
       updatedAt: new Date().toISOString()
-    });
+    };
+
+    if (newPassword) {
+      const { salt, hash } = hashPassword(newPassword);
+      updatedAuth.salt = salt;
+      updatedAuth.hash = hash;
+    }
+
+    if (newRecoveryKey) {
+      const rec = hashPassword(newRecoveryKey);
+      updatedAuth.recoverySalt = rec.salt;
+      updatedAuth.recoveryHash = rec.hash;
+    }
+
+    await atomicWriteJson(AUTH_FILE, updatedAuth);
 
     const currentSessionData = sessions.get(session.sid);
     sessions.clear();
@@ -1263,7 +1379,7 @@ async function handleApi(req, res, pathname) {
       sessions.set(session.sid, currentSessionData);
     }
 
-    return sendJson(res, 200, { ok: true, username: newUsername });
+    return sendJson(res, 200, { ok: true, username: newUsername, hasRecoveryKey: !!(updatedAuth.recoveryHash) });
   }
 
   return sendJson(res, 404, { error: 'Endpoint not found.' });
@@ -1303,6 +1419,32 @@ async function handleStatic(req, res, pathname) {
     const cacheHeader = ext === '.html' || ext === '.js' || ext === '.css' ? 'no-cache, must-revalidate' : 'public, max-age=86400';
     const acceptsGzip = /\bgzip\b/i.test(String(req.headers['accept-encoding'] || ''));
 
+    const isIndexHtml = path.basename(resolvedPath).toLowerCase() === 'index.html';
+    if (isIndexHtml) {
+      let html = await fsp.readFile(resolvedPath, 'utf8');
+      const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+      const host = String(req.headers.host || 'life-building.onrender.com').trim();
+      const liveOrigin = `${proto}://${host}`;
+      html = html.replace(/https:\/\/life-building\.onrender\.com/g, liveOrigin);
+
+      const buf = Buffer.from(html, 'utf8');
+      if (acceptsGzip) {
+        const gz = zlib.gzipSync(buf, { level: 6 });
+        res.writeHead(200, {
+          'Content-Type': MIME_TYPES['.html'],
+          'Content-Encoding': 'gzip',
+          'Vary': 'Accept-Encoding',
+          'Cache-Control': cacheHeader
+        });
+        return res.end(gz);
+      }
+      res.writeHead(200, {
+        'Content-Type': MIME_TYPES['.html'],
+        'Cache-Control': cacheHeader
+      });
+      return res.end(buf);
+    }
+
     if (isCodeAsset && acceptsGzip) {
       res.writeHead(200, {
         'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
@@ -1333,7 +1475,7 @@ async function start() {
       const pathname = decodeURIComponent(urlObj.pathname);
 
       if (pathname.startsWith('/api/')) {
-        await handleApi(req, res, pathname);
+        await handleApi(req, res, pathname, urlObj);
       } else {
         await handleStatic(req, res, pathname);
       }

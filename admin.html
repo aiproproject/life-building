@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=9" />
-  <link rel="stylesheet" href="admin.css?v=9" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=10" />
+  <link rel="stylesheet" href="admin.css?v=10" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -46,6 +46,39 @@
           <span data-adm-i18n="btn_login">تسجيل الدخول الآمن</span>
         </button>
       </form>
+
+      <button type="button" id="toggleRecoveryBtn" class="adm-btn adm-btn-ghost adm-btn-block" style="margin-top:10px; font-size:0.84rem;">
+        <i data-lucide="key-round" class="adm-ic-xs"></i>
+        <span>نسيت اسم المستخدم أو كلمة المرور؟</span>
+      </button>
+
+      <!-- Account Recovery Box (Email 6-Digit Code OR Personal Recovery Key) -->
+      <div id="recoveryBox" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+        <div class="auth-error" id="recoveryStatus"></div>
+        <button type="button" id="requestEmailCodeBtn" class="adm-btn adm-btn-outline adm-btn-block" style="margin-bottom:12px;">
+          <i data-lucide="mail" class="adm-ic-xs"></i>
+          <span>إرسال رمز الاسترداد (6 أرقام) إلى بريد الشركة</span>
+        </button>
+        <form id="recoveryForm">
+          <div class="field">
+            <label>رمز الاسترداد (من البريد أو رمزك الشخصي)</label>
+            <input type="text" id="recTokenInput" dir="ltr" required placeholder="123456 / Recovery Key" />
+          </div>
+          <div class="field">
+            <label>اسم المستخدم الجديد</label>
+            <input type="text" id="recNewUser" dir="ltr" required placeholder="admin" />
+          </div>
+          <div class="field">
+            <label>كلمة المرور الجديدة (8+ أحرف)</label>
+            <input type="password" id="recNewPass" dir="ltr" minlength="8" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="adm-btn adm-btn-primary adm-btn-block">
+            <i data-lucide="refresh-cw" class="adm-ic-xs"></i>
+            <span>استعادة وتحديث بيانات الدخول</span>
+          </button>
+        </form>
+      </div>
+
       <a href="/" class="back-site-link">
         <i data-lucide="external-link" class="adm-ic-xs"></i>
         <span data-adm-i18n="back_home">فتح الموقع الرئيسي</span>
@@ -840,16 +873,21 @@
               </div>
               <form id="passwordForm">
                 <div class="field">
-                  <label data-adm-i18n="lbl_new_user">اسم المستخدم</label>
+                  <label data-adm-i18n="lbl_new_user">اسم المستخدم الجديد</label>
                   <input type="text" id="secNewUsername" dir="ltr" required />
                 </div>
                 <div class="field">
-                  <label data-adm-i18n="lbl_cur_pass">كلمة المرور الحالية</label>
+                  <label data-adm-i18n="lbl_cur_pass">كلمة المرور الحالية (مطلوبة للتأكيد)</label>
                   <input type="password" id="secCurrentPass" dir="ltr" required />
                 </div>
                 <div class="field">
-                  <label data-adm-i18n="lbl_new_pass">كلمة المرور الجديدة (8+ أحرف)</label>
-                  <input type="password" id="secNewPass" dir="ltr" minlength="8" required />
+                  <label data-adm-i18n="lbl_new_pass">كلمة المرور الجديدة (اختياري — 8+ أحرف)</label>
+                  <input type="password" id="secNewPass" dir="ltr" minlength="8" placeholder="اتركه فارغاً لتغيير اسم المستخدم فقط" />
+                </div>
+                <div class="field">
+                  <label>رمز الاسترداد الشخصي للطوارئ (اختياري — 6+ أحرف)</label>
+                  <input type="text" id="secRecoveryKey" dir="ltr" minlength="6" placeholder="مثال: LB-2026-Secret" />
+                  <small class="muted">احفظه في مكان آمن لاستعادة اسم المستخدم أو كلمة المرور في أي وقت.</small>
                 </div>
                 <button type="submit" class="adm-btn adm-btn-primary">
                   <i data-lucide="key-round" class="adm-ic"></i>
@@ -1054,8 +1092,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=9"></script>
-  <script src="assets/vendor/leaflet.js?v=9"></script>
-  <script src="admin.js?v=9"></script>
+  <script src="assets/vendor/lucide.min.js?v=10"></script>
+  <script src="assets/vendor/leaflet.js?v=10"></script>
+  <script src="admin.js?v=10"></script>
 </body>
 </html>

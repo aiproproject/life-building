@@ -1687,14 +1687,64 @@
         body: JSON.stringify({
           newUsername: document.getElementById('secNewUsername').value.trim(),
           currentPassword: document.getElementById('secCurrentPass').value,
-          newPassword: document.getElementById('secNewPass').value
+          newPassword: document.getElementById('secNewPass').value,
+          recoveryKey: document.getElementById('secRecoveryKey')?.value.trim() || ''
         })
       });
       document.getElementById('secCurrentPass').value = '';
       document.getElementById('secNewPass').value = '';
+      if (document.getElementById('secRecoveryKey')) document.getElementById('secRecoveryKey').value = '';
       document.getElementById('adminUserLabel').textContent = res.username;
-      toast('✓ تم تحديث بيانات المسؤول بنجاح!');
+      toast('✓ تم تحديث بيانات المسؤول ورمز الاسترداد بنجاح!');
     } catch (err) { toast(err.message); }
+  });
+
+  // --- Forgot Username / Password Recovery Flow ---
+  const recoveryBox = document.getElementById('recoveryBox');
+  const recoveryStatus = document.getElementById('recoveryStatus');
+  const showRecMsg = (msg, isOk = false) => {
+    if (!recoveryStatus) return;
+    recoveryStatus.textContent = msg;
+    recoveryStatus.style.display = 'block';
+    recoveryStatus.style.background = isOk ? 'rgba(22,163,74,0.12)' : 'rgba(166,28,32,0.1)';
+    recoveryStatus.style.color = isOk ? '#15803D' : '#A61C20';
+  };
+
+  document.getElementById('toggleRecoveryBtn')?.addEventListener('click', () => {
+    recoveryBox?.classList.toggle('hidden');
+    if (recoveryStatus) recoveryStatus.style.display = 'none';
+    refreshIcons();
+  });
+
+  document.getElementById('requestEmailCodeBtn')?.addEventListener('click', async () => {
+    try {
+      const res = await apiFetch('/api/auth/request-recovery', { method: 'POST', body: '{}' });
+      showRecMsg(`✓ تم إرسال رمز الاسترداد واسم المستخدم إلى: ${res.maskedEmail}`, true);
+    } catch (err) {
+      showRecMsg(err.message, false);
+    }
+  });
+
+  document.getElementById('recoveryForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const res = await apiFetch('/api/auth/reset-credentials', {
+        method: 'POST',
+        body: JSON.stringify({
+          recoveryToken: document.getElementById('recTokenInput').value.trim(),
+          newUsername: document.getElementById('recNewUser').value.trim(),
+          newPassword: document.getElementById('recNewPass').value
+        })
+      });
+      showRecMsg(`✓ تم تحديث الدخول بنجاح! يمكنك الدخول الآن باسم: ${res.username}`, true);
+      const loginUser = document.getElementById('loginUser');
+      if (loginUser) loginUser.value = res.username;
+      document.getElementById('recTokenInput').value = '';
+      document.getElementById('recNewPass').value = '';
+      setTimeout(() => recoveryBox?.classList.add('hidden'), 2200);
+    } catch (err) {
+      showRecMsg(err.message, false);
+    }
   });
 
   document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
