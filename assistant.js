@@ -12,14 +12,14 @@
       hi: 'أهلاً بيك في لايف بيلدنج. أقدر أساعدك في معلومات عن خدماتنا ومشاريعنا والوظائف وطرق التواصل. تحب تسأل عن إيه؟',
       chips: ['إيه خدماتكم؟', 'ورّيني مشاريعكم', 'عايز أبعت طلب', 'في وظايف متاحة؟'],
       view: 'شوف المشروع', wa: 'واتساب', inq: 'ابعت استفسار', lead: 'سجّل طلبك', cancel: 'إلغاء', skip: 'تخطي', confirm: 'تأكيد وإرسال', attach: 'إرفاق ملفات', noFiles: 'من غير ملفات', edit: 'ابدأ من جديد',
-      L: { name: 'اسمك إيه؟', phone: 'رقم موبايلك للتواصل؟ (واتساب لو أمكن)', badPhone: 'الرقم مش واضح. اكتبه بالأرقام فقط، مثال: 01012345678', badName: 'اكتب اسمك بشكل واضح (حرفين على الأقل).', service: 'محتاج إيه بالظبط؟', loc: 'المشروع فين؟ (المدينة أو المنطقة)', area: 'المساحة التقريبية بالمتر؟ (أرقام فقط)', badArea: 'اكتب المساحة بالأرقام فقط، أو اضغط تخطي.', extra: 'تحب تقول لنا إيه في الرسالة؟ (الميزانية، الموعد المتوقع، احتياجك بالتفصيل)', files: 'عندك صور أو مخططات؟ (PDF, صور, DWG, ZIP, DOCX، لحد 8 ملفات، 50MB إجمالي)', sum: 'ده ملخص طلبك (هيتبعت معاه ملخص محادثتنا):', ok: 'تمام، الطلب اتبعت لفريق لايف بيلدنج وهنكلمك قريب. شكراً ليك.', fail: 'معرفتش أبعت الطلب. ممكن تبعته على واتساب أو من نموذج التواصل.', big: 'الملف كبير أو نوعه مش مدعوم.', n: 'الاسم', p: 'الموبايل', s: 'الخدمة', lc: 'الموقع', ar: 'المساحة', ex: 'تفاصيل', fl: 'ملفات', svc: ['تصميم معماري', 'تنفيذ وبناء', 'تشطيبات', 'إشراف هندسي', 'استشارة هندسية', 'حاجة تانية'], tag: 'طلب من مساعد الموقع' }, err: 'المساعد مش متاح دلوقتي. ممكن تكلمنا على واتساب ونرد عليك بسرعة.', rate: 'الأسئلة كتير دلوقتي، جرّب بعد شوية أو كلمنا على واتساب.'
+      L: { name: 'اسمك إيه؟', phone: 'رقم موبايلك للتواصل؟ (واتساب لو أمكن)', badPhone: 'الرقم مش واضح. اكتبه بالأرقام فقط، مثال: 01012345678', badName: 'اكتب اسمك بشكل واضح (حرفين على الأقل).', service: 'محتاج إيه بالظبط؟', loc: 'المشروع فين؟ (المدينة أو المنطقة)', area: 'المساحة التقريبية بالمتر؟ (أرقام فقط)', badArea: 'اكتب المساحة بالأرقام فقط، أو اضغط تخطي.', extra: 'تحب تقول لنا إيه في الرسالة؟ (الميزانية، الموعد المتوقع، احتياجك بالتفصيل)', files: 'عندك صور أو مخططات؟ (PDF, صور, DWG, ZIP, DOCX، لحد 8 ملفات، 50MB إجمالي)', sum: 'ده ملخص طلبك (هيتبعت معاه ملخص محادثتنا):', ok: 'تمام، الطلب اتبعت لفريق لايف بيلدنج وهنكلمك قريب. شكراً ليك.', fail: 'الطلب ماتبعتش. بياناتك محفوظة هنا، جرّب تاني أو ابعته على واتساب.', failFile: 'الملف ده نوعه مش مدعوم أو فيه مشكلة.', failRate: 'طلبات كتير في وقت قصير. استنى كام دقيقة وجرّب تاني.', failNet: 'مشكلة في الاتصال.', okNoFiles: 'الطلب اتبعت من غير الملفات (', okNoFiles2: '). ابعتلنا الملفات على واتساب وهنكمل.', retry: 'جرّب تاني', noFilesSend: 'ابعت من غير ملفات', big: 'الملف كبير أو نوعه مش مدعوم.', n: 'الاسم', p: 'الموبايل', s: 'الخدمة', lc: 'الموقع', ar: 'المساحة', ex: 'تفاصيل', fl: 'ملفات', svc: ['تصميم معماري', 'تنفيذ وبناء', 'تشطيبات', 'إشراف هندسي', 'استشارة هندسية', 'حاجة تانية'], tag: 'طلب من مساعد الموقع' }, err: 'المساعد مش متاح دلوقتي. ممكن تكلمنا على واتساب ونرد عليك بسرعة.', rate: 'الأسئلة كتير دلوقتي، جرّب بعد شوية أو كلمنا على واتساب.'
     },
     en: {
       title: 'Life Building Assistant', sub: 'Ask about our services, projects and jobs', ph: 'Type your question', send: 'Send', close: 'End chat', min: 'Minimize', open: 'Open assistant',
       hi: 'Welcome to Life Building. I can help with our services, projects, jobs and how to reach us. What would you like to know?',
       chips: ['What are your services?', 'Show me your projects', 'I want to send a request', 'Any open jobs?'],
       view: 'View project', wa: 'WhatsApp', inq: 'Send an inquiry', lead: 'Request a quote', cancel: 'Cancel', skip: 'Skip', confirm: 'Confirm and send', attach: 'Attach files', noFiles: 'No files', edit: 'Start over',
-      L: { name: 'What is your name?', phone: 'Your mobile number? (WhatsApp if possible)', badPhone: 'That number looks wrong. Digits only, e.g. 01012345678', badName: 'Please type your name (2 letters at least).', service: 'What do you need?', loc: 'Where is the project? (city or area)', area: 'Approximate area in m2? (digits only)', badArea: 'Digits only please, or tap Skip.', extra: 'What would you like to tell us? (budget, expected timing, what you need in detail)', files: 'Any photos or drawings? (PDF, images, DWG, ZIP, DOCX, up to 8 files, 50MB total)', sum: 'Here is your request (a summary of our chat is sent with it):', ok: 'Done. Your request was sent to the Life Building team and we will contact you soon. Thank you.', fail: 'Could not send it. Please use WhatsApp or the contact form.', big: 'File is too large or not supported.', n: 'Name', p: 'Mobile', s: 'Service', lc: 'Location', ar: 'Area', ex: 'Details', fl: 'Files', svc: ['Architectural design', 'Construction', 'Finishing', 'Engineering supervision', 'Consultation', 'Something else'], tag: 'Request from website assistant' }, err: 'The assistant is unavailable right now. Please reach us on WhatsApp and we will reply quickly.', rate: 'Too many questions right now. Please try again shortly or message us on WhatsApp.'
+      L: { name: 'What is your name?', phone: 'Your mobile number? (WhatsApp if possible)', badPhone: 'That number looks wrong. Digits only, e.g. 01012345678', badName: 'Please type your name (2 letters at least).', service: 'What do you need?', loc: 'Where is the project? (city or area)', area: 'Approximate area in m2? (digits only)', badArea: 'Digits only please, or tap Skip.', extra: 'What would you like to tell us? (budget, expected timing, what you need in detail)', files: 'Any photos or drawings? (PDF, images, DWG, ZIP, DOCX, up to 8 files, 50MB total)', sum: 'Here is your request (a summary of our chat is sent with it):', ok: 'Done. Your request was sent to the Life Building team and we will contact you soon. Thank you.', fail: 'The request was not sent. Your details are kept here, try again or use WhatsApp.', failFile: 'This file type is not supported or the file is damaged.', failRate: 'Too many requests in a short time. Please wait a few minutes and try again.', failNet: 'Connection problem.', okNoFiles: 'Your request was sent without the files (', okNoFiles2: '). Please send them on WhatsApp and we will continue.', retry: 'Try again', noFilesSend: 'Send without files', big: 'File is too large or not supported.', n: 'Name', p: 'Mobile', s: 'Service', lc: 'Location', ar: 'Area', ex: 'Details', fl: 'Files', svc: ['Architectural design', 'Construction', 'Finishing', 'Engineering supervision', 'Consultation', 'Something else'], tag: 'Request from website assistant' }, err: 'The assistant is unavailable right now. Please reach us on WhatsApp and we will reply quickly.', rate: 'Too many questions right now. Please try again shortly or message us on WhatsApp.'
     }
   };
   let panel, fab, msgsEl, chipsEl, handoffEl, input, sendBtn, waNumber = '201065188153';
@@ -113,7 +113,7 @@
   }
   function pickFiles() {
     const t = T[lang()].L;
-    const f = document.createElement('input'); f.type = 'file'; f.multiple = true; f.accept = '.pdf,.jpg,.jpeg,.png,.webp,.dwg,.zip,.docx';
+    const f = document.createElement('input'); f.type = 'file'; f.multiple = true; f.accept = '.pdf,.jpg,.jpeg,.png,.webp,.heic,.avif,.gif,.bmp,.dwg,.zip,.docx,image/*';
     f.addEventListener('change', async () => {
       const list = [...f.files];
       let used = lead.files.reduce((n, x) => n + (x.size || 0), 0);
@@ -139,24 +139,40 @@
     else if (lead.step === 'files') { leadNext('confirm'); }
     else if (lead.step === 'confirm') { addMsg('bot', L.sum); }
   }
-  async function leadSubmit() {
-    const t = T[lang()], L = t.L, d = lead.d;
-    chipsEl.innerHTML = ''; chipsEl.style.display = 'none';
+  async function postLead(files) {
+    const d = lead.d, L = T[lang()].L;
     const message = [`[${L.tag}]`, d.loc ? `${L.lc}: ${d.loc}` : '', d.area ? `${L.ar}: ${d.area} m2` : '', d.extra ? `${L.ex}: ${d.extra}` : '', `Page: ${location.pathname}`].filter(Boolean).join('\n');
+    const r = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'contact', channel: 'direct', name: d.name, phone: d.phone, service: d.service, area: d.area, message, chat: history.slice(-12).map((m) => ({ role: m.role, text: m.content })), files: files.map((x) => ({ name: x.name, dataUrl: x.dataUrl })) }) });
+    if (r.ok) return { ok: true };
+    let err = ''; try { err = String((await r.json()).error || ''); } catch {}
+    return { ok: false, status: r.status, err };
+  }
+  async function leadSubmit() {
+    const t = T[lang()], L = t.L;
+    chipsEl.innerHTML = ''; chipsEl.style.display = 'none';
     const dots = typing();
-    try {
-      const r = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'contact', channel: 'direct', name: d.name, phone: d.phone, service: d.service, area: d.area, message, chat: history.slice(-12).map((m) => ({ role: m.role, text: m.content })), files: lead.files.map((x) => ({ name: x.name, dataUrl: x.dataUrl })) }) });
-      dots.remove();
-      if (!r.ok) throw new Error('x');
-      addMsg('bot', L.ok);
+    let res;
+    try { res = await postLead(lead.files); } catch { res = { ok: false, status: 0, err: 'net' }; }
+    let sentNoFiles = false;
+    if (!res.ok && lead.files.length && res.status !== 429) {
+      // never lose the lead: retry once without the files
+      const reason = /Unsupported|attachment/i.test(res.err) ? L.failFile : (res.status === 0 ? L.failNet : (res.status === 413 ? L.big : L.fail));
+      try { const r2 = await postLead([]); if (r2.ok) { sentNoFiles = reason; res = r2; } } catch {}
+    }
+    dots.remove();
+    if (res.ok) {
+      addMsg('bot', sentNoFiles ? L.okNoFiles + sentNoFiles + L.okNoFiles2 : L.ok);
       leadCancel();
       showHandoff(true);
-    } catch {
-      dots.remove();
-      addMsg('bot', L.fail);
-      showHandoff(true);
-      actions([[t.confirm, leadSubmit, 'lba-chip-main'], [t.cancel, leadCancel]]);
+      return;
     }
+    const why = res.status === 429 ? L.failRate : (res.status === 0 ? L.failNet : '');
+    addMsg('bot', (why ? why + '\n' : '') + L.fail);
+    showHandoff(true);
+    const btns = [[L.retry, leadSubmit, 'lba-chip-main']];
+    if (lead.files.length) btns.push([L.noFilesSend, () => { lead.files = []; leadSubmit(); }]);
+    btns.push([t.cancel, leadCancel]);
+    actions(btns);
   }
 
   async function ask(text) {

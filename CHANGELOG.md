@@ -1,5 +1,10 @@
 # Life Building site - Changelog
 
+## v25.4 (2026-11-30)
+- Assistant request flow: a failed send no longer loses the lead. If the files are the problem, the request is resent automatically without them and the visitor is told why and to send the files on WhatsApp; otherwise the details stay in the chat with Try again / Send without files buttons. Messages now say the real reason (unsupported file, too many requests, connection).
+- More image types accepted: HEIC/HEIF, AVIF, GIF, BMP (phone photos) in addition to JPG, PNG, WebP, PDF, DWG, ZIP, DOCX.
+- Chat panel on mobile is a compact bottom sheet (60% of the screen height, header stays visible, tighter spacing).
+
 ## v25.3 (2026-11-30)
 - Assistant as a soft sales guide: understands the goal, asks one short question (type, place), recommends up to 2 real projects from the site and shows a button that opens the project page. Links are validated against the real project ids; no external URLs.
 - The chat stays open and keeps its history while the visitor moves between pages (session storage); minimize or end chat at any time.

@@ -70,3 +70,8 @@
 @media (prefers-reduced-motion: reduce) { .lba-fab, .lba-fab::after, .lba-eyes, .lba-ant, .lba-spark, .lba-m { animation: none; } }
 .lba-link{display:inline-block;margin-top:8px;background:#A61C20;color:#fff!important;text-decoration:none!important;border-radius:10px;padding:7px 12px;font-weight:700;font-size:.84rem}
 .lba-link:hover{background:#8B1518}
+
+/* v25.4 compact mobile sheet */
+@media (max-width: 600px) { .lba-panel { height: 60vh; max-height: 60vh; bottom: 0; } }
+@supports (height: 60dvh) { @media (max-width: 600px) { .lba-panel { height: 60dvh; max-height: 60dvh; } } }
+@media (max-width: 600px) { .lba-head { padding: 10px 14px; } .lba-head-t small { display: none; } .lba-msgs { padding: 10px; gap: 8px; } .lba-handoff { padding: 6px 12px; } .lba-form { padding: 8px 10px; } }

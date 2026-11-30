@@ -567,6 +567,14 @@ function detectImageExtension(buffer) {
   if (buffer[0] === 0x00 && buffer[1] === 0x00 && buffer[2] === 0x01 && buffer[3] === 0x00) {
     return '.ico';
   }
+  const head6 = buffer.subarray(0, 6).toString('ascii');
+  if (head6 === 'GIF87a' || head6 === 'GIF89a') return '.gif';
+  if (buffer[0] === 0x42 && buffer[1] === 0x4d) return '.bmp';
+  if (buffer.subarray(4, 8).toString('ascii') === 'ftyp') {
+    const brand = buffer.subarray(8, 12).toString('ascii');
+    if (/^(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(brand)) return '.heic';
+    if (/^(avif|avis)$/.test(brand)) return '.avif';
+  }
   return null;
 }
 
@@ -575,7 +583,7 @@ function detectSafeAttachmentType(buffer, originalName = '') {
   if (!Buffer.isBuffer(buffer) || buffer.length < 8) return null;
   const imgExt = detectImageExtension(buffer);
   if (imgExt) {
-    return { ext: imgExt, mime: MIME_TYPES[imgExt] || 'image/jpeg' };
+    return { ext: imgExt, mime: MIME_TYPES[imgExt] || { '.gif': 'image/gif', '.bmp': 'image/bmp', '.heic': 'image/heic', '.avif': 'image/avif' }[imgExt] || 'image/jpeg' };
   }
   // PDF: %PDF-
   if (buffer.subarray(0, 5).toString('ascii') === '%PDF-') {
@@ -1499,7 +1507,7 @@ async function handleApi(req, res, pathname, urlObj) {
       const detected = detectSafeAttachmentType(buf, safeName);
       if (!detected) {
         return sendJson(res, 400, {
-          error: 'Unsupported attachment format. Allowed: PDF, JPG, PNG, WebP, AutoCAD DWG, ZIP, DOCX.'
+          error: 'Unsupported attachment format. Allowed: PDF, JPG, PNG, WebP, HEIC, AVIF, GIF, BMP, AutoCAD DWG, ZIP, DOCX.'
         });
       }
 
