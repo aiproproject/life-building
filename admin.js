@@ -762,7 +762,7 @@
                             isPreviewable
                               ? `<button type="button" class="att-preview-btn" data-att-preview="${dlUrl}?inline=1" data-att-dl="${dlUrl}" data-att-name="${esc(a.originalName)}">
                                   <i data-lucide="eye" class="adm-ic-xs"></i>
-                                  <span>${adminLang === 'ar' ? 'معاينة' : 'Preview'}</span>
+                                  <span>${admLang === 'ar' ? 'معاينة' : 'Preview'}</span>
                                 </button>`
                               : ''
                           }
