@@ -848,13 +848,17 @@ html[data-animations="off"] .project-hover-reveal {
 
 .map-journey-shell {
   display: grid;
-  grid-template-columns: 310px 1fr;
+  grid-template-columns: 310px minmax(0, 1fr);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: #FFFFFF;
   box-shadow: var(--shadow-md);
   min-height: 500px;
+}
+.map-journey-shell > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .map-stops-panel {
@@ -863,11 +867,14 @@ html[data-animations="off"] .project-hover-reveal {
   display: flex;
   flex-direction: column;
   max-height: 520px;
+  min-width: 0;
+  width: 100%;
 }
 
 .map-stops-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
   padding: 10px;
   gap: 6px;
   background: #FFFFFF;
@@ -1592,7 +1599,7 @@ html[data-animations="off"] .project-hover-reveal {
 /* Responsive */
 @media (max-width: 1024px) {
   .sectors-grid, .services-grid, .gallery-grid, .branches-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .founder-grid, .contact-hub-grid, .map-journey-shell { grid-template-columns: 1fr; }
+  .founder-grid, .contact-hub-grid, .map-journey-shell { grid-template-columns: minmax(0, 1fr); }
   .map-stops-panel { max-height: 220px; border-inline-end: none; border-bottom: 1px solid var(--border); }
   .founder-img { height: 400px; }
 }

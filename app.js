@@ -1222,6 +1222,34 @@
         card.addEventListener('mouseenter', () => { paused = true; });
         card.addEventListener('mouseleave', () => { paused = false; });
 
+        // Smooth Touch Swipe (Left/Right) to switch project photos manually on mobile
+        let touchStartX = 0;
+        let touchStartY = 0;
+        card.addEventListener(
+          'touchstart',
+          (e) => {
+            if (!e.touches?.[0]) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            paused = true;
+          },
+          { passive: true }
+        );
+        card.addEventListener(
+          'touchend',
+          (e) => {
+            paused = false;
+            if (!e.changedTouches?.[0] || imgs.length <= 1) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              const dir = currentLang === 'ar' ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+              goToSlide(idx + dir);
+            }
+          },
+          { passive: true }
+        );
+
         card.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
           card.classList.toggle('touched');
@@ -2327,11 +2355,14 @@
 ;
   async function loadContent() {
     siteData = FALLBACK_SITE_DATA;
+    renderAll();
     try {
       const res = await fetch('/api/content', { cache: 'no-store' });
-      if (res.ok) siteData = await res.json();
+      if (res.ok) {
+        siteData = await res.json();
+        renderAll();
+      }
     } catch {}
-    renderAll();
   }
 
   loadContent();
