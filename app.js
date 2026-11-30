@@ -1448,7 +1448,7 @@
       });
 
       projectsGrid.querySelectorAll('.project-detail-btn').forEach((btn) => {
-        btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+        btn.addEventListener('click', () => { window.location.href = '/project/' + encodeURIComponent(btn.dataset.projectId); });
       });
       projectsGrid.querySelectorAll('[data-fly-uid]').forEach((btn) => {
         btn.addEventListener('click', () => {

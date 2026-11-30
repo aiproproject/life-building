@@ -1426,6 +1426,13 @@
     document.getElementById('peLocAr').value = p.location?.ar || '';
     document.getElementById('peCountryAr').value = p.country?.ar || 'مصر';
     document.getElementById('peCountryEn').value = p.country?.en || 'Egypt';
+    document.getElementById('peYear').value = p.year || '';
+    document.getElementById('peAreaAr').value = p.area?.ar || '';
+    document.getElementById('peAreaEn').value = p.area?.en || '';
+    document.getElementById('peStatusAr').value = p.status?.ar || '';
+    document.getElementById('peStatusEn').value = p.status?.en || '';
+    document.getElementById('peClientAr').value = p.client?.ar || '';
+    document.getElementById('peClientEn').value = p.client?.en || '';
     document.getElementById('peLocEn').value = p.location?.en || '';
     document.getElementById('peTitleAr').value = p.title?.ar || '';
     document.getElementById('peTitleEn').value = p.title?.en || '';
@@ -1508,6 +1515,10 @@
       slides: cleanSlides.length ? cleanSlides : [{ image: mainImg, caption: { ar: document.getElementById('peSumAr').value.trim(), en: document.getElementById('peSumEn').value.trim() } }],
       badge: { ar: document.getElementById('peBadgeAr').value.trim(), en: document.getElementById('peBadgeEn').value.trim() },
       location: { ar: document.getElementById('peLocAr').value.trim(), en: document.getElementById('peLocEn').value.trim() },
+      year: document.getElementById('peYear').value.trim(),
+      area: { ar: document.getElementById('peAreaAr').value.trim(), en: document.getElementById('peAreaEn').value.trim() },
+      status: { ar: document.getElementById('peStatusAr').value.trim(), en: document.getElementById('peStatusEn').value.trim() },
+      client: { ar: document.getElementById('peClientAr').value.trim(), en: document.getElementById('peClientEn').value.trim() },
       country: {
         ar: document.getElementById('peCountryAr').value.trim() || 'مصر',
         en: document.getElementById('peCountryEn').value.trim() || 'Egypt'

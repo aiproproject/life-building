@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المشروع — لايف بيلدنج | Project — Life Building</title>
+  <meta name="description" content="تفاصيل مشروع من أعمال لايف بيلدنج للاستشارات الهندسية والتطوير." />
+  <link rel="icon" href="/assets/images/logo-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/vendor/leaflet.css?v=24.3" />
+  <link rel="stylesheet" href="/project.css?v=24.3" />
+  <script defer src="/assets/vendor/lucide.min.js?v=24.3"></script>
+  <script defer src="/assets/vendor/leaflet.js?v=24.3"></script>
+  <script defer src="/project.js?v=24.3"></script>
+</head>
+<body>
+  <header class="pj-header">
+    <div class="pj-wrap pj-header-inner">
+      <a class="pj-brand" href="/"><img src="/assets/images/logo-mark.svg" alt="Life Building" /><strong><span>LIFE</span> BUILDING</strong></a>
+      <nav class="pj-nav">
+        <button type="button" class="pj-icon-btn" id="pjLang" aria-label="Language" title="English / عربي"><i data-lucide="languages"></i></button>
+        <a class="pj-btn pj-btn-ghost" href="/#projects"><i data-lucide="layout-grid"></i><span data-i18n="all">كل المشروعات</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="pjMain">
+    <div class="pj-wrap pj-loading" id="pjLoading">...</div>
+  </main>
+
+  <div class="pj-lightbox" id="pjLightbox" hidden>
+    <button type="button" class="pj-lb-close" id="pjLbClose" aria-label="Close"><i data-lucide="x"></i></button>
+    <button type="button" class="pj-lb-nav pj-lb-prev" id="pjLbPrev" aria-label="Prev"><i data-lucide="chevron-left"></i></button>
+    <img id="pjLbImg" alt="" />
+    <button type="button" class="pj-lb-nav pj-lb-next" id="pjLbNext" aria-label="Next"><i data-lucide="chevron-right"></i></button>
+    <div class="pj-lb-cap" id="pjLbCap"></div>
+  </div>
+</body>
+</html>

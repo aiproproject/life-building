@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v24.3 (2026-11-30)
+- Each project now has its own detail page (/project/<id>): hero, key facts, full description, scope, photo gallery with lightbox, map, CTA, prev/next.
+- Project cards open the detail page. Admin project editor gets optional Year, Area, Status, Client fields.
+
 ## v24.2 (2026-11-30)
 - Job type per job (full time, part time, remote, internship, contract...) editable in admin, shown on the careers page.
 - New admin section to add, edit, close and delete job openings (AR/EN).

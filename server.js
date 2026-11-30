@@ -2095,6 +2095,7 @@ async function handleStatic(req, res, pathname) {
   if (cleanPath === '/') cleanPath = '/index.html';
   if (cleanPath === '/admin' || cleanPath === '/admin/') cleanPath = '/admin.html';
   if (cleanPath === '/careers' || cleanPath === '/careers/') cleanPath = '/careers.html';
+  if (/^\/project\/[^/]+\/?$/.test(cleanPath)) cleanPath = '/project.html';
 
   const origin = getRequestOrigin(req);
 
@@ -2115,6 +2116,11 @@ async function handleStatic(req, res, pathname) {
 
   if (cleanPath === '/sitemap.xml') {
     const today = new Date().toISOString().slice(0, 10);
+    const siteContent = await readJsonSafe(CONTENT_FILE, {});
+    const projectUrls = (Array.isArray(siteContent.projects) ? siteContent.projects : [])
+      .filter((p) => p && p.id)
+      .map((p) => `  <url>\n    <loc>${origin}/project/${encodeURIComponent(p.id)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`)
+      .join('\n');
     const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -2129,6 +2135,7 @@ async function handleStatic(req, res, pathname) {
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+${projectUrls}
 </urlset>
 `;
     return sendTextAsset(req, res, 'application/xml; charset=utf-8', body, 'public, max-age=3600');
