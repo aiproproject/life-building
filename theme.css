@@ -355,3 +355,30 @@ input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px
   .founder-body .founder-quote { font-size: 1.14rem; }
   .sig-mono { width: 44px; height: 44px; font-size: 1.05rem; }
 }
+
+/* Social row: real WhatsApp glyph, 40px circles inside 44px hit areas */
+.social-icon-only { position: relative; background: transparent; border-color: transparent; border-radius: 50%; }
+.social-icon-only::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.social-icon-only > * { position: relative; }
+.social-icon-only:hover { background: transparent; border-color: transparent; transform: none; color: #FFFFFF; }
+.social-icon-only:hover::before { background: var(--crimson); border-color: var(--crimson); }
+
+/* Signature colour must win over the muted signature-role text. */
+.sig-line .sig-mono { color: #FFFFFF; }
+/* Main calls to action share a 52px height, compact header controls stay 44px. */
+.hero-cta .btn,.hook-actions .btn,.action-pair .btn,.pj-cta .pj-btn,.cr-actions .cr-btn { min-height:52px; }
+.cr-optional { grid-column:1 / -1; border:1px solid var(--border); border-radius:12px; padding:0 14px; }
+.cr-optional summary { min-height:48px; display:list-item; align-content:center; cursor:pointer; font-weight:700; color:var(--ink); }
+.cr-optional-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding-bottom:16px; }
+@media(max-width:560px){.cr-optional-grid{grid-template-columns:1fr}}
+/* Keep upload guidance legible in the dark palette. */
+.cr-field .cr-upload span { color:var(--text-muted); }
+html[data-theme="dark"] .cr-field label > span { color:#FF7A7E; }

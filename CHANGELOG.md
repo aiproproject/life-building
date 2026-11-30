@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.9.7
+Final polish: real WhatsApp glyph and 40px social circles inside 44px hit areas; 52px main CTA buttons; consistent Western digits in rendered text (stored content and inputs unchanged); shared project/careers header source; optional career details folded; exact bundled photo dimensions; one shared /api/content request per page. Founder monogram contrast and dark upload guidance improved. Checked home/project/careers at 420 and 1280: no overflow, 65px headers, 160px brands, all touch targets at least 44px. No inquiry/application submitted.
+
 ## v25.9.6
 Map: overlapping pins merge into numbered cluster badges that zoom in on tap (screen-space clustering, re-clusters on zoom), plus a small legend (project / branch / cluster, AR+EN). Mobile menu: animated open/close, X icon while open, closes on Escape, outside tap, link tap and resize to desktop; 46px link targets. Founder letter redesigned: section header on top, quote leads, monogram signature, story-first order on mobile.
 

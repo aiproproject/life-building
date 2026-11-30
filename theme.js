@@ -28,3 +28,30 @@
   new MutationObserver(function () { apply(root.getAttribute('data-theme') || 'light', false); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 })();
 ;(function () { function lim() { document.querySelectorAll('form input[type=text],form input[type=email],form input[type=tel],form input:not([type])').forEach(function (i) { if (i.maxLength < 0) i.maxLength = 120; }); document.querySelectorAll('form textarea').forEach(function (t) { if (t.maxLength < 0) t.maxLength = 2000; }); } if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lim); else lim(); })();
+
+/* Display Western digits consistently without changing stored content or inputs. */
+(() => {
+  if (location.pathname.startsWith('/admin')) return;
+  const western = (s) => s.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (c) => String(c.charCodeAt(0) - (c.charCodeAt(0) >= 0x6f0 ? 0x6f0 : 0x660)));
+  function normalize(node) {
+    if (node.nodeType === 3) {
+      if (node.parentElement?.closest('script,style,textarea,input,code,pre')) return;
+      const next = western(node.nodeValue);
+      if (next !== node.nodeValue) node.nodeValue = next;
+    } else if (node.nodeType === 1) {
+      if (node.matches('script,style,textarea,input,code,pre')) return;
+      const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      let t; while ((t = walk.nextNode())) normalize(t);
+    }
+  }
+  function init() {
+    normalize(document.body);
+    new MutationObserver((records) => {
+      for (const record of records) {
+        if (record.type === 'characterData') normalize(record.target);
+        else for (const node of record.addedNodes) normalize(node);
+      }
+    }).observe(document.body, {childList:true,subtree:true,characterData:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

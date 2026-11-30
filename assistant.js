@@ -467,7 +467,7 @@
     try {
       const s = await (await fetch('/api/assistant/status')).json();
       if (!s.enabled) return;
-      try { const c = await (await fetch('/api/content')).json(); siteC = c; const w = String(c?.contact?.whatsappNumber || '').replace(/\D/g, ''); if (w) waNumber = w; const ph = String(c?.contact?.primaryPhone || '').replace(/[^\d+]/g, ''); if (ph) callNumber = ph; } catch {}
+      try { const c = await window.lbGetContent(); siteC = c; const w = String(c?.contact?.whatsappNumber || '').replace(/\D/g, ''); if (w) waNumber = w; const ph = String(c?.contact?.primaryPhone || '').replace(/[^\d+]/g, ''); if (ph) callNumber = ph; } catch {}
       build();
     } catch {}
   }

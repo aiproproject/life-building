@@ -94,6 +94,7 @@
     </div><footer class="pj-footer">© LIFE BUILDING</footer>`;
     main.querySelectorAll('.pj-gallery button').forEach((b) => b.addEventListener('click', () => lb(Number(b.dataset.i))));
     document.getElementById('pjHeroImg').addEventListener('click', () => lb(0));
+    window.lbSizeImages?.();
     if (window.lucide) window.lucide.createIcons();
     if (hasMap && window.L) {
       const pt = [Number(p.lat), Number(p.lng)];
@@ -111,7 +112,7 @@
   document.getElementById('pjLbPrev').addEventListener('click', () => lb(lbIdx - 1));
   document.getElementById('pjLbNext').addEventListener('click', () => lb(lbIdx + 1));
   document.addEventListener('keydown', (e) => { if (document.getElementById('pjLightbox').hidden) return; if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lb(lbIdx - 1); if (e.key === 'ArrowRight') lb(lbIdx + 1); });
-  const boot = () => fetch('/api/content').then((r) => r.json()).then((d) => { data = d; render(); }).catch(() => { main.innerHTML = '<div class="pj-wrap pj-loading">Error</div>'; });
+  const boot = () => window.lbGetContent().then((d) => { data = d; render(); }).catch(() => { main.innerHTML = '<div class="pj-wrap pj-loading">Error</div>'; });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.addEventListener('load', () => { if (data) render(); });
 })();
