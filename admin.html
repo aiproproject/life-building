@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.8" />
-  <link rel="stylesheet" href="admin.css?v=25.8" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.8.1" />
+  <link rel="stylesheet" href="admin.css?v=25.8.1" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -1257,6 +1257,14 @@
             <textarea id="peFullEn" dir="ltr" rows="3" required></textarea>
           </div>
           <div class="field">
+            <label>القطاعات المرتبطة بالمشروع</label>
+            <div id="peSectorIds" class="pe-checks" style="display:flex;flex-wrap:wrap;gap:6px 14px"></div>
+          </div>
+          <div class="field">
+            <label>الخدمات المرتبطة بالمشروع</label>
+            <div id="peServiceIds" class="pe-checks" style="display:flex;flex-wrap:wrap;gap:6px 14px"></div>
+          </div>
+          <div class="field">
             <label>النقاط الفنية بالعربية (كل نقطة في سطر)</label>
             <textarea id="peSpecsAr" rows="3"></textarea>
           </div>
@@ -1394,8 +1402,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=25.8"></script>
-  <script src="assets/vendor/leaflet.js?v=25.8"></script>
-  <script src="admin.js?v=25.8"></script>
+  <script src="assets/vendor/lucide.min.js?v=25.8.1"></script>
+  <script src="assets/vendor/leaflet.js?v=25.8.1"></script>
+  <script src="admin.js?v=25.8.1"></script>
 </body>
 </html>

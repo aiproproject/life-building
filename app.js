@@ -1214,7 +1214,7 @@
       sectorsGrid.innerHTML = sectors
         .map(
           (sec) => `
-          <article class="sector-card reveal-up">
+          <article class="sector-card reveal-up topic-card" data-topic="sector" data-topic-id="${esc(sec.id)}" role="button" tabindex="0">
             <div class="card-lucide-box"><i data-lucide="${esc(sec.icon || 'building-2')}" class="lucide-sm"></i></div>
             <div>
               <h3>${esc(tObj(sec.title))}</h3>
@@ -1240,7 +1240,7 @@
         .map((srv, i) => {
           const hidden = activeServiceFilter !== 'all' && srv.category !== activeServiceFilter ? ' hidden' : '';
           return `
-            <div class="service-card reveal-up${hidden}" data-category="${esc(srv.category)}">
+            <div class="service-card reveal-up topic-card${hidden}" data-category="${esc(srv.category)}" data-topic="service" data-topic-id="${esc(srv.id)}" role="button" tabindex="0">
               <div class="card-head-row">
                 <div class="card-lucide-box"><i data-lucide="${esc(srv.icon || 'compass')}" class="lucide-md"></i></div>
                 <span class="service-index">${String(i + 1).padStart(2, '0')}</span>
@@ -1462,6 +1462,8 @@
       });
     }
 
+    if (!window.__topicHashDone) { window.__topicHashDone = true; setTimeout(openTopicFromHash, 300); }
+
     // 9. Gallery
     const galleryGrid = document.getElementById('galleryGrid');
     if (galleryGrid) {
@@ -1610,6 +1612,95 @@
 
   modalPrevBtn?.addEventListener('click', () => renderModalSlide(modalSlideIdx - 1));
   modalNextBtn?.addEventListener('click', () => renderModalSlide(modalSlideIdx + 1));
+
+  // ---- Sector / service sheet: what it is -> related projects -> project page -> contact ----
+  const topicCatMap = { residential: 'sec1', commercial: 'sec4' };
+  function projectsForTopic(kind, id) {
+    const key = kind === 'sector' ? 'sectorIds' : 'serviceIds';
+    return (siteData?.projects || []).filter((p) => (Array.isArray(p[key]) ? p[key].includes(id) : kind === 'sector' && topicCatMap[p.category] === id));
+  }
+  function topicLinksOf(p) {
+    const sIds = Array.isArray(p.sectorIds) ? p.sectorIds : topicCatMap[p.category] ? [topicCatMap[p.category]] : [];
+    const vIds = Array.isArray(p.serviceIds) ? p.serviceIds : [];
+    return { sectors: (siteData?.sectors || []).filter((s) => sIds.includes(s.id)), services: (siteData?.services || []).filter((s) => vIds.includes(s.id)) };
+  }
+  function closeTopicSheet(keepHash) {
+    const el = document.getElementById('topicSheet');
+    if (!el) return;
+    el.classList.remove('open');
+    document.body.classList.remove('topic-open');
+    const back = el._back; el.remove();
+    if (!keepHash && /^#(sector|service)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    if (back && document.contains(back)) back.focus();
+  }
+  function openTopicSheet(kind, id, opener) {
+    const list = kind === 'sector' ? siteData?.sectors : siteData?.services;
+    const item = (list || []).find((x) => x.id === id);
+    if (!item) return;
+    const ar = currentLang === 'ar';
+    const L = ar
+      ? { projects: 'مشروعاتنا في المجال ده', none: 'مفيش مشروعات منشورة هنا لسه. كلمنا ونفهم طلبك.', more: 'تفاصيل أكتر', ask: 'اسأل عن ده', wa: 'واتساب', close: 'إغلاق', other: kind === 'sector' ? 'قطاعات تانية' : 'خدمات تانية', sector: 'قطاع', service: 'خدمة', ask_msg: 'السلام عليكم لايف بيلدنج، عايز أسأل عن: ' }
+      : { projects: 'Our projects in this area', none: 'No published projects here yet. Contact us and we will understand your request.', more: 'Learn more', ask: 'Ask about this', wa: 'WhatsApp', close: 'Close', other: kind === 'sector' ? 'Other sectors' : 'Other services', sector: 'Sector', service: 'Service', ask_msg: 'Hello Life Building, I would like to ask about: ' };
+    closeTopicSheet(true);
+    const projs = projectsForTopic(kind, id);
+    const facts = (p) => [[p.location, 'map-pin'], [p.year, 'calendar'], [p.area, 'ruler'], [p.status, 'check-circle-2'], [p.client, 'user']]
+      .map(([v, ic]) => [typeof v === 'object' ? tObj(v) : v, ic]).filter(([v]) => v).slice(0, 4);
+    const wa = ((siteData?.contact?.whatsappNumber) || '201065188153').replace(/[^\d]/g, '');
+    const title = tObj(item.title);
+    const el = document.createElement('div');
+    el.id = 'topicSheet'; el.className = 'topic-sheet'; el._back = opener || null;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', title);
+    el.innerHTML = `<div class="topic-backdrop" data-topic-close></div>
+      <div class="topic-panel" dir="${ar ? 'rtl' : 'ltr'}">
+        <button type="button" class="topic-x" data-topic-close aria-label="${L.close}"><i data-lucide="x" class="lucide-sm"></i></button>
+        <div class="topic-head"><div class="card-lucide-box"><i data-lucide="${esc(item.icon || 'building-2')}" class="lucide-md"></i></div>
+          <div><small>${kind === 'sector' ? L.sector : L.service}</small><h3>${esc(title)}</h3></div></div>
+        <p class="topic-desc">${esc(tObj(item.desc))}</p>
+        <h4 class="topic-sub">${L.projects}</h4>
+        ${projs.length ? `<div class="topic-projects">${projs.map((p) => `
+          <a class="topic-proj" href="/project/${encodeURIComponent(p.id)}">
+            <img src="${esc(p.image || (p.slides && p.slides[0] && p.slides[0].image) || '')}" alt="" loading="lazy" width="96" height="96">
+            <div><b>${esc(tObj(p.title))}</b>
+              <div class="topic-facts">${facts(p).map(([v, ic]) => `<span><i data-lucide="${ic}" class="lucide-xs"></i>${esc(v)}</span>`).join('')}</div>
+              <span class="topic-more">${L.more} <i data-lucide="${ar ? 'arrow-left' : 'arrow-right'}" class="lucide-xs"></i></span></div></a>`).join('')}</div>` : `<p class="topic-none">${L.none}</p>`}
+        <div class="topic-cta">
+          <button type="button" class="btn btn-primary" data-topic-ask="${kind}:${esc(id)}"><span>${L.ask}</span></button>
+          <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(L.ask_msg + title)}"><span>${L.wa}</span></a>
+        </div>
+        <h4 class="topic-sub">${L.other}</h4>
+        <div class="topic-chips">${(list || []).filter((x) => x.id !== id).map((x) => `<button type="button" class="topic-chip" data-topic="${kind}" data-topic-id="${esc(x.id)}">${esc(tObj(x.title))}</button>`).join('')}</div>
+      </div>`;
+    document.body.appendChild(el);
+    document.body.classList.add('topic-open');
+    refreshLucide();
+    requestAnimationFrame(() => el.classList.add('open'));
+    el.querySelector('.topic-x').focus();
+    history.replaceState(null, '', '#' + kind + '=' + encodeURIComponent(id));
+  }
+  document.addEventListener('click', (e) => {
+    const close = e.target.closest('[data-topic-close]');
+    if (close) { closeTopicSheet(); return; }
+    const ask = e.target.closest('[data-topic-ask]');
+    if (ask) {
+      const [kind, id] = ask.dataset.topicAsk.split(':');
+      closeTopicSheet();
+      const sel = document.getElementById(kind === 'sector' ? 'estSector' : 'estService');
+      if (sel && [...sel.options].some((o) => o.value === id)) { sel.value = id; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const t = e.target.closest('[data-topic]');
+    if (t && t.dataset.topicId) { if (e.target.closest('a')) return; openTopicSheet(t.dataset.topic, t.dataset.topicId, t.closest('.topic-sheet') ? null : t); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('topicSheet')) closeTopicSheet();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('topic-card')) { e.preventDefault(); e.target.click(); }
+  });
+  function openTopicFromHash() {
+    const m = location.hash.match(/^#(sector|service)=(.+)$/);
+    if (m && siteData) openTopicSheet(m[1], decodeURIComponent(m[2]), null);
+  }
+  window.addEventListener('hashchange', openTopicFromHash);
 
   function openProjectModal(id) {
     const proj = (siteData?.projects || []).find((p) => p.id === id);

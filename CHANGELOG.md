@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.8.1
+Sector/service sheet: tap a sector or service to see what it is, related projects with key facts, link to the project page, ask/WhatsApp, and other sectors. Deep links #sector=ID and #service=ID. Project page shows its sector and service chips linking back. Admin: link projects to sectors and services. Seeded links from existing project text. Vision section is first after stats (verified order).
+
 ## v25.8
 AI: model pool with cooldown and round-robin, smaller per-language prompt, reply cache. Phone numbers in one box. Admin: users and roles with per-section none/view/edit, enforced on the server. ADMIN_PASSWORD_HASH/SALT env support.
 

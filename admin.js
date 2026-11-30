@@ -1554,6 +1554,11 @@ function doPost(e) {
     document.getElementById('peSumEn').value = p.summary?.en || '';
     document.getElementById('peFullAr').value = p.fullDesc?.ar || '';
     document.getElementById('peFullEn').value = p.fullDesc?.en || '';
+    const fillChecks = (elId, list, sel) => {
+      document.getElementById(elId).innerHTML = (list || []).map((x) => `<label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" value="${esc2(x.id)}"${sel.includes(x.id) ? ' checked' : ''}> ${esc2((x.title && (x.title.ar || x.title.en)) || x.id)}</label>`).join('');
+    };
+    fillChecks('peSectorIds', contentData.sectors, p.sectorIds || []);
+    fillChecks('peServiceIds', contentData.services, p.serviceIds || []);
     document.getElementById('peSpecsAr').value = (p.specs?.ar || []).join('\n');
     document.getElementById('peSpecsEn').value = (p.specs?.en || []).join('\n');
     document.getElementById('peLat').value = p.lat ?? 30.2985;
@@ -1747,6 +1752,8 @@ function doPost(e) {
       title: { ar: document.getElementById('peTitleAr').value.trim(), en: document.getElementById('peTitleEn').value.trim() },
       summary: { ar: document.getElementById('peSumAr').value.trim(), en: document.getElementById('peSumEn').value.trim() },
       fullDesc: { ar: document.getElementById('peFullAr').value.trim(), en: document.getElementById('peFullEn').value.trim() },
+      sectorIds: [...document.querySelectorAll('#peSectorIds input:checked')].map((i) => i.value),
+      serviceIds: [...document.querySelectorAll('#peServiceIds input:checked')].map((i) => i.value),
       specs: {
         ar: document.getElementById('peSpecsAr').value.split('\n').map((s) => s.trim()).filter(Boolean),
         en: document.getElementById('peSpecsEn').value.split('\n').map((s) => s.trim()).filter(Boolean)

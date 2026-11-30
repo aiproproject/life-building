@@ -35,6 +35,13 @@
     if (lbLastFocus && document.contains(lbLastFocus)) lbLastFocus.focus();
     lbLastFocus = null;
   }
+  function topicChips(p, L) {
+    const sIds = Array.isArray(p.sectorIds) ? p.sectorIds : p.category === 'residential' ? ['sec1'] : p.category === 'commercial' ? ['sec4'] : [];
+    const vIds = Array.isArray(p.serviceIds) ? p.serviceIds : [];
+    const chips = [].concat((data.sectors || []).filter((s) => sIds.includes(s.id)).map((s) => ['sector', s]), (data.services || []).filter((s) => vIds.includes(s.id)).map((s) => ['service', s]));
+    if (!chips.length) return '';
+    return `<div class="pj-topics"><small>${lang === 'ar' ? 'القطاع والخدمات' : 'Sector & services'}</small>${chips.map(([k, s]) => `<a class="pj-topic" href="/#${k}=${encodeURIComponent(s.id)}">${esc(tr(s.title))}</a>`).join('')}</div>`;
+  }
   function render() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -71,6 +78,7 @@
       <h1>${esc(title)}</h1>${tr(p.location) ? `<p><i data-lucide="map-pin"></i>${esc(tr(p.location))}</p>` : ''}</div></div></section>
     <div class="pj-wrap pj-story">
     <div class="pj-facts">${facts.map(([k, v]) => `<div class="pj-fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
+    ${topicChips(p, L)}
     ${tr(p.summary) ? `<p class="pj-lead">${esc(tr(p.summary))}</p>` : ''}
     <ol class="pj-journey">
       <li class="pj-step"><i class="pj-dot">1</i><div><h3>${esc(L.steps[0][0])}</h3><p class="pj-sub">${esc(L.steps[0][1])}</p>${tr(p.fullDesc) ? `<div class="pj-desc">${esc(tr(p.fullDesc))}</div>` : ''}</div></li>
