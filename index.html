@@ -6,9 +6,9 @@
   <title id="pageTitle">لايف بيلدنج للاستشارات الهندسية والتطوير</title>
   <meta id="pageMetaDesc" name="description" content="لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات." />
   <meta name="theme-color" content="#A61C20" />
-  <script src="/theme-boot.js?v=25.9.5"></script>
-  <script src="/assets/icons-inline.js?v=25.9.5"></script>
-  <script defer src="/theme.js?v=25.9.5"></script>
+  <script src="/theme-boot.js?v=25.9.6"></script>
+  <script src="/assets/icons-inline.js?v=25.9.6"></script>
+  <script defer src="/theme.js?v=25.9.6"></script>
   <link rel="canonical" href="https://life-building.onrender.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -37,15 +37,15 @@
   <link rel="preconnect" href="https://tile.openstreetmap.org" />
   <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.9.5" />
-  <link rel="stylesheet" href="styles.css?v=25.9.5" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.9.6" />
+  <link rel="stylesheet" href="styles.css?v=25.9.6" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"Life Building | لايف بيلدنج","alternateName":"لايف بيلدنج للاستشارات الهندسية والتطوير","url":"https://life-building.onrender.com/","logo":"https://life-building.onrender.com/assets/images/logo-mark.svg","image":"https://life-building.onrender.com/assets/images/og-preview.jpg","foundingDate":"2012","email":"lifebuilding@consultant.com","telephone":"+201065188153","areaServed":"EG","sameAs":["https://www.facebook.com/lifebuilding6/","https://www.instagram.com/lifebuilding2012/"],
   "address":{"@type":"PostalAddress","streetAddress":"Al-Ordoneya, next to Etris Ceramics","addressLocality":"10th of Ramadan City","addressRegion":"Sharqia","addressCountry":"EG"},
   "geo":{"@type":"GeoCoordinates","latitude":30.2912,"longitude":31.7419}}
   </script>
   <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
-  <link rel="stylesheet" href="/theme.css?v=25.9.5" />
+  <link rel="stylesheet" href="/theme.css?v=25.9.6" />
 </head>
 <body>
   <a href="#hero" class="skip-link">تخطي إلى المحتوى / Skip to content</a>
@@ -133,6 +133,15 @@
   <!-- 2. Founder Story & Integrated Sectors Strip -->
   <section class="section" id="founder">
     <div class="container">
+      <div class="section-header-row founder-head reveal-up">
+        <div>
+          <span class="section-tag">
+            <i data-lucide="heart-handshake" class="lucide-xs"></i>
+            <span id="founderTagText"></span>
+          </span>
+          <h2 id="founderTitleText" class="section-title"></h2>
+        </div>
+      </div>
       <div class="founder-grid">
         <div class="founder-visual reveal-up">
           <div class="founder-card-frame">
@@ -194,11 +203,6 @@
         </aside>
 
         <div class="founder-body reveal-up">
-          <span class="section-tag">
-            <i data-lucide="heart-handshake" class="lucide-xs"></i>
-            <span id="founderTagText"></span>
-          </span>
-          <h2 id="founderTitleText" class="section-title"></h2>
           <blockquote class="founder-quote"><p id="founderQuoteText"></p></blockquote>
           <p id="founderP1Text" class="founder-text"></p>
           <p id="founderP2Text" class="founder-text"></p>
@@ -206,7 +210,7 @@
           <p class="founder-hook-line" data-i18n="founder_hook"></p>
           <div class="founder-signature">
             <div class="sig-line">
-              <span class="sig-dash" aria-hidden="true"></span>
+              <span class="sig-mono" id="founderSigMono" aria-hidden="true"></span>
               <div><strong id="founderSigName"></strong>
               <span id="founderSigRole"></span></div>
             </div>
@@ -349,6 +353,12 @@
                 <span data-i18n="map_style_sat">قمر صناعي</span>
               </button>
             </div>
+          </div>
+
+          <div class="map-legend" id="mapLegend">
+            <span class="map-legend-item"><span class="map-legend-dot project"></span><span data-i18n="map_legend_proj">مشروع</span></span>
+            <span class="map-legend-item"><span class="map-legend-dot branch"></span><span data-i18n="map_legend_br">فرع</span></span>
+            <span class="map-legend-item"><span class="map-legend-dot cluster"></span><span data-i18n="map_legend_cluster">مجموعة</span></span>
           </div>
 
           <div class="map-active-card hidden" id="mapActiveCard">
@@ -595,8 +605,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script defer src="app.js?v=25.9.5"></script>
-  <link rel="stylesheet" href="/assistant.css?v=25.9.5" />
-  <script defer src="/assistant.js?v=25.9.5"></script>
+  <script defer src="app.js?v=25.9.6"></script>
+  <link rel="stylesheet" href="/assistant.css?v=25.9.6" />
+  <script defer src="/assistant.js?v=25.9.6"></script>
 </body>
 </html>

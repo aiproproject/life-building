@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.9.6
+Map: overlapping pins merge into numbered cluster badges that zoom in on tap (screen-space clustering, re-clusters on zoom), plus a small legend (project / branch / cluster, AR+EN). Mobile menu: animated open/close, X icon while open, closes on Escape, outside tap, link tap and resize to desktop; 46px link targets. Founder letter redesigned: section header on top, quote leads, monogram signature, story-first order on mobile.
+
 ## v25.9.5
 Desktop: hamburger hidden next to the full nav. Same 160px brand on all pages. Slide dots, social icons, branch links, consent checkbox now have 44px hit areas (audited at 420 and 1280, zero targets under 44).
 

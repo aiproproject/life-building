@@ -89,6 +89,9 @@
       map_tab_all: 'الكل',
       map_tab_proj: 'المشروعات',
       map_tab_br: 'الفروع',
+      map_legend_proj: 'مشروع',
+      map_legend_br: 'فرع',
+      map_legend_cluster: 'مجموعة',
       tab_quick_msg: 'رسالة سريعة',
       tab_planner: 'تخطيط ومعاينة',
       gal_tag: 'صور حقيقية ١٠٠٪',
@@ -196,6 +199,9 @@
       map_tab_all: 'All',
       map_tab_proj: 'Projects',
       map_tab_br: 'Branches',
+      map_legend_proj: 'Project',
+      map_legend_br: 'Branch',
+      map_legend_cluster: 'Cluster',
       tab_quick_msg: 'Quick Message',
       tab_planner: 'Plan & Inspect',
       gal_tag: '100% Real Site Photos',
@@ -329,15 +335,30 @@
   // Mobile Menu
   const menuToggle = document.getElementById('menuToggle');
   const navMenu = document.getElementById('navMenu');
-  menuToggle?.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  function setMenuOpen(open) {
+    if (!navMenu || !menuToggle) return;
+    navMenu.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}" class="lucide-sm"></i>`;
+    refreshLucide();
+  }
+  menuToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenuOpen(!navMenu.classList.contains('open'));
   });
   navMenu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+  document.addEventListener('click', (e) => {
+    if (!navMenu?.classList.contains('open')) return;
+    if (navMenu.contains(e.target) || menuToggle?.contains(e.target)) return;
+    setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu?.classList.contains('open')) setMenuOpen(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && navMenu?.classList.contains('open')) setMenuOpen(false);
   });
 
   // Topbar copy button
@@ -723,6 +744,9 @@
 
     mapMarkersLayer = window.L.layerGroup().addTo(mapInstance);
 
+    // Pins re-cluster whenever the zoom level changes
+    mapInstance.on('zoomend', renderMapMarkers);
+
     if ('IntersectionObserver' in window) {
       let greeted = false;
       const obs = new IntersectionObserver(
@@ -879,19 +903,71 @@
   }
 
   function renderMapMarkers() {
-    if (!mapMarkersLayer || !window.L) return;
+    if (!mapMarkersLayer || !window.L || !mapInstance) return;
     mapMarkersLayer.clearLayers();
-    mapStops.filter((s) => activeMapFilter === 'all' || s.kind === activeMapFilter).forEach((s) => {
+    const visible = mapStops.filter((s) => activeMapFilter === 'all' || s.kind === activeMapFilter);
+
+    // Merge pins that would overlap on screen into one numbered cluster badge.
+    // Screen-space test at the current zoom; panning never changes the grouping.
+    const MERGE_PX = 46;
+    const clusters = [];
+    visible.forEach((s) => {
+      let pt = null;
+      try {
+        pt = mapInstance.latLngToLayerPoint([s.lat, s.lng]);
+      } catch {
+        return;
+      }
+      let host = null;
+      for (const c of clusters) {
+        if (Math.abs(c.x - pt.x) <= MERGE_PX && Math.abs(c.y - pt.y) <= MERGE_PX) {
+          host = c;
+          break;
+        }
+      }
+      if (host) {
+        host.x = (host.x * host.stops.length + pt.x) / (host.stops.length + 1);
+        host.y = (host.y * host.stops.length + pt.y) / (host.stops.length + 1);
+        host.stops.push(s);
+      } else {
+        clusters.push({ x: pt.x, y: pt.y, stops: [s] });
+      }
+    });
+
+    clusters.forEach((c) => {
+      if (c.stops.length === 1) {
+        const s = c.stops[0];
+        const icon = window.L.divIcon({
+          className: 'lb-marker-wrap',
+          html: `<div class="lb-pin ${s.kind === 'branch' ? 'branch' : ''}"><div class="lb-pin-inner"></div></div>`,
+          iconSize: [36, 36],
+          iconAnchor: [18, 36]
+        });
+        const marker = window.L.marker([s.lat, s.lng], { icon });
+        marker.on('click', () => {
+          stopAutoTour();
+          focusMapStop(s.uid, false);
+        });
+        mapMarkersLayer.addLayer(marker);
+        return;
+      }
+      const lat = c.stops.reduce((a, s) => a + s.lat, 0) / c.stops.length;
+      const lng = c.stops.reduce((a, s) => a + s.lng, 0) / c.stops.length;
+      const kinds = new Set(c.stops.map((s) => s.kind));
+      const kindCls = kinds.size > 1 ? 'mixed' : c.stops[0].kind === 'branch' ? 'branch' : 'project';
       const icon = window.L.divIcon({
         className: 'lb-marker-wrap',
-        html: `<div class="lb-pin ${s.kind === 'branch' ? 'branch' : ''}"><div class="lb-pin-inner"></div></div>`,
-        iconSize: [36, 36],
-        iconAnchor: [18, 36]
+        html: `<div class="lb-cluster ${kindCls}"><span>${c.stops.length}</span></div>`,
+        iconSize: [40, 40],
+        iconAnchor: [20, 20]
       });
-      const marker = window.L.marker([s.lat, s.lng], { icon });
+      const marker = window.L.marker([lat, lng], { icon });
       marker.on('click', () => {
         stopAutoTour();
-        focusMapStop(s.uid, false);
+        try {
+          const b = window.L.latLngBounds(c.stops.map((s) => [s.lat, s.lng]));
+          mapInstance.flyToBounds(b.pad(0.5), { duration: 0.8, maxZoom: 15 });
+        } catch {}
       });
       mapMarkersLayer.addLayer(marker);
     });
@@ -1207,6 +1283,8 @@
     setTxt('founderP2Text', tObj(founder.paragraph2));
     setTxt('founderSigName', tObj(founder.signatureName));
     setTxt('founderSigRole', tObj(founder.signatureRole));
+    const sigMono = document.getElementById('founderSigMono');
+    if (sigMono) sigMono.textContent = (tObj(founder.signatureName) || '').trim().charAt(0);
 
     // 6. Sectors (Compact clean cards)
     const sectorsGrid = document.getElementById('sectorsGrid');

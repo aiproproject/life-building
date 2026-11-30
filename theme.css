@@ -239,3 +239,119 @@ input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px
 .social-icon-only,.branch-map-jump.icon-only-btn{width:44px;height:44px}
 .branch-phone{min-height:44px;display:inline-flex;align-items:center}
 .skip-link{min-height:44px}
+
+/* ==========================================================================
+   v25.9.6 — Map pin clustering + legend, mobile menu polish, founder letter
+   ========================================================================== */
+
+/* Numbered cluster badges on the interactive map */
+.lb-cluster {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 800;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 5px 14px rgba(14, 21, 25, 0.3);
+  cursor: pointer;
+}
+.lb-cluster.branch { background: var(--slate); }
+.lb-cluster.mixed { background: linear-gradient(135deg, var(--crimson) 50%, var(--slate) 50%); }
+.lb-cluster span { transform: translateY(-0.5px); }
+
+/* Compact legend pinned to the map corner */
+.map-legend {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  z-index: 650;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  box-shadow: var(--shadow-md);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink);
+  pointer-events: none;
+}
+.map-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.map-legend-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--crimson);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(14, 21, 25, 0.35);
+  flex: none;
+}
+.map-legend-dot.branch { background: var(--slate); }
+.map-legend-dot.cluster {
+  border-radius: 50%;
+  transform: none;
+  background: linear-gradient(135deg, var(--crimson) 50%, var(--slate) 50%);
+}
+@media (max-width: 768px) {
+  .map-legend { bottom: 10px; inset-inline-end: 10px; padding: 6px 12px; gap: 9px; font-size: 0.68rem; }
+}
+
+/* Mobile menu: smooth open/close, comfortable tap targets, overlay feel */
+@media (max-width: 768px) {
+  .nav {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+  }
+  .nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .nav .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .nav .nav-link:active { background: var(--bg-alt); }
+}
+
+/* Founder letter redesign: header on top, story leads, monogram signature */
+.founder-head { margin-bottom: 34px; }
+.sig-mono {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(166, 28, 32, 0.28);
+  flex: none;
+}
+.founder-body .founder-quote { font-size: 1.28rem; line-height: 1.9; }
+@media (max-width: 1024px) {
+  .founder-grid { gap: 30px; }
+  .founder-body { order: -1; margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .founder-body .founder-quote { font-size: 1.14rem; }
+  .sig-mono { width: 44px; height: 44px; font-size: 1.05rem; }
+}
