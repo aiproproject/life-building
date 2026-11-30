@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=23.8" />
-  <link rel="stylesheet" href="styles.css?v=23.8" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=23.9" />
+  <link rel="stylesheet" href="styles.css?v=23.9" />
   <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
@@ -133,11 +133,14 @@
         </div>
 
         <aside class="founder-hook reveal-up">
-          <span class="hook-eyebrow">
-            <i data-lucide="sparkles" class="lucide-xs"></i>
-            <span data-i18n="hook_tag">لماذا لايف بيلدنج</span>
-          </span>
-          <h3 class="hook-title" data-i18n="hook_title">من أول فكرة لحد تسليم المفتاح — فريق واحد مسؤول عن كل مرحلة</h3>
+          <div class="hook-head">
+            <span class="hook-eyebrow">
+              <i data-lucide="sparkles" class="lucide-xs"></i>
+              <span data-i18n="hook_tag">لماذا لايف بيلدنج</span>
+            </span>
+            <h3 class="hook-title" data-i18n="hook_title">من أول فكرة لحد تسليم المفتاح — فريق واحد مسؤول عن كل مرحلة</h3>
+          </div>
+          <div class="hook-body">
           <ul class="hook-list">
             <li>
               <span class="hook-ico"><i data-lucide="ruler" class="lucide-xs"></i></span>
@@ -166,7 +169,7 @@
               <i data-lucide="calendar-check" class="lucide-xs"></i>
               <span data-i18n="hook_cta">احجز استشارة مجانية</span>
             </a>
-            <a href="#projects" class="btn btn-outline-light btn-md">
+            <a href="#projects" class="btn btn-outline-dark btn-md">
               <i data-lucide="building-2" class="lucide-xs"></i>
               <span data-i18n="hook_cta2">شوف مشاريعنا</span>
             </a>
@@ -175,6 +178,7 @@
             <span class="hook-proof-dot" aria-hidden="true"></span>
             <span data-i18n="hook_visitors">زائر زار الموقع</span>
             <strong id="visitorCount" dir="ltr">—</strong>
+          </div>
           </div>
         </aside>
 
@@ -580,8 +584,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="assets/vendor/lucide.min.js?v=23.8"></script>
-  <script defer src="assets/vendor/leaflet.js?v=23.8"></script>
-  <script defer src="app.js?v=23.8"></script>
+  <script defer src="assets/vendor/lucide.min.js?v=23.9"></script>
+  <script defer src="assets/vendor/leaflet.js?v=23.9"></script>
+  <script defer src="app.js?v=23.9"></script>
 </body>
 </html>
