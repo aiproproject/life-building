@@ -935,5 +935,127 @@
       },
       "phone": "01065188153"
     }
+  ],
+  "offers": [
+    {
+      "id": "off_foundation",
+      "visible": true,
+      "title": {
+        "ar": "باقة التأسيس",
+        "en": "Foundation Package"
+      },
+      "text": {
+        "ar": "تنفيذ الأساسات والهيكل الخرساني والمباني تحت إشراف هندسي.",
+        "en": "Foundations, concrete structure and masonry works under engineering supervision."
+      },
+      "details": {
+        "ar": "تنفيذ الأساسات والهيكل الخرساني والمباني تحت إشراف هندسي.\nللتفاصيل والأسعار تواصل معنا عبر واتساب.",
+        "en": "Foundations, concrete structure and masonry works under engineering supervision.\nContact us on WhatsApp for details and pricing."
+      },
+      "image": "assets/images/real/model-276-1.jpg",
+      "startDate": "",
+      "endDate": "",
+      "buttons": [
+        {
+          "enabled": true,
+          "type": "whatsapp",
+          "label": {
+            "ar": "اسأل عن الباقة",
+            "en": "Ask about the package"
+          },
+          "link": "https://wa.me/201065188153?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%A3%D8%B3%D9%8A%D8%B3"
+        }
+      ]
+    },
+    {
+      "id": "off_finishing",
+      "visible": true,
+      "title": {
+        "ar": "باقة التشطيبات",
+        "en": "Finishing Package"
+      },
+      "text": {
+        "ar": "تشطيبات داخلية فاخرة وواجهات حجر هاشمي وعصرية بأعلى جودة.",
+        "en": "Luxury interior fit-outs, Hashmi stone cladding, and modern facades."
+      },
+      "details": {
+        "ar": "تشطيبات داخلية فاخرة وواجهات حجر هاشمي وعصرية بأعلى جودة.\nللتفاصيل والأسعار تواصل معنا عبر واتساب.",
+        "en": "Luxury interior fit-outs, Hashmi stone cladding, and modern facades.\nContact us on WhatsApp for details and pricing."
+      },
+      "image": "assets/images/real/site-hashmi-2.jpg",
+      "startDate": "",
+      "endDate": "",
+      "buttons": [
+        {
+          "enabled": true,
+          "type": "whatsapp",
+          "label": {
+            "ar": "اسأل عن الباقة",
+            "en": "Ask about the package"
+          },
+          "link": "https://wa.me/201065188153?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B4%D8%B7%D9%8A%D8%A8%D8%A7%D8%AA"
+        }
+      ]
+    },
+    {
+      "id": "off_supervision",
+      "visible": true,
+      "title": {
+        "ar": "باقة الإشراف",
+        "en": "Supervision Package"
+      },
+      "text": {
+        "ar": "إشراف هندسي ميداني، ومهندس متابع في الموقع حتى التسليم.",
+        "en": "On-site engineering supervision, with an engineer following the work until handover."
+      },
+      "details": {
+        "ar": "إشراف هندسي ميداني، ومهندس متابع في الموقع حتى التسليم.\nللتفاصيل والأسعار تواصل معنا عبر واتساب.",
+        "en": "On-site engineering supervision, with an engineer following the work until handover.\nContact us on WhatsApp for details and pricing."
+      },
+      "image": "assets/images/real/site-hashmi-1.jpg",
+      "startDate": "",
+      "endDate": "",
+      "buttons": [
+        {
+          "enabled": true,
+          "type": "whatsapp",
+          "label": {
+            "ar": "اسأل عن الباقة",
+            "en": "Ask about the package"
+          },
+          "link": "https://wa.me/201065188153?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A5%D8%B4%D8%B1%D8%A7%D9%81"
+        }
+      ]
+    },
+    {
+      "id": "off_cad",
+      "visible": true,
+      "title": {
+        "ar": "باقة الكاد والمخططات",
+        "en": "CAD & Drawings Package"
+      },
+      "text": {
+        "ar": "مخططات معمارية ثلاثية الأبعاد وحسابات إنشائية دقيقة تحقق الأمان والجمال.",
+        "en": "3D architectural plans and precise structural calculations for safety and beauty."
+      },
+      "details": {
+        "ar": "مخططات معمارية ثلاثية الأبعاد وحسابات إنشائية دقيقة تحقق الأمان والجمال.\nللتفاصيل والأسعار تواصل معنا عبر واتساب.",
+        "en": "3D architectural plans and precise structural calculations for safety and beauty.\nContact us on WhatsApp for details and pricing."
+      },
+      "image": "assets/images/project-smart-commercial.jpg",
+      "startDate": "",
+      "endDate": "",
+      "buttons": [
+        {
+          "enabled": true,
+          "type": "whatsapp",
+          "label": {
+            "ar": "اسأل عن الباقة",
+            "en": "Ask about the package"
+          },
+          "link": "https://wa.me/201065188153?text=%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D8%AF%20%D9%88%D8%A7%D9%84%D9%85%D8%AE%D8%B7%D8%B7%D8%A7%D8%AA"
+        }
+      ]
+    }
   ]
 }

@@ -1,5 +1,16 @@
 # Life Building site - Changelog
 
+## v25.10.17
+v25.10.17 - اربع باقات ضمن الكود الاساسي / Four seeded packages
+
+طلب المستخدم: اربع باقات مختلفة (تأسيس، تشطيب، إشراف، كاد) داخل الكود الاساسي ويتحكم فيها من الادمن.
+User: four packages (foundation, finishing, supervision, CAD) in the base code, editable from admin.
+
+AR: اضافة 4 عروض اساسية: باقة التأسيس، باقة التشطيبات، باقة الإشراف، باقة الكاد والمخططات. النصوص والصور من محتوى الموقع الحالي فقط، بدون اسعار او تواريخ. تظهر في السلايدر وصفحة /offers ولكل منها صفحة، وزر واتساب "اسأل عن الباقة". قابلة للتعديل والحذف من الادمن. موجودة في بيانات البداية فلا تضيع مع النشر.
+EN: Four base offers seeded in code (Foundation, Finishing, Supervision, CAD & Drawings), existing site wording/images only, no prices/dates. Editable/deletable in admin; survive deploys.
+
+Files: data/site-content.json seed (+ ?v=25.10.17)
+
 ## v25.10.16
 v25.10.16 - عرض "باقة التشطيبات" / Finishing Package offer
 
