@@ -1,5 +1,16 @@
 # Life Building site - Changelog
 
+## v25.10.20
+v25.10.20 - ارقام التواصل + الاقسام بالوان هادئة / Contact numbers + colour-block sections
+
+طلب المستخدم: مشكلة في ارقام التواصل، والموقع يتقسم باقسام بالوان رايقة.
+User: contact numbers broken; site divided into calm colour sections.
+
+AR: ارقام التواصل: قائمة مرتبة، كل رقم في صف كامل بخط كبير وايقونة اتصال موحدة وزر واتساب دائري ثابت. الاقسام: خلفيات هادئة متبادلة (وردي فاتح، رمادي ازرق، كريمي) مع فاصل رفيع، في الوضعين الفاتح والداكن. قائمة الخريطة على الموبايل صارت شبكة عمودين كاملة بدل شريط مقصوص.
+EN: Contact numbers: aligned full-width rows, large numbers, uniform call icon, fixed round WhatsApp button. Sections: alternating soft tints with thin dividers (light + dark). Map stop list on phone is a full 2-column grid instead of a cropped side scroller.
+
+Files: theme.css (+ ?v=25.10.20)
+
 ## v25.10.19
 v25.10.19 - عروض بشكل اعلان: سعر وتاج خصم / Ad-style offers: price line + discount badge
 

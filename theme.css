@@ -727,3 +727,42 @@ html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link svg 
 .offer-price s { font-size: 1rem; }
 .offer-slide.offer-dyn:not(.offer-slide-proj) .offer-body h3 { font-size: 1.2rem; }
 .hub-cell .offer-badge { top: 6px; left: 6px; font-size: .78rem; padding: 6px 8px; border-radius: 8px; }
+
+/* ==========================================================================
+   v25.10.20 - contact numbers: clean aligned list; sections as calm colour blocks
+   ========================================================================== */
+.contact-item-phones .contact-item-head { flex-wrap: wrap !important; }
+.contact-item-phones .contact-item-meta { display: contents !important; }
+.contact-item-phones .contact-item-meta > small { flex: 1; align-self: center; }
+.contact-item-phones .contact-nums-row { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; flex: 0 0 100% !important; width: 100%; order: 3; margin-top: 12px; justify-content: stretch !important; }
+.contact-item-phones .contact-num-pill { display: flex !important; align-items: center; justify-content: space-between; gap: 12px !important; width: 100%; padding: 8px 10px 8px 12px !important; border: 1px solid var(--border, #e6e2e2) !important; border-radius: 12px; background: var(--surface, #fff) !important; }
+.contact-item-phones .contact-num-pill .num-call-link { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; justify-content: flex-end; font-size: 1.12rem !important; font-weight: 700; letter-spacing: .3px !important; color: var(--ink, #1b2a30); min-height: 40px; }
+html[dir="ltr"] .contact-item-phones .contact-num-pill .num-call-link { justify-content: flex-start; }
+.contact-item-phones .contact-num-pill .num-call-link svg { width: 18px !important; height: 18px !important; color: var(--crimson, #A61C20); stroke: var(--crimson, #A61C20); }
+.contact-item-phones .contact-num-pill .num-wa-link { width: 40px !important; height: 40px !important; border-radius: 50% !important; display: inline-grid !important; place-items: center; flex: 0 0 40px; }
+.contact-item-phones .contact-num-pill .num-wa-link svg { width: 20px !important; height: 20px !important; }
+html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-call-link { color: #F1F5F6; }
+html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-call-link svg { color: #FF9A9E; stroke: #FF9A9E; }
+
+/* section colour blocks (light) */
+#offers { background: #FBF4F2; }
+#founder { background: #FFFFFF; }
+#services { background: #F2F6F8; }
+#map-journey { background: #FBF8F1; }
+#faq { background: #F2F6F8; }
+#contact { background: #FBF4F2; }
+#offers, #founder, #services, #map-journey, #faq, #contact { border-top: 1px solid rgba(166, 28, 32, .08); }
+/* dark */
+html[data-theme="dark"] #offers { background: #141C20; }
+html[data-theme="dark"] #founder { background: #0F171B; }
+html[data-theme="dark"] #services { background: #121B1F; }
+html[data-theme="dark"] #map-journey { background: #141B1E; }
+html[data-theme="dark"] #faq { background: #101A1E; }
+html[data-theme="dark"] #contact { background: #141C20; }
+html[data-theme="dark"] #offers, html[data-theme="dark"] #founder, html[data-theme="dark"] #services, html[data-theme="dark"] #map-journey, html[data-theme="dark"] #faq, html[data-theme="dark"] #contact { border-top-color: rgba(255, 255, 255, .06); }
+
+/* map stops: a full 2-column list on phones instead of a cut-off side scroller */
+@media (max-width: 768px) {
+  .map-stops-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; overflow: visible !important; max-height: none !important; }
+  .map-stops-list .map-stop-btn { width: auto !important; min-width: 0 !important; max-width: none !important; flex: none; }
+}
