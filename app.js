@@ -56,6 +56,8 @@
       faq_q3: 'هل يوجد ضمان على الأعمال؟', faq_a3: 'تتم أعمالنا بعقود واضحة تتضمن بنود الضمان المتفق عليها لكل مشروع. اسأل مهندسينا عن تفاصيل ضمان مشروعك في الاستشارة المجانية.',
       faq_q4: 'هل تساعدون في التراخيص؟', faq_a4: 'نعم — التراخيص والمصالحات من ضمن خدماتنا. أخبرنا بحالتك وسيوضح لك مهندسونا الخطوات المطلوبة.',
       invite_cta: 'جاهز نبدأ مشروعك؟ تواصل معنا',
+      latest_projects: 'آخر مشاريعنا',
+      view_project: 'شاهد المشروع',
       hook_tag: 'لماذا لايف بيلدنج',
       hook_title: 'نصمم. ننفذ. نشرف. ونسلّم بجودة عالية',
       hook_b1_t: 'تصميم ومخططات 3D قبل التنفيذ',
@@ -177,6 +179,8 @@
       faq_q3: 'Is there a warranty on the work?', faq_a3: 'Our work is done under clear contracts that include the agreed warranty terms for each project. Ask our engineers about your project warranty during the free consultation.',
       faq_q4: 'Do you help with licensing?', faq_a4: 'Yes — licensing and reconciliation is one of our services. Tell us your case and our engineers will explain the required steps.',
       invite_cta: 'Ready to start? Talk to us',
+      latest_projects: 'Latest projects',
+      view_project: 'View project',
       hook_tag: 'Why Life Building',
       hook_title: 'We design. We build. We supervise. We deliver quality.',
       hook_b1_t: '3D design and drawings before we build',
@@ -660,23 +664,16 @@
     mapTileGroup.clearLayers();
 
     if (styleName === 'soft') {
-      // Soft illustrated / cartoon-minimal mode: ultra-clean landmass + soft warm palette, zero micro-clutter
-      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      // Soft clean mode: Esri World Topo - calm, low-contrast, real content at every zoom
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
         attribution: '&copy; Esri',
-        maxZoom: 16
-      }).addTo(mapTileGroup);
-      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 16,
-        opacity: 0.72
+        maxZoom: 19
       }).addTo(mapTileGroup);
     } else if (styleName === 'minimal') {
-      // Crisp neutral architectural basemap
-      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      // Default: Esri World Street Map - clean warm basemap with Arabic labels, never blank at country zoom
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
         attribution: '&copy; Esri',
-        maxZoom: 16
-      }).addTo(mapTileGroup);
-      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 16
+        maxZoom: 19
       }).addTo(mapTileGroup);
     } else if (styleName === 'satellite') {
       window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -821,6 +818,13 @@
       } catch {}
       if (!mapStopFocused) fitAllMapStops(false);
     });
+
+    // Late layout shifts (fonts, images, reveal animations) can change the container
+    // size after init; re-measure a few times so tiles always cover the viewport.
+    [400, 1200, 2600].forEach((ms) => setTimeout(() => {
+      if (!mapInstance) return;
+      try { mapInstance.invalidateSize(); } catch {}
+    }, ms));
   }
 
   function fitAllMapStops(animate = true) {
@@ -1130,9 +1134,36 @@
     stopOffersAuto();
     clearTimeout(offersResumeTimer);
     offersPaused = false;
-    // Slide 1 is the static "why us" slide in the HTML; admin offers follow it.
+    // Slide 1 is the static "why us" slide in the HTML; latest projects follow, then admin offers.
+    const dict = uiStrings[currentLang];
+    const waNumOffers = (((siteData && siteData.contact) || {}).whatsappNumber || '201065188153').replace(/\D/g, '');
+    const projSlidesHtml = (Array.isArray(siteData && siteData.projects) ? siteData.projects : [])
+      .filter((p) => p && p.visible !== false)
+      .slice()
+      .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0))
+      .slice(0, 3)
+      .map((p) => {
+        const title = esc(tObj(p.title));
+        const loc = esc(tObj(p.location));
+        const pImg = esc((Array.isArray(p.slides) && p.slides.length && p.slides[0].image) || p.image || '');
+        const waLink = `https://wa.me/${waNumOffers}?text=${encodeURIComponent(tObj(p.title))}`;
+        return `
+        <article class="offer-slide offer-dyn offer-slide-proj" role="group" aria-roledescription="slide">
+          <div class="offer-media"><img src="${pImg}" alt="${title}" loading="lazy" decoding="async" /></div>
+          <div class="offer-body">
+            <span class="offer-kicker"><i data-lucide="building-2" class="lucide-xs"></i>${esc(dict.latest_projects)}</span>
+            <h3>${title}</h3>
+            ${loc ? `<p class="offer-loc"><i data-lucide="map-pin" class="lucide-xs"></i> ${loc}</p>` : ''}
+            <div class="offer-actions">
+              <a class="btn btn-primary btn-md offer-btn" href="/project/${encodeURIComponent(p.id)}"><i data-lucide="${currentLang === 'ar' ? 'arrow-left' : 'arrow-right'}" class="lucide-xs"></i><span>${esc(dict.view_project)}</span></a>
+              <a class="btn btn-outline-dark btn-md offer-btn" href="${waLink}" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" class="lucide-xs"></i><span>${esc(dict.est_submit || 'واتساب')}</span></a>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join('');
     track.querySelectorAll('.offer-dyn').forEach((n) => n.remove());
-    track.insertAdjacentHTML('beforeend', list
+    track.insertAdjacentHTML('beforeend', projSlidesHtml + list
       .map((o) => {
         const title = esc(tObj(o.title));
         const text = esc(tObj(o.text));
@@ -1589,7 +1620,7 @@
                   )
                   .join('')}
                 <span class="project-badge">${esc(tObj(proj.badge))}</span>
-                <a class="project-open" href="/project/${encodeURIComponent(proj.id)}" aria-label="${esc(tObj(proj.title))}"><i data-lucide="${currentLang === 'ar' ? 'arrow-up-left' : 'arrow-up-right'}" class="lucide-sm"></i></a>
+                <a class="project-open" href="/project/${encodeURIComponent(proj.id)}" aria-label="${esc(tObj(proj.title))}"></a>
               </div>
               <div class="project-body">
                 <span class="project-loc"><i data-lucide="map-pin" class="lucide-xs"></i> ${esc(tObj(proj.location))}</span>

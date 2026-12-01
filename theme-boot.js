@@ -17,4 +17,6 @@ window.lbSizeImages=function(){ document.querySelectorAll('img').forEach(functio
 
 // CSP-safe non-blocking CSS: inline onload handlers are blocked by script-src 'self',
 // so flip deferred stylesheets (fonts, leaflet) from this same-origin script instead.
-document.querySelectorAll('link[data-cssflip]').forEach(function (l) { l.media = 'all'; });
+function lbFlipCss(){document.querySelectorAll('link[data-cssflip]').forEach(function (l) { l.media = 'all'; });}
+lbFlipCss();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lbFlipCss);

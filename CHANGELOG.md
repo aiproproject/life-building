@@ -1,5 +1,14 @@
 # Life Building site - Changelog
 
+## v25.10.5
+- Hero slider: slide 1 "why us" is now followed by automatic "latest projects" slides (image, name, location, two buttons: view the project + WhatsApp), then the admin-managed offers. One auto-rotating slideshow, one set of indicators, 5s auto-advance.
+- Project cards: the round arrow button is gone; tapping the image itself opens the project page.
+- Project page: country, type, and the sector/services chips now sit in one tidy container (clean grid, dashed divider, wrapped pills, RTL-correct).
+- Project map fixed: the Leaflet stylesheet was loading with media="print" so its positioning rules never applied on screen (tiles stacked inline = misplaced tiles and white gaps). Map now uses Esri World Street Map (clean warm basemap, Arabic labels, works at every zoom) and re-measures after layout.
+- Home map: same stylesheet fix, same readable basemap as the default style (replaces the blank grey/beige canvas at country zoom), tiles always fill the box after layout shifts.
+- Also fixed by the same root cause: the Google Fonts links (Cairo etc.) had the same media="print" pattern and never applied; the real brand fonts now load.
+- Founder message section: soft brand-tinted backdrop band behind the card (light + dark), refined, copy untouched.
+
 ## v25.10.4
 - Hero slider: the "why us" card is now slide 1 of the offers slider (same slider, same auto-advance, two buttons per slide). Admin offers follow it. With no active offers the slider still shows the why-us slide alone, bars hidden, no auto-advance. The old static card under the hero was removed.
 - Services: every service in each group is shown (4 / 6 / 2 cards), two per row on mobile. The "all services" button was removed.

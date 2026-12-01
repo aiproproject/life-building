@@ -484,3 +484,31 @@ html[data-theme="dark"] .invite-pill { background: linear-gradient(135deg, #B326
   .offer-slide-why .hook-hero-img { height: 100%; min-height: 180px; }
   .offer-slide-why .hook-body { justify-content: flex-start; }
 }
+
+/* ==========================================================================
+   v25.10.5 - Founder section: soft brand-tinted backdrop band (light + dark)
+   ========================================================================== */
+#founder {
+  background:
+    radial-gradient(70% 100% at 100% 0%, rgba(166, 28, 32, 0.12), rgba(166, 28, 32, 0) 62%),
+    radial-gradient(55% 80% at 0% 100%, rgba(166, 28, 32, 0.08), rgba(166, 28, 32, 0) 60%),
+    linear-gradient(180deg, rgba(166, 28, 32, 0.05), rgba(166, 28, 32, 0.09));
+}
+html[data-theme="dark"] #founder {
+  background:
+    radial-gradient(70% 100% at 100% 0%, rgba(198, 40, 44, 0.22), rgba(198, 40, 44, 0) 62%),
+    radial-gradient(55% 80% at 0% 100%, rgba(198, 40, 44, 0.14), rgba(198, 40, 44, 0) 60%),
+    linear-gradient(180deg, rgba(166, 28, 32, 0.12), rgba(166, 28, 32, 0.18));
+}
+
+/* v25.10.5 - slider project slides: kicker + location line + text clamp */
+.offer-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+.offer-body p.offer-loc { display: flex; align-items: center; gap: 5px; font-size: 0.88rem; }
+.offer-body p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

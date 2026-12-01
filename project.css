@@ -148,3 +148,19 @@ img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
 .pj-brand{min-height:44px}
 .pj-topic{min-height:44px;display:inline-flex;align-items:center}
 .pj-icon-btn{width:44px;height:44px}
+
+/* v25.10.5 - unified info card: facts + sector/service chips in one tidy container */
+.pj-infocard{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);margin:-28px auto 0;position:relative;z-index:3;padding:14px;box-shadow:0 10px 24px rgba(24,35,41,.07)}
+.pj-infocard .pj-facts{margin:0;background:none;border-radius:0;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.pj-infocard .pj-fact{background:#FBF7F5;border:1px solid rgba(166,28,32,.10);border-radius:12px;padding:10px 8px;min-height:58px;box-shadow:none}
+.pj-infocard .pj-fact+.pj-fact{border-inline-start:1px solid rgba(166,28,32,.10)}
+.pj-infocard .pj-topics{margin:12px 0 0;padding:12px 2px 2px;border-top:1px dashed rgba(166,28,32,.20);gap:8px}
+.pj-infocard .pj-topics small{width:100%;color:#8a5a5c;font-weight:700;font-size:12px}
+.pj-infocard .pj-topic{border:1px solid rgba(166,28,32,.25);border-radius:999px;padding:8px 16px;font-size:.85rem;min-height:40px;color:var(--crimson-d);font-weight:600}
+html[data-theme="dark"] .pj-infocard .pj-fact{background:rgba(255,255,255,.04);border-color:var(--bd)}
+html[data-theme="dark"] .pj-infocard .pj-topics{border-top-color:var(--bd)}
+html[data-theme="dark"] .pj-infocard .pj-topic{border-color:var(--bd);color:#FF9A9D}
+
+/* Map: land-colored backdrop so sparse tiles read as terrain, never a white void */
+#pjMap{background:#ece9e2}
+.leaflet-container{background:#ece9e2}

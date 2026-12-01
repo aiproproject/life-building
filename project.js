@@ -98,8 +98,10 @@
       <div class="pj-hero-text"><div class="pj-wrap"><span class="pj-chip">${esc(tr(p.badge) || L.cats[p.category] || '')}</span>
       <h1>${esc(title)}</h1>${tr(p.location) ? `<p><i data-lucide="map-pin"></i>${esc(tr(p.location))}</p>` : ''}</div></div></section>
     <div class="pj-wrap pj-story">
-    <div class="pj-facts">${facts.map(([k, v]) => `<div class="pj-fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
-    ${topicChips(p, L)}
+    <div class="pj-infocard">
+      <div class="pj-facts">${facts.map(([k, v]) => `<div class="pj-fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>
+      ${topicChips(p, L)}
+    </div>
     ${tr(p.summary) ? `<p class="pj-lead">${esc(tr(p.summary))}</p>` : ''}
     <ol class="pj-journey">
       <li class="pj-step"><i class="pj-dot">1</i><div><h3>${esc(L.steps[0][0])}</h3><p class="pj-sub">${esc(L.steps[0][1])}</p>${tr(p.fullDesc) ? `<div class="pj-desc">${esc(tr(p.fullDesc))}</div>` : ''}</div></li>
@@ -121,11 +123,15 @@
       const pt = [Number(p.lat), Number(p.lng)];
       const m = window.L.map('pjMap', { scrollWheelZoom: false, attributionControl: true, zoomControl: true }).setView(pt, Math.min(Math.max(Number(p.zoom) || 14, 11), 16));
       m.attributionControl.setPrefix(false);
-      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 18 }).addTo(m);
+      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: '© Esri', maxZoom: 19 }).addTo(m);
       const pin = window.L.divIcon({ className: 'pj-pin', html: '<svg viewBox="0 0 40 52" width="40" height="52"><path d="M20 1C9.5 1 1.5 9 1.5 19.2 1.5 33 20 51 20 51s18.5-18 18.5-31.8C38.5 9 30.5 1 20 1z" fill="#A61C20" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="19" r="7" fill="#fff"/></svg>', iconSize: [40, 52], iconAnchor: [20, 51] });
       window.L.marker(pt, { icon: pin, keyboard: false }).addTo(m);
       mapInst = m;
-      setTimeout(() => m.invalidateSize(), 200);
+      [200, 700, 1600].forEach((ms) => setTimeout(() => { try { m.invalidateSize(); } catch (e) {} }, ms));
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => { try { m.invalidateSize(); } catch (e) {} });
+        ro.observe(document.getElementById('pjMap'));
+      }
     }
   }
   const langBtn = document.getElementById('pjLang'); const syncLang = () => { langBtn.setAttribute('aria-label', lang === 'ar' ? 'English' : 'عربي'); langBtn.title = lang === 'ar' ? 'English' : 'عربي'; }; syncLang();
