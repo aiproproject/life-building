@@ -1410,6 +1410,7 @@ async function handleStatic(req, res, pathname) {
   }
 
   if (/^\/offers\/?$/.test(pathname)) cleanPath = '/offers.html';
+  if (/^\/about\/?$/.test(pathname)) cleanPath = '/about.html';
 
   const offerMatch = pathname.match(/^\/offer\/([^/]+)\/?$/);
   if (offerMatch) {
@@ -1443,6 +1444,7 @@ async function handleStatic(req, res, pathname) {
       .filter((p) => p && p.id)
       .map((p) => `  <url>\n    <loc>${origin}/project/${encodeURIComponent(p.id)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`)
       .join('\n');
+    const aboutUrl = `  <url>\n    <loc>${origin}/about</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
     const offersListUrl = `  <url>\n    <loc>${origin}/offers</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.6</priority>\n  </url>`;
     const offerUrls = (Array.isArray(siteContent.offers) ? siteContent.offers : [])
       .filter((o) => o && o.id && o.visible !== false)
@@ -1463,6 +1465,7 @@ async function handleStatic(req, res, pathname) {
     <priority>0.7</priority>
   </url>
 ${projectUrls}
+${aboutUrl}
 ${offersListUrl}
 ${offerUrls}
 </urlset>

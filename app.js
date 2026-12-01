@@ -48,6 +48,7 @@
       offers_tag: 'عروض وباقات',
       offers_title: 'عروض وباقات التشطيبات',
       founder_cta: 'تواصل مع المكتب',
+      founder_more: 'تعرّف علينا أكثر', footer_about: 'من نحن', nav_offers_f: 'عروضنا',
       founder_hook: 'لو عندك حلم أرض أو بيت، احكيلنا عنه. هنسمعك الأول.',
       next_services: 'اكتشف خدماتنا', next_projects: 'شاهد مشاريعنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معنا', next_top: 'العودة إلى أعلى الصفحة',
       services_all: 'كل الخدمات', srv_cl_design: 'تصميم واستشارات', srv_cl_build: 'تنفيذ وتشطيبات', srv_cl_manage: 'إدارة وتراخيص',
@@ -172,6 +173,7 @@
       offers_tag: 'Offers & Packages',
       offers_title: 'Finishing Packages & Offers',
       founder_cta: 'Contact Office',
+      founder_more: 'More about us', footer_about: 'About us', nav_offers_f: 'Offers',
       founder_hook: 'If you are dreaming of a home or a piece of land, tell us about it. We will listen first.',
       next_services: 'Explore our services', next_projects: 'See our projects', next_map: 'Explore the map', next_contact: 'Start your project', next_top: 'Back to top',
       services_all: 'All services', srv_cl_design: 'Design & Consulting', srv_cl_build: 'Construction & Finishing', srv_cl_manage: 'Management & Licensing',
@@ -2671,8 +2673,8 @@
       "en": "Sustainable Engineering Vision Since 2012"
     },
     "tag": {
-      "ar": "رسالة من القلب",
-      "en": "A Word From the Heart"
+      "ar": "كلمة المؤسس",
+      "en": "Founder's Word"
     },
     "title": {
       "ar": "المبنى عندنا مش طوب وأسمنت… ده حُلم عُمر وأمان عيلة",

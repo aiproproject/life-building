@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v25.10.22
+v25.10.22 - صفحة من نحن وتحديث قسم المؤسس / About page and founder section
+
+AR: قسم المؤسس بألوان الموقع (حد علوي قرمزي، خلفية بيضاء هادئة بدون وردي) والوسم صار "كلمة المؤسس". صفحة جديدة /about (قصتنا، رؤيتنا، الأرقام، الخدمات، القطاعات، كلمة المؤسس، تواصل) من محتوى الموقع فقط، مع رابط في القائمة والتذييل وخريطة الموقع.
+EN: Founder section restyled in the site palette (crimson top edge, calm white, no pink); tag now "Founder's Word". New /about page built only from existing site content, linked from the menu, footer and sitemap.
+
 ## v25.10.21
 v25.10.21 - تحسين ارقام التواصل / Contact numbers polish
 

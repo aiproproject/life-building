@@ -776,3 +776,21 @@ html[data-theme="dark"] #offers, html[data-theme="dark"] #founder, html[data-the
 html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link:not(.num-ico) { background: #B3262B !important; }
 html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link.num-ico { background: rgba(255,154,158,.12) !important; }
 html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link.num-ico svg { stroke: #FF9A9E !important; }
+
+/* v25.10.22 - founder section in the company palette + About links */
+#founder .section-tag { background: rgba(166,28,32,.08); color: #A61C20; border: 1px solid rgba(166,28,32,.18); }
+#founder .founder-body { border: 1px solid var(--border); border-top: 3px solid #A61C20; background: #fff; }
+#founder .founder-body .founder-quote { color: #1B282E; border: 0; padding: 0; }
+#founder .founder-text { color: #44525A; }
+#founder .sig-script { color: #A61C20; }
+#founder .founder-signature { border-top-color: rgba(166,28,32,.15); }
+.founder-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: #A61C20; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(166,28,32,.35); padding-bottom: 2px; }
+.founder-more svg { width: 16px; height: 16px; stroke-width: 1.75; }
+html[data-theme="dark"] #founder .founder-body { background: #172025; border-top-color: #FF575C; }
+html[data-theme="dark"] #founder .founder-body .founder-quote { color: #F1F5F6; }
+html[data-theme="dark"] #founder .founder-text { color: #B9C6CC; }
+html[data-theme="dark"] #founder .section-tag { background: rgba(255,87,92,.10); color: #FF9A9E; border-color: rgba(255,87,92,.25); }
+html[data-theme="dark"] #founder .sig-script, html[data-theme="dark"] .founder-more { color: #FF9A9E; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; }
+.footer-links a { color: inherit; opacity: .85; font-size: .92rem; text-decoration: none; }
+.footer-links a:hover { opacity: 1; color: #FF9A9E; }
