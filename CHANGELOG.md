@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v25.10.6
+- Founder message section: the backdrop band is now the site's own deep crimson (same gradient as the CTA bands), white section title and tag pill on top, card unchanged. Works in light and dark.
+- Project page: the faint pink step line and the legacy pink facts band now use brand-crimson tints, so no off-palette pink remains.
+
 ## v25.10.5
 - Hero slider: slide 1 "why us" is now followed by automatic "latest projects" slides (image, name, location, two buttons: view the project + WhatsApp), then the admin-managed offers. One auto-rotating slideshow, one set of indicators, 5s auto-advance.
 - Project cards: the round arrow button is gone; tapping the image itself opens the project page.

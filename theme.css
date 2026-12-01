@@ -490,16 +490,25 @@ html[data-theme="dark"] .invite-pill { background: linear-gradient(135deg, #B326
    ========================================================================== */
 #founder {
   background:
-    radial-gradient(70% 100% at 100% 0%, rgba(166, 28, 32, 0.12), rgba(166, 28, 32, 0) 62%),
-    radial-gradient(55% 80% at 0% 100%, rgba(166, 28, 32, 0.08), rgba(166, 28, 32, 0) 60%),
-    linear-gradient(180deg, rgba(166, 28, 32, 0.05), rgba(166, 28, 32, 0.09));
+    radial-gradient(60% 45% at 88% 0%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, var(--crimson), #8B1518);
 }
+#founder .section-title { color: #fff; }
+#founder .section-tag {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+#founder .section-tag i, #founder .section-tag svg { color: #fff; }
+#founder .founder-body { border-color: rgba(255, 255, 255, 0.25); }
 html[data-theme="dark"] #founder {
   background:
-    radial-gradient(70% 100% at 100% 0%, rgba(198, 40, 44, 0.22), rgba(198, 40, 44, 0) 62%),
-    radial-gradient(55% 80% at 0% 100%, rgba(198, 40, 44, 0.14), rgba(198, 40, 44, 0) 60%),
-    linear-gradient(180deg, rgba(166, 28, 32, 0.12), rgba(166, 28, 32, 0.18));
+    radial-gradient(60% 45% at 88% 0%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(155deg, #7d1417, #5c0e11);
 }
+html[data-theme="dark"] #founder .section-title { color: #fff; }
+html[data-theme="dark"] #founder .section-tag { color: #fff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+html[data-theme="dark"] #founder .section-tag i, html[data-theme="dark"] #founder .section-tag svg { color: #fff; }
 
 /* v25.10.5 - slider project slides: kicker + location line + text clamp */
 .offer-kicker {
