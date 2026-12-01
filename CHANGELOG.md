@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v25.10.25
+AR: ثغرة: ملفات الباك إند (lib/) كانت قابلة للتحميل من الموقع، اتقفلت. طرق HTTP غير GET على الصفحات بترجع 405. نقاط السلايدر ليها منطقة لمس أكبر. عناوين صفحات المشاريع بأرقام إنجليزي زي الصفحة. بانر الفورم القديم بيختفي لما تبعت الفورم التاني. ألوان الأحمر في الدارك مود بقت مقروءة (تباين كافي) في العناوين وروابط العروض ووسوم الوظائف وصفحة من نحن. إضافة main في الرئيسية والوظائف. رسائل الأخطاء ونص نجاح التقديم بصياغة مهنية.
+EN: Security: backend source (lib/) was downloadable, now blocked. Non-GET methods on page URLs return 405. Larger touch area for slider dots. Project page titles use Latin digits. Sending one form clears the other form's banner. Dark-theme crimson text now has enough contrast (kickers, offer links, job tags, About group titles). main landmark added to home and careers. Visitor-facing error and success texts rewritten in professional Arabic.
+
 ## v25.10.24
 AR: مراجعة شاملة (تصميم/تطوير/اختبار/زائر). إصلاح وصول الإيميل: إعدادات البريد بقت من متغيرات البيئة فتفضل بعد أي إعادة تشغيل (المستقبل aiproproject1 مؤقتاً). علامة حمراء في الأدمن لو الإيميل ما وصلش مع سبب الفشل. رسالة الشات صادقة لو الإيميل ما اتبعتش. الأرقام العربية (٠١٠...) في خانات الموبايل بقت تتحول لإنجليزي في الفورم والتوظيف والسيرفر. حد المرفقات المعروض بقى ١٢ ميجا زي السيرفر بدل ٥٠.
 EN: Full QA. Mail settings now come from env vars so they survive restarts (receiver aiproproject1 for now). Red admin flag with reason when an email was not delivered. Chatbot confirmation is honest when mail failed. Arabic-Indic digits in phone fields are converted in the contact form, careers form and server. Attachment limit shown to visitors is now 12MB, matching the server (was 50MB). Env MAIL_CC=none now really means no CC.

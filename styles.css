@@ -2548,6 +2548,8 @@ html[dir="ltr"] .offer-slide { direction: ltr; }
   background: rgba(15, 23, 27, 0.16); cursor: pointer;
   transition: background .25s ease, width .25s ease;
 }
+.offer-bar { position: relative; }
+.offer-bar::before { content: ''; position: absolute; left: -4px; right: -4px; top: -19px; bottom: -19px; }
 .offer-bar:hover { background: rgba(166, 28, 32, 0.45); }
 .offer-bar.active { background: #A61C20; width: 54px; }
 html[data-theme="dark"] .offer-bar { background: rgba(255, 255, 255, 0.22); }

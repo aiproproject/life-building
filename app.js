@@ -2076,7 +2076,7 @@
     if (!item) return;
     const ar = currentLang === 'ar';
     const L = ar
-      ? { projects: 'مشروعاتنا في المجال ده', none: 'مفيش مشروعات منشورة هنا لسه. كلمنا ونفهم طلبك.', more: 'تفاصيل أكتر', ask: 'اسأل عن ده', wa: 'واتساب', close: 'إغلاق', other: kind === 'sector' ? 'قطاعات تانية' : 'خدمات تانية', sector: 'قطاع', service: 'خدمة', ask_msg: 'السلام عليكم لايف بيلدنج، عايز أسأل عن: ' }
+      ? { projects: 'مشروعاتنا في هذا المجال', none: 'لا توجد مشروعات منشورة هنا بعد. تواصل معنا لنفهم طلبك.', more: 'تفاصيل أكثر', ask: 'اسأل عن ده', wa: 'واتساب', close: 'إغلاق', other: kind === 'sector' ? 'قطاعات أخرى' : 'خدمات أخرى', sector: 'قطاع', service: 'خدمة', ask_msg: 'السلام عليكم لايف بيلدنج، أود الاستفسار عن: ' }
       : { projects: 'Our projects in this area', none: 'No published projects here yet. Contact us and we will understand your request.', more: 'Learn more', ask: 'Ask about this', wa: 'WhatsApp', close: 'Close', other: kind === 'sector' ? 'Other sectors' : 'Other services', sector: 'Sector', service: 'Service', ask_msg: 'Hello Life Building, I would like to ask about: ' };
     closeTopicSheet(true);
     const projs = projectsForTopic(kind, id);
@@ -2347,6 +2347,7 @@
     estEmailBtn.disabled = true;
     if (estEmailBtnLabel) estEmailBtnLabel.textContent = dict.sending;
     const banner = ensureBanner(estimatorForm, 'estSuccessBanner');
+    document.getElementById('contactSuccessBanner')?.classList.remove('visible');
     banner?.classList.remove('visible');
 
     try {
@@ -2406,6 +2407,7 @@
     if (contactDirectBtnLabel) contactDirectBtnLabel.textContent = dict.sending;
 
     const banner = ensureBanner(contactForm, 'contactSuccessBanner');
+    document.getElementById('estSuccessBanner')?.classList.remove('visible');
     banner?.classList.remove('visible');
 
     try {

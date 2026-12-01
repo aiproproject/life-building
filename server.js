@@ -218,7 +218,7 @@ const MIME_TYPES = {
   '.avif': 'image/avif'
 };
 
-const BLOCKED_PREFIXES = ['/data', '/node_modules', '/tools', '/.'];
+const BLOCKED_PREFIXES = ['/data', '/node_modules', '/tools', '/lib', '/.'];
 const BLOCKED_FILES = new Set([
   '/server.js',
   '/package.json',
@@ -481,7 +481,9 @@ async function injectPageSeo(html, baseName, pathname, origin) {
       title = `${ar(p.title)} — ${brandName}`; desc = ar(p.summary) || title; url = origin + '/project/' + encodeURIComponent(id); image = p.image || '';
       ld = { '@type': 'CreativeWork', name: ar(p.title), description: desc, url, creator: { '@type': 'Organization', name: brandName } };
     } else return html;
-    desc = String(desc).replace(/\s+/g, ' ').trim().slice(0, 200);
+    const latinDigits = (v) => String(v).replace(/[٠-٩]/g, (ch) => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch));
+    title = latinDigits(title);
+    desc = latinDigits(String(desc).replace(/\s+/g, ' ').trim().slice(0, 200));
     const e = escapeHtml;
     const img = image ? (/^https?:/.test(image) ? image : origin + '/' + String(image).replace(/^\//, '')) : '';
     html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${e(title)}</title>`);
@@ -1426,7 +1428,7 @@ function sendTextAsset(req, res, contentType, body, cacheControl) {
 const STATIC_EXT_ALLOW = new Set([
   '.html', '.css', '.js', '.svg', '.jpg', '.jpeg', '.png', '.webp', '.avif', '.ico', '.pdf', '.txt', '.xml', '.woff2', '.woff', '.webmanifest'
 ]);
-const BLOCKED_REL_PREFIXES = ['data', 'node_modules', 'tools', '.git', '.github', '.vscode'];
+const BLOCKED_REL_PREFIXES = ['data', 'node_modules', 'tools', 'lib', '.git', '.github', '.vscode'];
 
 async function sendNotFound(req, res) {
   setSecurityHeaders(res, true);
@@ -1649,6 +1651,10 @@ async function start() {
       const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
       const pathname = decodeURIComponent(urlObj.pathname);
 
+      if (!pathname.startsWith('/api/') && !['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+        res.writeHead(405, { Allow: 'GET, HEAD, OPTIONS', 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Method Not Allowed');
+      }
       if (pathname.startsWith('/api/')) {
         await handleApi(req, res, pathname, urlObj);
       } else {
