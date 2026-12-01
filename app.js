@@ -147,6 +147,8 @@
       sending: 'جاري رفع الملفات والإرسال المباشر...',
       sent_ok: '✓ تم إرسال رسالتك ومرفقاتك مباشرة إلى إدارة لايف بيلدنج بنجاح!',
       est_sent_ok: '✓ تم إرسال طلب المعاينة والمرفقات مباشرة إلى المكتب الهندسي بنجاح!',
+      sent_ok_stored: '✓ تم استلام رسالتك ومرفقاتك — محفوظة عند الإدارة وهيتم التواصل معك قريباً.',
+      est_sent_ok_stored: '✓ تم استلام طلب المعاينة والمرفقات — محفوظ عند المكتب الهندسي وهيتم التواصل معك قريباً.',
       est_need_contact: 'يرجى كتابة الاسم ورقم الهاتف أو البريد ليتمكن فريقنا الهندسي من التواصل معك.',
       file_limit_err: 'الحد الأقصى ٨ ملفات بإجمالي ٥٠ ميجابايت.'
     },
@@ -264,6 +266,8 @@
       sending: 'Uploading files & sending directly...',
       sent_ok: '✓ Your inquiry and attachments have been sent directly to Life Building!',
       est_sent_ok: '✓ Your inspection request and files were sent directly to our engineering office!',
+      sent_ok_stored: '✓ Your inquiry and attachments were received and saved with our team. We will contact you soon.',
+      est_sent_ok_stored: '✓ Your inspection request and files were received and saved with our engineering office. We will contact you soon.',
       est_need_contact: 'Please enter your name and phone or email so our team can reach you.',
       file_limit_err: 'Maximum 8 files allowed (up to 50MB total).'
     }
@@ -1259,7 +1263,10 @@
     }
 
     // 4. Hero
-    if (hero.backgroundImage) document.getElementById('heroBgImg')?.setAttribute('src', hero.backgroundImage);
+    if (hero.backgroundImage) {
+      const hb = document.getElementById('heroBgImg');
+      if (hb) { hb.removeAttribute('srcset'); hb.setAttribute('src', hero.backgroundImage); }
+    }
     setTxt('heroEyebrowText', tObj(hero.eyebrow));
     const heroTitleHeading = document.getElementById('heroTitleHeading');
     if (heroTitleHeading) {
@@ -2055,14 +2062,15 @@
     banner?.classList.remove('visible');
 
     try {
-      await sendInquiryToServer(payload);
+      const result = await sendInquiryToServer(payload);
+      const estMsg = result && result.emailDispatched ? dict.est_sent_ok : dict.est_sent_ok_stored;
       estSelectedFiles = [];
       refreshEstChips?.();
       if (banner) {
-        banner.textContent = dict.est_sent_ok;
+        banner.textContent = estMsg;
         banner.classList.add('visible');
       }
-      showToast(dict.est_sent_ok);
+      showToast(estMsg);
     } catch (err) {
       showToast(err.message);
     } finally {
@@ -2113,15 +2121,16 @@
     banner?.classList.remove('visible');
 
     try {
-      await sendInquiryToServer(payload);
+      const result = await sendInquiryToServer(payload);
+      const contactMsg = result && result.emailDispatched ? dict.sent_ok : dict.sent_ok_stored;
       contactForm.reset();
       contactSelectedFiles = [];
       refreshContactChips?.();
       if (banner) {
-        banner.textContent = dict.sent_ok;
+        banner.textContent = contactMsg;
         banner.classList.add('visible');
       }
-      showToast(dict.sent_ok);
+      showToast(contactMsg);
     } catch (err) {
       showToast(err.message);
     } finally {
@@ -2794,8 +2803,12 @@
     siteData = FALLBACK_SITE_DATA;
     renderAll();
     try {
-      siteData = await window.lbGetContent();
-      renderAll();
+      const fresh = await window.lbGetContent();
+      // Skip the whole second render (DOM rebuild, slide timers, visible swap) when nothing changed.
+      let same = false;
+      try { same = JSON.stringify(fresh) === JSON.stringify(FALLBACK_SITE_DATA); } catch {}
+      siteData = fresh;
+      if (!same) renderAll();
     } catch {}
   }
 

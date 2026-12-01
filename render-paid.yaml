@@ -1,0 +1,41 @@
+# PAID-HOSTING BLUEPRINT (render-paid.yaml)
+# Applies the upgrade in one step: a paid instance type plus a persistent disk
+# mounted at DATA_DIR, so content, inquiries, applications, uploaded media,
+# admin credentials and mail config survive every redeploy.
+# Apply it from the Render dashboard (Blueprints -> New Blueprint Instance, pick
+# this file) or with the Render CLI. The free blueprint (render.yaml) is
+# untouched and keeps deploying exactly as today.
+services:
+  - type: web
+    name: life-building
+    runtime: node
+    plan: starter
+    buildCommand: echo "Zero external build needed"
+    startCommand: node server.js
+    disk:
+      name: life-building-data
+      mountPath: /var/lib/life-building
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_USERNAME
+        value: admin
+      # First-boot seed only: once admin-auth.json exists on the disk it is used.
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      # Durable storage: everything the site writes lives on the mounted disk.
+      - key: DATA_DIR
+        value: /var/lib/life-building
+      - key: UPLOADS_DIR
+        value: /var/lib/life-building/uploads
+      # Canonical public origin (used for absolute links in emails).
+      - key: SITE_ORIGIN
+        value: https://life-building.onrender.com
+      # Optional but recommended on paid hosting: pin dashboard-managed owner
+      # credentials so even a wiped seed file can never change the password.
+      # Generate locally with: node -e "const c=require('crypto');const s=c.randomBytes(16).toString('hex');const p='YOUR-PASSWORD';c.scrypt(p,s,64,(e,k)=>console.log('SALT='+s+'\nHASH='+k.toString('hex')))"
+      # - key: ADMIN_PASSWORD_HASH
+      #   sync: false
+      # - key: ADMIN_PASSWORD_SALT
+      #   sync: false

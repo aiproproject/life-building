@@ -16,6 +16,7 @@
     return s.length ? s : [{ image: p.image || 'assets/images/hero-architecture.jpg', caption: p.summary }];
   };
   let slides = [], lbIdx = 0, lbLastFocus = null;
+  let mapInst = null;
   function lb(i) {
     lbIdx = (i + slides.length) % slides.length;
     document.getElementById('pjLbImg').src = img(slides[lbIdx].image);
@@ -43,6 +44,7 @@
     return `<div class="pj-topics"><small>${lang === 'ar' ? 'القطاع والخدمات' : 'Sector & services'}</small>${chips.map(([k, s]) => `<a class="pj-topic" href="/#${k}=${encodeURIComponent(s.id)}">${esc(tr(s.title))}</a>`).join('')}</div>`;
   }
   function render() {
+    if (mapInst) { try { mapInst.remove(); } catch (e) {} mapInst = null; } // re-renders must not leak Leaflet instances
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     const L = T[lang];
@@ -86,7 +88,7 @@
     ].filter(([, v]) => v);
     const specs = (p.specs && (p.specs[lang] || p.specs.ar || p.specs.en)) || [];
     const hasMap = Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng));
-    const wa = (data.contact && data.contact.whatsapp) || '201065188153';
+    const wa = (data.contact && (data.contact.whatsappNumber || data.contact.whatsapp)) || '201065188153';
     const prev = projects[(idx - 1 + projects.length) % projects.length];
     const next = projects[(idx + 1) % projects.length];
     const others = projects.filter((x) => x.id !== p.id).slice(0, 3);
@@ -122,6 +124,7 @@
       window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 18 }).addTo(m);
       const pin = window.L.divIcon({ className: 'pj-pin', html: '<svg viewBox="0 0 40 52" width="40" height="52"><path d="M20 1C9.5 1 1.5 9 1.5 19.2 1.5 33 20 51 20 51s18.5-18 18.5-31.8C38.5 9 30.5 1 20 1z" fill="#A61C20" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="19" r="7" fill="#fff"/></svg>', iconSize: [40, 52], iconAnchor: [20, 51] });
       window.L.marker(pt, { icon: pin, keyboard: false }).addTo(m);
+      mapInst = m;
       setTimeout(() => m.invalidateSize(), 200);
     }
   }
@@ -133,5 +136,4 @@
   document.addEventListener('keydown', (e) => { if (document.getElementById('pjLightbox').hidden) return; if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lb(lbIdx - 1); if (e.key === 'ArrowRight') lb(lbIdx + 1); });
   const boot = () => window.lbGetContent().then((d) => { data = d; render(); }).catch(() => { main.innerHTML = '<div class="pj-wrap pj-loading">Error</div>'; });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.addEventListener('load', () => { if (data) render(); });
 })();

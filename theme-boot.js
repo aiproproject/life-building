@@ -3,7 +3,7 @@
 /* One shared content request per page, including the assistant. */
 window.lbGetContent = function () {
   if (!window.lbContentRequest) {
-    window.lbContentRequest = fetch('/api/content', {cache: 'no-store'}).then(function (r) {
+    window.lbContentRequest = fetch('/api/content').then(function (r) {
       if (!r.ok) throw new Error('Content unavailable');
       return r.json();
     }).catch(function (e) { window.lbContentRequest = null; throw e; });

@@ -51,7 +51,7 @@
         if (record.type === 'characterData') normalize(record.target);
         else for (const node of record.addedNodes) normalize(node);
       }
-    }).observe(document.body, {childList:true,subtree:true,characterData:true});
+    }).observe(document.body, {childList:true,subtree:true});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

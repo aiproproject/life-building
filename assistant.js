@@ -34,6 +34,7 @@
     if (chipsEl && chipsEl.parentNode === msgsEl) { msgsEl.parentNode.insertBefore(chipsEl, msgsEl.nextSibling); chipsEl.classList.remove('lba-chips-in'); }
     const d = document.createElement('div');
     d.className = 'lba-m ' + (role === 'user' ? 'me' : 'bot');
+    if (role !== 'user') d.setAttribute('role', 'status'); // a completed reply is announced once; streamed tokens are not
     const valid = []; const seenL = new Set();
     (links || []).forEach((l) => { if (/^[A-Za-z0-9_-]{1,40}$/.test(String(l.id)) && !seenL.has(l.id) && String(l.title || '').trim()) { seenL.add(l.id); valid.push({ id: String(l.id), title: String(l.title).trim().slice(0, 80) }); } });
     const mkTag = (l, label, inline) => { const a = document.createElement('a'); a.className = inline ? 'lba-link' : 'lba-tag'; a.href = '/project/' + encodeURIComponent(l.id); a.textContent = label; return a; };
@@ -333,7 +334,7 @@
       }
       dots.remove();
       document.querySelectorAll('.lba-msgs .lba-typing').forEach((x) => x.remove());
-      if (j.local || !j.reply || String(j.reply).trim().length < 12) { await answerLocally(text); return; }
+      if (j.local || !j.reply || String(j.reply).trim().length < 2) { await answerLocally(text); return; }
       addMsg('bot', j.reply, j.links);
       history.push({ role: 'assistant', content: j.reply, links: j.links || [] }); save();
       showHandoff(j.handoff);
@@ -426,10 +427,9 @@
   function build() {
     fab = document.createElement('button');
     fab.type = 'button'; fab.className = 'lba-fab'; fab.innerHTML = svgChat;
-    if (document.getElementById('floatingWaBtn')) fab.classList.add('lba-raised');
     panel = document.createElement('div');
-    panel.className = 'lba-panel'; panel.setAttribute('role', 'dialog');
-    panel.innerHTML = '<div class="lba-head"><div class="lba-head-t"><b></b><small></small></div><button type="button" class="lba-min" aria-label="Minimize"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button type="button" class="lba-close">&times;</button></div><div class="lba-msgs" aria-live="polite"></div><div class="lba-chips"></div><div class="lba-handoff"></div><form class="lba-form"><input type="text" maxlength="500" autocomplete="off" /><button type="submit" class="lba-send"></button></form>';
+    panel.className = 'lba-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'مساعد لايف بيلدنج');
+    panel.innerHTML = '<div class="lba-head"><div class="lba-head-t"><b></b><small></small></div><button type="button" class="lba-min" aria-label="Minimize"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button type="button" class="lba-close">&times;</button></div><div class="lba-msgs" aria-live="off"></div><div class="lba-chips"></div><div class="lba-handoff"></div><form class="lba-form"><input type="text" maxlength="500" autocomplete="off" /><button type="submit" class="lba-send"></button></form>';
     msgsEl = panel.querySelector('.lba-msgs'); chipsEl = panel.querySelector('.lba-chips'); handoffEl = panel.querySelector('.lba-handoff');
     input = panel.querySelector('input'); sendBtn = panel.querySelector('.lba-send'); sendBtn.innerHTML = svgSend;
     document.body.append(fab, panel);
@@ -452,12 +452,19 @@
     initFabDrag();
     panel.querySelector('.lba-min').addEventListener('click', minP);
     panel.querySelector('.lba-close').addEventListener('click', endP);
-    panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeP(); });
+    // Keyboard: Escape closes from anywhere while open, and Tab stays trapped inside the open panel.
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('lba-open')) closeP(); });
+    panel.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = [...panel.querySelectorAll('button, a[href], input')].filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { f[f.length - 1].focus(); e.preventDefault(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { f[0].focus(); e.preventDefault(); }
+    });
     panel.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
     try { sessionStorage.removeItem('lba_open'); } catch {}
     document.addEventListener('focusin', (e) => { const t = e.target; if (t && t.matches && t.matches('input,textarea,select') && !panel.contains(t)) fab.classList.add('lba-away'); });
     document.addEventListener('focusout', () => { setTimeout(() => { const t = document.activeElement; if (!(t && t.matches && t.matches('input,textarea,select') && !panel.contains(t))) fab.classList.remove('lba-away'); }, 150); });
-    if (false) { panel.classList.add('lba-open'); fab.style.display = 'none'; msgsEl.scrollTop = msgsEl.scrollHeight; }
     let last = lang();
     new MutationObserver(() => { if (lang() !== last) { last = lang(); render(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }

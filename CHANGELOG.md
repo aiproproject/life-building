@@ -1,5 +1,32 @@
 # Life Building site - Changelog
 
+## v25.10.0
+Full external-review hardening + paid-hosting readiness (28/28 findings addressed):
+
+SECURITY
+- Auth: async scrypt (no event-loop block); session kill-switch (authVersion) so password reset/change kills every stolen cookie instantly; revocations survive restarts; recovery code now 8 digits with a 5-try counter; rate limits read the last (proxy) X-Forwarded-For entry, not the client-controlled first; ADMIN_PASSWORD_HASH+SALT env vars can own the owner password (file is fallback, never overrides env); origin checks on all public POSTs.
+- Inquiries/careers: body caps 70->22MB (413), attachments 50->12MB each, 250MB total-disk quota (507), validation before any disk write (no orphan files), import status whitelist, unescaped status in admin fixed.
+
+RELIABILITY (paid-hosting ready)
+- DATA_DIR/UPLOADS_DIR env: point at a disk and everything (content, inquiries, applications, CVs, uploads, admin auth, mail config) persists - verified by a two-boot simulated-disk test, including an image uploaded before restart still loading after it.
+- Uploads served from UPLOADS_DIR with repo fallback: a redeploy never breaks an image URL.
+- Full backup export /api/admin/backup (content+inquiries+applications+jobs) works on the free plan today; admin Export button now uses it.
+- Admin content saves use optimistic versioning (no lost concurrent writes); file-lock on all JSON writes; per-IP-per-day visit counting.
+- render-paid.yaml: one-apply upgrade blueprint (starter plan + 1GB disk mounted at DATA_DIR). Free render.yaml untouched.
+- Graceful shutdown (SIGTERM/SIGINT drain) + request/header/keep-alive timeouts; hardened Dockerfile (non-root, selective COPY) + .dockerignore.
+
+AI ASSISTANT
+- Single-pass model pipeline with 75s/55s deadlines (was: every model tried twice + 9s sleeps); sanitizer/leak/lang pipeline now also on the non-stream path; sub-12-char Arabic replies no longer dropped; SMTP sends attachments, 45s timeout, EHLO check; chat panel a11y (aria-modal, focus trap, Escape, live-region fixed).
+
+PERFORMANCE
+- /api/content: ETag + 304 + 30s cache (was no-store); client skips the duplicate render when content is unchanged; fonts + leaflet.css no longer render-block; hero srcset 480/768/1200 with AVIF/WebP negotiation; 358KB lucide fetch removed (icons already inline); theme observer no longer rescans every streamed chat token; reduced-motion stops all launcher animations.
+
+STRUCTURE
+- handleApi (1150 lines) split into lib/api modules by area (assistant, auth, content, careers, inquiries, media, mail); routes + behaviour identical - proven by a 57-request battery run before and after the split (all rows identical).
+
+VISITOR-FACING HONESTY
+- Arabic defaults baked into empty labels (page has substance before JS); soft-404 project URLs now return real 404; forms never say "sent" when mail is off - they say "received and saved"; admin shows a plain warning when storage is temporary / auth is env-managed / mail is off.
+
 ## v25.9.9
 إصلاح نسخة المساعد: فحص آلي deterministic على كل رد — دمج الكلمات المكررة المتجاورة ومنع ذكر أي زر غير موجود فعليًا (أي زر غير حقيقي يتحول لـ «ابدأ مشروعك الآن») مع تحديث موجه النظام ليعرف الأزرار الحقيقية فقط؛ صفحة 404 المنسقة تُعرض لأي طلب GET/HEAD لمسار غير معروف بغض النظر عن Accept ويبقى text/plain لغير GET؛ ردود 405 تحمل ترويسة Allow بالطرق الصحيحة لكل مسار.
 

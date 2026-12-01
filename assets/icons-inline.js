@@ -17,6 +17,4 @@ new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].added
     s.onload=function(){(loaded[src]||[]).forEach(function(f){try{f()}catch(e){}});loaded[src]=[];};
     document.head.appendChild(s);
   };
-  var idle=window.requestIdleCallback||function(f){return setTimeout(f,300)};
-  addEventListener('load',function(){idle(function(){window.lbLoad('/assets/vendor/lucide.min.js',function(){if(window.lucide)window.lucide.createIcons();});});});
 })();

@@ -4,6 +4,10 @@
   let currentUser = 'admin';
   let contentData = null;
   let inquiriesData = [];
+  let contentVersion = ''; // server-side content version, for optimistic save conflict detection
+  let storagePersistent = null; // null = unknown; false = wiped on every redeploy
+  let envManagedAuth = false;  // true = ADMIN_PASSWORD_HASH/SALT env vars own the password
+  let mailEnabled = null;   // null = not fetched yet; drives the inquiries mail-off warning
   let mediaFiles = [];
   let isDirty = false;
   let activeMediaPickCallback = null;
@@ -650,6 +654,13 @@ function doPost(e) {
   // --- Load & Save Content ---
   async function loadSiteContent() {
     contentData = await apiFetch('/api/content');
+    try {
+      const v = await apiFetch('/api/admin/content');
+      contentVersion = v.version || '';
+      storagePersistent = Boolean(v.persistent);
+      envManagedAuth = Boolean(v.envManagedAuth);
+    } catch { contentVersion = ''; }
+    updateStorageNote();
     if (!Array.isArray(contentData.journeySteps)) contentData.journeySteps = [];
     if (!contentData.contact) contentData.contact = {};
     if (!Array.isArray(contentData.contact.channels)) contentData.contact.channels = [];
@@ -738,14 +749,32 @@ function doPost(e) {
     markDirty(true);
   });
 
+  function updateStorageNote() {
+    const el = document.getElementById('storageNote');
+    if (!el) return;
+    const notes = [];
+    if (storagePersistent === false) {
+      notes.push(admLang === 'ar'
+        ? '⚠️ التخزين الحالي مؤقت: بيانات الدخول والمحتوى والرسائل بتتمسح مع كل إعادة نشر. لما يتضاف قرص دائم (DATA_DIR) هتتحفظ تلقائياً.'
+        : '⚠️ Storage is temporary: credentials, content and messages are wiped on every redeploy. They persist automatically once a permanent disk (DATA_DIR) is added.');
+    }
+    if (envManagedAuth) {
+      notes.push(admLang === 'ar'
+        ? 'ℹ️ بيانات الدخول مُدارة من متغيرات الاستضافة (ADMIN_PASSWORD_HASH) — التغيير من هنا مش هيتفعّل طالما المتغيرات مضبوطة.'
+        : 'ℹ️ Sign-in credentials are managed by hosting env vars (ADMIN_PASSWORD_HASH); changes made here will not take effect while those are set.');
+    }
+    el.textContent = notes.join('\n');
+  }
+
   async function saveAllContent() {
     const btn = document.getElementById('saveAllBtn');
     btn.disabled = true;
     try {
-      await apiFetch('/api/admin/content', {
+      const res = await apiFetch('/api/admin/content', {
         method: 'PUT',
-        body: JSON.stringify(contentData)
+        body: JSON.stringify({ ...contentData, __baseVersion: contentVersion })
       });
+      if (res && res.version) contentVersion = res.version;
       markDirty(false);
       updateKpis();
       toast(admLang === 'ar' ? '✓ تم حفظ ونشر جميع التعديلات بنجاح!' : '✓ All changes saved & published live!');
@@ -1119,12 +1148,19 @@ function doPost(e) {
     const container = document.getElementById('inquiriesList');
     const list = inquiriesData.filter((i) => filter === 'all' || i.status === filter);
 
+    if (mailEnabled === null) {
+      apiFetch('/api/admin/mail-config').then((c) => { mailEnabled = Boolean(c.enabled); renderInquiries(); }).catch(() => { mailEnabled = true; });
+    }
+    const mailWarn = mailEnabled === false
+      ? `<div style="background:#FFF7E6;border:1px solid #EAB308;color:#713F12;padding:10px 14px;border-radius:10px;margin-bottom:10px;font-size:.85rem">⚠️ ${admLang === 'ar' ? 'البريد المباشر غير مفعّل — الطلبات بتتحفظ هنا بس ومش بتوصل إيميل. فعّله من تبويب الإعدادات.' : 'Direct mail is off: inquiries are stored here only and no email is sent. Enable it in the Settings tab.'}</div>`
+      : '';
+
     if (!list.length) {
-      container.innerHTML = `<p class="muted">${admLang === 'ar' ? 'لا توجد رسائل مطابقة حالياً.' : 'No matching inquiries yet.'}</p>`;
+      container.innerHTML = mailWarn + `<p class="muted">${admLang === 'ar' ? 'لا توجد رسائل مطابقة حالياً.' : 'No matching inquiries yet.'}</p>`;
       return;
     }
 
-    container.innerHTML = list
+    container.innerHTML = mailWarn + list
       .map((item) => {
         const cleanWa = (item.phone || '').replace(/[^\d]/g, '');
         const waHref = cleanWa ? `https://wa.me/${cleanWa.startsWith('0') ? '2' + cleanWa : cleanWa}` : '';
@@ -1137,7 +1173,7 @@ function doPost(e) {
               <div class="muted" dir="ltr">${esc(item.phone || '—')} ${item.email ? `• ${esc(item.email)}` : ''}</div>
             </div>
             <div class="inq-badges">
-              <span class="tag-chip ${item.status === 'new' ? 'new' : ''}">${item.status}</span>
+              <span class="tag-chip ${item.status === 'new' ? 'new' : ''}">${esc(item.status)}</span>
               <span class="tag-chip">${item.type === 'estimator' ? 'حاسبة المشروعات' : 'تواصل مباشر'}</span>
               ${item.driveSynced ? '<span class="tag-chip">✓ Google Drive</span>' : ''}
               <span class="tag-chip">${new Date(item.createdAt).toLocaleString()}</span>
@@ -2162,6 +2198,7 @@ function doPost(e) {
 
   async function loadMailConfig() {
     const cfg = await apiFetch('/api/admin/mail-config');
+    mailEnabled = Boolean(cfg.enabled);
     document.getElementById('mcEnabled').checked = Boolean(cfg.enabled);
     document.getElementById('mcReceiver').value = cfg.receiverEmail || '';
     document.getElementById('mcCc').value = Array.isArray(cfg.ccEmails) ? cfg.ccEmails.join(', ') : '';
@@ -2347,13 +2384,19 @@ function doPost(e) {
     }
   });
 
-  document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(contentData, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `lifebuilding-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+  document.getElementById('exportJsonBtn')?.addEventListener('click', async () => {
+    // Server-side full backup: content + inquiries + applications + jobs in one JSON file.
+    try {
+      const res = await fetch('/api/admin/backup', { credentials: 'same-origin' });
+      if (!res.ok) throw new Error('backup failed');
+      const blob = await res.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `lifebuilding-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast(admLang === 'ar' ? '✓ تم تنزيل النسخة الاحتياطية الكاملة (محتوى + رسائل + طلبات توظيف)' : '✓ Full backup downloaded (content + inquiries + applications)');
+    } catch (err) { toast(err.message); }
   });
 
   document.getElementById('importJsonInput')?.addEventListener('change', async (e) => {

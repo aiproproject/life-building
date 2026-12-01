@@ -1,0 +1,23 @@
+.git
+.gitignore
+node_modules
+npm-debug.log
+Dockerfile
+.dockerignore
+render*.yaml
+CHANGELOG*.md
+CHANGES-*.md
+README.md
+start-global.bat
+# local runtime data - never baked into the image (seed content is copied explicitly)
+data/admin-auth.json
+data/admin-users.json
+data/applications.json
+data/applications-cv
+data/backups
+data/inquiries.json
+data/inquiry-attachments
+data/mail-config.json
+data/session-secret
+data/visits.json
+data/careers.json

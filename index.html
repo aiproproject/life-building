@@ -6,9 +6,9 @@
   <title id="pageTitle">لايف بيلدنج للاستشارات الهندسية والتطوير</title>
   <meta id="pageMetaDesc" name="description" content="لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات." />
   <meta name="theme-color" content="#A61C20" />
-  <script src="/theme-boot.js?v=25.9.9"></script>
-  <script defer src="/assets/icons-inline.js?v=25.9.9"></script>
-  <script defer src="/theme.js?v=25.9.9"></script>
+  <script src="/theme-boot.js?v=25.10.0"></script>
+  <script defer src="/assets/icons-inline.js?v=25.10.0"></script>
+  <script defer src="/theme.js?v=25.10.0"></script>
   <link rel="canonical" href="https://life-building.onrender.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -36,17 +36,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://tile.openstreetmap.org" />
-  <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" fetchpriority="high" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.9.9" />
-  <link rel="stylesheet" href="styles.css?v=25.9.9" />
+  <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" imagesrcset="assets/images/hero-architecture-480.jpg 480w, assets/images/hero-architecture-768.jpg 768w, assets/images/hero-architecture.jpg 1200w" imagesizes="100vw" fetchpriority="high" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.0" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.0" /></noscript>
+  <link rel="stylesheet" href="styles.css?v=25.10.0" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"Life Building | لايف بيلدنج","alternateName":"لايف بيلدنج للاستشارات الهندسية والتطوير","url":"https://life-building.onrender.com/","logo":"https://life-building.onrender.com/assets/images/logo-mark.svg","image":"https://life-building.onrender.com/assets/images/og-preview.jpg","foundingDate":"2012","email":"lifebuilding@consultant.com","telephone":"+201065188153","areaServed":"EG","sameAs":["https://www.facebook.com/lifebuilding6/","https://www.instagram.com/lifebuilding2012/"],
   "address":{"@type":"PostalAddress","streetAddress":"Al-Ordoneya, next to Etris Ceramics","addressLocality":"10th of Ramadan City","addressRegion":"Sharqia","addressCountry":"EG"},
   "geo":{"@type":"GeoCoordinates","latitude":30.2912,"longitude":31.7419}}
   </script>
   <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
-  <link rel="stylesheet" href="/theme.css?v=25.9.9" />
+  <link rel="stylesheet" href="/theme.css?v=25.10.0" />
 </head>
 <body>
   <a href="#hero" class="skip-link">تخطي إلى المحتوى / Skip to content</a>
@@ -97,7 +99,7 @@
   <!-- 1. Hero Section (Spacious, Properly Aligned, Never Clipped) -->
   <section class="hero" id="hero">
     <div class="hero-media">
-      <img id="heroBgImg" src="assets/images/hero-architecture.jpg" alt="" class="hero-img" fetchpriority="high" decoding="async" width="1200" height="670" />
+      <img id="heroBgImg" src="assets/images/hero-architecture.jpg" srcset="assets/images/hero-architecture-480.jpg 480w, assets/images/hero-architecture-768.jpg 768w, assets/images/hero-architecture.jpg 1200w" sizes="100vw" alt="" class="hero-img" fetchpriority="high" decoding="async" width="1200" height="670" />
       <div class="hero-overlay"></div>
     </div>
     <div class="container">
@@ -208,7 +210,7 @@
           <p id="founderP1Text" class="founder-text"></p>
           <p id="founderP2Text" class="founder-text"></p>
 
-          <p class="founder-hook-line" data-i18n="founder_hook"></p>
+          <p class="founder-hook-line" data-i18n="founder_hook">لو عندك حلم أرض أو بيت، احكيلنا عنه. هنسمعك الأول.</p>
           <div class="founder-signature">
             <div class="sig-line">
               <span class="sig-mono" id="founderSigMono" aria-hidden="true"></span>
@@ -230,7 +232,7 @@
         </div>
         <div class="sectors-grid" id="sectorsGrid"></div>
       </div>
-      <div class="next-cta reveal-up"><a class="next-link" href="#services"><span data-i18n="next_services"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#services"><span data-i18n="next_services">اكتشف خدماتنا</span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -243,12 +245,12 @@
             <i data-lucide="briefcase" class="lucide-xs"></i>
             <span data-i18n="services_tag">خدماتنا</span>
           </span>
-          <h2 id="servicesMainTitle" class="section-title" data-i18n="services_title"></h2>
+          <h2 id="servicesMainTitle" class="section-title" data-i18n="services_title">خدماتنا الهندسية تحت سقف واحد</h2>
         </div>
-        <button type="button" class="btn btn-secondary services-all-btn" id="servicesAllBtn"><i data-lucide="layout-grid" class="lucide-xs"></i> <span data-i18n="services_all"></span></button>
+        <button type="button" class="btn btn-secondary services-all-btn" id="servicesAllBtn"><i data-lucide="layout-grid" class="lucide-xs"></i> <span data-i18n="services_all">كل الخدمات</span></button>
       </div>
       <div class="services-grid" id="servicesGrid"></div>
-      <div class="next-cta reveal-up"><a class="next-link" href="#projects"><span data-i18n="next_projects"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#projects"><span data-i18n="next_projects">شوف مشروعاتنا</span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -261,13 +263,13 @@
             <i data-lucide="building-2" class="lucide-xs"></i>
             <span data-i18n="projects_tag">سابقة الأعمال</span>
           </span>
-          <h2 class="section-title text-white" data-i18n="projects_title"></h2>
+          <h2 class="section-title text-white" data-i18n="projects_title">نماذج من مشروعاتنا على أرض الواقع</h2>
         </div>
         <div class="filter-pills pills-dark" role="tablist">
-          <button class="filter-pill active" data-project-filter="all" data-i18n="proj_all"></button>
-          <button class="filter-pill" data-project-filter="residential" data-i18n="proj_res"></button>
-          <button class="filter-pill" data-project-filter="commercial" data-i18n="proj_com"></button>
-          <button class="filter-pill" data-project-filter="finishing" data-i18n="proj_fin"></button>
+          <button class="filter-pill active" data-project-filter="all" data-i18n="proj_all">الكل</button>
+          <button class="filter-pill" data-project-filter="residential" data-i18n="proj_res">سكني</button>
+          <button class="filter-pill" data-project-filter="commercial" data-i18n="proj_com">تجاري وإداري</button>
+          <button class="filter-pill" data-project-filter="finishing" data-i18n="proj_fin">تشطيبات</button>
         </div>
       </div>
       <div class="filter-pills pills-dark hidden" id="projectsCountryFilter" role="tablist" style="margin-bottom:14px"></div>
@@ -278,13 +280,13 @@
         <div class="live-site-head">
           <span class="section-tag tag-light">
             <i data-lucide="camera" class="lucide-xs"></i>
-            <span data-i18n="gal_tag"></span>
+            <span data-i18n="gal_tag">صور حقيقية ١٠٠٪</span>
           </span>
-          <h3 class="text-white" data-i18n="gal_title"></h3>
+          <h3 class="text-white" data-i18n="gal_title">من قلب الموقع — مراحل التنفيذ</h3>
         </div>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
-      <div class="next-cta reveal-up"><a class="next-link" href="#map-journey"><span data-i18n="next_map"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#map-journey"><span data-i18n="next_map">تجوّل على الخريطة</span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -316,9 +318,9 @@
       <div class="map-journey-shell reveal-up">
         <aside class="map-stops-panel">
           <div class="map-stops-tabs">
-            <button type="button" class="map-tab active" data-map-filter="all" data-i18n="map_tab_all"></button>
-            <button type="button" class="map-tab" data-map-filter="project" data-i18n="map_tab_proj"></button>
-            <button type="button" class="map-tab" data-map-filter="branch" data-i18n="map_tab_br"></button>
+            <button type="button" class="map-tab active" data-map-filter="all" data-i18n="map_tab_all">الكل</button>
+            <button type="button" class="map-tab" data-map-filter="project" data-i18n="map_tab_proj">المشروعات</button>
+            <button type="button" class="map-tab" data-map-filter="branch" data-i18n="map_tab_br">الفروع</button>
           </div>
           <div class="map-stops-list" id="mapStopsList"></div>
         </aside>
@@ -365,7 +367,7 @@
           </div>
         </div>
       </div>
-      <div class="next-cta reveal-up"><a class="next-link" href="#contact"><span data-i18n="next_contact"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#contact"><span data-i18n="next_contact">ابدأ مشروعك معانا</span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -379,28 +381,28 @@
             <i data-lucide="message-circle-question" class="lucide-xs"></i>
             <span data-i18n="faq_tag">أسئلة شائعة</span>
           </span>
-          <h2 class="section-title" data-i18n="faq_title"></h2>
+          <h2 class="section-title" data-i18n="faq_title">أسئلة بتتسأل كتير — وإجابات واضحة</h2>
         </div>
       </div>
       <div class="faq-list reveal-up">
         <details class="faq-item">
-          <summary><span data-i18n="faq_q1"></span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
-          <p data-i18n="faq_a1"></p>
+          <summary><span data-i18n="faq_q1">بتحسبوا تكلفة المشروع إزاي؟</span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
+          <p data-i18n="faq_a1">مفيش أسعار جاهزة أو قائمة أسعار منشورة — كل مشروع بيتقدّر حسب نوعه ومساحته وتفاصيله. الاستشارة الأولى مجانية: ابعتلنا تفاصيل مشروعك من نموذج الطلب أو على واتساب وهنرد عليك بعرض مناسب.</p>
         </details>
         <details class="faq-item">
-          <summary><span data-i18n="faq_q2"></span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
-          <p data-i18n="faq_a2"></p>
+          <summary><span data-i18n="faq_q2">مدة التنفيذ بتاخد قد إيه؟</span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
+          <p data-i18n="faq_a2">المدة بتختلف حسب حجم المشروع ونطاق الشغل. بنتفق معاك على جدول زمني واضح وبيتكتب في العقد قبل ما نبدأ.</p>
         </details>
         <details class="faq-item">
-          <summary><span data-i18n="faq_q3"></span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
-          <p data-i18n="faq_a3"></p>
+          <summary><span data-i18n="faq_q3">في ضمان على الشغل؟</span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
+          <p data-i18n="faq_a3">شغلنا بيتم بعقود واضحة فيها بنود الضمان المتفق عليها لكل مشروع. اسأل مهندسينا عن تفاصيل ضمان مشروعك في الاستشارة المجانية.</p>
         </details>
         <details class="faq-item">
-          <summary><span data-i18n="faq_q4"></span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
-          <p data-i18n="faq_a4"></p>
+          <summary><span data-i18n="faq_q4">بتساعدوا في التراخيص؟</span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
+          <p data-i18n="faq_a4">أيوه — التراخيص والمصالحات من ضمن خدماتنا. احكيلنا حالتك ومهندسينا يوضحولك الخطوات المطلوبة.</p>
         </details>
       </div>
-      <div class="next-cta reveal-up"><a class="next-link" href="#contact"><span data-i18n="next_contact"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#contact"><span data-i18n="next_contact">ابدأ مشروعك معانا</span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
     </div>
   </section>
 
@@ -411,7 +413,7 @@
         <div class="contact-info-col reveal-up">
           <span class="section-tag">
             <i data-lucide="headset" class="lucide-xs"></i>
-            <span data-i18n="contact_tag"></span>
+            <span data-i18n="contact_tag">تواصل معنا</span>
           </span>
           <h2 id="contactSectionTitle" class="section-title"></h2>
           <p id="contactSectionDesc" class="section-desc"></p>
@@ -442,20 +444,20 @@
           <form class="form-tab-pane active" id="contactForm">
             <div class="form-row">
               <div class="form-group">
-                <label for="cName" data-i18n="lbl_name"></label>
+                <label for="cName" data-i18n="lbl_name">الاسم الكامل</label>
                 <input type="text" id="cName" required data-i18n-ph="ph_name" />
               </div>
               <div class="form-group">
-                <label for="cPhone" data-i18n="lbl_phone"></label>
+                <label for="cPhone" data-i18n="lbl_phone">رقم الهاتف</label>
                 <input type="tel" id="cPhone" required dir="ltr" data-i18n-ph="ph_phone" />
               </div>
             </div>
             <div class="form-group">
-              <label for="cEmail" data-i18n="lbl_cemail"></label>
+              <label for="cEmail" data-i18n="lbl_cemail">البريد الإلكتروني (اختياري)</label>
               <input type="email" id="cEmail" dir="ltr" data-i18n-ph="ph_email" />
             </div>
             <div class="form-group">
-              <label for="cMessage" data-i18n="lbl_msg"></label>
+              <label for="cMessage" data-i18n="lbl_msg">تفاصيل المشروع</label>
               <textarea id="cMessage" rows="3" required data-i18n-ph="ph_msg"></textarea>
             </div>
 
@@ -464,8 +466,8 @@
                 <input type="file" id="contactFilesInput" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.dwg,.zip,.docx" hidden />
                 <i data-lucide="paperclip" class="lucide-sm"></i>
                 <div>
-                  <strong data-i18n="attach_title"></strong>
-                  <small data-i18n="attach_hint"></small>
+                  <strong data-i18n="attach_title">أرفق مخططات أو صور المشروع (اختياري)</strong>
+                  <small data-i18n="attach_hint">PDF, صور, DWG, ZIP (حتى ٨ ملفات — ٥٠ ميجابايت)</small>
                 </div>
               </label>
               <div class="attached-chips" id="contactAttachedList"></div>
@@ -474,11 +476,11 @@
             <div class="action-pair">
               <button type="submit" class="btn btn-primary btn-md">
                 <i data-lucide="send" class="lucide-xs"></i>
-                <span id="contactDirectBtnLabel" data-i18n="form_submit_direct"></span>
+                <span id="contactDirectBtnLabel" data-i18n="form_submit_direct">إرسال للمكتب الهندسي</span>
               </button>
               <button type="button" id="contactWaBtn" class="btn btn-outline-dark btn-md">
                 <i data-lucide="message-circle" class="lucide-xs"></i>
-                <span data-i18n="form_submit_wa"></span>
+                <span data-i18n="form_submit_wa">عبر واتساب</span>
               </button>
             </div>
           </form>
@@ -487,33 +489,33 @@
           <form class="form-tab-pane" id="estimatorForm">
             <div class="form-row">
               <div class="form-group">
-                <label for="estSector" data-i18n="lbl_sector"></label>
+                <label for="estSector" data-i18n="lbl_sector">القطاع</label>
                 <select id="estSector" required></select>
               </div>
               <div class="form-group">
-                <label for="estService" data-i18n="lbl_service"></label>
+                <label for="estService" data-i18n="lbl_service">الخدمة المطلوبة</label>
                 <select id="estService" required></select>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="estArea"><span data-i18n="lbl_area"></span> (<span id="areaValue" dir="ltr">200</span> <span data-i18n="sqm"></span>)</label>
+                <label for="estArea"><span data-i18n="lbl_area">المساحة التقريبية</span> (<span id="areaValue" dir="ltr">200</span> <span data-i18n="sqm">م²</span>)</label>
                 <input type="range" id="estArea" min="60" max="2500" step="20" value="200" />
               </div>
               <div class="form-group">
-                <label for="estBranch" data-i18n="lbl_branch"></label>
+                <label for="estBranch" data-i18n="lbl_branch">الفرع الأقرب</label>
                 <select id="estBranch" required></select>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="estClientName" data-i18n="lbl_opt_name"></label>
+                <label for="estClientName" data-i18n="lbl_opt_name">الاسم الكامل</label>
                 <input type="text" id="estClientName" data-i18n-ph="ph_name" />
               </div>
               <div class="form-group">
-                <label for="estClientPhone" data-i18n="lbl_opt_phone"></label>
+                <label for="estClientPhone" data-i18n="lbl_opt_phone">الهاتف أو البريد</label>
                 <input type="text" id="estClientPhone" dir="ltr" data-i18n-ph="ph_phone" />
               </div>
             </div>
@@ -523,26 +525,26 @@
                 <input type="file" id="estFilesInput" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.dwg,.zip,.docx" hidden />
                 <i data-lucide="upload-cloud" class="lucide-sm"></i>
                 <div>
-                  <strong data-i18n="attach_title"></strong>
-                  <small data-i18n="attach_hint"></small>
+                  <strong data-i18n="attach_title">أرفق مخططات أو صور المشروع (اختياري)</strong>
+                  <small data-i18n="attach_hint">PDF, صور, DWG, ZIP (حتى ٨ ملفات — ٥٠ ميجابايت)</small>
                 </div>
               </label>
               <div class="attached-chips" id="estAttachedList"></div>
             </div>
 
             <div class="estimator-summary" id="estSummary">
-              <span class="summary-label" data-i18n="est_summary_lbl"></span>
+              <span class="summary-label" data-i18n="est_summary_lbl">ملخص الطلب:</span>
               <p id="estSummaryText"></p>
             </div>
 
             <div class="action-pair">
               <button type="button" id="estEmailBtn" class="btn btn-primary btn-md">
                 <i data-lucide="send" class="lucide-xs"></i>
-                <span id="estEmailBtnLabel" data-i18n="est_email_btn"></span>
+                <span id="estEmailBtnLabel" data-i18n="est_email_btn">إرسال مباشر للمكتب</span>
               </button>
               <button type="submit" class="btn btn-outline-dark btn-md">
                 <i data-lucide="message-circle" class="lucide-xs"></i>
-                <span data-i18n="est_submit"></span>
+                <span data-i18n="est_submit">عبر واتساب</span>
               </button>
             </div>
           </form>
@@ -560,7 +562,7 @@
         <div class="branches-full-grid" id="branchesGrid"></div>
       </div>
       <div class="next-cta invite-cta reveal-up">
-        <a class="invite-pill" href="#contact"><i data-lucide="sparkles" class="lucide-xs"></i><span data-i18n="invite_cta"></span><i data-lucide="arrow-left" class="lucide-xs invite-arrow"></i></a>
+        <a class="invite-pill" href="#contact"><i data-lucide="sparkles" class="lucide-xs"></i><span data-i18n="invite_cta">جاهز تبدأ مشروعك؟ كلمنا</span><i data-lucide="arrow-left" class="lucide-xs invite-arrow"></i></a>
         <a class="top-icon" href="#hero" aria-label="Back to top"><i data-lucide="arrow-up" class="lucide-xs"></i></a>
       </div>
     </div>
@@ -577,7 +579,7 @@
         </div>
       </div>
       <div class="footer-copy">
-        <span>© <span id="yearNow">2026</span> <span id="footerCopyBrand"></span> — <span data-i18n="rights"></span></span>
+        <span>© <span id="yearNow">2026</span> <span id="footerCopyBrand"></span> — <span data-i18n="rights">جميع الحقوق محفوظة.</span></span>
         <span class="footer-visits" title="عدد زوار الموقع">
           <i data-lucide="eye" class="lucide-xs"></i>
           <strong id="footerVisitorCount" dir="ltr">—</strong>
@@ -615,11 +617,11 @@
         <div class="action-pair modal-actions">
           <a id="modalWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md">
             <i data-lucide="message-circle" class="lucide-xs"></i>
-            <span data-i18n="modal_cta"></span>
+            <span data-i18n="modal_cta">عبر واتساب</span>
           </a>
           <a id="modalEmail" href="#contact" class="btn btn-outline-dark btn-md">
             <i data-lucide="send" class="lucide-xs"></i>
-            <span data-i18n="modal_email_cta"></span>
+            <span data-i18n="modal_email_cta">أرسل طلباً مباشراً لهذا المشروع</span>
           </a>
         </div>
       </div>
@@ -638,8 +640,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script defer src="app.js?v=25.9.9"></script>
-  <link rel="stylesheet" href="/assistant.css?v=25.9.9" />
-  <script defer src="/assistant.js?v=25.9.9"></script>
+  <script defer src="app.js?v=25.10.0"></script>
+  <link rel="stylesheet" href="/assistant.css?v=25.10.0" />
+  <script defer src="/assistant.js?v=25.10.0"></script>
 </body>
 </html>

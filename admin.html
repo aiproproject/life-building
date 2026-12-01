@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.9.9" />
-  <link rel="stylesheet" href="admin.css?v=25.9.9" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.0" />
+  <link rel="stylesheet" href="admin.css?v=25.10.0" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -61,7 +61,7 @@
         <form id="recoveryForm">
           <div class="field">
             <label>رمز الاسترداد (من البريد أو رمزك الشخصي)</label>
-            <input type="text" id="recTokenInput" dir="ltr" required placeholder="123456 / Recovery Key" />
+            <input type="text" id="recTokenInput" dir="ltr" required placeholder="12345678 / Recovery Key" />
           </div>
           <div class="field">
             <label>اسم المستخدم الجديد</label>
@@ -998,6 +998,7 @@
                   <i data-lucide="key-round" class="adm-ic"></i>
                   <span data-adm-i18n="btn_update_auth">تحديث بيانات الدخول</span>
                 </button>
+                <div id="storageNote" class="muted" style="margin-top:10px;font-size:.82rem;line-height:1.7"></div>
               </form>
             </div>
 
@@ -1402,8 +1403,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=25.9.9"></script>
-  <script src="assets/vendor/leaflet.js?v=25.9.9"></script>
-  <script src="admin.js?v=25.9.9"></script>
+  <script src="assets/vendor/lucide.min.js?v=25.10.0"></script>
+  <script src="assets/vendor/leaflet.js?v=25.10.0"></script>
+  <script src="admin.js?v=25.10.0"></script>
 </body>
 </html>
