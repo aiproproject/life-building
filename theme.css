@@ -766,3 +766,13 @@ html[data-theme="dark"] #offers, html[data-theme="dark"] #founder, html[data-the
   .map-stops-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; overflow: visible !important; max-height: none !important; }
   .map-stops-list .map-stop-btn { width: auto !important; min-width: 0 !important; max-width: none !important; flex: none; }
 }
+
+/* v25.10.21 - contact numbers: win over legacy rules */
+.contact-item-phones .contact-num-pill { border-radius: 12px !important; min-height: 56px; }
+.contact-item-phones .contact-num-pill .num-wa-link:not(.num-ico) { background: #A61C20 !important; color: #fff !important; border: 0 !important; }
+.contact-item-phones .contact-num-pill .num-wa-link:not(.num-ico) svg { stroke: #fff !important; color: #fff !important; }
+.contact-item-phones .contact-num-pill .num-wa-link.num-ico { display: inline-grid !important; width: 40px !important; height: 40px !important; background: rgba(166,28,32,.08) !important; color: #A61C20 !important; border-radius: 50% !important; }
+.contact-item-phones .contact-num-pill .num-wa-link.num-ico svg { stroke: #A61C20 !important; opacity: 1 !important; }
+html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link:not(.num-ico) { background: #B3262B !important; }
+html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link.num-ico { background: rgba(255,154,158,.12) !important; }
+html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link.num-ico svg { stroke: #FF9A9E !important; }

@@ -1,5 +1,13 @@
 # Life Building site - Changelog
 
+## v25.10.21
+v25.10.21 - تحسين ارقام التواصل / Contact numbers polish
+
+AR: صفوف ارقام التواصل بحواف مدورة وزر واتساب دائري احمر ثابت (وزر اتصال لطيف للرقم الارضي)، في الوضعين الفاتح والداكن.
+EN: Contact rows get rounded corners, a fixed round crimson WhatsApp button (soft call button for the landline), light and dark.
+
+Files: theme.css (+ ?v=25.10.21)
+
 ## v25.10.20
 v25.10.20 - ارقام التواصل + الاقسام بالوان هادئة / Contact numbers + colour-block sections
 
