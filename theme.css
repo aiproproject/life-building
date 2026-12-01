@@ -625,3 +625,31 @@ html[data-theme="dark"] .pj-infocard .pj-fact { background: none; border: 0; }
 html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link,
 html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-call-link svg,
 html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link svg { color: #FF9A9E !important; stroke: #FF9A9E !important; }
+
+/* v25.10.12 - slider: touch swipe, fully visible slide on phones */
+.offer-slide[hidden] { display: none !important; }
+.offers-slider { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.offers-slider img { -webkit-user-drag: none; pointer-events: none; }
+.offers-slider a, .offers-slider button { pointer-events: auto; }
+@media (max-width: 768px) {
+  .offer-media img { height: 190px !important; min-height: 0 !important; max-height: 190px !important; }
+  .offer-slide-why .hook-hero-img { height: 150px !important; }
+  .offer-body { padding: 14px 16px 16px; gap: 8px; }
+  .offer-body h3 { font-size: 1.02rem; line-height: 1.5; }
+  .offer-body p { font-size: 0.88rem; line-height: 1.7; }
+}
+/* v25.10.12b - compact slides: wide short image, simple text */
+.offer-media img { min-height: 0 !important; max-height: 230px !important; height: 100% !important; }
+.offer-slide-why .hook-hero-img { min-height: 0 !important; }
+@media (max-width: 768px) {
+  .offer-media img { height: 140px !important; max-height: 140px !important; }
+  .offer-slide-why .hook-hero-img { height: 130px !important; }
+  .offer-body { padding: 12px 16px 14px; gap: 6px; }
+  .offer-body h3 { font-size: 1rem; }
+  .offer-body p { font-size: 0.86rem; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .offer-slide-why .hook-list { gap: 8px; }
+}
+
+/* v25.10.12c - each slide keeps its own height; viewport follows the active slide */
+.offers-track { align-items: flex-start; }
+.offers-viewport { transition: height .35s ease; }

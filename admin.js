@@ -1820,6 +1820,31 @@ function doPost(e) {
     const list = contentData.offers;
     const el = document.getElementById('offersAdminList');
     if (!el) return;
+    if (!contentData.sliderConfig || typeof contentData.sliderConfig !== 'object') contentData.sliderConfig = { showWhy: true, autoProjects: true, projectCount: 3 };
+    const sc = contentData.sliderConfig;
+    let cfgEl = document.getElementById('sliderCfgBox');
+    if (!cfgEl) {
+      cfgEl = document.createElement('div');
+      cfgEl.id = 'sliderCfgBox';
+      cfgEl.className = 'admin-item-card';
+      el.parentNode.insertBefore(cfgEl, el);
+    }
+    cfgEl.innerHTML = `
+      <div class="admin-item-body">
+        <b>شرائح السلايدر الثابتة</b>
+        <p class="hint">السلايدر = شريحة "لماذا لايف بيلدنج" ← أحدث المشاريع (تلقائي) ← عروضك بالأسفل. تحكّم في كل جزء من هنا، وأضف أي شريحة جديدة بزر "إضافة عرض" (صورة وعنوان ونص وزرّين).</p>
+        <label class="adm-check"><input type="checkbox" id="sc-why" ${sc.showWhy !== false ? 'checked' : ''}/> <span>إظهار شريحة "لماذا لايف بيلدنج"</span></label>
+        <label class="adm-check"><input type="checkbox" id="sc-proj" ${sc.autoProjects !== false ? 'checked' : ''}/> <span>إظهار أحدث المشاريع تلقائياً</span></label>
+        <div class="field"><label>عدد شرائح المشاريع (0 - 6)</label>
+          <input type="number" min="0" max="6" id="sc-count" value="${Number.isFinite(Number(sc.projectCount)) ? Number(sc.projectCount) : 3}" /></div>
+      </div>`;
+    const bindCfg = () => {
+      sc.showWhy = document.getElementById('sc-why').checked;
+      sc.autoProjects = document.getElementById('sc-proj').checked;
+      sc.projectCount = Math.max(0, Math.min(6, Number(document.getElementById('sc-count').value) || 0));
+      markDirty(true);
+    };
+    cfgEl.querySelectorAll('input').forEach((i) => i.addEventListener('input', bindCfg));
     if (!list.length) {
       el.innerHTML = '<p class="hint">لا توجد عروض بعد. القسم مخفي في الموقع لحد ما تضيف عرض وتفعّله.</p>';
       return;

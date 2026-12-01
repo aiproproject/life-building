@@ -1,5 +1,24 @@
 # Life Building site - Changelog
 
+## v25.10.12
+v25.10.12 - سلايدر: سحب باللمس، شرائح مضغوطة، ادارة من الادمن / Slider: swipe, compact slides, admin control
+
+طلب المستخدم: السلايدر مفتوح وكامل، سحب باللمس يمين/شمال، ادارة كل شيء من الادمن، عروض وباقات مع المشاريع، وتصميم بسيط غير طويل.
+User: open fully visible slider, touch swipe, manage everything from admin, offers/packages mixed with projects, shorter simpler slides.
+
+AR:
+- سحب باللمس: تتبع الاصبع ثم ينتقل للشريحة التالية/السابقة (يمين/شمال)، مع بقاء التمرير الرأسي طبيعي.
+- الشرائح مضغوطة: صورة عريضة قصيرة (140px على الموبايل)، ونص وازرار بسيطة؛ ارتفاع السلايدر يتبع الشريحة الحالية بدون فراغات.
+- ترتيب مختلط: العروض والمشاريع بالتناوب بعد شريحة "لماذا لايف بيلدنج".
+- الادمن (تبويب العروض): تحكم في اظهار شريحة "لماذا"، اظهار احدث المشاريع تلقائيا وعددها (0-6)، واضافة اي عدد من العروض/الباقات (صورة، عنوان، نص، زرّان، تواريخ، ترتيب، اخفاء).
+EN:
+- Touch swipe: slide follows the finger, then snaps to next/previous (left/right); vertical scroll stays natural.
+- Compact slides: wide short image (140px on phone), simple text and buttons; slider height follows the active slide, no empty gaps.
+- Mixed order: offers and projects alternate after the "why us" slide.
+- Admin (Offers tab): toggle the why-us slide, toggle latest projects and set their count (0-6), add any number of offers/packages (image, title, text, two buttons, dates, order, hide).
+
+Files: app.js, admin.js, lib/bake.js, theme.css (+ ?v=25.10.12)
+
 ## v25.10.11
 v25.10.11 - ايقونات واراقام الهاتف / Phone icons and numbers unified
 

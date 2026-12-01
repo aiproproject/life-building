@@ -1100,15 +1100,34 @@
       .join('');
   }
 
+  let offersRO = null;
+  function syncOffersHeight() {
+    const track = document.getElementById('offersTrack');
+    if (!track) return;
+    const vp = track.parentElement;
+    const slides = [...track.children].filter((c) => !c.hidden);
+    const cur = slides[offersIndex];
+    if (!cur || !vp) return;
+    vp.style.height = cur.offsetHeight ? `${cur.offsetHeight}px` : '';
+    if (!offersRO && typeof ResizeObserver !== 'undefined') {
+      offersRO = new ResizeObserver(() => {
+        const s2 = [...track.children].filter((c) => !c.hidden)[offersIndex];
+        if (s2 && s2.offsetHeight) vp.style.height = `${s2.offsetHeight}px`;
+      });
+    }
+    if (offersRO) { offersRO.disconnect(); slides.forEach((s) => offersRO.observe(s)); }
+  }
+
   function goOffer(i, animate = true) {
     const track = document.getElementById('offersTrack');
     const bars = document.getElementById('offersBars');
-    const count = track ? track.children.length : 0;
+    const count = track ? [...track.children].filter((c) => !c.hidden).length : 0;
     if (!track || !count) return;
     offersIndex = ((i % count) + count) % count;
     track.style.transition = animate ? '' : 'none';
     track.style.transform = `translateX(${-offersIndex * 100}%)`;
     if (!animate) requestAnimationFrame(() => { track.style.transition = ''; });
+    syncOffersHeight();
     if (bars) {
       [...bars.children].forEach((b, idx) => {
         b.classList.toggle('active', idx === offersIndex);
@@ -1136,12 +1155,17 @@
     offersPaused = false;
     // Slide 1 is the static "why us" slide in the HTML; latest projects follow, then admin offers.
     const dict = uiStrings[currentLang];
+    const sliderCfg = (siteData && siteData.sliderConfig) || {};
+    const cfgShowWhy = sliderCfg.showWhy !== false;
+    const cfgProjCount = sliderCfg.autoProjects === false ? 0 : Math.max(0, Math.min(6, Number.isFinite(Number(sliderCfg.projectCount)) ? Number(sliderCfg.projectCount) : 3));
+    const whySlide = track.querySelector('.offer-slide-why');
+    if (whySlide) whySlide.hidden = !cfgShowWhy;
     const waNumOffers = (((siteData && siteData.contact) || {}).whatsappNumber || '201065188153').replace(/\D/g, '');
     const projSlidesHtml = (Array.isArray(siteData && siteData.projects) ? siteData.projects : [])
       .filter((p) => p && p.visible !== false)
       .slice()
       .sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0))
-      .slice(0, 3)
+      .slice(0, cfgProjCount)
       .map((p) => {
         const title = esc(tObj(p.title));
         const loc = esc(tObj(p.location));
@@ -1161,9 +1185,9 @@
           </div>
         </article>`;
       })
-      .join('');
+      ;
     track.querySelectorAll('.offer-dyn').forEach((n) => n.remove());
-    track.insertAdjacentHTML('beforeend', projSlidesHtml + list
+    const offerSlidesArr = list
       .map((o) => {
         const title = esc(tObj(o.title));
         const text = esc(tObj(o.text));
@@ -1177,10 +1201,15 @@
             ${btns ? `<div class="offer-actions">${btns}</div>` : ''}
           </div>
         </article>`;
-      })
-      .join(''));
-    sec.classList.remove('hidden');
-    const total = track.children.length;
+      });
+    const mixed = [];
+    for (let k = 0; k < Math.max(offerSlidesArr.length, projSlidesHtml.length); k++) {
+      if (k < offerSlidesArr.length) mixed.push(offerSlidesArr[k]);
+      if (k < projSlidesHtml.length) mixed.push(projSlidesHtml[k]);
+    }
+    track.insertAdjacentHTML('beforeend', mixed.join(''));
+    const total = [...track.children].filter((c) => !c.hidden).length;
+    sec.classList.toggle('hidden', total === 0);
     bars.innerHTML = Array.from({ length: total })
       .map((_, i) => `<button type="button" class="offer-bar${i === 0 ? ' active' : ''}" data-offer-i="${i}" aria-label="${currentLang === 'ar' ? 'شريحة' : 'Slide'} ${i + 1}"></button>`)
       .join('');
@@ -1200,24 +1229,43 @@
       slider.dataset.offersWired = '1';
       slider.addEventListener('mouseenter', () => { offersPaused = true; });
       slider.addEventListener('mouseleave', () => { offersPaused = false; });
-      let startX = null, startY = null, dragging = false;
+      let startX = null, startY = null, dragging = false, moved = false, lockedH = false;
+      const trackEl = document.getElementById('offersTrack');
+      const endDrag = (e) => {
+        if (!dragging) return;
+        const dx = (e && e.clientX !== undefined && startX !== null) ? e.clientX - startX : 0;
+        dragging = false;
+        const wasH = lockedH;
+        startX = null; startY = null; lockedH = false;
+        trackEl.style.transition = '';
+        if (wasH && Math.abs(dx) > 45) goOffer(offersIndex + (dx > 0 ? -1 : 1), true);
+        else goOffer(offersIndex, true);
+        pauseOffersTemporarily();
+      };
       slider.addEventListener('pointerdown', (e) => {
-        startX = e.clientX; startY = e.clientY; dragging = true;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        startX = e.clientX; startY = e.clientY; dragging = true; moved = false; lockedH = false;
         offersPaused = true;
         clearTimeout(offersResumeTimer);
       });
-      slider.addEventListener('pointerup', (e) => {
+      slider.addEventListener('pointermove', (e) => {
         if (!dragging || startX === null) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        dragging = false; startX = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          const dir = dx > 0 ? -1 : 1;
-          goOffer(offersIndex + dir, true);
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (!lockedH && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          lockedH = true;
+          try { slider.setPointerCapture(e.pointerId); } catch (_) {}
         }
-        pauseOffersTemporarily();
+        if (lockedH) {
+          const w = slider.clientWidth || 1;
+          trackEl.style.transition = 'none';
+          trackEl.style.transform = `translateX(calc(${-offersIndex * 100}% + ${dx}px))`;
+          const maxI = [...trackEl.children].filter((c) => !c.hidden).length - 1;
+          void w; void maxI;
+        }
       });
-      slider.addEventListener('pointercancel', () => { dragging = false; startX = null; pauseOffersTemporarily(); });
+      slider.addEventListener('pointerup', endDrag);
+      slider.addEventListener('pointercancel', endDrag);
+      slider.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
       slider.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           e.preventDefault();
