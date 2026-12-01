@@ -1,5 +1,24 @@
 # Life Building site - Changelog
 
+## v25.10.10
+v25.10.10 - توحيد الايقونات + زوايا اهدأ + بطاقات عمودين / Unified icons, calmer radii, two-column cards
+
+طلب المستخدم: ايقونات متشابهة ومتناسقة مع التصميم، الصور والبطاقات اقل استدارة، وبطاقات صفحة المشروع في عمودين.
+User: consistent icons, less-rounded images/cards, two-column cards on phone.
+
+AR:
+- الايقونات: عائلة واحدة، سمك خط واحد (1.75)، احجام موحدة حسب الموضع (16 / 18 / 20).
+- الزوايا: تقليل نصف القطر في كل الموقع (8 / 12 / 14) بدل (10 / 16 / 22)، وتطبيقه على صفحة المشروع والنوافذ.
+- صفحة المشروع: السابق/التالي ومشروعات اخرى في عمودين على الموبايل.
+- المشاريع في الصفحة الرئيسية: عمودان على الموبايل.
+EN:
+- Icons: one family, one stroke weight (1.75), unified sizes by context (16/18/20).
+- Radii: site-wide scale reduced to 8/12/14 (was 10/16/22), applied to project page and sheets.
+- Project page: previous/next and other projects in two columns on phone.
+- Home projects grid: two columns on phone.
+
+Files: styles.css, theme.css (+ ?v=25.10.10 in 404/admin/careers/index/project.html)
+
 ## v25.10.9
 v25.10.9 - زر الموقع بجانب رقم الهاتف في كروت الفروع / Branch cards: pin beside phone
 

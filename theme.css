@@ -542,3 +542,51 @@ html[data-theme="dark"] .pj-infocard .pj-fact { background: none; border: 0; }
   .offer-actions { flex-wrap: nowrap; }
   .offer-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 10px; white-space: nowrap; justify-content: center; }
 }
+
+/* ==========================================================================
+   v25.10.10 - Unified icon system + calmer corner radii
+   ========================================================================== */
+/* Icons: one family (Lucide), one stroke weight, consistent sizes by context */
+.btn svg.lucide, .pj-btn svg.lucide, .cr-btn svg.lucide,
+.offer-actions svg.lucide, .hook-actions svg.lucide, .hero-cta svg.lucide {
+  width: 18px !important; height: 18px !important; stroke-width: 1.75 !important;
+  opacity: 1 !important; color: inherit;
+}
+.icon-only-btn svg.lucide, .pj-icon-btn svg.lucide, .pj-maplink svg.lucide {
+  width: 20px !important; height: 20px !important; stroke-width: 1.75 !important; opacity: 1 !important;
+}
+.branch-phone svg, .num-call-link svg, .num-wa-link svg, .pj-maploc svg,
+.offer-loc svg, .offer-kicker svg, .pj-hookline svg {
+  width: 16px !important; height: 16px !important; stroke-width: 1.75 !important;
+  opacity: 0.65 !important; color: var(--text-muted) !important;
+}
+.contact-icon-box svg { stroke-width: 1.75 !important; opacity: 1 !important; }
+
+/* Radii: calmer corners on big surfaces and images */
+.pj-cta { border-radius: 14px; }
+.pj-facts { border-radius: 12px; }
+#pjMap { border-radius: 12px; }
+.pj-gallery button { border-radius: 10px; }
+.pj-infocard { border-radius: 14px; }
+.topic-panel { border-radius: 16px 16px 0 0; }
+@media (min-width: 700px) { .topic-panel { border-radius: 16px; } }
+.topic-proj { border-radius: 12px; }
+.topic-proj img { border-radius: 10px; }
+
+/* v25.10.10b - two-column cards on phone: project page nav/more + home projects */
+@media (max-width: 760px) {
+  .pj-nextprev { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .pj-more { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pj-np { flex-direction: column; align-items: stretch; padding: 10px; gap: 8px; }
+  .pj-np img { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 8px; }
+  .pj-np b { font-size: 0.82rem; line-height: 1.5; }
+  .pj-np small { font-size: 0.7rem; }
+}
+@media (max-width: 560px) {
+  .projects-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .project-card { aspect-ratio: 3 / 4; height: auto; }
+  .project-body { padding: 10px 12px; }
+  .project-body h3 { font-size: 0.85rem; line-height: 1.45; }
+  .project-loc { font-size: 0.66rem; }
+  .project-hover-reveal, .project-slide-dots, .project-card-actions { display: none !important; }
+}
