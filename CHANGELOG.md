@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.9.8
+مراجعة شاملة وتطوير: ضغط gzip/br للواجهات، تحويل الصور AVIF/WebP مع بديل تلقائي، تقليل الخطوط، تحميل مؤجل للأيقونات، حماية /api/assistant من الضغط (طابور + 429 + Retry-After + بديل محلي بدون انقطاع)، رد 405 للطرق الخاطئة، الخدمات في 3 مجموعات مع صفحة كل الخدمات، قسم أسئلة شائعة مع FAQPage schema وLocalBusiness لكل فرع، تحسين نقاط سلايدر المشاريع، سهم فتح المشروع، تقليم ترويسة الإنجليزية، خريطة داكنة في الوضع الداكن، prefers-reduced-motion و:focus-visible، صفحة 404 بهوية الموقع وزر واتساب، شريط كيف بنختار في الوظائف، دردشة أهدأ: رسائل أقصر وزر واتساب واحد وروابط وسوم نظيفة، إجابة سعر بلا أسعار منشورة + استشارة مجانية، manifest وأيقونات PWA، meta لكل مشروع، وعدم اختراع أي بيانات.
+
 ## v25.9.7
 Final polish: real WhatsApp glyph and 40px social circles inside 44px hit areas; 52px main CTA buttons; consistent Western digits in rendered text (stored content and inputs unchanged); shared project/careers header source; optional career details folded; exact bundled photo dimensions; one shared /api/content request per page. Founder monogram contrast and dark upload guidance improved. Checked home/project/careers at 420 and 1280: no overflow, 65px headers, 160px brands, all touch targets at least 44px. No inquiry/application submitted.
 

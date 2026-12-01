@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /api/
 
-Sitemap: https://lifebuilding.com/sitemap.xml
+Sitemap: https://life-building.onrender.com/sitemap.xml

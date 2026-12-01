@@ -204,3 +204,13 @@ a.cr-back,.cr-chip,button.cr-chip,.cr-filter{min-height:44px;display:inline-flex
 .cr-brand{min-height:44px;display:inline-flex;align-items:center}
 .cr-nav .cr-btn{height:44px}
 .cr-icon-btn{height:44px;width:44px}
+
+/* v25.9.8: how-we-hire strip */
+.cr-how { padding-top: 8px; }
+.cr-how-title { font-size: 1.15rem; font-weight: 800; margin: 0 0 14px; text-align: center; }
+.cr-how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cr-how-step { background: var(--surface, #fff); border: 1px solid var(--border, #e6e9ef); border-radius: 16px; padding: 16px; text-align: center; }
+.cr-how-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #A61C20; color: #fff; font-weight: 800; margin-bottom: 8px; }
+.cr-how-step b { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+.cr-how-step p { margin: 0; font-size: 0.84rem; color: var(--text-muted, #5A6872); line-height: 1.7; }
+@media (max-width: 640px) { .cr-how-steps { grid-template-columns: 1fr; } .cr-how-step { display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; text-align: start; align-items: center; } .cr-how-num { grid-row: 1 / 3; margin: 0; } }

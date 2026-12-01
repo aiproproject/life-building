@@ -221,13 +221,9 @@ label:has(input[type=checkbox]){min-height:44px;display:flex;align-items:center;
 .brand{min-height:44px}
 .btn.btn-sm,.btn-fly-map{min-height:44px}
 .pj-maplink,.cr-btn.cr-btn-ghost{min-width:44px;justify-content:center}
-.project-slide-dot{position:relative}
-.project-slide-dot::after{content:'';position:absolute;inset:-20px -8px}
 .map-layers-fab{width:44px;height:44px}
 .num-call-link,.num-wa-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
 
-.project-slide-dot{box-sizing:content-box;padding:20px 14px;margin-inline:-6px;background-clip:content-box}
-.project-slide-dot::after{display:none}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:0;position:relative;cursor:pointer;flex:none;background:transparent;border:0}
 input[type=checkbox]::before{content:'';position:absolute;inset:11px;border:2px solid #A61C20;border-radius:6px;background:#fff}
 input[type=checkbox]:checked::before{background:#A61C20 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
@@ -235,8 +231,12 @@ input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px
 [data-theme="dark"] input[type=checkbox]::before{background:#1a1a1f;border-color:#FF7A7E}
 [data-theme="dark"] input[type=checkbox]:checked::before{background-color:#A61C20}
 .brand,.pj-brand,.cr-brand{width:160px;flex:none;justify-content:flex-start;overflow:visible}
-.project-slide-dot{padding:21px 14px}
 .social-icon-only,.branch-map-jump.icon-only-btn{width:44px;height:44px}
+
+/* dark theme: dim the light map tiles (OSM + ArcGIS light-gray base); satellite imagery stays natural */
+[data-theme="dark"] .leaflet-tile[src*="tile.openstreetmap.org"],
+[data-theme="dark"] .leaflet-tile[src*="World_Light_Gray"]{filter:brightness(.72) invert(1) contrast(2.4) hue-rotate(185deg) saturate(.35) brightness(.9)}
+[data-theme="dark"] .leaflet-container{background:#0f1418}
 .branch-phone{min-height:44px;display:inline-flex;align-items:center}
 .skip-link{min-height:44px}
 
@@ -382,3 +382,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px
 /* Keep upload guidance legible in the dark palette. */
 .cr-field .cr-upload span { color:var(--text-muted); }
 html[data-theme="dark"] .cr-field label > span { color:#FF7A7E; }
+
+/* v25.9.8: global accessibility on every page (theme.css loads site-wide) */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #A61C20;outline-offset:2px}

@@ -47,6 +47,13 @@
       founder_cta: 'تواصل مع المكتب',
       founder_hook: 'لو عندك حلم أرض أو بيت، احكيلنا عنه. هنسمعك الأول.',
       next_services: 'اكتشف خدماتنا', next_projects: 'شوف مشروعاتنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معانا', next_top: 'ارجع لأول الصفحة',
+      services_all: 'كل الخدمات', srv_cl_design: 'تصميم واستشارات', srv_cl_build: 'تنفيذ وتشطيبات', srv_cl_manage: 'إدارة وتراخيص',
+      faq_tag: 'أسئلة شائعة', faq_title: 'أسئلة بتتسأل كتير — وإجابات واضحة',
+      faq_q1: 'بتحسبوا تكلفة المشروع إزاي؟', faq_a1: 'مفيش أسعار جاهزة أو قائمة أسعار منشورة — كل مشروع بيتقدّر حسب نوعه ومساحته وتفاصيله. الاستشارة الأولى مجانية: ابعتلنا تفاصيل مشروعك من نموذج الطلب أو على واتساب وهنرد عليك بعرض مناسب.',
+      faq_q2: 'مدة التنفيذ بتاخد قد إيه؟', faq_a2: 'المدة بتختلف حسب حجم المشروع ونطاق الشغل. بنتفق معاك على جدول زمني واضح وبيتكتب في العقد قبل ما نبدأ.',
+      faq_q3: 'في ضمان على الشغل؟', faq_a3: 'شغلنا بيتم بعقود واضحة فيها بنود الضمان المتفق عليها لكل مشروع. اسأل مهندسينا عن تفاصيل ضمان مشروعك في الاستشارة المجانية.',
+      faq_q4: 'بتساعدوا في التراخيص؟', faq_a4: 'أيوه — التراخيص والمصالحات من ضمن خدماتنا. احكيلنا حالتك ومهندسينا يوضحولك الخطوات المطلوبة.',
+      invite_cta: 'جاهز تبدأ مشروعك؟ كلمنا',
       hook_tag: 'لماذا لايف بيلدنج',
       hook_title: 'نصمم. ننفذ. نشرف. ونسلّم بجودة عالية',
       hook_b1_t: 'تصميم ومخططات 3D قبل التنفيذ',
@@ -157,6 +164,13 @@
       founder_cta: 'Contact Office',
       founder_hook: 'If you are dreaming of a home or a piece of land, tell us about it. We will listen first.',
       next_services: 'Explore our services', next_projects: 'See our projects', next_map: 'Explore the map', next_contact: 'Start your project', next_top: 'Back to top',
+      services_all: 'All services', srv_cl_design: 'Design & Consulting', srv_cl_build: 'Construction & Finishing', srv_cl_manage: 'Management & Licensing',
+      faq_tag: 'FAQ', faq_title: 'Common questions, clear answers',
+      faq_q1: 'How is the project cost calculated?', faq_a1: 'There are no fixed published prices — every project is priced from its type, area and details. The first consultation is free: send your project details through the request form or WhatsApp and we will reply with a suitable offer.',
+      faq_q2: 'How long does execution take?', faq_a2: 'Duration depends on the project size and scope. We agree a clear timeline with you and it is written into the contract before we start.',
+      faq_q3: 'Is there a warranty on the work?', faq_a3: 'Our work is done under clear contracts that include the agreed warranty terms for each project. Ask our engineers about your project warranty during the free consultation.',
+      faq_q4: 'Do you help with licensing?', faq_a4: 'Yes — licensing and reconciliation is one of our services. Tell us your case and our engineers will explain the required steps.',
+      invite_cta: 'Ready to start your project? Talk to us',
       hook_tag: 'Why Life Building',
       hook_title: 'We design. We build. We supervise. We deliver quality.',
       hook_b1_t: '3D design and drawings before we build',
@@ -836,7 +850,7 @@
         ${stop.image ? `<img src="${esc(stop.image)}" alt="${esc(stop.title)}" loading="lazy" decoding="async" />` : ''}
         <div class="map-card-body">
           <span>${esc(stop.tag)}</span>
-          <h4>${esc(stop.title)}</h4>
+          <h3>${esc(stop.title)}</h3>
           <p>${esc(stop.subtitle)}</p>
           ${
             stop.kind === 'project'
@@ -1318,21 +1332,44 @@
     setTxt('srvFilterAllBtn', currentLang === 'ar' ? `الكل (${services.length})` : `All (${services.length})`);
     const servicesGrid = document.getElementById('servicesGrid');
     if (servicesGrid) {
-      servicesGrid.innerHTML = services
-        .map((srv, i) => {
-          const hidden = activeServiceFilter !== 'all' && srv.category !== activeServiceFilter ? ' hidden' : '';
-          return `
-            <div class="service-card reveal-up topic-card${hidden}" data-category="${esc(srv.category)}" data-topic="service" data-topic-id="${esc(srv.id)}" role="button" tabindex="0">
-              <div class="card-head-row">
-                <div class="card-lucide-box"><i data-lucide="${esc(srv.icon || 'compass')}" class="lucide-md"></i></div>
-                <span class="service-index">${String(i + 1).padStart(2, '0')}</span>
-              </div>
-              <h3>${esc(tObj(srv.title))}</h3>
-              <p>${esc(tObj(srv.desc))}</p>
-            </div>`;
+      // 12 services grouped in 3 calm clusters, 2 cards each; the full list lives in the "All services" sheet
+      servicesGrid.innerHTML = ['design', 'build', 'manage']
+        .map((k) => {
+          const items = services.filter((x) => srvCluster(x) === k);
+          if (!items.length) return '';
+          return `<div class="srv-cluster reveal-up" data-cluster="${k}">
+            <h3 class="srv-cluster-title"><span>${esc(dict['srv_cl_' + k] || '')}</span><small>${items.length}</small></h3>
+            <div class="srv-cluster-grid">
+              ${items.slice(0, 2).map((srv) => `
+              <div class="service-card topic-card" data-category="${esc(srv.category)}" data-topic="service" data-topic-id="${esc(srv.id)}" role="button" tabindex="0">
+                <div class="card-head-row">
+                  <div class="card-lucide-box"><i data-lucide="${esc(srv.icon || 'compass')}" class="lucide-md"></i></div>
+                </div>
+                <h4>${esc(tObj(srv.title))}</h4>
+                <p>${esc(tObj(srv.desc))}</p>
+              </div>`).join('')}
+            </div>
+          </div>`;
         })
         .join('');
     }
+
+    // FAQPage + LocalBusiness structured data, kept in sync with the visible content and language
+    try {
+      document.querySelectorAll('script[data-lb-seo]').forEach((x) => x.remove());
+      const mkLd = (o) => { const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.setAttribute('data-lb-seo', '1'); sc.textContent = JSON.stringify(o); document.head.appendChild(sc); };
+      mkLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [1, 2, 3, 4].map((n) => ({ '@type': 'Question', name: dict['faq_q' + n], acceptedAnswer: { '@type': 'Answer', text: dict['faq_a' + n] } })) });
+      (siteData?.branches || []).forEach((b) => {
+        mkLd({
+          '@context': 'https://schema.org', '@type': 'LocalBusiness',
+          name: 'Life Building | لايف بيلدنج — ' + tObj(b.badge || b.city),
+          url: location.origin + '/', image: location.origin + '/assets/images/og-preview.jpg',
+          telephone: b.phone || (siteData.contact && siteData.contact.primaryPhone) || '',
+          address: { '@type': 'PostalAddress', streetAddress: tObj(b.address), addressLocality: tObj(b.city), addressCountry: 'EG' },
+          ...(Number.isFinite(Number(b.lat)) && Number.isFinite(Number(b.lng)) ? { geo: { '@type': 'GeoCoordinates', latitude: Number(b.lat), longitude: Number(b.lng) } } : {})
+        });
+      });
+    } catch {}
 
     const estService = document.getElementById('estService');
     if (estService) {
@@ -1383,10 +1420,11 @@
                   )
                   .join('')}
                 <span class="project-badge">${esc(tObj(proj.badge))}</span>
+                <a class="project-open" href="/project/${encodeURIComponent(proj.id)}" aria-label="${esc(tObj(proj.title))}"><i data-lucide="${currentLang === 'ar' ? 'arrow-up-left' : 'arrow-up-right'}" class="lucide-sm"></i></a>
               </div>
               <div class="project-body">
                 <span class="project-loc"><i data-lucide="map-pin" class="lucide-xs"></i> ${esc(tObj(proj.location))}</span>
-                <h3>${esc(tObj(proj.title))}</h3>
+                <h3><a class="project-title-link" href="/project/${encodeURIComponent(proj.id)}">${esc(tObj(proj.title))}</a></h3>
                 ${firstCaption ? `<div class="project-slide-caption">${esc(firstCaption)}</div>` : ''}
                 ${
                   slides.length > 1
@@ -1576,7 +1614,7 @@
           return `
           <div class="branch-card reveal-up${''}">
             <span class="branch-badge">${esc(tObj(br.badge))}</span>
-            <h3>${esc(tObj(br.city))}</h3>
+            <h4>${esc(tObj(br.city))}</h4>
             <p class="branch-addr">${esc(tObj(br.address))}</p>
             <div class="branch-foot">
               <a href="tel:${esc(br.phone)}" class="branch-phone" dir="ltr">
@@ -1624,18 +1662,7 @@
     renderAll();
   });
 
-  // Filters
-  const servicePills = document.querySelectorAll('[data-service-filter]');
-  servicePills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      servicePills.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      activeServiceFilter = pill.dataset.serviceFilter;
-      document.querySelectorAll('.service-card').forEach((card) => {
-        card.classList.toggle('hidden', activeServiceFilter !== 'all' && card.dataset.category !== activeServiceFilter);
-      });
-    });
-  });
+  document.getElementById('servicesAllBtn')?.addEventListener('click', () => openServicesSheet());
 
   function applyProjectFilters() {
     document.querySelectorAll('.project-card').forEach((card) => {
@@ -1715,6 +1742,39 @@
     if (!keepHash && /^#(sector|service)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     if (back && document.contains(back)) back.focus();
   }
+  function srvCluster(srv) {
+    const t = String(((srv.title && srv.title.ar) || '') + ' ' + ((srv.title && srv.title.en) || '')).toLowerCase();
+    if (/تصميم|استشارات|استشارة|مساحة|لاندسكيب|design|consult|survey|landscape/.test(t)) return 'design';
+    if (/إدارة|ادارة|حصر|تراخيص|مصالحات|manage|quantit|licens|reconcil/.test(t)) return 'manage';
+    return 'build';
+  }
+
+  function openServicesSheet() {
+    const ar = currentLang === 'ar';
+    const dict = uiStrings[currentLang];
+    closeTopicSheet(true);
+    const el = document.createElement('div');
+    el.id = 'topicSheet'; el.className = 'topic-sheet';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', dict.services_all);
+    el.innerHTML = `<div class="topic-backdrop" data-topic-close></div>
+      <div class="topic-panel" dir="${ar ? 'rtl' : 'ltr'}">
+        <button type="button" class="topic-x" data-topic-close aria-label="${ar ? 'إغلاق' : 'Close'}"><i data-lucide="x" class="lucide-sm"></i></button>
+        <div class="topic-head"><div class="card-lucide-box"><i data-lucide="layout-grid" class="lucide-md"></i></div>
+          <div><small>${esc(dict.services_title || '')}</small><h3>${esc(dict.services_all)}</h3></div></div>
+        ${['design', 'build', 'manage'].map((k) => {
+          const items = (siteData?.services || []).filter((x) => srvCluster(x) === k);
+          if (!items.length) return '';
+          return `<h4 class="topic-sub">${esc(dict['srv_cl_' + k])}</h4>
+          <div class="topic-chips">${items.map((x) => `<button type="button" class="topic-chip" data-topic="service" data-topic-id="${esc(x.id)}">${esc(tObj(x.title))}</button>`).join('')}</div>`;
+        }).join('')}
+      </div>`;
+    document.body.appendChild(el);
+    document.body.classList.add('topic-open');
+    refreshLucide();
+    requestAnimationFrame(() => el.classList.add('open'));
+    el.querySelector('.topic-x').focus();
+  }
+
   function openTopicSheet(kind, id, opener) {
     const list = kind === 'sector' ? siteData?.sectors : siteData?.services;
     const item = (list || []).find((x) => x.id === id);

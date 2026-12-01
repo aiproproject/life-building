@@ -211,7 +211,8 @@ html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view) {
 }
 .brand-life { color: var(--ink); }
 .brand-building { color: var(--crimson); }
-.brand-sub { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+.brand-text { min-width: 0; }
+.brand-sub { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 112px; }
 
 .nav {
   display: flex;
@@ -581,7 +582,7 @@ html[dir="ltr"] .hero-overlay {
   color: var(--text-muted);
   opacity: 0.6;
 }
-.service-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+.service-card h3, .service-card h4 { font-size: 1.02rem; margin-bottom: 6px; }
 .service-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
 
 /* 4. Projects (Sleek Architectural Hover-Reveal Animation) */
@@ -686,22 +687,29 @@ html[dir="ltr"] .hero-overlay {
 .project-slide-dots {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 0;
+  margin-top: 2px;
 }
 .project-slide-dot {
-  width: 18px;
-  height: 4px;
-  border-radius: 999px;
+  width: 44px;
+  height: 44px;
   border: none;
-  background: rgba(255, 255, 255, 0.32);
+  background: transparent;
   cursor: pointer;
   padding: 0;
-  transition: width 0.3s ease, background 0.3s ease;
+  position: relative;
 }
-.project-slide-dot.active {
-  width: 32px;
+.project-slide-dot::before {
+  content: '';
+  position: absolute;
+  inset: 17px; /* visible dot: 10px; the button itself stays a 44px target */
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.project-slide-dot.active::before {
   background: var(--crimson);
+  transform: scale(1.3);
 }
 
 .project-body {
@@ -1073,7 +1081,7 @@ html[data-animations="off"] .project-hover-reveal {
 .map-card-inner img { width: 100%; height: 120px; object-fit: cover; }
 .map-card-body { padding: 14px 16px; }
 .map-card-body span { font-size: 0.74rem; font-weight: 800; color: var(--crimson); display: block; }
-.map-card-body h4 { font-size: 0.96rem; margin-block: 3px 5px; }
+.map-card-body h3 { font-size: 0.96rem; margin-block: 3px 5px; }
 .map-card-body p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px; }
 
 /* 6. Unified Contact, Planner & Branches Hub */
@@ -1273,7 +1281,7 @@ html[data-animations="off"] .project-hover-reveal {
   border-radius: 999px;
 }
 .branch-hq .branch-badge { background: var(--crimson-soft); color: var(--crimson); }
-.branch-card h3 { font-size: 0.92rem; }
+.branch-card h4 { font-size: 0.92rem; }
 .branch-addr { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; flex: 1; }
 .branch-foot {
   display: flex;
@@ -1658,7 +1666,7 @@ html[data-animations="off"] .project-hover-reveal {
   .sector-card p { font-size: 0.79rem; line-height: 1.5; }
   .service-card { padding: 14px; }
   .service-card .card-head-row { margin-bottom: 10px; }
-  .service-card h3 { font-size: 0.9rem; line-height: 1.35; }
+  .service-card h3, .service-card h4 { font-size: 0.9rem; line-height: 1.35; }
   .service-card p { font-size: 0.78rem; line-height: 1.5; }
   .gallery-item img { height: 150px; }
   .projects-grid, .form-row, .action-pair {
@@ -1669,7 +1677,7 @@ html[data-animations="off"] .project-hover-reveal {
     gap: 10px;
   }
   .branch-card { padding: 12px; }
-  .branch-card h3 { font-size: 0.84rem; }
+  .branch-card h4 { font-size: 0.84rem; }
   .branch-addr { font-size: 0.74rem; }
   .branch-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
   /* Mobile Map: Clean 2-column grid of stops above the map */
@@ -1974,7 +1982,7 @@ html[dir="ltr"] .service-card::before { --start: left; }
   }
   .service-card .service-index { display: none; }
   .service-card .card-lucide-box { width: 40px; height: 40px; border-radius: var(--radius-sm); }
-  .service-card h3 { grid-column: 2; font-size: 0.92rem; margin: 0 0 2px; line-height: 1.35; }
+  .service-card h3, .service-card h4 { grid-column: 2; font-size: 0.92rem; margin: 0 0 2px; line-height: 1.35; }
   .service-card p { grid-column: 2; font-size: 0.79rem; line-height: 1.55; margin: 0; }
 
   .sector-card {
@@ -2007,8 +2015,7 @@ html[dir="ltr"] .service-card::before { --start: left; }
   .project-card-actions { gap: 8px; }
   .project-card-actions .btn,
   .project-card-actions .btn-fly-map { flex: 1 1 0; min-width: 0; justify-content: center; font-size: 0.8rem; padding-inline: 8px; }
-  .project-slide-dots { gap: 5px; }
-  .project-slide-dot { width: 16px; height: 3px; }
+
   .project-body { padding: 12px 14px; }
   .project-body h3 { font-size: 0.98rem; }
   .project-loc { font-size: 0.72rem; }
@@ -2020,7 +2027,7 @@ html[dir="ltr"] .service-card::before { --start: left; }
   /* Branches */
   .branches-full-grid { grid-template-columns: 1fr; gap: 8px; }
   .branch-card { padding: 12px 14px; border-radius: var(--radius-md); }
-  .branch-card h3 { font-size: 0.9rem; }
+  .branch-card h4 { font-size: 0.9rem; }
   .branch-addr { font-size: 0.76rem; }
   .branch-foot { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
 
@@ -2486,3 +2493,36 @@ html[dir="rtl"] .founder-qmark { transform: scaleX(-1); }
 #contactChannelsList .contact-item:hover { border-color: var(--border); box-shadow: none; }
 .num-ico { display: inline-flex; align-items: center; justify-content: center; padding-inline: 9px; cursor: default; }
 .contact-icon-box { width: 40px; height: 40px; }
+
+/* ===== v25.9.8 ===== */
+/* Services: 3 calm clusters, 2 cards each */
+.srv-cluster { margin-bottom: 26px; grid-column: 1 / -1; }
+.srv-cluster:last-of-type { margin-bottom: 0; }
+.srv-cluster-title { display: flex; align-items: baseline; gap: 10px; font-size: 1.06rem; font-weight: 800; margin: 0 0 12px; color: var(--ink); }
+.srv-cluster-title small { font-size: 0.74rem; font-weight: 700; color: var(--crimson); background: rgba(166,28,32,.08); border-radius: 999px; padding: 2px 9px; }
+.srv-cluster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 700px) { .srv-cluster-grid { grid-template-columns: 1fr; } }
+.services-all-btn { flex-shrink: 0; min-height: 44px; }
+
+/* FAQ */
+.faq-list { display: grid; gap: 10px; max-width: 780px; margin-inline: auto; }
+.faq-item { background: var(--surface, #fff); border: 1px solid var(--border, #e6e9ef); border-radius: 16px; overflow: hidden; }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; padding: 16px 18px; font-weight: 700; font-size: 0.98rem; list-style: none; min-height: 44px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .faq-chev { transition: transform .2s ease; flex: none; color: var(--crimson); }
+.faq-item[open] summary .faq-chev { transform: rotate(180deg); }
+.faq-item p { margin: 0; padding: 0 18px 16px; color: var(--text-muted); font-size: 0.92rem; line-height: 1.8; }
+
+/* gentle invitation pill + compact back-to-top */
+.invite-cta { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.invite-pill { display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding-inline: 26px; border-radius: 999px; background: var(--crimson); color: #fff; font-weight: 800; font-size: 1rem; text-decoration: none; box-shadow: 0 10px 26px rgba(166,28,32,.28); transition: transform .2s ease, box-shadow .2s ease; }
+.invite-pill:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(166,28,32,.34); }
+[dir="ltr"] .invite-arrow { transform: scaleX(-1); }
+.top-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border, #e6e9ef); color: var(--text-muted); background: var(--surface, #fff); text-decoration: none; transition: color .2s, border-color .2s; }
+.top-icon:hover { color: var(--crimson); border-color: var(--crimson); }
+
+/* project card affordance: always-visible corner arrow + linked title */
+.project-open { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(16,20,24,.55); color: #fff; text-decoration: none; backdrop-filter: blur(4px); transition: background .2s ease, transform .2s ease; }
+.project-open:hover { background: var(--crimson); transform: scale(1.06); }
+.project-title-link { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; margin-block: -7px; }
+.project-title-link:hover { color: var(--crimson); text-decoration: underline; text-underline-offset: 3px; }

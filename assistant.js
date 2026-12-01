@@ -9,14 +9,14 @@
   const T = {
     ar: {
       title: 'مساعد لايف بيلدنج', sub: 'اسألني عن خدماتنا ومشاريعنا ووظائفنا', ph: 'اكتب سؤالك هنا', send: 'إرسال', close: 'إنهاء المحادثة', min: 'تصغير', open: 'افتح المساعد',
-      hi: 'أهلاً بيك في لايف بيلدنج. أقدر أساعدك في معلومات عن خدماتنا ومشاريعنا والوظائف وطرق التواصل. تحب تسأل عن إيه؟',
+      hi: 'أهلاً بيك في لايف بيلدنج. أساعدك في خدماتنا ومشاريعنا والوظايف وطرق التواصل — والاستشارة الأولى مجانية. تحب تسأل عن إيه؟',
       chips: ['إيه خدماتكم؟', 'ورّيني مشاريعكم', 'عايز أبعت طلب', 'في وظايف متاحة؟'],
       view: 'شوف المشروع', wa: 'واتساب', call: 'اتصال', contactUs: 'تواصل معانا', inq: 'ابعت استفسار', lead: 'سجّل طلبك', cancel: 'إلغاء', skip: 'تخطي', confirm: 'تأكيد وإرسال', attach: 'إرفاق ملفات', noFiles: 'من غير ملفات', edit: 'ابدأ من جديد',
       L: { name: 'اسمك إيه؟', phone: 'رقم موبايلك للتواصل؟ (واتساب لو أمكن)', badPhone: 'الرقم مش واضح. اكتبه بالأرقام فقط، مثال: 01012345678', badName: 'اكتب اسمك بشكل واضح (حرفين على الأقل).', service: 'محتاج إيه بالظبط؟', loc: 'المشروع فين؟ (المدينة أو المنطقة)', area: 'المساحة التقريبية بالمتر؟ (أرقام فقط)', badArea: 'اكتب المساحة بالأرقام فقط، أو اضغط تخطي.', extra: 'تحب تقول لنا إيه في الرسالة؟ (الميزانية، الموعد المتوقع، احتياجك بالتفصيل)', files: 'عندك صور أو مخططات؟ (PDF, صور, DWG, ZIP, DOCX، لحد 8 ملفات، 50MB إجمالي)', sum: 'ده ملخص طلبك (هيتبعت معاه ملخص محادثتنا):', ok: 'تمام، الطلب اتبعت لفريق لايف بيلدنج وهنكلمك قريب. شكراً ليك.', fail: 'الطلب ماتبعتش. بياناتك محفوظة هنا، جرّب تاني أو ابعته على واتساب.', failFile: 'الملف ده نوعه مش مدعوم أو فيه مشكلة.', failRate: 'طلبات كتير في وقت قصير. استنى كام دقيقة وجرّب تاني.', failNet: 'مشكلة في الاتصال.', okNoFiles: 'الطلب اتبعت من غير الملفات (', okNoFiles2: '). ابعتلنا الملفات على واتساب وهنكمل.', retry: 'جرّب تاني', noFilesSend: 'ابعت من غير ملفات', big: 'الملف كبير أو نوعه مش مدعوم.', n: 'الاسم', p: 'الموبايل', s: 'الخدمة', lc: 'الموقع', ar: 'المساحة', ex: 'تفاصيل', fl: 'ملفات', svc: ['تصميم معماري', 'تنفيذ وبناء', 'تشطيبات', 'إشراف هندسي', 'استشارة هندسية', 'حاجة تانية'], tag: 'طلب من مساعد الموقع' }, err: 'المساعد مش متاح دلوقتي. ممكن تكلمنا على واتساب ونرد عليك بسرعة.', rate: 'الأسئلة كتير دلوقتي، جرّب بعد شوية أو كلمنا على واتساب.'
     },
     en: {
       title: 'Life Building Assistant', sub: 'Ask about our services, projects and jobs', ph: 'Type your question', send: 'Send', close: 'End chat', min: 'Minimize', open: 'Open assistant',
-      hi: 'Welcome to Life Building. I can help with our services, projects, jobs and how to reach us. What would you like to know?',
+      hi: 'Welcome to Life Building. I can help with our services, projects and jobs — and the first consultation is free. What would you like to know?',
       chips: ['What are your services?', 'Show me your projects', 'I want to send a request', 'Any open jobs?'],
       view: 'View project', wa: 'WhatsApp', call: 'Call', contactUs: 'Contact us', inq: 'Send an inquiry', lead: 'Request a quote', cancel: 'Cancel', skip: 'Skip', confirm: 'Confirm and send', attach: 'Attach files', noFiles: 'No files', edit: 'Start over',
       L: { name: 'What is your name?', phone: 'Your mobile number? (WhatsApp if possible)', badPhone: 'That number looks wrong. Digits only, e.g. 01012345678', badName: 'Please type your name (2 letters at least).', service: 'What do you need?', loc: 'Where is the project? (city or area)', area: 'Approximate area in m2? (digits only)', badArea: 'Digits only please, or tap Skip.', extra: 'What would you like to tell us? (budget, expected timing, what you need in detail)', files: 'Any photos or drawings? (PDF, images, DWG, ZIP, DOCX, up to 8 files, 50MB total)', sum: 'Here is your request (a summary of our chat is sent with it):', ok: 'Done. Your request was sent to the Life Building team and we will contact you soon. Thank you.', fail: 'The request was not sent. Your details are kept here, try again or use WhatsApp.', failFile: 'This file type is not supported or the file is damaged.', failRate: 'Too many requests in a short time. Please wait a few minutes and try again.', failNet: 'Connection problem.', okNoFiles: 'Your request was sent without the files (', okNoFiles2: '). Please send them on WhatsApp and we will continue.', retry: 'Try again', noFilesSend: 'Send without files', big: 'File is too large or not supported.', n: 'Name', p: 'Mobile', s: 'Service', lc: 'Location', ar: 'Area', ex: 'Details', fl: 'Files', svc: ['Architectural design', 'Construction', 'Finishing', 'Engineering supervision', 'Consultation', 'Something else'], tag: 'Request from website assistant' }, err: 'The assistant is unavailable right now. Please reach us on WhatsApp and we will reply quickly.', rate: 'Too many questions right now. Please try again shortly or message us on WhatsApp.'
@@ -36,7 +36,7 @@
     d.className = 'lba-m ' + (role === 'user' ? 'me' : 'bot');
     const valid = []; const seenL = new Set();
     (links || []).forEach((l) => { if (/^[A-Za-z0-9_-]{1,40}$/.test(String(l.id)) && !seenL.has(l.id) && String(l.title || '').trim()) { seenL.add(l.id); valid.push({ id: String(l.id), title: String(l.title).trim().slice(0, 80) }); } });
-    const mkTag = (l, label) => { const a = document.createElement('a'); a.className = 'lba-tag'; a.href = '/project/' + encodeURIComponent(l.id); a.textContent = label; return a; };
+    const mkTag = (l, label, inline) => { const a = document.createElement('a'); a.className = inline ? 'lba-link' : 'lba-tag'; a.href = '/project/' + encodeURIComponent(l.id); a.textContent = label; return a; };
     const used = new Set();
     const addPlain = (chunk) => {
       String(chunk).split(/(\/careers\b|https?:\/\/[^\s]+)/g).forEach((p) => {
@@ -55,7 +55,7 @@
       let last = 0, m;
       while ((m = re.exec(rest))) {
         const l = valid.find((x) => x.title === m[1]); if (!l) continue;
-        addPlain(rest.slice(last, m.index)); d.appendChild(mkTag(l, l.title)); used.add(l.id); last = m.index + m[0].length;
+        addPlain(rest.slice(last, m.index)); d.appendChild(mkTag(l, l.title, true)); used.add(l.id); last = m.index + m[0].length;
       }
       rest = rest.slice(last);
     }
@@ -82,14 +82,8 @@
     const row = document.createElement('div');
     row.className = 'lba-inline-actions' + (strong ? ' lba-strong' : '');
     const mk = (cls, label, href, ext) => { const x = document.createElement('a'); x.className = cls; x.textContent = label; x.href = href; if (ext) { x.target = '_blank'; x.rel = 'noopener noreferrer'; } return x; };
+    // one clear CTA (WhatsApp) keeps the panel calm; the contact form is one scroll away
     row.appendChild(mk('lba-wa', t.wa, 'https://wa.me/' + waNumber, true));
-    if (callNumber) row.appendChild(mk('lba-call', t.call, 'tel:' + callNumber, false));
-    const inq = mk('lba-inq', t.contactUs, '/#contact', false);
-    inq.addEventListener('click', (e) => {
-      panel.classList.remove('lba-open'); try { sessionStorage.removeItem('lba_open'); } catch {} fab.style.display = '';
-      if (location.pathname === '/') { e.preventDefault(); const el = document.getElementById('contact'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-    row.appendChild(inq);
     msgsEl.appendChild(row);
     syncActions();
     msgsEl.scrollTop = msgsEl.scrollHeight;
@@ -108,13 +102,6 @@
     const mk = (cls, label, href, ext) => { const x = document.createElement('a'); x.className = cls; x.textContent = label; x.href = href; if (ext) { x.target = '_blank'; x.rel = 'noopener noreferrer'; } return x; };
     const wa = mk('lba-wa', t.wa, 'https://wa.me/' + waNumber, true);
     const items = [wa];
-    if (callNumber) items.push(mk('lba-call', t.call, 'tel:' + callNumber, false));
-    const inq = mk('lba-inq', t.contactUs, '/#contact', false);
-    inq.addEventListener('click', (e) => {
-      panel.classList.remove('lba-open'); try { sessionStorage.removeItem('lba_open'); } catch {} fab.style.display = '';
-      if (location.pathname === '/') { e.preventDefault(); const el = document.getElementById('contact'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-    items.push(inq);
     handoffEl.append(...items);
     handoffEl.classList.add('lba-show');
     handoffEl.classList.toggle('lba-strong', Boolean(show));
@@ -230,11 +217,12 @@
   function intentOf(text) {
     const q = String(text || '').toLowerCase();
     if (/وظ\S{0,3}ف|شغل|توظيف|تقديم|job|career|hiring|vacanc|apply|cv/.test(q)) return 'jobs';
+    if (/سعر|اسعار|أسعار|تكلف|بكام|price|cost|estimate|how much/.test(q)) return 'price';
     if (projectMatch(q).length) return 'projmatch';
     if (/مشروع|مشاريع|أعمال|اعمال|project|portfolio|work/.test(q)) return 'projects';
     if (/خدم|service|تصميم|تشطيب|إشراف|اشراف|design|finishing|supervis/.test(q)) return 'services';
     if (/قطاع|sector/.test(q)) return 'sectors';
-    if (/طلب|عرض سعر|سعر|اسعار|أسعار|تكلف|quote|price|cost|request|estimate|معاينة/.test(q)) return 'request';
+    if (/طلب|عرض سعر|quote|request|معاينة/.test(q)) return 'request';
     if (/فرع|فروع|branch|اسكندر|إسكندر|alexandria|مقر|عنوان|address|headquarter|فين|where are you|located/.test(q)) return 'branches';
     if (/تواصل|رقم|تليفون|موبايل|واتس|اتصال|عنوان|فرع|فروع|contact|phone|call|whatsapp|address|branch|location|email/.test(q)) return 'contact';
     return 'general';
@@ -243,8 +231,11 @@
     const ar = lang() === 'ar';
     const c = siteC || {};
     if (intent === 'services') {
-      const l = (c.services || []).map((x) => tr2(x.title)).filter(Boolean);
-      return { reply: (ar ? 'خدماتنا: ' : 'Our services: ') + l.join(ar ? '، ' : ', ') + (ar ? '.\nاضغط على أي خدمة في الصفحة تشوف مشروعاتها وتفاصيلها.' : '.\nTap any service on the page to see its projects and details.'), links: [] };
+      const n = ((c.services || []).map((x) => tr2(x.title)).filter(Boolean)).length;
+      return { reply: ar ? 'خدماتنا ' + n + ' خدمة في 3 مجموعات: تصميم واستشارات، تنفيذ وتشطيبات، وإدارة مشروعات وتراخيص. اضغط أي خدمة في الصفحة تشوف تفاصيلها.' : 'We offer ' + n + ' services in 3 groups: design & consulting, construction & finishing, and project management & licensing. Tap any service on the page for details.', links: [] };
+    }
+    if (intent === 'price') {
+      return { reply: ar ? 'مش بننشر أسعار جاهزة — كل مشروع بيتقدّر حسب تفاصيله. الاستشارة الأولى مجانية: سجّل طلبك أو ابعتلنا على واتساب وهنرد عليك.' : 'We do not publish fixed prices — every project is priced from its own details. The first consultation is free: send a request or message us on WhatsApp and we will reply.', links: [], lead: true };
     }
     if (intent === 'sectors') {
       const l = (c.sectors || []).map((x) => tr2(x.title)).filter(Boolean);
@@ -297,7 +288,7 @@
   async function ask(text) {
     if (lead && text.trim()) { leadInput(text); return; }
     if (busy || !text.trim()) return;
-    { const it = intentOf(text); if (['branches', 'projmatch', 'jobs', 'services', 'sectors'].includes(it) && text.trim().split(/\s+/).length <= 6) { chipsEl.style.display = 'none'; addMsg('user', text); history.push({ role: 'user', content: text }); save(); await answerLocally(text, it); return; } }
+    { const it = intentOf(text); if (['branches', 'projmatch', 'jobs', 'services', 'sectors', 'price'].includes(it) && text.trim().split(/\s+/).length <= 6) { chipsEl.style.display = 'none'; addMsg('user', text); history.push({ role: 'user', content: text }); save(); await answerLocally(text, it); return; } }
     busy = true; sendBtn.disabled = true;
     chipsEl.style.display = 'none';
     addMsg('user', text);
@@ -442,6 +433,14 @@
     msgsEl = panel.querySelector('.lba-msgs'); chipsEl = panel.querySelector('.lba-chips'); handoffEl = panel.querySelector('.lba-handoff');
     input = panel.querySelector('input'); sendBtn = panel.querySelector('.lba-send'); sendBtn.innerHTML = svgSend;
     document.body.append(fab, panel);
+    // dim and shrink the robot while the visitor is scrolling so it never covers the text
+    let dimT = null;
+    window.addEventListener('scroll', () => {
+      if (!fab || fab.style.display === 'none') return;
+      fab.classList.add('lba-dim');
+      clearTimeout(dimT);
+      dimT = setTimeout(() => fab.classList.remove('lba-dim'), 700);
+    }, { passive: true });
     render();
     const minP = () => { try { sessionStorage.removeItem('lba_open'); } catch {} panel.classList.remove('lba-open'); fab.style.display = ''; fab.classList.add('lba-has'); fab.focus(); };
     const endP = () => { try { sessionStorage.removeItem('lba_open'); } catch {} history = []; save(); leadCancel(); panel.classList.remove('lba-open'); fab.style.display = ''; fab.classList.remove('lba-has'); render(); };

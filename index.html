@@ -6,9 +6,9 @@
   <title id="pageTitle">لايف بيلدنج للاستشارات الهندسية والتطوير</title>
   <meta id="pageMetaDesc" name="description" content="لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات." />
   <meta name="theme-color" content="#A61C20" />
-  <script src="/theme-boot.js?v=25.9.7"></script>
-  <script src="/assets/icons-inline.js?v=25.9.7"></script>
-  <script defer src="/theme.js?v=25.9.7"></script>
+  <script src="/theme-boot.js?v=25.9.8"></script>
+  <script defer src="/assets/icons-inline.js?v=25.9.8"></script>
+  <script defer src="/theme.js?v=25.9.8"></script>
   <link rel="canonical" href="https://life-building.onrender.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -31,21 +31,22 @@
   <meta name="twitter:image" content="https://life-building.onrender.com/assets/images/og-preview.jpg" />
 
   <link id="siteFavicon" rel="icon" href="assets/images/logo-mark.svg" />
-  <link rel="apple-touch-icon" href="assets/images/real/cover-official.jpg" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://tile.openstreetmap.org" />
   <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" fetchpriority="high" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.9.7" />
-  <link rel="stylesheet" href="styles.css?v=25.9.7" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.9.8" />
+  <link rel="stylesheet" href="styles.css?v=25.9.8" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"Life Building | لايف بيلدنج","alternateName":"لايف بيلدنج للاستشارات الهندسية والتطوير","url":"https://life-building.onrender.com/","logo":"https://life-building.onrender.com/assets/images/logo-mark.svg","image":"https://life-building.onrender.com/assets/images/og-preview.jpg","foundingDate":"2012","email":"lifebuilding@consultant.com","telephone":"+201065188153","areaServed":"EG","sameAs":["https://www.facebook.com/lifebuilding6/","https://www.instagram.com/lifebuilding2012/"],
   "address":{"@type":"PostalAddress","streetAddress":"Al-Ordoneya, next to Etris Ceramics","addressLocality":"10th of Ramadan City","addressRegion":"Sharqia","addressCountry":"EG"},
   "geo":{"@type":"GeoCoordinates","latitude":30.2912,"longitude":31.7419}}
   </script>
   <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
-  <link rel="stylesheet" href="/theme.css?v=25.9.7" />
+  <link rel="stylesheet" href="/theme.css?v=25.9.8" />
 </head>
 <body>
   <a href="#hero" class="skip-link">تخطي إلى المحتوى / Skip to content</a>
@@ -244,12 +245,7 @@
           </span>
           <h2 id="servicesMainTitle" class="section-title" data-i18n="services_title"></h2>
         </div>
-        <div class="filter-pills" role="tablist">
-          <button class="filter-pill active" id="srvFilterAllBtn" data-service-filter="all"></button>
-          <button class="filter-pill" data-service-filter="design" data-i18n="filter_design"></button>
-          <button class="filter-pill" data-service-filter="execution" data-i18n="filter_exec"></button>
-          <button class="filter-pill" data-service-filter="infra" data-i18n="filter_infra"></button>
-        </div>
+        <button type="button" class="btn btn-secondary services-all-btn" id="servicesAllBtn"><i data-lucide="layout-grid" class="lucide-xs"></i> <span data-i18n="services_all"></span></button>
       </div>
       <div class="services-grid" id="servicesGrid"></div>
       <div class="next-cta reveal-up"><a class="next-link" href="#projects"><span data-i18n="next_projects"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
@@ -374,6 +370,40 @@
   </section>
 
   <!-- 6. Unified Contact, Project Planner & Branches Hub -->
+  <!-- Frequently asked questions -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header-row reveal-up">
+        <div>
+          <span class="section-tag">
+            <i data-lucide="message-circle-question" class="lucide-xs"></i>
+            <span data-i18n="faq_tag">أسئلة شائعة</span>
+          </span>
+          <h2 class="section-title" data-i18n="faq_title"></h2>
+        </div>
+      </div>
+      <div class="faq-list reveal-up">
+        <details class="faq-item">
+          <summary><span data-i18n="faq_q1"></span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
+          <p data-i18n="faq_a1"></p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq_q2"></span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
+          <p data-i18n="faq_a2"></p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq_q3"></span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
+          <p data-i18n="faq_a3"></p>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="faq_q4"></span><i data-lucide="chevron-down" class="lucide-xs faq-chev"></i></summary>
+          <p data-i18n="faq_a4"></p>
+        </details>
+      </div>
+      <div class="next-cta reveal-up"><a class="next-link" href="#contact"><span data-i18n="next_contact"></span><i data-lucide="arrow-down" class="lucide-xs"></i></a></div>
+    </div>
+  </section>
+
   <section class="section section-alt" id="contact">
     <div class="container">
       <div class="contact-hub-grid">
@@ -522,14 +552,17 @@
       <!-- Full-Width Balanced 4-Column Branches Row -->
       <div class="branches-full-wrap reveal-up" id="branches">
         <div class="branches-full-head">
-          <h4 class="branches-mini-title">
+          <h3 class="branches-mini-title">
             <i data-lucide="map-pinned" class="lucide-xs"></i>
             <span data-i18n="branches_tag">فروعنا وانتشارنا</span>
-          </h4>
+          </h3>
         </div>
         <div class="branches-full-grid" id="branchesGrid"></div>
       </div>
-      <div class="next-cta reveal-up"><a class="next-link" href="#hero"><span data-i18n="next_top"></span><i data-lucide="arrow-up" class="lucide-xs"></i></a></div>
+      <div class="next-cta invite-cta reveal-up">
+        <a class="invite-pill" href="#contact"><i data-lucide="sparkles" class="lucide-xs"></i><span data-i18n="invite_cta"></span><i data-lucide="arrow-left" class="lucide-xs invite-arrow"></i></a>
+        <a class="top-icon" href="#hero" aria-label="Back to top"><i data-lucide="arrow-up" class="lucide-xs"></i></a>
+      </div>
     </div>
   </section>
 
@@ -605,8 +638,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script defer src="app.js?v=25.9.7"></script>
-  <link rel="stylesheet" href="/assistant.css?v=25.9.7" />
-  <script defer src="/assistant.js?v=25.9.7"></script>
+  <script defer src="app.js?v=25.9.8"></script>
+  <link rel="stylesheet" href="/assistant.css?v=25.9.8" />
+  <script defer src="/assistant.js?v=25.9.8"></script>
 </body>
 </html>

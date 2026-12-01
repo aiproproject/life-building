@@ -60,6 +60,25 @@
     slides = slidesOf(p);
     const title = tr(p.title);
     document.title = `${title} — ${tr(data.settings?.brandName, 'LIFE BUILDING')}`;
+    // Per-project SEO/social meta (SPA page: update tags after render)
+    const pageDesc = tr(p.summary) || document.title;
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', pageDesc);
+    const projectUrl = `${location.origin}/project/${encodeURIComponent(id)}`;
+    [['meta[name="description"]', pageDesc], ['meta[property="og:title"]', document.title], ['meta[property="og:description"]', pageDesc], ['meta[property="og:url"]', projectUrl], ['meta[name="twitter:title"]', document.title], ['meta[name="twitter:description"]', pageDesc]].forEach(([sel, val]) => {
+      const el = document.querySelector(sel);
+      if (el) el.setAttribute('content', val);
+    });
+    if (slides[0] && slides[0].image) {
+      const absImg = new URL(img(slides[0].image), location.origin).href;
+      ['meta[property="og:image"]', 'meta[name="twitter:image"]'].forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el) el.setAttribute('content', absImg);
+      });
+    }
+    let canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) { canon = document.createElement('link'); canon.setAttribute('rel', 'canonical'); document.head.appendChild(canon); }
+    canon.setAttribute('href', projectUrl);
     const country = p.country ? tr(p.country) : T[lang] === L && lang === 'ar' ? 'مصر' : 'Egypt';
     const facts = [
       [L.country, country], [L.cat, L.cats[p.category] || tr(p.badge)],

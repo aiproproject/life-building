@@ -81,9 +81,10 @@
 .lba-chips-in { background: transparent !important; padding: 2px 0 0 !important; border: 0 !important; }
 .lba-msgs { justify-content: flex-start; }
 
-.lba-link { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
-.lba-link::before { content: '\2190 '; }
-[dir="ltr"] .lba-link::before, html[lang="en"] .lba-link::before { content: '\2192 '; }
+/* v25.9.8: project mentions inside chat text are inline links that wrap with the sentence */
+.lba-link { color: #A61C20; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+.lba-link:hover { text-decoration-thickness: 2px; }
+[data-theme="dark"] .lba-link { color: #ff9ea1; }
 
 .lba-tag { display: inline-flex; align-items: center; gap: 4px; margin: 0 2px; padding: 1px 9px; border-radius: 999px; background: rgba(166,28,32,.09); color: #A61C20 !important; border: 1px solid rgba(166,28,32,.25); font-weight: 700; font-size: .84rem; text-decoration: none !important; line-height: 1.7; }
 .lba-tag::after { content: '\2197'; font-size: .72rem; opacity: .8; }
@@ -114,3 +115,6 @@
 
 .lba-chips:not(.lba-chips-in){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .lba-chips:not(.lba-chips-in) .lba-chip{white-space:nowrap;flex:none}
+
+/* v25.9.8: calm FAB while scrolling */
+.lba-fab.lba-dim:not(.lba-drag){opacity:.45;transform:scale(.78)}
