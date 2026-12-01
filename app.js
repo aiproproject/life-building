@@ -44,6 +44,7 @@
       nav_contact: 'تواصل معنا',
       nav_careers: 'الوظائف',
       nav_cta: 'ابدأ مشروعك',
+      hub_kicker: 'عروض وباقات', hub_title: 'عروضنا', hub_text: 'تابع أحدث عروض وباقات لايف بيلدنج في مكان واحد.', hub_btn: 'شاهد العروض', hub_wa: 'واتساب',
       offers_tag: 'عروض وباقات',
       offers_title: 'عروض وباقات التشطيبات',
       founder_cta: 'تواصل مع المكتب',
@@ -66,8 +67,8 @@
       hook_b2_s: 'بنود مكتوبة ومراحل دفع محددة، لا مفاجآت',
       hook_b3_t: 'إشراف هندسي ميداني',
       hook_b3_s: 'مهندس متابع في الموقع حتى التسليم',
-      hook_cta: 'احجز استشارة مجانية',
-      hook_cta2: 'شاهد مشاريعنا',
+      hook_cta: 'احجز استشارة',
+      hook_cta2: 'مشاريعنا',
       hook_visitors: 'زائر للموقع',
       footer_visits: 'زائر',
       sectors_tag: 'قطاعاتنا',
@@ -167,6 +168,7 @@
       nav_contact: 'Contact',
       nav_careers: 'Careers',
       nav_cta: 'Start Project',
+      hub_kicker: 'Offers & Packages', hub_title: 'Our Offers', hub_text: 'Follow the latest Life Building offers and packages in one place.', hub_btn: 'View offers', hub_wa: 'WhatsApp',
       offers_tag: 'Offers & Packages',
       offers_title: 'Finishing Packages & Offers',
       founder_cta: 'Contact Office',
@@ -189,7 +191,7 @@
       hook_b2_s: 'Written terms and fixed payment milestones, no surprises',
       hook_b3_t: 'On-site engineering supervision',
       hook_b3_s: 'An engineer on site with you until handover',
-      hook_cta: 'Book a free consultation',
+      hook_cta: 'Book a consultation',
       hook_cta2: 'See our projects',
       hook_visitors: 'visitors so far',
       footer_visits: 'visitors',
@@ -1159,6 +1161,8 @@
     const sliderCfg = (siteData && siteData.sliderConfig) || {};
     const cfgShowWhy = sliderCfg.showWhy !== false;
     const cfgProjCount = sliderCfg.autoProjects === false ? 0 : Math.max(0, Math.min(6, Number.isFinite(Number(sliderCfg.projectCount)) ? Number(sliderCfg.projectCount) : 3));
+    const hubWa = track.querySelector('[data-hub-wa]');
+    if (hubWa) hubWa.href = `https://wa.me/${(((siteData && siteData.contact) || {}).whatsappNumber || '201065188153').replace(/\D/g, '')}`;
     const whySlide = track.querySelector('.offer-slide-why');
     if (whySlide) whySlide.hidden = !cfgShowWhy;
     const waNumOffers = (((siteData && siteData.contact) || {}).whatsappNumber || '201065188153').replace(/\D/g, '');

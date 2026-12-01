@@ -182,3 +182,21 @@ html[data-theme="dark"] .pj-infocard .pj-topic{border-color:var(--bd);color:#FF9
 .of-actions .pj-btn { flex: 1 1 0; justify-content: center; height: 46px; }
 .of-actions .pj-btn span { display: inline !important; }
 .of-back { color: var(--crimson); font-weight: 700; text-decoration: none; }
+
+/* v25.10.15 - offers list page */
+.ofl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 24px; }
+.ofl-card { display: flex; flex-direction: column; background: var(--surface, #fff); border: 1px solid var(--border, #e6e2e2); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; }
+.ofl-img img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.ofl-body { display: flex; flex-direction: column; gap: 6px; padding: 12px; }
+.ofl-body strong { font-size: .98rem; line-height: 1.5; color: var(--ink); }
+.ofl-text { font-size: .85rem; line-height: 1.7; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ofl-date { font-size: .78rem; color: var(--muted); }
+.ofl-more { font-size: .85rem; font-weight: 700; color: var(--crimson); }
+.ofl-empty { text-align: center; padding: 36px 20px; margin: 16px 0 24px; border: 1px solid var(--border, #e6e2e2); border-radius: 14px; background: rgba(166,28,32,.04); }
+.ofl-empty-ico { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: rgba(166,28,32,.1); color: var(--crimson); margin-bottom: 12px; }
+.ofl-empty-ico svg { width: 32px; height: 32px; stroke-width: 1.75; }
+.ofl-empty h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.ofl-empty p { margin: 0 0 18px; color: var(--muted); line-height: 1.9; }
+.ofl-empty .pj-btn { justify-content: center; height: 46px; min-width: 200px; }
+.ofl-empty .pj-btn span { display: inline !important; }
+@media (min-width: 769px) { .ofl-grid { grid-template-columns: repeat(3, 1fr); } }

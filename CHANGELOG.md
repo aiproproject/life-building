@@ -1,5 +1,22 @@
 # Life Building site - Changelog
 
+## v25.10.15
+v25.10.15 - كارت عروضنا + صفحة /offers + اصلاح الفراغ والازرار / Offers card, /offers page, gap + buttons fix
+
+طلبات المستخدم: كارت للعروض، فراغ تحت الكارت بعد الازرار، ازرار شريحة "لماذا لايف" في صف واحد.
+User: offers card, empty gap below buttons, why-us buttons on one row.
+
+AR:
+- كارت "عروضنا" ثابت في السلايدر يفتح صفحة /offers. الصفحة تعرض كل العروض الفعالة (كل عرض يفتح صفحته)، وبدون عروض تظهر "عروض جديدة قريبا" مع زر واتساب. اي عرض يُضاف من الادمن يظهر تلقائيا. لا عروض او اسعار مخترعة.
+- اختفى الفراغ اسفل الكروت: الصورة تأخذ المساحة الزائدة والازرار في الاسفل، وكل الشرائح بنفس الارتفاع.
+- ازرار شريحة "لماذا لايف" في صف واحد ("احجز استشارة" و"مشاريعنا").
+EN:
+- Permanent "Our Offers" card in the slider opens /offers listing all active offers; with none it shows "New offers coming soon" + WhatsApp. Added offers appear automatically. Nothing invented.
+- No empty space under buttons: image absorbs spare height, equal-height slides kept.
+- Why-us buttons on one row with shorter labels.
+
+Files: app.js, index.html, offers.html, offers.js, lib/bake.js, server.js, Dockerfile, theme.css, project.css (+ ?v=25.10.15)
+
 ## v25.10.14
 v25.10.14 - كل الشرائح بنفس الارتفاع / Equal-height slides, no jump
 
