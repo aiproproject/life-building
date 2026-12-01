@@ -138,7 +138,7 @@
       lbl_drive_link: 'رابط ملفات خارجي / درايف (اختياري)',
       lbl_msg: 'تفاصيل المشروع',
       attach_title: 'أرفق مخططات أو صور المشروع (اختياري)',
-      attach_hint: 'PDF, صور, DWG, ZIP (حتى ٨ ملفات — ٥٠ ميجابايت)',
+      attach_hint: 'PDF, صور, DWG, ZIP (حتى ٨ ملفات — ١٢ ميجابايت)',
       form_submit_direct: 'إرسال للمكتب الهندسي',
       form_submit_wa: 'عبر واتساب',
       form_submit_email: 'تأكيد الإرسال المباشر',
@@ -156,7 +156,7 @@
       sent_ok_stored: '✓ تم استلام رسالتك ومرفقاتك، وهي محفوظة لدى الإدارة، وسيتم التواصل معك قريباً.',
       est_sent_ok_stored: '✓ تم استلام طلب المعاينة والمرفقات، وهو محفوظ لدى المكتب الهندسي، وسيتم التواصل معك قريباً.',
       est_need_contact: 'يرجى كتابة الاسم ورقم الهاتف أو البريد ليتمكن فريقنا الهندسي من التواصل معك.',
-      file_limit_err: 'الحد الأقصى ٨ ملفات بإجمالي ٥٠ ميجابايت.'
+      file_limit_err: 'الحد الأقصى ٨ ملفات بإجمالي ١٢ ميجابايت.'
     },
     en: {
       nav_founder: 'About',
@@ -263,7 +263,7 @@
       lbl_drive_link: 'Google Drive / External Link (Optional)',
       lbl_msg: 'Project Details',
       attach_title: 'Attach Blueprints or Site Photos (Optional)',
-      attach_hint: 'PDF, Images, DWG, ZIP (Up to 8 files — 50MB total)',
+      attach_hint: 'PDF, Images, DWG, ZIP (Up to 8 files — 12MB total)',
       form_submit_direct: 'Send to Engineering Office',
       form_submit_wa: 'Via WhatsApp',
       form_submit_email: 'Confirm Direct Send',
@@ -281,7 +281,7 @@
       sent_ok_stored: '✓ Your inquiry and attachments were received and saved with our team. We will contact you soon.',
       est_sent_ok_stored: '✓ Your inspection request and files were received and saved with our engineering office. We will contact you soon.',
       est_need_contact: 'Please enter your name and phone or email so our team can reach you.',
-      file_limit_err: 'Maximum 8 files allowed (up to 50MB total).'
+      file_limit_err: 'Maximum 8 files allowed (up to 12MB total).'
     }
   };
 
@@ -554,7 +554,7 @@
       const incoming = Array.from(fileList || []);
       const combined = [...getQueue(), ...incoming].slice(0, 8);
       const totalBytes = combined.reduce((sum, f) => sum + (f.size || 0), 0);
-      if (totalBytes > 50 * 1024 * 1024 || getQueue().length + incoming.length > 8) {
+      if (totalBytes > 12 * 1024 * 1024 || getQueue().length + incoming.length > 8) {
         showToast(uiStrings[currentLang].file_limit_err);
         return;
       }
@@ -3113,3 +3113,14 @@
   loadVisitorCount();
 })();
 
+
+// Arabic-Indic / Persian digits typed into phone fields become Latin digits (v25.10.24)
+(function () {
+  const map = (s) => s.replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, (c) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (!t || !['cPhone', 'estClientPhone', 'crPhone'].includes(t.id)) return;
+    const v = t.value, n = map(v);
+    if (n !== v) t.value = n;
+  });
+})();

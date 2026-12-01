@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v25.10.24
+AR: مراجعة شاملة (تصميم/تطوير/اختبار/زائر). إصلاح وصول الإيميل: إعدادات البريد بقت من متغيرات البيئة فتفضل بعد أي إعادة تشغيل (المستقبل aiproproject1 مؤقتاً). علامة حمراء في الأدمن لو الإيميل ما وصلش مع سبب الفشل. رسالة الشات صادقة لو الإيميل ما اتبعتش. الأرقام العربية (٠١٠...) في خانات الموبايل بقت تتحول لإنجليزي في الفورم والتوظيف والسيرفر. حد المرفقات المعروض بقى ١٢ ميجا زي السيرفر بدل ٥٠.
+EN: Full QA. Mail settings now come from env vars so they survive restarts (receiver aiproproject1 for now). Red admin flag with reason when an email was not delivered. Chatbot confirmation is honest when mail failed. Arabic-Indic digits in phone fields are converted in the contact form, careers form and server. Attachment limit shown to visitors is now 12MB, matching the server (was 50MB). Env MAIL_CC=none now really means no CC.
+
 ## v25.10.23
 v25.10.23 - تحسينات المراجعة الشاملة / Full-review fixes
 

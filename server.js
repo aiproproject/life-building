@@ -413,7 +413,7 @@ async function ensureStorageInitialized() {
       enabled: hasSmtp || hasWeb3 || hasResend,
       provider: autoProvider,
       receiverEmail: process.env.MAIL_TO || process.env.SMTP_USER || 'lifebuilding@consultant.com',
-      ccEmails: String(process.env.MAIL_CC || DEFAULT_CC_EMAILS.join(',')).split(',').map((x) => x.trim()).filter(Boolean),
+      ccEmails: String(process.env.MAIL_CC !== undefined ? (/^(none|-)$/i.test(process.env.MAIL_CC.trim()) ? '' : process.env.MAIL_CC) : DEFAULT_CC_EMAILS.join(',')).split(',').map((x) => x.trim()).filter(Boolean),
       senderName: 'Life Building Website',
       smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',
       smtpPort: Number(process.env.SMTP_PORT) || 465,

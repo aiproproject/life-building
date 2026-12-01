@@ -1069,7 +1069,7 @@ function doPost(e) {
             <div class="inq-badges">
               <span class="tag-chip ${item.status === 'new' ? 'new' : ''}">${esc(item.status)}</span>
               <span class="tag-chip">${new Date(item.createdAt).toLocaleString()}</span>
-              ${item.emailDispatched ? '<span class="tag-chip">✓ إيميل</span>' : ''}
+              ${item.emailDispatched ? '<span class="tag-chip">✓ إيميل</span>' : `<span class="tag-chip" style="background:#FBEFF0;color:#A61C20;border-color:#A61C20" title="${esc(item.emailError || 'لم يتم إرسال الإيميل')}">✗ الإيميل لم يصل${item.emailError ? ': ' + esc(String(item.emailError).slice(0, 90)) : ''}</span>`}
               ${Array.isArray(item.driveLinks) && item.driveLinks.length ? '<span class="tag-chip">✓ Drive</span>' : ''}
             </div>
           </div>
