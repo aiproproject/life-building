@@ -384,3 +384,61 @@ html[data-theme="dark"] .cr-field label > span { color:#FF7A7E; }
 /* v25.9.8: global accessibility on every page (theme.css loads site-wide) */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #A61C20;outline-offset:2px}
+
+/* v25.10.3: clear WhatsApp / call buttons under each phone number (overrides the calmer v25.6 rows) */
+.contact-num-pill .num-wa-link { background: var(--crimson); color: #fff; }
+.contact-num-pill .num-wa-link svg { opacity: 1; stroke: #fff; width: 16px; height: 16px; }
+.contact-num-pill .num-wa-link:hover { background: var(--crimson-dark, #7d1418); }
+html[data-theme="dark"] .contact-num-pill .num-wa-link { background: #B3262B; }
+.contact-num-pill .num-wa-link.num-ico { background: transparent; color: var(--text-muted); }
+.contact-num-pill .num-wa-link.num-ico svg { stroke: currentColor; opacity: .55; }
+html[data-theme="dark"] .contact-num-pill .num-wa-link.num-ico { background: transparent; }
+
+/* ==========================================================================
+   v25.10.3 - Founder message: brand-tinted card, accent bar, quote mark, grouped signature.
+   Visual treatment only; the copy is untouched.
+   ========================================================================== */
+.founder-body {
+  position: relative;
+  padding: 26px 22px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(166, 28, 32, 0.16);
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(166, 28, 32, 0.07), transparent 60%),
+    linear-gradient(180deg, #FFF6F6 0%, var(--surface) 70%);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.founder-body::before { /* thin crimson accent bar on the reading edge */
+  content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px;
+  background: linear-gradient(180deg, #A61C20, #D2494D);
+}
+.founder-body::after { /* large soft quote mark */
+  content: "\201D"; position: absolute; inset-block-start: -18px; inset-inline-end: 14px;
+  font-family: Georgia, "Times New Roman", serif; font-size: 8rem; line-height: 1;
+  color: rgba(166, 28, 32, 0.09); pointer-events: none;
+}
+.founder-body > * { position: relative; z-index: 1; }
+.founder-body .founder-quote { color: var(--ink); font-weight: 800; }
+.founder-hook-line {
+  background: rgba(166, 28, 32, 0.08);
+  border-inline-start: 3px solid #A61C20;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 20px;
+}
+.founder-signature {
+  margin-top: 18px; padding-top: 16px;
+  border-top: 1px solid rgba(166, 28, 32, 0.22);
+}
+html[data-theme="dark"] .founder-body {
+  border-color: rgba(255, 154, 158, 0.18);
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(255, 87, 92, 0.10), transparent 60%),
+    linear-gradient(180deg, #1B2428 0%, var(--surface) 75%);
+}
+html[data-theme="dark"] .founder-body::before { background: linear-gradient(180deg, #FF7378, #B3262B); }
+html[data-theme="dark"] .founder-body::after { color: rgba(255, 154, 158, 0.10); }
+html[data-theme="dark"] .founder-hook-line { background: rgba(255, 87, 92, 0.10); border-inline-start-color: #FF9A9E; }
+html[data-theme="dark"] .founder-signature { border-top-color: rgba(255, 154, 158, 0.25); }
+@media (max-width: 560px) { .founder-body { padding: 22px 18px 18px; } }

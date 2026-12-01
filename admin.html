@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.2" />
-  <link rel="stylesheet" href="admin.css?v=25.10.2" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.3" />
+  <link rel="stylesheet" href="admin.css?v=25.10.3" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -115,6 +115,9 @@
         </button>
         <button type="button" class="side-link" data-tab="gallery" data-i18n-tab="tab_gallery">
           <span class="side-lbl"><i data-lucide="camera" class="adm-ic"></i> <span data-adm-i18n="tab_gallery">معرض قلب الموقع</span></span>
+        </button>
+        <button type="button" class="side-link" data-tab="offers" data-i18n-tab="tab_offers">
+          <span class="side-lbl"><i data-lucide="tag" class="adm-ic"></i> <span data-adm-i18n="tab_offers">العروض والباقات</span></span>
         </button>
         <button type="button" class="side-link" data-tab="hero-founder" data-i18n-tab="tab_hero">
           <span class="side-lbl"><i data-lucide="compass" class="adm-ic"></i> <span data-adm-i18n="tab_hero">الواجهة والرحلة والمؤسس</span></span>
@@ -299,6 +302,23 @@
               </button>
             </div>
             <div id="galleryAdminList" class="cards-admin-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB: OFFERS & PACKAGES -->
+        <section class="tab-pane" id="tab-offers">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 data-adm-i18n="offers_heading">العروض والباقات (سلايدر أسفل الواجهة)</h3>
+                <p class="hint" data-adm-i18n="offers_hint">القسم يظهر في الموقع فقط عندما يوجد عرض ظاهر وغير منتهي. كل عرض: صورة وعنوان ونص، وحتى زرّين لكل منهما تسمية ورابط وإمكانية إيقاف.</p>
+              </div>
+              <button type="button" class="adm-btn adm-btn-primary" id="addOfferBtn">
+                <i data-lucide="plus" class="adm-ic"></i>
+                <span data-adm-i18n="btn_add_offer">إضافة عرض</span>
+              </button>
+            </div>
+            <div id="offersAdminList" class="stack-list"></div>
           </div>
         </section>
 
@@ -1403,8 +1423,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=25.10.2"></script>
-  <script src="assets/vendor/leaflet.js?v=25.10.2"></script>
-  <script src="admin.js?v=25.10.2"></script>
+  <script src="assets/vendor/lucide.min.js?v=25.10.3"></script>
+  <script src="assets/vendor/leaflet.js?v=25.10.3"></script>
+  <script src="admin.js?v=25.10.3"></script>
 </body>
 </html>

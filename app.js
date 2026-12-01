@@ -44,6 +44,8 @@
       nav_contact: 'تواصل معنا',
       nav_careers: 'الوظائف',
       nav_cta: 'ابدأ مشروعك',
+      offers_tag: 'عروض وباقات',
+      offers_title: 'عروض وباقات التشطيبات',
       founder_cta: 'تواصل مع المكتب',
       founder_hook: 'لو عندك حلم أرض أو بيت، احكيلنا عنه. هنسمعك الأول.',
       next_services: 'اكتشف خدماتنا', next_projects: 'شاهد مشاريعنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معنا', next_top: 'العودة إلى أعلى الصفحة',
@@ -163,6 +165,8 @@
       nav_contact: 'Contact',
       nav_careers: 'Careers',
       nav_cta: 'Start Project',
+      offers_tag: 'Offers & Packages',
+      offers_title: 'Finishing Packages & Offers',
       founder_cta: 'Contact Office',
       founder_hook: 'If you are dreaming of a home or a piece of land, tell us about it. We will listen first.',
       next_services: 'Explore our services', next_projects: 'See our projects', next_map: 'Explore the map', next_contact: 'Start your project', next_top: 'Back to top',
@@ -1056,6 +1060,152 @@
   });
 
   // --- Main Render (100% Pure AR vs 100% Pure EN) ---
+
+  // ---- Offers & packages slider (v25.10.3) ----
+  let offersTimer = null;
+  let offersIndex = 0;
+  let offersPaused = false;
+  let offersResumeTimer = null;
+
+  function offerIsActive(o) {
+    if (!o || o.visible === false) return false;
+    const now = Date.now();
+    if (o.startDate) {
+      const t0 = new Date(String(o.startDate) + 'T00:00:00').getTime();
+      if (Number.isFinite(t0) && now < t0) return false;
+    }
+    if (o.endDate) {
+      const t1 = new Date(String(o.endDate) + 'T23:59:59').getTime();
+      if (Number.isFinite(t1) && now > t1) return false;
+    }
+    return true;
+  }
+
+  function offerButtonsHtml(o) {
+    const dict = uiStrings[currentLang];
+    return (Array.isArray(o.buttons) ? o.buttons : [])
+      .filter((b) => b && b.enabled !== false && /^(https?:\/\/|\/|#|mailto:|tel:)/i.test(String(b.link || '').trim()))
+      .slice(0, 2)
+      .map((b) => {
+        const link = String(b.link).trim();
+        const isWa = b.type === 'whatsapp' || /wa\.me|api\.whatsapp|whatsapp\.com/i.test(link);
+        const label = tObj(b.label) || (isWa ? (dict.est_submit || 'واتساب') : (dict.view_details || 'التفاصيل'));
+        const ext = /^https?:/i.test(link) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a class="btn ${isWa ? 'btn-primary' : 'btn-outline-dark'} btn-md offer-btn" href="${esc(link)}"${ext}><i data-lucide="${isWa ? 'message-circle' : 'arrow-left'}" class="lucide-xs"></i><span>${esc(label)}</span></a>`;
+      })
+      .join('');
+  }
+
+  function goOffer(i, animate = true) {
+    const track = document.getElementById('offersTrack');
+    const bars = document.getElementById('offersBars');
+    const count = track ? track.children.length : 0;
+    if (!track || !count) return;
+    offersIndex = ((i % count) + count) % count;
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = `translateX(${-offersIndex * 100}%)`;
+    if (!animate) requestAnimationFrame(() => { track.style.transition = ''; });
+    if (bars) {
+      [...bars.children].forEach((b, idx) => {
+        b.classList.toggle('active', idx === offersIndex);
+        b.setAttribute('aria-current', idx === offersIndex ? 'true' : 'false');
+      });
+    }
+  }
+
+  function stopOffersAuto() { if (offersTimer) { clearInterval(offersTimer); offersTimer = null; } }
+
+  function pauseOffersTemporarily() {
+    offersPaused = true;
+    clearTimeout(offersResumeTimer);
+    offersResumeTimer = setTimeout(() => { offersPaused = false; }, 6000);
+  }
+
+  function renderOffers() {
+    const sec = document.getElementById('offers');
+    const track = document.getElementById('offersTrack');
+    const bars = document.getElementById('offersBars');
+    if (!sec || !track || !bars) return;
+    const list = (Array.isArray(siteData && siteData.offers) ? siteData.offers : []).filter(offerIsActive);
+    stopOffersAuto();
+    clearTimeout(offersResumeTimer);
+    offersPaused = false;
+    if (!list.length) {
+      sec.classList.add('hidden');
+      track.innerHTML = '';
+      bars.innerHTML = '';
+      return;
+    }
+    sec.classList.remove('hidden');
+    track.innerHTML = list
+      .map((o) => {
+        const title = esc(tObj(o.title));
+        const text = esc(tObj(o.text));
+        const btns = offerButtonsHtml(o);
+        return `
+        <article class="offer-slide" role="group" aria-roledescription="slide">
+          <div class="offer-media"><img src="${esc(o.image)}" alt="${title}" loading="lazy" decoding="async" /></div>
+          <div class="offer-body">
+            <h3>${title}</h3>
+            <p>${text}</p>
+            ${btns ? `<div class="offer-actions">${btns}</div>` : ''}
+          </div>
+        </article>`;
+      })
+      .join('');
+    bars.innerHTML = list
+      .map((_, i) => `<button type="button" class="offer-bar${i === 0 ? ' active' : ''}" data-offer-i="${i}" aria-label="${currentLang === 'ar' ? 'عرض' : 'Offer'} ${i + 1}"></button>`)
+      .join('');
+    goOffer(0, false);
+    refreshLucide();
+
+    bars.querySelectorAll('[data-offer-i]').forEach((b) => {
+      b.addEventListener('click', () => {
+        goOffer(Number(b.dataset.offerI), true);
+        pauseOffersTemporarily();
+      });
+    });
+
+    const slider = document.getElementById('offersSlider');
+    if (slider && !slider.dataset.offersWired) {
+      slider.dataset.offersWired = '1';
+      slider.addEventListener('mouseenter', () => { offersPaused = true; });
+      slider.addEventListener('mouseleave', () => { offersPaused = false; });
+      let startX = null, startY = null, dragging = false;
+      slider.addEventListener('pointerdown', (e) => {
+        startX = e.clientX; startY = e.clientY; dragging = true;
+        offersPaused = true;
+        clearTimeout(offersResumeTimer);
+      });
+      slider.addEventListener('pointerup', (e) => {
+        if (!dragging || startX === null) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        dragging = false; startX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          const dir = dx > 0 ? -1 : 1;
+          goOffer(offersIndex + dir, true);
+        }
+        pauseOffersTemporarily();
+      });
+      slider.addEventListener('pointercancel', () => { dragging = false; startX = null; pauseOffersTemporarily(); });
+      slider.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          goOffer(offersIndex + (e.key === 'ArrowRight' ? 1 : -1), true);
+          pauseOffersTemporarily();
+        }
+      });
+    }
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (list.length > 1 && !reduce) {
+      offersTimer = setInterval(() => {
+        if (!offersPaused) goOffer(offersIndex + 1, true);
+      }, 5000);
+    }
+  }
+
   function renderAll() {
     const dict = uiStrings[currentLang];
     const html = document.documentElement;
@@ -1092,7 +1242,8 @@
       services = [],
       projects = [],
       gallery = [],
-      branches = []
+      branches = [],
+      offers = []
     } = siteData;
 
     // 1. Branding, Colors, Logo & Favicon
@@ -1360,7 +1511,7 @@
           return `<div class="srv-cluster reveal-up" data-cluster="${k}">
             <h3 class="srv-cluster-title"><span>${esc(dict['srv_cl_' + k] || '')}</span><small>${items.length}</small></h3>
             <div class="srv-cluster-grid">
-              ${items.slice(0, 2).map((srv) => `
+              ${items.map((srv) => `
               <div class="service-card topic-card" data-category="${esc(srv.category)}" data-topic="service" data-topic-id="${esc(srv.id)}" role="button" tabindex="0">
                 <div class="card-head-row">
                   <div class="card-lucide-box"><i data-lucide="${esc(srv.icon || 'compass')}" class="lucide-md"></i></div>
@@ -1669,6 +1820,7 @@
     }
 
     renderMapJourney();
+    renderOffers();
     updateEstimatorSummary();
     refreshLucide();
     initScrollAnimations();

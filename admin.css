@@ -1869,3 +1869,16 @@ body {
 .qa-fields input:focus, .qa-fields select:focus { outline: 2px solid rgba(166, 28, 32, 0.35); border-color: var(--crimson); }
 .qa-remove { position: absolute; top: 6px; inset-inline-end: 8px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; line-height: 1; padding: 2px 6px; }
 .qa-remove:hover { color: var(--crimson); }
+
+/* v25.10.3 - offers admin */
+.adm-check { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+.adm-check input { width: 18px; height: 18px; accent-color: #A61C20; }
+.offer-admin-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.offer-admin-btn { border: 1px dashed var(--border, #e3e3e3); border-radius: 10px; padding: 10px; margin: 8px 0; display: grid; gap: 8px; }
+.offer-admin-btn input[type="text"], .offer-admin-btn select {
+  width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid var(--border, #e3e3e3); background: var(--surface, #fff); color: inherit; font: inherit;
+}
+.offer-admin-btn .split-2 { display: grid; gap: 8px; }
+.offer-admin-btn .adm-check { margin-bottom: 2px; }
+.admin-item-actions { flex-wrap: wrap; gap: 8px; }

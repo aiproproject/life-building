@@ -33,6 +33,7 @@
       tab_inbox: 'الرسائل والمرفقات',
       tab_projects: 'إدارة المشروعات',
       tab_gallery: 'معرض قلب الموقع',
+      tab_offers: 'العروض والباقات',
       tab_hero: 'الواجهة والرحلة والمؤسس',
       tab_services: 'القطاعات والخدمات',
       tab_contact: 'التواصل، السوشيال والفروع',
@@ -115,6 +116,7 @@
       tab_inbox: 'Inbox & Attachments',
       tab_projects: 'Projects & Map',
       tab_gallery: 'Live Site Gallery',
+      tab_offers: 'Offers & Packages',
       tab_hero: 'Hero, Journey & Founder',
       tab_services: 'Sectors & Services',
       tab_contact: 'Contact, Socials & Branches',
@@ -494,7 +496,7 @@ function doPost(e) {
     if (me.owner) loadUsersAdmin();
   }
 
-  const TAB_SECTION = { inbox: 'inquiries', careers: 'careers', projects: 'content', gallery: 'content', 'hero-founder': 'content', 'services-sectors': 'content', 'contact-branches': 'content', 'brand-seo': 'content', 'direct-mail': 'settings', 'media-security': 'content' };
+  const TAB_SECTION = { inbox: 'inquiries', careers: 'careers', projects: 'content', gallery: 'content', offers: 'content', 'hero-founder': 'content', 'services-sectors': 'content', 'contact-branches': 'content', 'brand-seo': 'content', 'direct-mail': 'settings', 'media-security': 'content' };
   function applyPerms(me) {
     const P = me.perms || {};
     let first = null;
@@ -671,6 +673,7 @@ function doPost(e) {
     renderStatsAdmin();
     renderProjectsAdmin();
     renderGalleryAdmin();
+    renderOffersAdmin();
     renderSectorsAdmin();
     renderServicesAdmin();
     renderChannelsAdmin();
@@ -1804,6 +1807,154 @@ function doPost(e) {
   });
 
   // --- 4. Gallery, Stats, Sectors, Services ---
+
+  // ---- Offers & packages (v25.10.3) ----
+  function offerBtnSlot(o, i) {
+    if (!Array.isArray(o.buttons)) o.buttons = [];
+    while (o.buttons.length < 2) o.buttons.push({ enabled: false, type: 'link', label: { ar: '', en: '' }, link: '' });
+    return o.buttons[i];
+  }
+
+  function renderOffersAdmin() {
+    if (!Array.isArray(contentData.offers)) contentData.offers = [];
+    const list = contentData.offers;
+    const el = document.getElementById('offersAdminList');
+    if (!el) return;
+    if (!list.length) {
+      el.innerHTML = '<p class="hint">لا توجد عروض بعد. القسم مخفي في الموقع لحد ما تضيف عرض وتفعّله.</p>';
+      return;
+    }
+    const btnBlock = (o, bi) => {
+      const b = offerBtnSlot(o, bi);
+      return `
+        <div class="offer-admin-btn">
+          <label class="adm-check"><input type="checkbox" data-off-idx="${list.indexOf(o)}" data-off-k="buttons.${bi}.enabled" ${b.enabled !== false ? 'checked' : ''}/> <span>الزر ${bi + 1} مفعّل</span></label>
+          <div class="split-2">
+            <input type="text" placeholder="التسمية (عربي)" value="${esc(b.label?.ar || '')}" data-off-idx="${list.indexOf(o)}" data-off-k="buttons.${bi}.label.ar" />
+            <input type="text" dir="ltr" placeholder="Label (English)" value="${esc(b.label?.en || '')}" data-off-idx="${list.indexOf(o)}" data-off-k="buttons.${bi}.label.en" />
+          </div>
+          <div class="split-2">
+            <input type="text" dir="ltr" placeholder="https://wa.me/20... أو /#projects" value="${esc(b.link || '')}" data-off-idx="${list.indexOf(o)}" data-off-k="buttons.${bi}.link" />
+            <select data-off-idx="${list.indexOf(o)}" data-off-k="buttons.${bi}.type">
+              <option value="whatsapp"${b.type === 'whatsapp' ? ' selected' : ''}>واتساب</option>
+              <option value="link"${b.type !== 'whatsapp' ? ' selected' : ''}>رابط عادي</option>
+            </select>
+          </div>
+        </div>`;
+    };
+    el.innerHTML = list
+      .map((o, idx) => `
+        <div class="admin-item-card">
+          <img src="${esc(o.image || 'assets/images/logo-mark.svg')}" alt="" />
+          <div class="admin-item-body">
+            <div class="offer-admin-head">
+              <b>${esc(o.title?.ar || o.title?.en || 'عرض جديد')}</b>
+              <label class="adm-check"><input type="checkbox" data-off-idx="${idx}" data-off-k="visible" ${o.visible !== false ? 'checked' : ''}/> <span>ظاهر</span></label>
+            </div>
+            <div class="field">
+              <label>العنوان (عربي / English)</label>
+              <div class="split-2">
+                <input type="text" value="${esc(o.title?.ar || '')}" data-off-idx="${idx}" data-off-k="title.ar" />
+                <input type="text" dir="ltr" value="${esc(o.title?.en || '')}" data-off-idx="${idx}" data-off-k="title.en" />
+              </div>
+            </div>
+            <div class="field">
+              <label>النص القصير (عربي / English)</label>
+              <div class="split-2">
+                <input type="text" value="${esc(o.text?.ar || '')}" data-off-idx="${idx}" data-off-k="text.ar" />
+                <input type="text" dir="ltr" value="${esc(o.text?.en || '')}" data-off-idx="${idx}" data-off-k="text.en" />
+              </div>
+            </div>
+            ${btnBlock(o, 0)}
+            ${btnBlock(o, 1)}
+            <div class="field">
+              <label>مدة العرض (اختياري — يختفي تلقائياً بعد تاريخ النهاية)</label>
+              <div class="split-2">
+                <input type="date" value="${esc(o.startDate || '')}" data-off-idx="${idx}" data-off-k="startDate" />
+                <input type="date" value="${esc(o.endDate || '')}" data-off-idx="${idx}" data-off-k="endDate" />
+              </div>
+            </div>
+            <div class="admin-item-actions">
+              <label class="adm-btn adm-btn-outline adm-btn-sm upload-trigger">تغيير الصورة <input type="file" accept="image/jpeg,image/png,image/webp" hidden data-off-upload="${idx}" /></label>
+              <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-off-pick="${idx}">المكتبة</button>
+              <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-off-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑ أعلى</button>
+              <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" data-off-down="${idx}" ${idx === list.length - 1 ? 'disabled' : ''}>↓ أسفل</button>
+              <button type="button" class="adm-btn adm-btn-danger adm-btn-sm" data-off-del="${idx}">حذف</button>
+            </div>
+          </div>
+        </div>`)
+      .join('');
+
+    el.querySelectorAll('[data-off-idx]').forEach((inp) => {
+      const evt = inp.type === 'checkbox' || inp.tagName === 'SELECT' ? 'change' : 'input';
+      inp.addEventListener(evt, () => {
+        const o = contentData.offers[Number(inp.dataset.offIdx)];
+        const v = inp.type === 'checkbox' ? inp.checked : inp.value;
+        setByPath(o, inp.dataset.offK, v);
+        markDirty(true);
+        if (inp.dataset.offK === 'visible') renderOffersAdmin();
+      });
+    });
+    el.querySelectorAll('[data-off-upload]').forEach((inp) => inp.addEventListener('change', async () => {
+      const file = inp.files?.[0];
+      if (!file) return;
+      try {
+        contentData.offers[Number(inp.dataset.offUpload)].image = await uploadImageFile(file);
+        renderOffersAdmin();
+        markDirty(true);
+      } catch (err) { toast(err.message); }
+    }));
+    el.querySelectorAll('[data-off-pick]').forEach((btn) => btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.offPick);
+      openMediaPicker((url) => {
+        contentData.offers[idx].image = url;
+        renderOffersAdmin();
+        markDirty(true);
+      });
+    }));
+    el.querySelectorAll('[data-off-up]').forEach((btn) => btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.offUp);
+      if (i <= 0) return;
+      const arr = contentData.offers;
+      [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+      renderOffersAdmin();
+      markDirty(true);
+    }));
+    el.querySelectorAll('[data-off-down]').forEach((btn) => btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.offDown);
+      const arr = contentData.offers;
+      if (i >= arr.length - 1) return;
+      [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+      renderOffersAdmin();
+      markDirty(true);
+    }));
+    el.querySelectorAll('[data-off-del]').forEach((btn) => btn.addEventListener('click', () => {
+      contentData.offers.splice(Number(btn.dataset.offDel), 1);
+      renderOffersAdmin();
+      markDirty(true);
+    }));
+  }
+
+  document.getElementById('addOfferBtn')?.addEventListener('click', () => {
+    if (!Array.isArray(contentData.offers)) contentData.offers = [];
+    const wa = String((contentData?.contact?.whatsappNumber) || '201065188153').replace(/[^\d]/g, '');
+    contentData.offers.push({
+      id: `off_${Date.now()}`,
+      visible: true,
+      image: '',
+      title: { ar: '', en: '' },
+      text: { ar: '', en: '' },
+      buttons: [
+        { enabled: true, type: 'whatsapp', label: { ar: 'واتساب', en: 'WhatsApp' }, link: `https://wa.me/${wa}` },
+        { enabled: false, type: 'link', label: { ar: '', en: '' }, link: '' }
+      ],
+      startDate: '',
+      endDate: ''
+    });
+    renderOffersAdmin();
+    markDirty(true);
+  });
+
   function renderGalleryAdmin() {
     const list = contentData?.gallery || [];
     const el = document.getElementById('galleryAdminList');

@@ -1,5 +1,13 @@
 # Life Building site - Changelog
 
+## v25.10.3
+- New Offers and packages slider under the hero: admin tab (add, edit, delete, reorder, show/hide), image upload, title and short text AR/EN, up to two buttons per offer with their own label, link and on/off switch (default WhatsApp, theme colored), optional start/end date so expired offers hide themselves. Empty by default; the whole section stays hidden while no offer is active. 5s auto-advance, smooth slide, pauses on hover/touch, swipe, rectangular segmented indicators, reduced-motion respected, light/dark, AR/EN. Stored in site content, so it is part of export/backup. Content roles can manage it (same permission as the other content tabs). Links limited to http(s), relative, #, mailto, tel.
+- The "why us" card moved from under the hero to the end of the founder section (same copy, same two buttons), so the slider takes its place.
+- Services: all cards of every group are visible, two per row (4, 6, 2). The redundant "all services" button was removed.
+- Contact: the three phone numbers always share one row at 390px, with the WhatsApp/call button under each number.
+- Founder message: brand-tinted card with accent bar, soft quote mark, highlighted pull-quote line and signature grouped under a thin accent line (copy untouched, light and dark).
+- Map re-fits once the stops have loaded.
+
 ## v25.10.2
 - Visual fixes from the user's phone screenshots: project card icons render again (five missing inline icons added), slide indicators are now segmented bars (active one crimson and wider), the map has a fixed height with tiles kept inside it and re-measures on visibility, resize and tab switch, contact phone numbers sit on one row with clear crimson WhatsApp buttons, service cards are two per row on mobile, and the founder card frame is restored as a light themed card.
 - Handwritten-style founder signature (Aref Ruqaa / Great Vibes) with the confirmed name, a thin rule and the title below.
