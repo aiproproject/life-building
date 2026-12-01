@@ -1,5 +1,16 @@
 # Life Building site - Changelog
 
+## v25.10.16
+v25.10.16 - عرض "باقة التشطيبات" / Finishing Package offer
+
+طلب المستخدم: اضافة عرض باقة التشطيبات بتصميم الصفحة.
+User: add the finishing package offer using the page's design.
+
+AR: اضافة عرض "باقة التشطيبات" فعال يظهر في السلايدر وفي صفحة /offers وله صفحة خاصة. النص والصورة من محتوى الموقع الحالي (خدمة التشطيبات والديكورات وصورة اعمال الحجر الهاشمي). بدون اسعار او تواريخ مخترعة، وزر واتساب للاستفسار. يمكن تعديله او حذفه من الادمن (العروض والباقات).
+EN: Added an active "Finishing Package" offer (slider, /offers and its own page) using existing site wording and image only. No prices or dates; WhatsApp button. Editable/removable in admin.
+
+Files: data/site-content.json (+ ?v=25.10.16)
+
 ## v25.10.15
 v25.10.15 - كارت عروضنا + صفحة /offers + اصلاح الفراغ والازرار / Offers card, /offers page, gap + buttons fix
 
