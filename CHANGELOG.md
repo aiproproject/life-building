@@ -1,5 +1,18 @@
 # Life Building site - Changelog
 
+## v25.10.9
+v25.10.9 - زر الموقع بجانب رقم الهاتف في كروت الفروع / Branch cards: pin beside phone
+
+طلب المستخدم: زر الموقع في كروت الفروع تحت رقم الهاتف وبيشد الصفحة لتحت - عايزه جنب الرقم في نفس السطر.
+User: the branch-card location button stretched the cards - put it beside the phone number.
+
+AR:
+- كروت الفروع على الموبايل: رقم الهاتف وزر البين الصغير في سطر واحد، والكروت اقصر بشكل ملحوظ.
+EN:
+- Branch cards on mobile: phone number and a small 38px pin button share one row; cards are noticeably shorter.
+
+Files: theme.css (+ ?v=25.10.9 in 404/admin/careers/index/project.html)
+
 ## v25.10.8
 v25.10.8 - ازرار الموبايل جنب بعض / Mobile button pairs side by side
 
