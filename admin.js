@@ -1890,6 +1890,13 @@ function doPost(e) {
                 <input type="text" dir="ltr" value="${esc(o.text?.en || '')}" data-off-idx="${idx}" data-off-k="text.en" />
               </div>
             </div>
+            <div class="field">
+              <label>تفاصيل صفحة العرض (عربي / English) — تظهر في صفحة العرض الخاصة بعد الضغط على الكارت. كل سطر = فقرة</label>
+              <div class="split-2">
+                <textarea rows="5" data-off-idx="${idx}" data-off-k="details.ar">${esc(o.details?.ar || '')}</textarea>
+                <textarea rows="5" dir="ltr" data-off-idx="${idx}" data-off-k="details.en">${esc(o.details?.en || '')}</textarea>
+              </div>
+            </div>
             ${btnBlock(o, 0)}
             ${btnBlock(o, 1)}
             <div class="field">
@@ -1969,6 +1976,7 @@ function doPost(e) {
       image: '',
       title: { ar: '', en: '' },
       text: { ar: '', en: '' },
+      details: { ar: '', en: '' },
       buttons: [
         { enabled: true, type: 'whatsapp', label: { ar: 'واتساب', en: 'WhatsApp' }, link: `https://wa.me/${wa}` },
         { enabled: false, type: 'link', label: { ar: '', en: '' }, link: '' }

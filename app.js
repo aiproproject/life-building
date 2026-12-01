@@ -1194,9 +1194,9 @@
         const btns = offerButtonsHtml(o);
         return `
         <article class="offer-slide offer-dyn" role="group" aria-roledescription="slide">
-          <div class="offer-media"><img src="${esc(o.image)}" alt="${title}" loading="lazy" decoding="async" /></div>
+          <a class="offer-media" href="/offer/${encodeURIComponent(o.id)}" aria-label="${title}"><img src="${esc(o.image)}" alt="${title}" loading="lazy" decoding="async" /></a>
           <div class="offer-body">
-            <h3>${title}</h3>
+            <h3><a class="offer-title-link" href="/offer/${encodeURIComponent(o.id)}">${title}</a></h3>
             <p>${text}</p>
             ${btns ? `<div class="offer-actions">${btns}</div>` : ''}
           </div>
@@ -1229,7 +1229,7 @@
       slider.dataset.offersWired = '1';
       slider.addEventListener('mouseenter', () => { offersPaused = true; });
       slider.addEventListener('mouseleave', () => { offersPaused = false; });
-      let startX = null, startY = null, dragging = false, moved = false, lockedH = false;
+      let startX = null, startY = null, dragging = false, moved = false, lockedH = false, dragT0 = 0;
       const trackEl = document.getElementById('offersTrack');
       const endDrag = (e) => {
         if (!dragging) return;
@@ -1238,13 +1238,15 @@
         const wasH = lockedH;
         startX = null; startY = null; lockedH = false;
         trackEl.style.transition = '';
-        if (wasH && Math.abs(dx) > 45) goOffer(offersIndex + (dx > 0 ? -1 : 1), true);
+        const dt = Math.max(1, Date.now() - dragT0);
+        const fast = Math.abs(dx) / dt > 0.4;
+        if (wasH && (Math.abs(dx) > 45 || (fast && Math.abs(dx) > 18))) goOffer(offersIndex + (dx > 0 ? -1 : 1), true);
         else goOffer(offersIndex, true);
         pauseOffersTemporarily();
       };
       slider.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
-        startX = e.clientX; startY = e.clientY; dragging = true; moved = false; lockedH = false;
+        startX = e.clientX; startY = e.clientY; dragging = true; moved = false; lockedH = false; dragT0 = Date.now();
         offersPaused = true;
         clearTimeout(offersResumeTimer);
       });
@@ -1256,6 +1258,7 @@
           try { slider.setPointerCapture(e.pointerId); } catch (_) {}
         }
         if (lockedH) {
+          moved = true;
           const w = slider.clientWidth || 1;
           trackEl.style.transition = 'none';
           trackEl.style.transform = `translateX(calc(${-offersIndex * 100}% + ${dx}px))`;

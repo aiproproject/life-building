@@ -1409,6 +1409,14 @@ async function handleStatic(req, res, pathname) {
     cleanPath = '/project.html';
   }
 
+  const offerMatch = pathname.match(/^\/offer\/([^/]+)\/?$/);
+  if (offerMatch) {
+    const c2 = await readJsonSafe(CONTENT_FILE, {});
+    const oexists = Array.isArray(c2.offers) && c2.offers.some((x) => x && x.visible !== false && String(x.id) === offerMatch[1]);
+    if (!oexists) return sendNotFound(req, res);
+    cleanPath = '/offer.html';
+  }
+
   const origin = getRequestOrigin(req);
 
   // SEO files are generated per request so they always match the domain the site is served on.
@@ -1433,6 +1441,10 @@ async function handleStatic(req, res, pathname) {
       .filter((p) => p && p.id)
       .map((p) => `  <url>\n    <loc>${origin}/project/${encodeURIComponent(p.id)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`)
       .join('\n');
+    const offerUrls = (Array.isArray(siteContent.offers) ? siteContent.offers : [])
+      .filter((o) => o && o.id && o.visible !== false)
+      .map((o) => `  <url>\n    <loc>${origin}/offer/${encodeURIComponent(o.id)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`)
+      .join('\n');
     const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -1448,6 +1460,7 @@ async function handleStatic(req, res, pathname) {
     <priority>0.7</priority>
   </url>
 ${projectUrls}
+${offerUrls}
 </urlset>
 `;
     return sendTextAsset(req, res, 'application/xml; charset=utf-8', body, 'public, max-age=3600');

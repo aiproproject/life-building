@@ -168,3 +168,17 @@ html[data-theme="dark"] .pj-infocard .pj-topic{border-color:var(--bd);color:#FF9
 /* v25.10.7 - calm CTA: title in brand color, text muted */
 .pj-cta h3 { color: var(--crimson-d); }
 .pj-cta p { color: var(--muted); }
+
+/* v25.10.13 - offer detail page */
+.of-wrap { max-width: 760px; padding-block: 18px 48px; }
+.of-img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.of-title { font-size: clamp(22px, 5vw, 32px); line-height: 1.4; margin: 18px 0 8px; }
+.of-lead { font-size: 1.05rem; color: var(--ink); line-height: 1.9; margin: 0 0 14px; }
+.of-details h2 { font-size: 1.1rem; margin: 18px 0 8px; color: var(--crimson-d); }
+.of-details p { line-height: 1.95; color: var(--muted); margin: 0 0 10px; }
+.of-period { color: var(--muted); font-size: .92rem; margin: 14px 0; }
+.of-ended { color: var(--crimson); font-weight: 700; }
+.of-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.of-actions .pj-btn { flex: 1 1 0; justify-content: center; height: 46px; }
+.of-actions .pj-btn span { display: inline !important; }
+.of-back { color: var(--crimson); font-weight: 700; text-decoration: none; }

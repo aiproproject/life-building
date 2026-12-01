@@ -1,5 +1,24 @@
 # Life Building site - Changelog
 
+## v25.10.13
+v25.10.13 - صفحة لكل عرض + صورة مربعة اكبر + سحب اسلس / Offer pages, bigger square image, smoother swipe
+
+طلب المستخدم: صورة اكبر وقريبة من المربع، سحب اسلس، كارت للعرض يفتح صفحة العرض، وتصميم بسيط.
+User: bigger near-square image, smoother swipe, offer card opens its own page, keep it simple.
+
+AR:
+- صورة الشريحة على الموبايل مربعة تقريبا (1:1) بدل الشريط القصير.
+- سحب اسلس: منحنى حركة ناعم، وانتقال بالسرعة (سحبة سريعة قصيرة تكفي)، ومنع الضغط الخاطئ اثناء السحب.
+- كارت العرض (الصورة والعنوان) يفتح صفحة خاصة /offer/رقم-العرض: صورة، عنوان، نص، تفاصيل، مدة العرض، وازرار.
+- الادمن: حقل جديد "تفاصيل صفحة العرض" (عربي/English) في كل عرض. العروض المخفية تعطي 404، والعروض الظاهرة تدخل في خريطة الموقع.
+EN:
+- Slide image is near-square (1:1) on phone.
+- Smoother swipe: softer easing, velocity-based snap, accidental taps suppressed while dragging.
+- Offer card (image + title) opens a dedicated /offer/<id> page: image, title, text, details, period, buttons.
+- Admin: new "Offer page details" field (AR/EN) per offer. Hidden offers return 404; visible offers are in the sitemap.
+
+Files: app.js, admin.js, lib/bake.js, server.js, offer.html, offer.js, project.css, theme.css, Dockerfile (+ ?v=25.10.13)
+
 ## v25.10.12
 v25.10.12 - سلايدر: سحب باللمس، شرائح مضغوطة، ادارة من الادمن / Slider: swipe, compact slides, admin control
 

@@ -653,3 +653,15 @@ html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link svg 
 /* v25.10.12c - each slide keeps its own height; viewport follows the active slide */
 .offers-track { align-items: flex-start; }
 .offers-viewport { transition: height .35s ease; }
+
+/* v25.10.13 - slider: bigger, near-square image, smoother swipe */
+.offers-track { transition: transform .42s cubic-bezier(.22, .8, .3, 1); will-change: transform; }
+.offer-media { display: block; }
+.offer-title-link { color: inherit; text-decoration: none; }
+@media (max-width: 768px) {
+  .offer-media img { height: auto !important; max-height: none !important; aspect-ratio: 1 / 1; }
+  .offer-slide-why .hook-hero-img { height: 190px !important; }
+}
+@media (min-width: 769px) {
+  .offer-media img { max-height: 360px !important; }
+}

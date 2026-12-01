@@ -7,9 +7,9 @@ WORKDIR /app
 # (a mounted disk in production) - only the seeded content ships in the image.
 COPY package.json ./
 COPY server.js ./
-COPY 404.html admin.html careers.html index.html project.html ./
+COPY 404.html admin.html careers.html index.html project.html offer.html ./
 COPY admin.css assistant.css careers.css project.css styles.css theme.css ./
-COPY admin.js app.js assistant.js careers.js project.js site-header.js theme-boot.js theme.js ./
+COPY admin.js app.js assistant.js careers.js project.js offer.js site-header.js theme-boot.js theme.js ./
 COPY manifest.webmanifest robots.txt sitemap.xml ./
 COPY lib ./lib
 COPY assets ./assets
