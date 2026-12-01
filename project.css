@@ -200,3 +200,21 @@ html[data-theme="dark"] .pj-infocard .pj-topic{border-color:var(--bd);color:#FF9
 .ofl-empty .pj-btn { justify-content: center; height: 46px; min-width: 200px; }
 .ofl-empty .pj-btn span { display: inline !important; }
 @media (min-width: 769px) { .ofl-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* v25.10.19 - price + badge on /offers and offer page */
+.ofl-img, .of-img { position: relative; display: block; }
+.offer-badge { position: absolute; top: 10px; left: 10px; right: auto; z-index: 2; background: #A61C20; color: #fff; font-weight: 800; font-size: .82rem; line-height: 1; padding: 7px 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.25); direction: rtl; }
+.ofl-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ofl-price strong { color: var(--crimson); font-size: .95rem; }
+.ofl-price s { color: var(--muted); font-size: .8rem; }
+.of-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+.of-price strong { color: var(--crimson); font-size: 1.25rem; }
+.of-price s { color: var(--muted); }
+
+/* v25.10.19b - bigger ad card */
+.offer-badge { top: 12px; left: 12px; font-size: 1.05rem; padding: 9px 14px; border-radius: 10px; }
+.ofl-price strong { font-size: 1.1rem; }
+.of-price strong { font-size: 1.7rem; }
+.of-price s { font-size: 1.05rem; }
+.of-img img { aspect-ratio: 1 / 1; }
+.of-title { font-size: clamp(24px, 6vw, 34px); }

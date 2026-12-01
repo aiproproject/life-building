@@ -13,6 +13,8 @@
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = `${L.title} — LIFE BUILDING`;
+  const badge = (o) => { const n = parseFloat(String((o && o.discount) ?? '').replace(/[^\d.]/g, '')); return Number.isFinite(n) && n > 0 ? `<span class="offer-badge">${lang === 'ar' ? 'خصم ' + n + '%' : n + '% OFF'}</span>` : ''; };
+  const priceLine = (o) => { const p = tr(o.price), old = tr(o.oldPrice); return (p || old) ? `<span class="ofl-price">${p ? `<strong>${esc(p)}</strong>` : ''}${old ? `<s>${esc(old)}</s>` : ''}</span>` : ''; };
   function active(o) {
     if (!o || o.visible === false) return false;
     const now = Date.now();
@@ -26,8 +28,8 @@
     const cards = list.map((o) => {
       const t = esc(tr(o.title));
       return `<a class="ofl-card" href="/offer/${encodeURIComponent(o.id)}">
-        ${o.image ? `<span class="ofl-img"><img src="${esc(img(o.image))}" alt="${t}" loading="lazy" /></span>` : ''}
-        <span class="ofl-body"><strong>${t}</strong>${tr(o.text) ? `<span class="ofl-text">${esc(tr(o.text))}</span>` : ''}${o.endDate ? `<span class="ofl-date">${esc(L.until)} ${esc(fmt(o.endDate))}</span>` : ''}<span class="ofl-more">${esc(L.view)}</span></span></a>`;
+        ${o.image ? `<span class="ofl-img"><img src="${esc(img(o.image))}" alt="${t}" loading="lazy" />${badge(o)}</span>` : ''}
+        <span class="ofl-body"><strong>${t}</strong>${priceLine(o)}${tr(o.text) ? `<span class="ofl-text">${esc(tr(o.text))}</span>` : ''}${o.endDate ? `<span class="ofl-date">${esc(L.until)} ${esc(fmt(o.endDate))}</span>` : ''}<span class="ofl-more">${esc(L.view)}</span></span></a>`;
     }).join('');
     const empty = `<div class="ofl-empty"><span class="ofl-empty-ico"><i data-lucide="tag"></i></span><h2>${esc(L.soon)}</h2><p>${esc(L.soonText)}</p><a class="pj-btn pj-btn-primary" href="https://wa.me/${wa}" target="_blank" rel="noopener"><span>${esc(L.wa)}</span></a></div>`;
     main.innerHTML = `<div class="pj-wrap of-wrap ofl-wrap"><h1 class="of-title">${esc(L.title)}</h1><p class="of-lead">${esc(L.sub)}</p>${list.length ? `<div class="ofl-grid">${cards}</div>` : empty}<p><a class="of-back" href="/">${esc(L.home)}</a></p></div>`;

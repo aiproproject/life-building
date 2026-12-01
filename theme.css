@@ -713,3 +713,17 @@ html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link svg 
 .hub-cell img { position: absolute !important; inset: 0; width: 100%; height: 100% !important; object-fit: cover; }
 .hub-cell-t { position: absolute; inset-inline: 0; bottom: 0; padding: 22px 10px 9px; color: #fff; font-weight: 700; font-size: .86rem; line-height: 1.4; background: linear-gradient(to top, rgba(0,0,0,.62), rgba(0,0,0,0)); }
 @media (min-width: 769px) { .hub-grid { position: absolute; } }
+
+/* v25.10.19 - ad-style offers: discount badge (top-left) + price line */
+.offer-badge { position: absolute; top: 10px; left: 10px; right: auto; z-index: 2; background: #A61C20; color: #fff; font-weight: 800; font-size: .82rem; line-height: 1; padding: 7px 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.25); direction: rtl; }
+.offer-price { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.offer-price strong { color: var(--crimson, #A61C20); font-size: 1.05rem; font-weight: 800; }
+.offer-price s { color: var(--text-muted, #777); font-size: .85rem; }
+.hub-cell .offer-badge { top: 6px; left: 6px; font-size: .7rem; padding: 5px 7px; }
+
+/* v25.10.19b - bigger, more prominent ad card */
+.offer-badge { top: 12px; left: 12px; font-size: 1.05rem; padding: 9px 14px; border-radius: 10px; letter-spacing: .2px; }
+.offer-price strong { font-size: 1.45rem; }
+.offer-price s { font-size: 1rem; }
+.offer-slide.offer-dyn:not(.offer-slide-proj) .offer-body h3 { font-size: 1.2rem; }
+.hub-cell .offer-badge { top: 6px; left: 6px; font-size: .78rem; padding: 6px 8px; border-radius: 8px; }

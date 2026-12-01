@@ -1,5 +1,16 @@
 # Life Building site - Changelog
 
+## v25.10.19
+v25.10.19 - عروض بشكل اعلان: سعر وتاج خصم / Ad-style offers: price line + discount badge
+
+طلب المستخدم: العرض يكون كبير وكويس، فيه سعر المتر وتاج "% خصم" فوق الشمال.
+User: big, good-looking offer with a per-meter price line and a "% discount" tag at top-left.
+
+AR: حقول جديدة اختيارية لكل عرض في الادمن: سطر السعر (عربي/English)، السعر القديم، ونسبة الخصم %. يظهر تاج "خصم %" كبير فوق يسار الصورة في السلايدر وكولاج عروضنا وصفحة /offers وصفحة العرض، وسطر السعر الكبير على الكارت. الحقول فارغة = لا يظهر شيء. لا ارقام مخترعة على الموقع.
+EN: New optional per-offer admin fields: price line (AR/EN), old price, discount %. A large discount badge sits top-left on the slider, hub collage, /offers cards and offer page, with a large price line. Empty = nothing shown. No invented numbers on live.
+
+Files: app.js, admin.js, offer.js, offers.js, lib/bake.js, theme.css, project.css (+ ?v=25.10.19)
+
 ## v25.10.18
 v25.10.18 - كارت عروضنا يعرض العروض نفسها / Hub card shows the real offers
 

@@ -1087,6 +1087,16 @@
     return true;
   }
 
+  function offerBadgeHtml(o) {
+    const n = parseFloat(String((o && o.discount) ?? '').replace(/[^\d.]/g, ''));
+    if (!Number.isFinite(n) || n <= 0) return '';
+    return `<span class="offer-badge">${currentLang === 'ar' ? `خصم ${n}%` : `${n}% OFF`}</span>`;
+  }
+  function offerPriceHtml(o) {
+    const p = tObj(o && o.price); const old = tObj(o && o.oldPrice);
+    if (!p && !old) return '';
+    return `<p class="offer-price">${p ? `<strong>${esc(p)}</strong>` : ''}${old ? `<s>${esc(old)}</s>` : ''}</p>`;
+  }
   function offerButtonsHtml(o) {
     const dict = uiStrings[currentLang];
     return (Array.isArray(o.buttons) ? o.buttons : [])
@@ -1168,7 +1178,7 @@
         const cells = shown.map((o) => {
           const im = String(o.image || '');
           const src = im ? (/^(https?:)?\/\//.test(im) || im.startsWith('/') ? im : '/' + im) : '';
-          return `<span class="hub-cell">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" />` : ''}<span class="hub-cell-t">${esc(tObj(o.title))}</span></span>`;
+          return `<span class="hub-cell">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" />` : ''}${offerBadgeHtml(o)}<span class="hub-cell-t">${esc(tObj(o.title))}</span></span>`;
         }).join('');
         hubArt.innerHTML = `<span class="hub-grid hub-n${shown.length}">${cells}</span>`;
         hubArt.classList.add('has-offers');
@@ -1214,9 +1224,10 @@
         const btns = offerButtonsHtml(o);
         return `
         <article class="offer-slide offer-dyn" role="group" aria-roledescription="slide">
-          <a class="offer-media" href="/offer/${encodeURIComponent(o.id)}" aria-label="${title}"><img src="${esc(o.image)}" alt="${title}" loading="lazy" decoding="async" /></a>
+          <a class="offer-media" href="/offer/${encodeURIComponent(o.id)}" aria-label="${title}"><img src="${esc(o.image)}" alt="${title}" loading="lazy" decoding="async" />${offerBadgeHtml(o)}</a>
           <div class="offer-body">
             <h3><a class="offer-title-link" href="/offer/${encodeURIComponent(o.id)}">${title}</a></h3>
+            ${offerPriceHtml(o)}
             <p>${text}</p>
             ${btns ? `<div class="offer-actions">${btns}</div>` : ''}
           </div>

@@ -1891,6 +1891,18 @@ function doPost(e) {
               </div>
             </div>
             <div class="field">
+              <label>السعر والخصم (اختياري، اتركه فارغاً لإخفائه) — سطر السعر (عربي / English)، السعر القديم، ونسبة الخصم %</label>
+              <div class="split-2">
+                <input type="text" placeholder="مثال: التشطيب بسعر ... للمتر" value="${esc(o.price?.ar || '')}" data-off-idx="${idx}" data-off-k="price.ar" />
+                <input type="text" dir="ltr" value="${esc(o.price?.en || '')}" data-off-idx="${idx}" data-off-k="price.en" />
+              </div>
+              <div class="split-2">
+                <input type="text" placeholder="السعر القديم (اختياري)" value="${esc(o.oldPrice?.ar || '')}" data-off-idx="${idx}" data-off-k="oldPrice.ar" />
+                <input type="text" dir="ltr" placeholder="Old price (optional)" value="${esc(o.oldPrice?.en || '')}" data-off-idx="${idx}" data-off-k="oldPrice.en" />
+              </div>
+              <input type="text" inputmode="numeric" placeholder="نسبة الخصم % (رقم فقط، مثال 15)" value="${esc(o.discount ?? '')}" data-off-idx="${idx}" data-off-k="discount" />
+            </div>
+            <div class="field">
               <label>تفاصيل صفحة العرض (عربي / English) — تظهر في صفحة العرض الخاصة بعد الضغط على الكارت. كل سطر = فقرة</label>
               <div class="split-2">
                 <textarea rows="5" data-off-idx="${idx}" data-off-k="details.ar">${esc(o.details?.ar || '')}</textarea>
@@ -1977,6 +1989,9 @@ function doPost(e) {
       title: { ar: '', en: '' },
       text: { ar: '', en: '' },
       details: { ar: '', en: '' },
+      price: { ar: '', en: '' },
+      oldPrice: { ar: '', en: '' },
+      discount: '',
       buttons: [
         { enabled: true, type: 'whatsapp', label: { ar: 'واتساب', en: 'WhatsApp' }, link: `https://wa.me/${wa}` },
         { enabled: false, type: 'link', label: { ar: '', en: '' }, link: '' }

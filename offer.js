@@ -31,6 +31,10 @@
       const abs = new URL(img(o.image), location.origin).href;
       ['meta[property="og:image"]', 'meta[name="twitter:image"]'].forEach((sel) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', abs); });
     }
+    const dn = parseFloat(String(o.discount ?? '').replace(/[^\d.]/g, ''));
+    const badgeH = Number.isFinite(dn) && dn > 0 ? `<span class="offer-badge">${lang === 'ar' ? 'خصم ' + dn + '%' : dn + '% OFF'}</span>` : '';
+    const pr = tr(o.price), opr = tr(o.oldPrice);
+    const priceH = (pr || opr) ? `<p class="of-price">${pr ? `<strong>${esc(pr)}</strong>` : ''}${opr ? `<s>${esc(opr)}</s>` : ''}</p>` : '';
     const now = Date.now();
     const ended = o.endDate && now > new Date(o.endDate + 'T23:59:59').getTime();
     const detailsText = tr(o.details);
@@ -49,8 +53,9 @@
       ? `<p class="of-period">${esc(L.period)}: ${o.startDate ? esc(L.from) + ' ' + esc(fmt(o.startDate)) : ''} ${o.endDate ? esc(L.to) + ' ' + esc(fmt(o.endDate)) : ''}</p>` : '';
     main.innerHTML = `
       <div class="pj-wrap of-wrap">
-        ${o.image ? `<div class="of-img"><img src="${esc(img(o.image))}" alt="${esc(title)}" /></div>` : ''}
+        ${o.image ? `<div class="of-img"><img src="${esc(img(o.image))}" alt="${esc(title)}" />${badgeH}</div>` : ''}
         <h1 class="of-title">${esc(title)}</h1>
+        ${priceH}
         ${ended ? `<p class="of-ended">${esc(L.ended)}</p>` : ''}
         ${tr(o.text) ? `<p class="of-lead">${esc(tr(o.text))}</p>` : ''}
         ${paras ? `<section class="of-details"><h2>${esc(L.details)}</h2>${paras}</section>` : ''}
