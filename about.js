@@ -27,7 +27,8 @@
     const st = d.settings || {}, hero = d.hero || {}, f = d.founder || {};
     const wa = String(((d.contact || {}).whatsappNumber) || '201065188153').replace(/\D/g, '');
     const brand = tr(st.brandName, 'LIFE BUILDING');
-    const stats = (Array.isArray(hero.stats) ? hero.stats : []).map((s) => `<div class="ab-stat"><strong dir="ltr">${esc(s.num)}</strong><span>${esc(tr(s.label))}</span></div>`).join('');
+    const der = { st1: String(new Date().getFullYear() - 2012), st2: Array.isArray(d.branches) && d.branches.length ? String(d.branches.filter((b) => b && b.visible !== false).length) : '', st3: Array.isArray(d.services) && d.services.length ? String(d.services.length) : '', st4: Array.isArray(d.sectors) && d.sectors.length ? String(d.sectors.length) : '' };
+    const stats = (Array.isArray(hero.stats) ? hero.stats : []).map((s0) => { const s = { ...s0 }; if (der[s.id]) s.num = (String(s.num).startsWith('+') ? '+' : '') + der[s.id]; return s; }).map((s) => `<div class="ab-stat"><strong dir="ltr">${esc(s.num)}</strong><span>${esc(tr(s.label))}</span></div>`).join('');
     const cats = ['design', 'execution', 'infra'];
     const svc = cats.map((c) => {
       const items = (Array.isArray(d.services) ? d.services : []).filter((s) => s.category === c);

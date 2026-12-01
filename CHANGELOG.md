@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v25.10.23
+v25.10.23 - تحسينات المراجعة الشاملة / Full-review fixes
+
+AR: اخفاء عداد الزوار عن الزوار (يبقى العد للادمن)، روابط في الفوتر (من نحن، خدماتنا، عروضنا، الوظائف، تواصل معنا) وسطر خصوصية قصير، ارقام الاحصائيات ثابتة ومحسوبة من البيانات (سنوات منذ 2012، الفروع، الخدمات، القطاعات) بدون عد متحرك، عنوان ووصف وcanonical وJSON-LD لكل صفحة (عروضنا، كل عرض، كل مشروع، من نحن) من السيرفر، وصف بديل للصور، تقصير شعار الهيدر، سطر موافقة وتحقق من رقم الموبايل في فورم التواصل (واجهة وسيرفر)، ازالة مثال مفتاح الاسترداد في الادمن. تم التحقق: ملاحظات سلايدر الهوك سليمة عند 360/390/412، حد محاولات دخول الادمن موجود، فحص نوع وحجم الملفات على السيرفر موجود.
+EN: Visitor counter hidden from the public (still counted for admin); footer links and a short privacy line; stats derived from data and stable (no counting animation); server-rendered title/description/canonical/JSON-LD for /offers, each offer, each project and /about; image alt text; shorter header tagline; consent line and phone validation on the contact form (client and server); sample recovery key placeholder removed. Verified: hook slide has no clipping at 360/390/412; admin login lockout and server-side upload type/size checks already exist.
+
 ## v25.10.22
 v25.10.22 - صفحة من نحن وتحديث قسم المؤسس / About page and founder section
 

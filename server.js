@@ -454,6 +454,54 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Per-page SEO tags rendered into the HTML so crawlers and link previews see them without running scripts.
+async function injectPageSeo(html, baseName, pathname, origin) {
+  try {
+    const c = await readJsonSafe(CONTENT_FILE, {});
+    const brand = (c.settings && c.settings.brandName && (c.settings.brandName.ar || c.settings.brandName)) || 'لايف بيلدنج';
+    const brandName = typeof brand === 'string' ? brand : 'لايف بيلدنج';
+    const ar = (o) => (o && typeof o === 'object' ? (o.ar || o.en || '') : (o || ''));
+    let title = '', desc = '', url = origin + pathname.replace(/\/$/, ''), ld = null, image = '';
+    if (baseName === 'offers.html') {
+      title = 'عروضنا وباقاتنا — لايف بيلدنج'; desc = 'تعرّف على عروض وباقات لايف بيلدنج في التأسيس والتشطيبات والإشراف والمخططات الهندسية.'; url = origin + '/offers';
+      ld = { '@type': 'CollectionPage', name: title, description: desc, url };
+    } else if (baseName === 'about.html') {
+      title = 'من نحن — لايف بيلدنج للاستشارات الهندسية والتطوير'; desc = 'لايف بيلدنج شركة استشارات هندسية وتطوير منذ ٢٠١٢ في العاشر من رمضان. نبني مستقبلك بتصميم وتنفيذ وإشراف بجودة عالية.'; url = origin + '/about';
+      ld = { '@type': 'AboutPage', name: title, description: desc, url };
+    } else if (baseName === 'offer.html') {
+      const id = decodeURIComponent((pathname.match(/^\/offer\/([^/]+)/) || [])[1] || '');
+      const o = (c.offers || []).find((x) => x && String(x.id) === id);
+      if (!o) return html;
+      title = `${ar(o.title)} — ${brandName}`; desc = ar(o.text) || ar(o.details) || title; url = origin + '/offer/' + encodeURIComponent(id); image = o.image || '';
+      ld = { '@type': 'Service', name: ar(o.title), description: desc, url, provider: { '@type': 'Organization', name: brandName } };
+    } else if (baseName === 'project.html') {
+      const id = decodeURIComponent((pathname.match(/^\/project\/([^/]+)/) || [])[1] || '');
+      const p = (c.projects || []).find((x) => x && String(x.id) === id);
+      if (!p) return html;
+      title = `${ar(p.title)} — ${brandName}`; desc = ar(p.summary) || title; url = origin + '/project/' + encodeURIComponent(id); image = p.image || '';
+      ld = { '@type': 'CreativeWork', name: ar(p.title), description: desc, url, creator: { '@type': 'Organization', name: brandName } };
+    } else return html;
+    desc = String(desc).replace(/\s+/g, ' ').trim().slice(0, 200);
+    const e = escapeHtml;
+    const img = image ? (/^https?:/.test(image) ? image : origin + '/' + String(image).replace(/^\//, '')) : '';
+    html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${e(title)}</title>`);
+    const setMeta = (re, tag) => { html = re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '\n</head>'); };
+    setMeta(/<meta name="description"[^>]*>/, `<meta name="description" content="${e(desc)}" />`);
+    setMeta(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${e(title)}" />`);
+    setMeta(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${e(desc)}" />`);
+    setMeta(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${e(url)}" />`);
+    setMeta(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${e(title)}" />`);
+    setMeta(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${e(desc)}" />`);
+    if (img) { setMeta(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${e(img)}" />`); setMeta(/<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${e(img)}" />`); }
+    const canon = `<link rel="canonical" href="${e(url)}" />`;
+    setMeta(/<link rel="canonical"[^>]*>/, canon);
+    const json = JSON.stringify({ '@context': 'https://schema.org', ...ld }).replace(/</g, '\\u003c');
+    html = html.replace('</head>', `<script type="application/ld+json">${json}</script>\n</head>`);
+    return html;
+  } catch { return html; }
+}
+
+
 function sanitizeSafeUrl(url, allowRelative = true) {
   const s = String(url ?? '').trim();
   if (!s) return '';
@@ -1519,6 +1567,7 @@ ${offerUrls}
         html = html.replace(/https:\/\/life-building\.onrender\.com/g, origin);
         // Render the public content grids into the raw HTML (crawlers / first paint).
         if (baseName === 'index.html') html = await bakeIndexGrids(html);
+        else if (['offers.html', 'offer.html', 'project.html', 'about.html'].includes(baseName)) html = await injectPageSeo(html, baseName, pathname, origin);
         body = Buffer.from(html, 'utf8');
       }
       const encoding = pickEncoding(req);

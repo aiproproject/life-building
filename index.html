@@ -6,9 +6,9 @@
   <title id="pageTitle">لايف بيلدنج للاستشارات الهندسية والتطوير</title>
   <meta id="pageMetaDesc" name="description" content="لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات." />
   <meta name="theme-color" content="#A61C20" />
-  <script src="/theme-boot.js?v=25.10.22"></script>
-  <script defer src="/assets/icons-inline.js?v=25.10.22"></script>
-  <script defer src="/theme.js?v=25.10.22"></script>
+  <script src="/theme-boot.js?v=25.10.23"></script>
+  <script defer src="/assets/icons-inline.js?v=25.10.23"></script>
+  <script defer src="/theme.js?v=25.10.23"></script>
   <link rel="canonical" href="https://life-building.onrender.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -39,16 +39,16 @@
   <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" imagesrcset="assets/images/hero-architecture-480.jpg 480w, assets/images/hero-architecture-768.jpg 768w, assets/images/hero-architecture.jpg 1200w" imagesizes="100vw" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.22" />
-  <noscript><link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.22" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=25.10.22" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.23" />
+  <noscript><link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.23" /></noscript>
+  <link rel="stylesheet" href="styles.css?v=25.10.23" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"Life Building | لايف بيلدنج","alternateName":"لايف بيلدنج للاستشارات الهندسية والتطوير","url":"https://life-building.onrender.com/","logo":"https://life-building.onrender.com/assets/images/logo-mark.svg","image":"https://life-building.onrender.com/assets/images/og-preview.jpg","foundingDate":"2012","email":"lifebuilding@consultant.com","telephone":"+201065188153","areaServed":"EG","sameAs":["https://www.facebook.com/lifebuilding6/","https://www.instagram.com/lifebuilding2012/"],
   "address":{"@type":"PostalAddress","streetAddress":"Al-Ordoneya, next to Etris Ceramics","addressLocality":"10th of Ramadan City","addressRegion":"Sharqia","addressCountry":"EG"},
   "geo":{"@type":"GeoCoordinates","latitude":30.2912,"longitude":31.7419}}
   </script>
   <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
-  <link rel="stylesheet" href="/theme.css?v=25.10.22" />
+  <link rel="stylesheet" href="/theme.css?v=25.10.23" />
 </head>
 <body>
   <a href="#hero" class="skip-link">تخطي إلى المحتوى / Skip to content</a>
@@ -141,7 +141,7 @@
           <div class="offers-track" id="offersTrack">
             <article class="offer-slide offer-slide-why" role="group" aria-roledescription="slide">
               <div class="hook-hero">
-            <img id="hookHeroImg" src="assets/images/project-smart-commercial.jpg" alt="" class="hook-hero-img" width="1200" height="896" loading="lazy" decoding="async" />
+            <img id="hookHeroImg" src="assets/images/project-smart-commercial.jpg" alt="مشروع تجاري من أعمال لايف بيلدنج" class="hook-hero-img" width="1200" height="896" loading="lazy" decoding="async" />
             <div class="hook-head">
             <span class="hook-eyebrow">
               <i data-lucide="sparkles" class="lucide-xs"></i>
@@ -221,7 +221,7 @@
       <div class="founder-grid">
         <div class="founder-visual reveal-up">
           <div class="founder-card-frame">
-            <img id="founderImg" src="assets/images/real/model-276-1.jpg" alt="" class="founder-img" loading="lazy" decoding="async" width="600" height="490" />
+            <img id="founderImg" src="assets/images/real/model-276-1.jpg" alt="المهندس محمد ج. شلبي، مؤسس لايف بيلدنج" class="founder-img" loading="lazy" decoding="async" width="600" height="490" />
             <div class="founder-quote-badge">
               <span id="founderBadgeRole" class="badge-tag"></span>
               <strong id="founderCardName" class="badge-name"></strong>
@@ -475,7 +475,7 @@
               </div>
               <div class="form-group">
                 <label for="cPhone" data-i18n="lbl_phone">رقم الهاتف</label>
-                <input type="tel" id="cPhone" required dir="ltr" data-i18n-ph="ph_phone" />
+                <input type="tel" id="cPhone" required dir="ltr" inputmode="tel" autocomplete="tel" pattern="(\+?20|0)?1[0125][0-9]{8}|0[2-9][0-9]{7,8}|\+[0-9]{8,15}" data-i18n-title="phone_err" title="أدخل رقماً صحيحاً، مثل 01012345678" data-i18n-ph="ph_phone" />
               </div>
             </div>
             <div class="form-group">
@@ -486,6 +486,7 @@
               <label for="cMessage" data-i18n="lbl_msg">تفاصيل المشروع</label>
               <textarea id="cMessage" rows="3" required data-i18n-ph="ph_msg"></textarea>
             </div>
+            <p class="form-consent" data-i18n="form_consent">بإرسال هذا النموذج توافق على استخدام بياناتك للتواصل معك بخصوص استفسارك فقط.</p>
 
             <div class="attachment-zone-wrap" id="contactAttachWrap">
               <label class="attach-dropzone">
@@ -604,14 +605,10 @@
           <p id="footerTaglineText"></p>
         </div>
       </div>
-      <nav class="footer-links" aria-label="Footer"><a href="/about" data-i18n="footer_about">من نحن</a><a href="/offers" data-i18n="nav_offers_f">عروضنا</a><a href="/careers" data-i18n="nav_careers">الوظائف</a></nav>
+      <nav class="footer-links" aria-label="Footer"><a href="/about" data-i18n="footer_about">من نحن</a><a href="/#services" data-i18n="footer_services">خدماتنا</a><a href="/offers" data-i18n="nav_offers_f">عروضنا</a><a href="/careers" data-i18n="nav_careers">الوظائف</a><a href="/#contact" data-i18n="footer_contact">تواصل معنا</a></nav>
+      <p class="footer-privacy" data-i18n="footer_privacy">نستخدم بياناتك لغرض الرد على استفسارك فقط، ولا نشاركها مع أي جهة أخرى.</p>
       <div class="footer-copy">
         <span>© <span id="yearNow">2026</span> <span id="footerCopyBrand"></span> — <span data-i18n="rights">جميع الحقوق محفوظة.</span></span>
-        <span class="footer-visits" title="عدد زوار الموقع">
-          <i data-lucide="eye" class="lucide-xs"></i>
-          <strong id="footerVisitorCount" dir="ltr">—</strong>
-          <span data-i18n="footer_visits">زائر</span>
-        </span>
       </div>
     </div>
   </footer>
@@ -667,8 +664,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script defer src="app.js?v=25.10.22"></script>
-  <link rel="stylesheet" href="/assistant.css?v=25.10.22" />
-  <script defer src="/assistant.js?v=25.10.22"></script>
+  <script defer src="app.js?v=25.10.23"></script>
+  <link rel="stylesheet" href="/assistant.css?v=25.10.23" />
+  <script defer src="/assistant.js?v=25.10.23"></script>
 </body>
 </html>

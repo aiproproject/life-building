@@ -794,3 +794,6 @@ html[data-theme="dark"] #founder .sig-script, html[data-theme="dark"] .founder-m
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; }
 .footer-links a { color: inherit; opacity: .85; font-size: .92rem; text-decoration: none; }
 .footer-links a:hover { opacity: 1; color: #FF9A9E; }
+
+.footer-privacy { margin: 10px 0 0; font-size: .85rem; opacity: .75; line-height: 1.8; }
+.form-consent { margin: 4px 0 12px; font-size: .82rem; color: var(--text-muted, #5A6872); line-height: 1.8; }

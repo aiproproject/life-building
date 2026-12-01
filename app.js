@@ -71,7 +71,7 @@
       hook_cta: 'احجز استشارة',
       hook_cta2: 'مشاريعنا',
       hook_visitors: 'زائر للموقع',
-      footer_visits: 'زائر',
+      footer_visits: 'زائر', footer_services: 'خدماتنا', footer_contact: 'تواصل معنا', footer_privacy: 'نستخدم بياناتك لغرض الرد على استفسارك فقط، ولا نشاركها مع أي جهة أخرى.', form_consent: 'بإرسال هذا النموذج توافق على استخدام بياناتك للتواصل معك بخصوص استفسارك فقط.', phone_err: 'أدخل رقماً صحيحاً، مثل 01012345678',
       sectors_tag: 'قطاعاتنا',
       sectors_title: 'نعمل في كافة القطاعات الهندسية',
       sectors_desc: 'خبرة تنفيذية واستشارية ممتدة في قطاعات حيوية عبر المدن الجديدة والمحافظات.',
@@ -196,7 +196,7 @@
       hook_cta: 'Book a consultation',
       hook_cta2: 'See our projects',
       hook_visitors: 'visitors so far',
-      footer_visits: 'visitors',
+      footer_visits: 'visitors', footer_services: 'Services', footer_contact: 'Contact us', footer_privacy: 'We use your details only to respond to your inquiry and do not share them with anyone else.', form_consent: 'By sending this form you agree that we use your details only to contact you about your inquiry.', phone_err: 'Enter a valid number, e.g. 01012345678',
       sectors_tag: 'Our Sectors',
       sectors_title: 'We Deliver Across Core Engineering Sectors',
       sectors_desc: 'Proven consulting and execution expertise across new urban cities and governorates.',
@@ -1335,6 +1335,10 @@
       const key = el.dataset.i18n;
       if (dict[key] !== undefined) el.textContent = dict[key];
     });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.dataset.i18nTitle;
+      if (dict[key] !== undefined) el.setAttribute('title', dict[key]);
+    });
     document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
       const key = el.dataset.i18nPh;
       if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
@@ -1396,7 +1400,7 @@
 
     setTxt('brandLifeSpan', 'LIFE');
     setTxt('brandBuildingSpan', 'BUILDING');
-    setTxt('brandSubSpan', tObj(settings.brandSub, 'للاستشارات الهندسية والتطوير', 'Engineering Consultations & Development'));
+    setTxt('brandSubSpan', tObj({ ar: 'استشارات هندسية', en: 'Engineering Consulting' }));
     setTxt('topbarHqText', tObj(settings.topbarHq, 'المقر الرئيسي: العاشر من رمضان', 'HQ: 10th of Ramadan City'));
     setTxt('sinceBadgeText', tObj(settings.sinceBadge, 'منذ ٢٠١٢', 'Since 2012'));
     setTxt('footerBrandName', fullBrand);
@@ -1557,6 +1561,13 @@
 
     const heroStatsGrid = document.getElementById('heroStatsGrid');
     if (heroStatsGrid && Array.isArray(hero.stats)) {
+      const derived = {
+        st1: String(new Date().getFullYear() - 2012),
+        st2: Array.isArray(siteData?.branches) && siteData.branches.length ? String(siteData.branches.filter((b) => b && b.visible !== false).length) : '',
+        st3: Array.isArray(siteData?.services) && siteData.services.length ? String(siteData.services.length) : '',
+        st4: Array.isArray(siteData?.sectors) && siteData.sectors.length ? String(siteData.sectors.length) : ''
+      };
+      hero.stats.forEach((st) => { if (derived[st.id]) st.num = (String(st.num).startsWith('+') ? '+' : '') + derived[st.id]; });
       heroStatsGrid.innerHTML = hero.stats
         .map(
           (st) => `
@@ -1566,7 +1577,6 @@
           </div>`
         )
         .join('');
-      animateStatNumbers();
     }
 
     // 5. Founder (Pure AR vs Pure EN!)
@@ -2086,7 +2096,7 @@
         <h4 class="topic-sub">${L.projects}</h4>
         ${projs.length ? `<div class="topic-projects">${projs.map((p) => `
           <a class="topic-proj" href="/project/${encodeURIComponent(p.id)}">
-            <img src="${esc(p.image || (p.slides && p.slides[0] && p.slides[0].image) || '')}" alt="" loading="lazy" width="96" height="96">
+            <img src="${esc(p.image || (p.slides && p.slides[0] && p.slides[0].image) || '')}" alt="${esc(tObj(p.title))}" loading="lazy" width="96" height="96">
             <div><b>${esc(tObj(p.title))}</b>
               <div class="topic-facts">${facts(p).map(([v, ic]) => `<span><i data-lucide="${ic}" class="lucide-xs"></i>${esc(v)}</span>`).join('')}</div>
               <span class="topic-more">${L.more} <i data-lucide="${ar ? 'arrow-left' : 'arrow-right'}" class="lucide-xs"></i></span></div></a>`).join('')}</div>` : `<p class="topic-none">${L.none}</p>`}
@@ -2161,7 +2171,7 @@
         ? modalSlides
             .map(
               (s, i) =>
-                `<button type="button" class="modal-thumb${i === 0 ? ' active' : ''}" data-mthumb="${i}"><img src="${esc(s.image)}" alt="" /></button>`
+                `<button type="button" class="modal-thumb${i === 0 ? ' active' : ''}" data-mthumb="${i}"><img src="${esc(s.image)}" alt="${esc(tObj(s.caption || s.title) || '')}" /></button>`
             )
             .join('')
         : '';
@@ -3095,11 +3105,7 @@
       const res = await fetch('/api/visit', { method: 'POST' });
       if (!res.ok) return;
       const data = await res.json();
-      const text = (Number(data.total) || 0).toLocaleString('en-US');
-      const hero = document.getElementById('visitorCount');
-      const foot = document.getElementById('footerVisitorCount');
-      if (hero) hero.textContent = text;
-      if (foot) foot.textContent = text;
+      void data; // counted for the admin dashboard only, never shown to visitors
     } catch {}
   }
 
