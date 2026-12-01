@@ -1243,6 +1243,9 @@ function sanitizeFilenameDisplay(name) {
 // ---- AI site assistant (server-side proxy, grounded in site data, model fallback) ----
 
 async function handleApi(req, res, pathname, urlObj) {
+  // HEAD is served exactly like GET on every API route; Node omits the response
+  // body for HEAD requests automatically, so handlers need no special casing.
+  if (req.method === 'HEAD') req.method = 'GET';
   // Area modules (lib/api/*) carry the routes; first match wins, paths do not overlap.
   for (const handle of apiModules) {
     if (await handle(req, res, pathname, urlObj)) return;
@@ -1313,6 +1316,7 @@ async function handleApi(req, res, pathname, urlObj) {
       const sub = pathname.match(/^\/api\/(admin\/(?:users|applications|inquiries|jobs|media|attachments)|project)\//);
       allow = (sub && SUB_ALLOW[sub[1]]) || 'GET, POST';
     }
+    if (allow.includes('GET')) allow = allow.replace(/\bGET\b/, 'GET, HEAD');
     res.setHeader('Allow', allow);
     return sendJson(res, 405, { error: 'Method not allowed.' });
   }
@@ -1388,6 +1392,8 @@ async function sendNotFound(req, res) {
   res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
   return res.end('Not Found');
 }
+
+const bakeIndexGrids = require('./lib/bake')({ CONTENT_FILE, readJsonSafe });
 
 async function handleStatic(req, res, pathname) {
   let cleanPath = pathname;
@@ -1491,6 +1497,8 @@ ${projectUrls}
         let html = body.toString('utf8');
         // Make absolute URLs match the domain the site is actually served on.
         html = html.replace(/https:\/\/life-building\.onrender\.com/g, origin);
+        // Render the public content grids into the raw HTML (crawlers / first paint).
+        if (baseName === 'index.html') html = await bakeIndexGrids(html);
         body = Buffer.from(html, 'utf8');
       }
       const encoding = pickEncoding(req);

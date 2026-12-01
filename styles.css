@@ -702,14 +702,14 @@ html[dir="ltr"] .hero-overlay {
 .project-slide-dot::before {
   content: '';
   position: absolute;
-  inset: 17px; /* visible dot: 10px; the button itself stays a 44px target */
-  border-radius: 50%;
+  inset: 20px 9px; /* visible segment: 26x4px bar; the button itself stays a 44px target */
+  border-radius: 3px;
   background: rgba(255, 255, 255, 0.45);
   transition: transform 0.2s ease, background 0.2s ease;
 }
 .project-slide-dot.active::before {
   background: var(--crimson);
-  transform: scale(1.3);
+  transform: scaleX(1.6);
 }
 
 .project-body {
@@ -950,8 +950,8 @@ html[data-animations="off"] .project-hover-reveal {
 .stop-meta small { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
 .stop-meta strong { display: block; font-size: 0.88rem; color: var(--ink); line-height: 1.3; }
 
-.map-stage-wrap { position: relative; min-height: 500px; }
-.interactive-map { width: 100%; height: 100%; min-height: 500px; z-index: 1; background: #EFECE6; }
+.map-stage-wrap { position: relative; min-height: 0; overflow: hidden; border-radius: var(--radius-md); }
+.interactive-map { width: 100%; height: 500px; min-height: 0; z-index: 1; background: #EFECE6; overflow: hidden; border-radius: var(--radius-md); }
 
 /* Soft Illustrated / Cartoon-Minimal Basemap Styling (Default Mode) */
 .interactive-map.map-mode-soft .leaflet-tile-pane {
@@ -1128,13 +1128,20 @@ html[data-animations="off"] .project-hover-reveal {
 }
 .contact-nums-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   margin-top: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
 }
+.contact-nums-row::-webkit-scrollbar { display: none; }
 .contact-num-pill {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1162,15 +1169,15 @@ html[data-animations="off"] .project-hover-reveal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 30px;
-  background: var(--crimson-soft);
-  color: var(--crimson);
+  width: 40px;
+  height: 36px;
+  background: var(--crimson);
+  color: #FFFFFF;
   border-inline-start: 1px solid var(--border);
   transition: background 0.18s ease, color 0.18s ease;
 }
 .num-wa-link:hover {
-  background: var(--crimson);
+  background: var(--crimson-dark, #7d1418);
   color: #FFFFFF;
 }
 .contact-email-link { display: flex; align-items: center; gap: 12px; }
@@ -1693,7 +1700,8 @@ html[data-animations="off"] .project-hover-reveal {
     line-height: 1.35;
   }
   .contact-item { flex-wrap: wrap; }
-  .map-stage-wrap, .interactive-map { min-height: 390px; }
+  .map-stage-wrap, .interactive-map { min-height: 0; }
+  .interactive-map { height: 390px; }
   .map-active-card {
     position: static;
     width: 100%;
@@ -1874,8 +1882,8 @@ html[dir="ltr"] .service-card::before { --start: left; }
   .stat-num { font-size: 1.75rem; }
   .stat-label { font-size: 0.76rem; margin-top: 2px; }
 
-  /* Founder card: stop the caption badge from being clipped */
-  .founder-card-frame { overflow: visible; border: none; box-shadow: none; background: transparent; }
+  /* Founder card: light themed frame (restored), caption badge stays unclipped */
+  .founder-card-frame { overflow: visible; border: 1px solid rgba(166, 28, 32, 0.22); box-shadow: var(--shadow-md); background: var(--crimson-soft); padding: 10px; }
   .founder-img {
     height: auto;
     aspect-ratio: 4 / 4.6;
@@ -2050,7 +2058,7 @@ html[dir="ltr"] .service-card::before { --start: left; }
   .map-tab { flex: 1; font-size: 0.8rem; padding: 8px 6px; }
   .map-stage-wrap { order: 2; border-radius: var(--radius-md); overflow: hidden; }
   .map-stage-wrap, .interactive-map { min-height: 0; }
-  .interactive-map { height: 330px; border-radius: var(--radius-md); }
+  .interactive-map { height: 330px; border-radius: var(--radius-md); overflow: hidden; }
   .map-layers-control { inset-block-start: 10px; inset-inline-start: 10px; }
   .map-layers-fab { width: 38px; height: 38px; }
   .map-active-card { border-radius: var(--radius-md); margin-top: 10px; border: 1px solid var(--border); }
@@ -2117,8 +2125,9 @@ html[dir="ltr"] .service-card::before { --start: left; }
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 100%);
   }
-  .contact-num-pill .num-call-link { padding-inline: 12px; }
+  .contact-num-pill .num-call-link { padding-inline: 10px; font-size: 0.8rem; }
   .contact-num-pill .num-call-link svg { display: none; }
+  .contact-num-pill .num-wa-link { width: 36px; height: 32px; }
 }
 
 /* ==========================================================================
@@ -2241,11 +2250,12 @@ html[dir="ltr"] .service-card::before { --start: left; }
   .sectors-grid, .services-grid { align-items: stretch; }
   .sector-card p, .service-card p { min-height: 2.9em; }
 
-  /* Founder: image and dark card stack cleanly, no overlap */
+  /* Founder: image and card stack cleanly, no overlap; light themed frame */
   .founder-card-frame {
-    border: none;
-    box-shadow: none;
-    background: transparent;
+    border: 1px solid rgba(166, 28, 32, 0.22);
+    box-shadow: var(--shadow-md);
+    background: var(--crimson-soft);
+    padding: 10px;
     overflow: visible;
     border-radius: var(--radius-md);
   }
@@ -2482,7 +2492,7 @@ html[dir="rtl"] .founder-qmark { transform: scaleX(-1); }
 .srv-cluster-title { display: flex; align-items: baseline; gap: 10px; font-size: 1.06rem; font-weight: 800; margin: 0 0 12px; color: var(--ink); }
 .srv-cluster-title small { font-size: 0.74rem; font-weight: 700; color: var(--crimson); background: rgba(166,28,32,.08); border-radius: 999px; padding: 2px 9px; }
 .srv-cluster-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-@media (max-width: 700px) { .srv-cluster-grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .srv-cluster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 .services-all-btn { flex-shrink: 0; min-height: 44px; }
 
 /* FAQ */

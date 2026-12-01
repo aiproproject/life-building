@@ -108,7 +108,7 @@
 .lba-inline-actions{display:flex;gap:8px;align-self:stretch;margin:2px 0 4px}
 .lba-inline-actions a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;border-radius:12px;font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap;background:#fff;color:#182329;border:1px solid #E4E8EE}
 .lba-inline-actions a.lba-inq{background:#A61C20;color:#fff;border-color:#A61C20}
-.lba-inline-actions a.lba-wa{color:#128C4A;border-color:#BFE6CF}
+.lba-inline-actions a.lba-wa{color:#A61C20;border-color:rgba(166,28,32,.35)}
 [data-theme="dark"] .lba-inline-actions a{background:#23232a;color:#eee;border-color:#3a3a44}
 [data-theme="dark"] .lba-inline-actions a.lba-inq{background:#A61C20;color:#fff}
 .lba-fab.lba-away{opacity:0;pointer-events:none;transform:scale(.8)}

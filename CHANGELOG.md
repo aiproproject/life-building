@@ -1,5 +1,15 @@
 # Life Building site - Changelog
 
+## v25.10.2
+- Visual fixes from the user's phone screenshots: project card icons render again (five missing inline icons added), slide indicators are now segmented bars (active one crimson and wider), the map has a fixed height with tiles kept inside it and re-measures on visibility, resize and tab switch, contact phone numbers sit on one row with clear crimson WhatsApp buttons, service cards are two per row on mobile, and the founder card frame is restored as a light themed card.
+- Handwritten-style founder signature (Aref Ruqaa / Great Vibes) with the confirmed name, a thin rule and the title below.
+- WhatsApp green removed everywhere: all buttons follow the site theme (crimson / rose / neutral) in light and dark, including the 404 page and the chat CTA; the WhatsApp icon and label stay.
+- HEAD requests are answered wherever GET is allowed (was 405).
+- Assistant: instant deterministic replies for short greetings and for call-button questions with no model slot, quote characters normalized before dedupe, and streamed text now equals the final reply exactly.
+- Content grids (projects, services, sectors, gallery, branches) rendered server-side into the raw HTML from site-content.json.
+- Professional Modern Standard Arabic across visitor-facing wording; chatbot copy and the founder's message left untouched.
+- Admin: mail config shows the stored CC list truthfully (empty means no CC).
+
 ## v25.10.1
 Follow-up fixes found in post-release verification:
 

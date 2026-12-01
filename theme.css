@@ -331,21 +331,19 @@ input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px
   .nav .nav-link:active { background: var(--bg-alt); }
 }
 
-/* Founder letter redesign: header on top, story leads, monogram signature */
+/* Founder letter redesign: header on top, story leads, script signature */
 .founder-head { margin-bottom: 34px; }
-.sig-mono {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--crimson);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: 1.15rem;
-  font-weight: 800;
-  box-shadow: 0 6px 16px rgba(166, 28, 32, 0.28);
-  flex: none;
+.sig-block { display: flex; flex-direction: column; align-items: flex-start; }
+.sig-script {
+  font-family: 'Aref Ruqaa', 'Great Vibes', 'Cairo', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--crimson);
 }
+html[dir="ltr"] .sig-script { font-family: 'Great Vibes', 'Aref Ruqaa', 'Plus Jakarta Sans', cursive; font-size: 2.1rem; font-weight: 400; }
+.sig-rule { display: block; width: 190px; max-width: 70%; height: 1px; background: var(--border); margin: 2px 0 8px; }
+.sig-role { font-size: 0.84rem; color: var(--text-muted); }
 .founder-body .founder-quote { font-size: 1.28rem; line-height: 1.9; }
 @media (max-width: 1024px) {
   .founder-grid { gap: 30px; }
@@ -353,7 +351,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px
 }
 @media (max-width: 560px) {
   .founder-body .founder-quote { font-size: 1.14rem; }
-  .sig-mono { width: 44px; height: 44px; font-size: 1.05rem; }
+  .sig-script { font-size: 1.7rem; }
 }
 
 /* Social row: real WhatsApp glyph, 40px circles inside 44px hit areas */
@@ -371,8 +369,8 @@ input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px
 .social-icon-only:hover { background: transparent; border-color: transparent; transform: none; color: #FFFFFF; }
 .social-icon-only:hover::before { background: var(--crimson); border-color: var(--crimson); }
 
-/* Signature colour must win over the muted signature-role text. */
-.sig-line .sig-mono { color: #FFFFFF; }
+/* Signature stays readable on the dark theme. */
+[data-theme="dark"] .sig-script { color: #FF9A9E; }
 /* Main calls to action share a 52px height, compact header controls stay 44px. */
 .hero-cta .btn,.hook-actions .btn,.action-pair .btn,.pj-cta .pj-btn,.cr-actions .cr-btn { min-height:52px; }
 .cr-optional { grid-column:1 / -1; border:1px solid var(--border); border-radius:12px; padding:0 14px; }

@@ -46,25 +46,25 @@
       nav_cta: 'ابدأ مشروعك',
       founder_cta: 'تواصل مع المكتب',
       founder_hook: 'لو عندك حلم أرض أو بيت، احكيلنا عنه. هنسمعك الأول.',
-      next_services: 'اكتشف خدماتنا', next_projects: 'شوف مشروعاتنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معانا', next_top: 'ارجع لأول الصفحة',
+      next_services: 'اكتشف خدماتنا', next_projects: 'شاهد مشاريعنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معنا', next_top: 'العودة إلى أعلى الصفحة',
       services_all: 'كل الخدمات', srv_cl_design: 'تصميم واستشارات', srv_cl_build: 'تنفيذ وتشطيبات', srv_cl_manage: 'إدارة وتراخيص',
-      faq_tag: 'أسئلة شائعة', faq_title: 'أسئلة بتتسأل كتير — وإجابات واضحة',
-      faq_q1: 'بتحسبوا تكلفة المشروع إزاي؟', faq_a1: 'مفيش أسعار جاهزة أو قائمة أسعار منشورة — كل مشروع بيتقدّر حسب نوعه ومساحته وتفاصيله. الاستشارة الأولى مجانية: ابعتلنا تفاصيل مشروعك من نموذج الطلب أو على واتساب وهنرد عليك بعرض مناسب.',
-      faq_q2: 'مدة التنفيذ بتاخد قد إيه؟', faq_a2: 'المدة بتختلف حسب حجم المشروع ونطاق الشغل. بنتفق معاك على جدول زمني واضح وبيتكتب في العقد قبل ما نبدأ.',
-      faq_q3: 'في ضمان على الشغل؟', faq_a3: 'شغلنا بيتم بعقود واضحة فيها بنود الضمان المتفق عليها لكل مشروع. اسأل مهندسينا عن تفاصيل ضمان مشروعك في الاستشارة المجانية.',
-      faq_q4: 'بتساعدوا في التراخيص؟', faq_a4: 'أيوه — التراخيص والمصالحات من ضمن خدماتنا. احكيلنا حالتك ومهندسينا يوضحولك الخطوات المطلوبة.',
-      invite_cta: 'جاهز تبدأ مشروعك؟ كلمنا',
+      faq_tag: 'أسئلة شائعة', faq_title: 'أسئلة تتكرر كثيراً — وإجابات واضحة',
+      faq_q1: 'كيف تُحتسب تكلفة المشروع؟', faq_a1: 'لا توجد أسعار جاهزة أو قائمة أسعار منشورة؛ يُقدَّر كل مشروع بحسب نوعه ومساحته وتفاصيله. الاستشارة الأولى مجانية: أرسل لنا تفاصيل مشروعك عبر نموذج الطلب أو واتساب وسنرد عليك بعرض مناسب.',
+      faq_q2: 'كم تستغرق مدة التنفيذ؟', faq_a2: 'تختلف المدة بحسب حجم المشروع ونطاق العمل. نتفق معك على جدول زمني واضح يُدوَّن في العقد قبل أن نبدأ.',
+      faq_q3: 'هل يوجد ضمان على الأعمال؟', faq_a3: 'تتم أعمالنا بعقود واضحة تتضمن بنود الضمان المتفق عليها لكل مشروع. اسأل مهندسينا عن تفاصيل ضمان مشروعك في الاستشارة المجانية.',
+      faq_q4: 'هل تساعدون في التراخيص؟', faq_a4: 'نعم — التراخيص والمصالحات من ضمن خدماتنا. أخبرنا بحالتك وسيوضح لك مهندسونا الخطوات المطلوبة.',
+      invite_cta: 'هل أنت جاهز لبدء مشروعك؟ تواصل معنا',
       hook_tag: 'لماذا لايف بيلدنج',
       hook_title: 'نصمم. ننفذ. نشرف. ونسلّم بجودة عالية',
       hook_b1_t: 'تصميم ومخططات 3D قبل التنفيذ',
-      hook_b1_s: 'تشوف مشروعك وتعدّل فيه قبل أول طوبة',
-      hook_b2_t: 'عقد وميزانية واضحة من الأول',
-      hook_b2_s: 'بنود مكتوبة ومراحل دفع محددة، مفيش مفاجآت',
+      hook_b1_s: 'ترى مشروعك وتعدّله قبل وضع أول طوبة',
+      hook_b2_t: 'عقد وميزانية واضحة من البداية',
+      hook_b2_s: 'بنود مكتوبة ومراحل دفع محددة، لا مفاجآت',
       hook_b3_t: 'إشراف هندسي ميداني',
-      hook_b3_s: 'مهندس متابع على الموقع لحد التسليم',
+      hook_b3_s: 'مهندس متابع في الموقع حتى التسليم',
       hook_cta: 'احجز استشارة مجانية',
-      hook_cta2: 'شوف مشاريعنا',
-      hook_visitors: 'زائر زار الموقع',
+      hook_cta2: 'شاهد مشاريعنا',
+      hook_visitors: 'زائر للموقع',
       footer_visits: 'زائر',
       sectors_tag: 'قطاعاتنا',
       sectors_title: 'نعمل في كافة القطاعات الهندسية',
@@ -106,7 +106,7 @@
       gal_desc: 'لقطات فعلية موثقة من مواقع عمل لايف بيلدنج من التأسيس وحتى التسليم.',
       est_tag: 'خطّط لمشروعك بذكاء',
       est_title: 'تقدير مبدئي وحجز معاينة هندسية',
-      est_desc: 'حدد تفاصيل مشروعك وأرفق مخططاتك لإرسالها مباشرة للمكتب الهندسي بضغطة واحدة.',
+      est_desc: 'حدد تفاصيل مشروعك وأرفق مخططاتك لإرسالها مباشرة للمكتب الهندسي بنقرة واحدة.',
       est_chk_1: 'معاينة هندسية وتقييم فني في الموقع',
       est_chk_2: 'حلول أنظمة ذكية وبيئية موفرة للطاقة',
       est_chk_3: 'إرفاق المخططات وحفظها تلقائياً للمراجعة',
@@ -147,8 +147,8 @@
       sending: 'جاري رفع الملفات والإرسال المباشر...',
       sent_ok: '✓ تم إرسال رسالتك ومرفقاتك مباشرة إلى إدارة لايف بيلدنج بنجاح!',
       est_sent_ok: '✓ تم إرسال طلب المعاينة والمرفقات مباشرة إلى المكتب الهندسي بنجاح!',
-      sent_ok_stored: '✓ تم استلام رسالتك ومرفقاتك — محفوظة عند الإدارة وهيتم التواصل معك قريباً.',
-      est_sent_ok_stored: '✓ تم استلام طلب المعاينة والمرفقات — محفوظ عند المكتب الهندسي وهيتم التواصل معك قريباً.',
+      sent_ok_stored: '✓ تم استلام رسالتك ومرفقاتك، وهي محفوظة لدى الإدارة، وسيتم التواصل معك قريباً.',
+      est_sent_ok_stored: '✓ تم استلام طلب المعاينة والمرفقات، وهو محفوظ لدى المكتب الهندسي، وسيتم التواصل معك قريباً.',
       est_need_contact: 'يرجى كتابة الاسم ورقم الهاتف أو البريد ليتمكن فريقنا الهندسي من التواصل معك.',
       file_limit_err: 'الحد الأقصى ٨ ملفات بإجمالي ٥٠ ميجابايت.'
     },
@@ -376,8 +376,11 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && navMenu?.classList.contains('open')) setMenuOpen(false);
   });
+  let lbResizeT = null;
   window.addEventListener('resize', () => {
     if (window.innerWidth > 768 && navMenu?.classList.contains('open')) setMenuOpen(false);
+    clearTimeout(lbResizeT);
+    lbResizeT = setTimeout(() => { if (mapInstance) { try { mapInstance.invalidateSize(); } catch {} } }, 180);
   });
 
   // Topbar copy button
@@ -892,6 +895,17 @@
     if (descEl) descEl.textContent = tObj(siteData?.settings?.mapSectionDesc, 'تنقّل عبر الخريطة التفاعلية من العالم إلى مواقعنا الهندسية.', 'Fly seamlessly from the world map into our engineering sites.');
 
     mapStops = buildMapStops();
+    // Stops often arrive after the one-time IO/RO/load fits already fired (content fetch
+    // lands later), which left the map stuck at the world view. Fit again once stops exist.
+    if (mapInstance && mapStops.length && !mapStopFocused) {
+      const mc = document.getElementById('interactiveMap');
+      if (mc && mc.clientHeight) {
+        try {
+          mapInstance.invalidateSize();
+        } catch {}
+        fitAllMapStops(false);
+      }
+    }
     scheduleMapInit();
 
     const listEl = document.getElementById('mapStopsList');
@@ -1035,6 +1049,7 @@
       activeMapFilter = tab.dataset.mapFilter;
       renderMapJourney();
       renderMapMarkers();
+      if (mapInstance) { try { mapInstance.invalidateSize(); } catch {} }
       try { const vs = mapStops.filter((s) => activeMapFilter === 'all' || s.kind === activeMapFilter); if (mapInstance && vs.length && window.L) mapInstance.fitBounds(window.L.latLngBounds(vs.map((s) => [s.lat, s.lng])), { padding: [40, 40], maxZoom: 9 }); } catch {}
       refreshLucide();
     });
@@ -1230,7 +1245,7 @@
         })
         .join('');
       const phoneCard = phoneRows.length
-        ? `<div class="contact-item contact-item-phones"><div class="contact-item-head"><span class="contact-icon-box"><i data-lucide="phone" class="lucide-md"></i></span><div class="contact-item-meta"><small>${currentLang === 'ar' ? 'أرقام التواصل' : 'Phone numbers'}</small><div class="contact-nums-col">${phoneRows.join('')}</div></div></div></div>`
+        ? `<div class="contact-item contact-item-phones"><div class="contact-item-head"><span class="contact-icon-box"><i data-lucide="phone" class="lucide-md"></i></span><div class="contact-item-meta"><small>${currentLang === 'ar' ? 'أرقام التواصل' : 'Phone numbers'}</small><div class="contact-nums-row">${phoneRows.join('')}</div></div></div></div>`
         : '';
       channelsEl.innerHTML = phoneCard + othersHtml;
 
@@ -1308,8 +1323,6 @@
     setTxt('founderP2Text', tObj(founder.paragraph2));
     setTxt('founderSigName', tObj(founder.signatureName));
     setTxt('founderSigRole', tObj(founder.signatureRole));
-    const sigMono = document.getElementById('founderSigMono');
-    if (sigMono) sigMono.textContent = (tObj(founder.signatureName) || '').trim().charAt(0);
 
     // 6. Sectors (Compact clean cards)
     const sectorsGrid = document.getElementById('sectorsGrid');
@@ -2190,7 +2203,7 @@
       "en": "Interactive Project & Branch Discovery Map"
     },
     "mapSectionDesc": {
-      "ar": "تنقّل عبر الخريطة التفاعلية من العالم إلى قلب مواقعنا الهندسية بضغطة واحدة.",
+      "ar": "تنقّل عبر الخريطة التفاعلية من العالم إلى قلب مواقعنا الهندسية بنقرة واحدة.",
       "en": "Fly seamlessly from the world map straight into our active engineering sites and offices."
     },
     "sinceBadge": {
