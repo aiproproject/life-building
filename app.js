@@ -1161,6 +1161,21 @@
     const sliderCfg = (siteData && siteData.sliderConfig) || {};
     const cfgShowWhy = sliderCfg.showWhy !== false;
     const cfgProjCount = sliderCfg.autoProjects === false ? 0 : Math.max(0, Math.min(6, Number.isFinite(Number(sliderCfg.projectCount)) ? Number(sliderCfg.projectCount) : 3));
+    const hubArt = track.querySelector('.offer-hub-art');
+    if (hubArt) {
+      const shown = list.slice(0, 4);
+      if (shown.length) {
+        const cells = shown.map((o) => {
+          const im = String(o.image || '');
+          const src = im ? (/^(https?:)?\/\//.test(im) || im.startsWith('/') ? im : '/' + im) : '';
+          return `<span class="hub-cell">${src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" />` : ''}<span class="hub-cell-t">${esc(tObj(o.title))}</span></span>`;
+        }).join('');
+        hubArt.innerHTML = `<span class="hub-grid hub-n${shown.length}">${cells}</span>`;
+        hubArt.classList.add('has-offers');
+      } else {
+        hubArt.classList.remove('has-offers');
+      }
+    }
     const hubWa = track.querySelector('[data-hub-wa]');
     if (hubWa) hubWa.href = `https://wa.me/${(((siteData && siteData.contact) || {}).whatsappNumber || '201065188153').replace(/\D/g, '')}`;
     const whySlide = track.querySelector('.offer-slide-why');

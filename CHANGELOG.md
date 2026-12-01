@@ -1,5 +1,16 @@
 # Life Building site - Changelog
 
+## v25.10.18
+v25.10.18 - كارت عروضنا يعرض العروض نفسها / Hub card shows the real offers
+
+طلب المستخدم: العروض تظهر داخل كارت "عروضنا" نفسه.
+User: the offers themselves should appear inside the "Our offers" card.
+
+AR: الصورة الكبيرة في كارت "عروضنا" صارت مجمّعة 2×2 من صور العروض الفعالة (حتى 4) مع اسم كل عرض، وتتحدث تلقائيا من الادمن. بدون عروض يرجع الشكل السابق. الارتفاع موحد.
+EN: The hub card image is now a 2x2 collage of the active offers (up to 4) with titles, driven by admin. Falls back to the icon panel with no offers. Equal height kept.
+
+Files: app.js, theme.css (+ ?v=25.10.18)
+
 ## v25.10.17
 v25.10.17 - اربع باقات ضمن الكود الاساسي / Four seeded packages
 
