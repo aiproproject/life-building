@@ -1244,7 +1244,10 @@ function sanitizeFilenameDisplay(name) {
 
 async function handleApi(req, res, pathname, urlObj) {
   // Area modules (lib/api/*) carry the routes; first match wins, paths do not overlap.
-  for (const handle of apiModules) { if (await handle(req, res, pathname, urlObj)) return; }
+  for (const handle of apiModules) {
+    if (await handle(req, res, pathname, urlObj)) return;
+    if (res.writableEnded || res.headersSent) return; // module answered without a truthy return value
+  }
   // ---- AI assistant routes ----
   if (pathname === '/api/visit' && (req.method === 'POST' || req.method === 'GET')) {
     const stats = await readJsonSafe(VISITS_FILE, { total: 0, days: {} });

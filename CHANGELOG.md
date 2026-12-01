@@ -1,5 +1,11 @@
 # Life Building site - Changelog
 
+## v25.10.1
+Follow-up fixes found in post-release verification:
+
+- Fixed a regression introduced in v25.10.0: the non-blocking font/leaflet stylesheet tags used inline onload handlers, which the site CSP (script-src 'self') blocks - fonts and the project-page map CSS would never load. The flip now runs from the same-origin theme-boot.js (CSP-safe), same non-blocking behaviour.
+- Fixed a module-dispatch fall-through from the v25.10.0 handleApi split: handlers that answered via return sendJson(...) returned undefined, so the dispatcher fell through to the 405/404 handler after the response was sent ("Cannot set headers after they are sent" in logs; client responses were still correct). The dispatcher now also stops when the response is already sent. Verified: full request battery re-run with zero double-response errors and identical results.
+
 ## v25.10.0
 Full external-review hardening + paid-hosting readiness (28/28 findings addressed):
 

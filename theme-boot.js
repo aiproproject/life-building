@@ -14,3 +14,7 @@ window.lbGetContent = function () {
 /* Intrinsic dimensions for bundled photos prevent lazy-image layout shifts. */
 window.lbImageSizes={"/assets/images/project-housing-276.jpg":[1200,896],"/assets/images/project-smart-commercial.jpg":[1200,896],"/assets/images/hero-architecture.jpg":[1200,670],"/assets/images/og-preview.jpg":[1200,630],"/assets/images/real/model-276-1.jpg":[848,1200],"/assets/images/real/model-276-2.jpg":[864,1152],"/assets/images/real/site-hashmi-1.jpg":[1200,677],"/assets/images/real/site-hashmi-3.jpg":[677,1200],"/assets/images/real/site-hashmi-2.jpg":[1200,677],"/assets/images/real/cover-official.jpg":[1280,720]};
 window.lbSizeImages=function(){ document.querySelectorAll('img').forEach(function(i){var u;try{u=new URL(i.getAttribute('src'),location.href)}catch(e){return}var s=u.origin===location.origin&&window.lbImageSizes[u.pathname];if(s&&!i.hasAttribute('width')&&!i.hasAttribute('height')){i.width=s[0];i.height=s[1];}});};
+
+// CSP-safe non-blocking CSS: inline onload handlers are blocked by script-src 'self',
+// so flip deferred stylesheets (fonts, leaflet) from this same-origin script instead.
+document.querySelectorAll('link[data-cssflip]').forEach(function (l) { l.media = 'all'; });
