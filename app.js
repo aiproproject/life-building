@@ -1108,6 +1108,7 @@
     const slides = [...track.children].filter((c) => !c.hidden);
     const cur = slides[offersIndex];
     if (!cur || !vp) return;
+    vp.style.height = ''; return; // v25.10.14: equal-height slides, no per-slide sizing
     vp.style.height = cur.offsetHeight ? `${cur.offsetHeight}px` : '';
     if (!offersRO && typeof ResizeObserver !== 'undefined') {
       offersRO = new ResizeObserver(() => {

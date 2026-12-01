@@ -1,5 +1,16 @@
 # Life Building site - Changelog
 
+## v25.10.14
+v25.10.14 - كل الشرائح بنفس الارتفاع / Equal-height slides, no jump
+
+طلب المستخدم: السلايد كان يكبر ويصغر فجاة اثناء الحركة لان ارتفاع الكروت مختلف.
+User: slider jumped taller/shorter while moving because card heights differed.
+
+AR: كل الشرائح (المميزات والعروض والمشاريع) بنفس الارتفاع الان، وتم ايقاف تغيير الارتفاع مع كل شريحة، فتتحرك بسلاسة بدون قفزات. الصورة تبقى مربعة، والمساحة الزائدة تذهب للنص.
+EN: All slides now share one fixed height; per-slide height resizing removed, so swiping has no jumps. Image stays square; spare space goes to the text area.
+
+Files: app.js, theme.css (+ ?v=25.10.14)
+
 ## v25.10.13
 v25.10.13 - صفحة لكل عرض + صورة مربعة اكبر + سحب اسلس / Offer pages, bigger square image, smoother swipe
 
