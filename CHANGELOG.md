@@ -1,5 +1,22 @@
 # Life Building site - Changelog
 
+## v25.10.11
+v25.10.11 - ايقونات واراقام الهاتف / Phone icons and numbers unified
+
+طلب المستخدم: ايقونات الهاتف غير متساوية والارقام صغيرة في كروت الفروع وقسم التواصل.
+User: phone icons uneven, numbers too small in branch cards and contact section.
+
+AR:
+- قسم التواصل: ايقونة اتصال وايقونة محادثة بنفس الحجم والسمك واللون، والارقام اكبر (1rem).
+- كروت الفروع: ايقونة الهاتف 16px ورقم اكبر، وزر الموقع 36px بايقونة 18px.
+- ازالة الايقونة الزائدة بجانب الارقام التي بدون واتساب.
+EN:
+- Contact: call and chat icons now share size, stroke and colour; numbers enlarged to 1rem.
+- Branch cards: 16px phone icon, larger number, 36px pin button with 18px icon.
+- Removed the stray extra icon next to numbers without WhatsApp.
+
+Files: theme.css (+ ?v=25.10.11 in 404/admin/careers/index/project.html)
+
 ## v25.10.10
 v25.10.10 - توحيد الايقونات + زوايا اهدأ + بطاقات عمودين / Unified icons, calmer radii, two-column cards
 

@@ -590,3 +590,38 @@ html[data-theme="dark"] .pj-infocard .pj-fact { background: none; border: 0; }
   .project-loc { font-size: 0.66rem; }
   .project-hover-reveal, .project-slide-dots, .project-card-actions { display: none !important; }
 }
+
+/* v25.10.11 - phone rows: one icon style/size, larger readable numbers */
+.num-call-link svg, .branch-phone svg { width: 16px !important; height: 16px !important; stroke-width: 1.75 !important; opacity: 0.75 !important; color: var(--crimson) !important; stroke: currentColor !important; }
+.contact-num-pill .num-wa-link.num-ico { display: none !important; }
+.contact-num-pill .num-wa-link svg { width: 16px !important; height: 16px !important; stroke-width: 1.75 !important; }
+.num-call-link span { font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+.contact-nums-row { flex-wrap: wrap !important; gap: 10px !important; }
+.contact-num-pill .num-call-link { padding-inline: 12px; gap: 8px; }
+@media (max-width: 560px) {
+  .contact-nums-row { display: flex !important; }
+  .contact-num-pill { flex-direction: row !important; }
+  .contact-num-pill .num-call-link { font-size: 1rem !important; padding: 0 12px !important; }
+  .contact-num-pill .num-call-link svg { display: inline-block !important; }
+  .contact-num-pill .num-wa-link { width: 44px !important; height: 44px !important; border-top: 0 !important; border-inline-start: 1px solid var(--border) !important; }
+  .branch-foot .branch-phone { font-size: 0.88rem !important; font-weight: 700; gap: 5px; }
+  .branch-foot .branch-phone svg { width: 16px !important; height: 16px !important; }
+  .branch-foot .branch-map-jump.icon-only-btn { width: 36px !important; height: 36px !important; min-height: 36px !important; }
+  .branch-foot .branch-map-jump svg { width: 18px !important; height: 18px !important; }
+}
+/* v25.10.11b - WhatsApp chat icon: same size/colour as the call icon, no tiny bubble */
+.contact-num-pill .num-wa-link, html[data-theme="dark"] .contact-num-pill .num-wa-link { background: transparent !important; border: 0 !important; width: 36px !important; min-width: 36px !important; height: 44px !important; border-radius: 0; }
+.contact-num-pill .num-wa-link svg { stroke: var(--crimson) !important; color: var(--crimson) !important; opacity: .75 !important; width: 16px !important; height: 16px !important; }
+.contact-num-pill { border: 1px solid var(--border); border-radius: 12px; }
+.contact-num-pill .num-wa-link svg { width: 20px !important; height: 20px !important; opacity: .9 !important; }
+.contact-num-pill .num-call-link svg { width: 18px !important; height: 18px !important; opacity: .9 !important; }
+/* v25.10.11c - override legacy tiny phone-row sizes (same specificity as them, later wins) */
+.contact-item-phones .contact-nums-row { gap: 10px; }
+.contact-item-phones .contact-num-pill { gap: 4px; }
+.contact-item-phones .contact-num-pill .num-call-link { font-size: 1rem !important; letter-spacing: 0 !important; gap: 8px; }
+.contact-item-phones .contact-num-pill .num-wa-link { width: 28px !important; height: 28px !important; background: transparent !important; }
+.contact-item-phones .contact-num-pill .num-wa-link svg,
+.contact-item-phones .contact-num-pill .num-call-link svg { width: 18px !important; height: 18px !important; stroke-width: 1.75 !important; color: var(--crimson) !important; stroke: var(--crimson) !important; opacity: .9 !important; }
+html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link,
+html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-call-link svg,
+html[data-theme="dark"] .contact-item-phones .contact-num-pill .num-wa-link svg { color: #FF9A9E !important; stroke: #FF9A9E !important; }
