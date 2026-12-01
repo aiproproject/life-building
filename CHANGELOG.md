@@ -1,5 +1,20 @@
 # Life Building site - Changelog
 
+## v25.10.8
+v25.10.8 - ازرار الموبايل جنب بعض / Mobile button pairs side by side
+
+طلب المستخدم: الزرارين في كارت "عايز مشروع زي ده؟" كانوا تحت بعض - ليه مش جنب بعض.
+User: the CTA card buttons were stacked - put them side by side.
+
+AR:
+- كارت الدعوة في صفحة المشروع: الزراران (اطلب معاينة / واتساب) جنب بعض بالتساوي، والكارت متمركز.
+- شرائح السلايدر (احدث المشاريع/العروض): الزراران (شاهد المشروع / واتساب) جنب بعض بدل سطرين.
+EN:
+- Project page CTA card: both buttons side by side, equal width, card centered.
+- Slider slides (latest projects/offers): both buttons side by side instead of two rows.
+
+Files: theme.css (+ ?v=25.10.8 in 404/admin/careers/index/project.html)
+
 ## v25.10.7
 v25.10.7 - اعادة هيكلة الالوان وتبسيط التصميم / Calm palette restructure + simplification
 

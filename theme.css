@@ -531,3 +531,14 @@ html[data-theme="dark"] #founder {
 html[data-theme="dark"] .pj-infocard .pj-fact { background: none; border: 0; }
 /* Founder card stays a plain site card on the calm band */
 #founder .founder-body { box-shadow: none; }
+
+/* v25.10.8 - mobile: short-label button pairs sit side by side */
+@media (max-width: 760px) {
+  .pj-cta { justify-content: center; text-align: center; }
+  .pj-cta > div:last-child { width: 100%; flex-wrap: nowrap !important; }
+  .pj-cta .pj-btn { flex: 1 1 0 !important; min-width: 0 !important; padding: 0 10px !important; }
+}
+@media (max-width: 768px) {
+  .offer-actions { flex-wrap: nowrap; }
+  .offer-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 10px; white-space: nowrap; justify-content: center; }
+}
