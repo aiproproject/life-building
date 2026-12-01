@@ -1,5 +1,14 @@
 # Life Building site - Changelog
 
+## v25.10.4
+- Hero slider: the "why us" card is now slide 1 of the offers slider (same slider, same auto-advance, two buttons per slide). Admin offers follow it. With no active offers the slider still shows the why-us slide alone, bars hidden, no auto-advance. The old static card under the hero was removed.
+- Services: every service in each group is shown (4 / 6 / 2 cards), two per row on mobile. The "all services" button was removed.
+- Contact: phone numbers are plain numbers with no boxes or pills, each with a small theme-colored WhatsApp glyph (the third number with a neutral call glyph). On mobile the numbers take the full card width on one line.
+- Branches: two columns on mobile, with the phone and the map button inside each card.
+- Closing CTA: shortened to "جاهز نبدأ مشروعك؟ تواصل معنا" / "Ready to start? Talk to us", restyled on one line in the brand color.
+- Founder message: rebuilt on the site's own card language (surface, 1px border, standard radius, soft shadow, no side bar, no quote mark, no gradient). Copy unchanged.
+- Slider slides share one height on mobile so the image fills the card instead of leaving a gap.
+
 ## v25.10.3
 - New Offers and packages slider under the hero: admin tab (add, edit, delete, reorder, show/hide), image upload, title and short text AR/EN, up to two buttons per offer with their own label, link and on/off switch (default WhatsApp, theme colored), optional start/end date so expired offers hide themselves. Empty by default; the whole section stays hidden while no offer is active. 5s auto-advance, smooth slide, pauses on hover/touch, swipe, rectangular segmented indicators, reduced-motion respected, light/dark, AR/EN. Stored in site content, so it is part of export/backup. Content roles can manage it (same permission as the other content tabs). Links limited to http(s), relative, #, mailto, tel.
 - The "why us" card moved from under the hero to the end of the founder section (same copy, same two buttons), so the slider takes its place.

@@ -6,9 +6,9 @@
   <title id="pageTitle">لايف بيلدنج للاستشارات الهندسية والتطوير</title>
   <meta id="pageMetaDesc" name="description" content="لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات." />
   <meta name="theme-color" content="#A61C20" />
-  <script src="/theme-boot.js?v=25.10.3"></script>
-  <script defer src="/assets/icons-inline.js?v=25.10.3"></script>
-  <script defer src="/theme.js?v=25.10.3"></script>
+  <script src="/theme-boot.js?v=25.10.4"></script>
+  <script defer src="/assets/icons-inline.js?v=25.10.4"></script>
+  <script defer src="/theme.js?v=25.10.4"></script>
   <link rel="canonical" href="https://life-building.onrender.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -39,16 +39,16 @@
   <link rel="preload" as="image" href="assets/images/hero-architecture.jpg" imagesrcset="assets/images/hero-architecture-480.jpg 480w, assets/images/hero-architecture-768.jpg 768w, assets/images/hero-architecture.jpg 1200w" imagesizes="100vw" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet" media="print" data-cssflip />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.3" media="print" data-cssflip />
-  <noscript><link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.3" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=25.10.3" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.4" media="print" data-cssflip />
+  <noscript><link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.4" /></noscript>
+  <link rel="stylesheet" href="styles.css?v=25.10.4" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"GeneralContractor","name":"Life Building | لايف بيلدنج","alternateName":"لايف بيلدنج للاستشارات الهندسية والتطوير","url":"https://life-building.onrender.com/","logo":"https://life-building.onrender.com/assets/images/logo-mark.svg","image":"https://life-building.onrender.com/assets/images/og-preview.jpg","foundingDate":"2012","email":"lifebuilding@consultant.com","telephone":"+201065188153","areaServed":"EG","sameAs":["https://www.facebook.com/lifebuilding6/","https://www.instagram.com/lifebuilding2012/"],
   "address":{"@type":"PostalAddress","streetAddress":"Al-Ordoneya, next to Etris Ceramics","addressLocality":"10th of Ramadan City","addressRegion":"Sharqia","addressCountry":"EG"},
   "geo":{"@type":"GeoCoordinates","latitude":30.2912,"longitude":31.7419}}
   </script>
   <noscript><style>.reveal-up{opacity:1 !important;transform:none !important}</style></noscript>
-  <link rel="stylesheet" href="/theme.css?v=25.10.3" />
+  <link rel="stylesheet" href="/theme.css?v=25.10.4" />
 </head>
 <body>
   <a href="#hero" class="skip-link">تخطي إلى المحتوى / Skip to content</a>
@@ -133,21 +133,61 @@
     </div>
   </section>
 
-  <!-- 1b. Offers & packages slider - hidden while there are no active offers -->
-  <section class="section offers-section hidden" id="offers" aria-labelledby="offersTitle">
+  <!-- 1b. Slider under the hero: slide 1 is the "why us" card, followed by admin-managed offers -->
+  <section class="section offers-section" id="offers" aria-label="Life Building">
     <div class="container">
-      <div class="section-header-row reveal-up">
-        <div>
-          <span class="section-tag">
-            <i data-lucide="tag" class="lucide-xs"></i>
-            <span data-i18n="offers_tag">عروض وباقات</span>
-          </span>
-          <h2 class="section-title" id="offersTitle" data-i18n="offers_title">عروض وباقات التشطيبات</h2>
-        </div>
-      </div>
       <div class="offers-slider reveal-up" id="offersSlider">
         <div class="offers-viewport">
-          <div class="offers-track" id="offersTrack"></div>
+          <div class="offers-track" id="offersTrack">
+            <article class="offer-slide offer-slide-why" role="group" aria-roledescription="slide">
+              <div class="hook-hero">
+            <img id="hookHeroImg" src="assets/images/project-smart-commercial.jpg" alt="" class="hook-hero-img" width="1200" height="896" loading="lazy" decoding="async" />
+            <div class="hook-head">
+            <span class="hook-eyebrow">
+              <i data-lucide="sparkles" class="lucide-xs"></i>
+              <span data-i18n="hook_tag">لماذا لايف بيلدنج</span>
+            </span>
+            <h3 class="hook-title" data-i18n="hook_title">نصمم. ننفذ. نشرف. ونسلّم بجودة عالية</h3>
+            </div>
+          </div>
+          <div class="hook-body">
+          <ul class="hook-list">
+            <li>
+              <span class="hook-ico"><i data-lucide="ruler" class="lucide-xs"></i></span>
+              <div>
+                <strong data-i18n="hook_b1_t">تصميم ومخططات 3D قبل التنفيذ</strong>
+                <span data-i18n="hook_b1_s">ترى مشروعك وتعدّله قبل وضع أول طوبة</span>
+              </div>
+            </li>
+            <li>
+              <span class="hook-ico"><i data-lucide="clipboard-check" class="lucide-xs"></i></span>
+              <div>
+                <strong data-i18n="hook_b2_t">عقد وميزانية واضحة من البداية</strong>
+                <span data-i18n="hook_b2_s">بنود مكتوبة ومراحل دفع محددة، لا مفاجآت</span>
+              </div>
+            </li>
+            <li>
+              <span class="hook-ico"><i data-lucide="hard-hat" class="lucide-xs"></i></span>
+              <div>
+                <strong data-i18n="hook_b3_t">إشراف هندسي ميداني</strong>
+                <span data-i18n="hook_b3_s">مهندس متابع في الموقع حتى التسليم</span>
+              </div>
+            </li>
+          </ul>
+          <div class="hook-actions">
+            <a href="#contact" class="btn btn-primary btn-md">
+              <i data-lucide="calendar-check" class="lucide-xs"></i>
+              <span data-i18n="hook_cta">احجز استشارة مجانية</span>
+            </a>
+            <a href="#projects" class="btn btn-outline-dark btn-md">
+              <i data-lucide="building-2" class="lucide-xs"></i>
+              <span data-i18n="hook_cta2">شاهد مشاريعنا</span>
+            </a>
+          </div>
+              </div>
+            </article>
+            <!--offers-dyn-->
+          </div>
         </div>
         <div class="offers-bars" id="offersBars"></div>
       </div>
@@ -194,54 +234,6 @@
         </div>
       </div>
 
-        <aside class="founder-hook-band reveal-up">
-          <div class="founder-hook">
-            <div class="hook-hero">
-            <img id="hookHeroImg" src="assets/images/project-smart-commercial.jpg" alt="" class="hook-hero-img" width="1200" height="896" loading="lazy" decoding="async" />
-            <div class="hook-head">
-            <span class="hook-eyebrow">
-              <i data-lucide="sparkles" class="lucide-xs"></i>
-              <span data-i18n="hook_tag">لماذا لايف بيلدنج</span>
-            </span>
-            <h3 class="hook-title" data-i18n="hook_title">نصمم. ننفذ. نشرف. ونسلّم بجودة عالية</h3>
-            </div>
-          </div>
-          <div class="hook-body">
-          <ul class="hook-list">
-            <li>
-              <span class="hook-ico"><i data-lucide="ruler" class="lucide-xs"></i></span>
-              <div>
-                <strong data-i18n="hook_b1_t">تصميم ومخططات 3D قبل التنفيذ</strong>
-                <span data-i18n="hook_b1_s">ترى مشروعك وتعدّله قبل وضع أول طوبة</span>
-              </div>
-            </li>
-            <li>
-              <span class="hook-ico"><i data-lucide="clipboard-check" class="lucide-xs"></i></span>
-              <div>
-                <strong data-i18n="hook_b2_t">عقد وميزانية واضحة من البداية</strong>
-                <span data-i18n="hook_b2_s">بنود مكتوبة ومراحل دفع محددة، لا مفاجآت</span>
-              </div>
-            </li>
-            <li>
-              <span class="hook-ico"><i data-lucide="hard-hat" class="lucide-xs"></i></span>
-              <div>
-                <strong data-i18n="hook_b3_t">إشراف هندسي ميداني</strong>
-                <span data-i18n="hook_b3_s">مهندس متابع في الموقع حتى التسليم</span>
-              </div>
-            </li>
-          </ul>
-          <div class="hook-actions">
-            <a href="#contact" class="btn btn-primary btn-md">
-              <i data-lucide="calendar-check" class="lucide-xs"></i>
-              <span data-i18n="hook_cta">احجز استشارة مجانية</span>
-            </a>
-            <a href="#projects" class="btn btn-outline-dark btn-md">
-              <i data-lucide="building-2" class="lucide-xs"></i>
-              <span data-i18n="hook_cta2">شاهد مشاريعنا</span>
-            </a>
-          </div>
-          </div>
-        </aside>
 
       <!-- Compact, Elegant Sectors Bar (Integrated instead of cluttered separate section) -->
       <div class="sectors-strip reveal-up" id="sectors">
@@ -583,7 +575,7 @@
         <div class="branches-full-grid" id="branchesGrid"></div>
       </div>
       <div class="next-cta invite-cta reveal-up">
-        <a class="invite-pill" href="#contact"><i data-lucide="sparkles" class="lucide-xs"></i><span data-i18n="invite_cta">هل أنت جاهز لبدء مشروعك؟ تواصل معنا</span><i data-lucide="arrow-left" class="lucide-xs invite-arrow"></i></a>
+        <a class="invite-pill" href="#contact"><i data-lucide="sparkles" class="lucide-xs"></i><span data-i18n="invite_cta">جاهز نبدأ مشروعك؟ تواصل معنا</span><i data-lucide="arrow-left" class="lucide-xs invite-arrow"></i></a>
         <a class="top-icon" href="#hero" aria-label="Back to top"><i data-lucide="arrow-up" class="lucide-xs"></i></a>
       </div>
     </div>
@@ -661,8 +653,8 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script defer src="app.js?v=25.10.3"></script>
-  <link rel="stylesheet" href="/assistant.css?v=25.10.3" />
-  <script defer src="/assistant.js?v=25.10.3"></script>
+  <script defer src="app.js?v=25.10.4"></script>
+  <link rel="stylesheet" href="/assistant.css?v=25.10.4" />
+  <script defer src="/assistant.js?v=25.10.4"></script>
 </body>
 </html>

@@ -55,7 +55,7 @@
       faq_q2: 'كم تستغرق مدة التنفيذ؟', faq_a2: 'تختلف المدة بحسب حجم المشروع ونطاق العمل. نتفق معك على جدول زمني واضح يُدوَّن في العقد قبل أن نبدأ.',
       faq_q3: 'هل يوجد ضمان على الأعمال؟', faq_a3: 'تتم أعمالنا بعقود واضحة تتضمن بنود الضمان المتفق عليها لكل مشروع. اسأل مهندسينا عن تفاصيل ضمان مشروعك في الاستشارة المجانية.',
       faq_q4: 'هل تساعدون في التراخيص؟', faq_a4: 'نعم — التراخيص والمصالحات من ضمن خدماتنا. أخبرنا بحالتك وسيوضح لك مهندسونا الخطوات المطلوبة.',
-      invite_cta: 'هل أنت جاهز لبدء مشروعك؟ تواصل معنا',
+      invite_cta: 'جاهز نبدأ مشروعك؟ تواصل معنا',
       hook_tag: 'لماذا لايف بيلدنج',
       hook_title: 'نصمم. ننفذ. نشرف. ونسلّم بجودة عالية',
       hook_b1_t: 'تصميم ومخططات 3D قبل التنفيذ',
@@ -176,7 +176,7 @@
       faq_q2: 'How long does execution take?', faq_a2: 'Duration depends on the project size and scope. We agree a clear timeline with you and it is written into the contract before we start.',
       faq_q3: 'Is there a warranty on the work?', faq_a3: 'Our work is done under clear contracts that include the agreed warranty terms for each project. Ask our engineers about your project warranty during the free consultation.',
       faq_q4: 'Do you help with licensing?', faq_a4: 'Yes — licensing and reconciliation is one of our services. Tell us your case and our engineers will explain the required steps.',
-      invite_cta: 'Ready to start your project? Talk to us',
+      invite_cta: 'Ready to start? Talk to us',
       hook_tag: 'Why Life Building',
       hook_title: 'We design. We build. We supervise. We deliver quality.',
       hook_b1_t: '3D design and drawings before we build',
@@ -1130,20 +1130,15 @@
     stopOffersAuto();
     clearTimeout(offersResumeTimer);
     offersPaused = false;
-    if (!list.length) {
-      sec.classList.add('hidden');
-      track.innerHTML = '';
-      bars.innerHTML = '';
-      return;
-    }
-    sec.classList.remove('hidden');
-    track.innerHTML = list
+    // Slide 1 is the static "why us" slide in the HTML; admin offers follow it.
+    track.querySelectorAll('.offer-dyn').forEach((n) => n.remove());
+    track.insertAdjacentHTML('beforeend', list
       .map((o) => {
         const title = esc(tObj(o.title));
         const text = esc(tObj(o.text));
         const btns = offerButtonsHtml(o);
         return `
-        <article class="offer-slide" role="group" aria-roledescription="slide">
+        <article class="offer-slide offer-dyn" role="group" aria-roledescription="slide">
           <div class="offer-media"><img src="${esc(o.image)}" alt="${title}" loading="lazy" decoding="async" /></div>
           <div class="offer-body">
             <h3>${title}</h3>
@@ -1152,10 +1147,13 @@
           </div>
         </article>`;
       })
+      .join(''));
+    sec.classList.remove('hidden');
+    const total = track.children.length;
+    bars.innerHTML = Array.from({ length: total })
+      .map((_, i) => `<button type="button" class="offer-bar${i === 0 ? ' active' : ''}" data-offer-i="${i}" aria-label="${currentLang === 'ar' ? 'شريحة' : 'Slide'} ${i + 1}"></button>`)
       .join('');
-    bars.innerHTML = list
-      .map((_, i) => `<button type="button" class="offer-bar${i === 0 ? ' active' : ''}" data-offer-i="${i}" aria-label="${currentLang === 'ar' ? 'عرض' : 'Offer'} ${i + 1}"></button>`)
-      .join('');
+    bars.classList.toggle('hidden', total < 2);
     goOffer(0, false);
     refreshLucide();
 
@@ -1199,7 +1197,7 @@
     }
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (list.length > 1 && !reduce) {
+    if (total > 1 && !reduce) {
       offersTimer = setInterval(() => {
         if (!offersPaused) goOffer(offersIndex + 1, true);
       }, 5000);

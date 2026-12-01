@@ -2014,7 +2014,7 @@ html[dir="ltr"] .service-card::before { --start: left; }
   .gallery-item figcaption p { font-size: 0.72rem; }
 
   /* Branches */
-  .branches-full-grid { grid-template-columns: 1fr; gap: 8px; }
+  .branches-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .branch-card { padding: 12px 14px; border-radius: var(--radius-md); }
   .branch-card h4 { font-size: 0.9rem; }
   .branch-addr { font-size: 0.76rem; }
@@ -2565,13 +2565,18 @@ html[data-theme="dark"] .offer-bar.active { background: #FF9A9E; }
   .offers-track { transition: none; }
 }
 
-/* Founder "why us" band: moved out of the hero slot in v25.10.3 */
+/* v25.10.3b - "why us" is slide 1 of the slider */
 .founder-grid { grid-template-columns: minmax(0, 1fr); }
-.founder-hook-band { margin-top: 30px; }
-.founder-hook-band .founder-hook { display: grid; grid-template-columns: 1fr 1.1fr; align-items: stretch; }
-.founder-hook-band .hook-hero { min-height: 100%; }
-.founder-hook-band .hook-hero-img { height: 100%; min-height: 260px; }
+.offers-section { padding-top: 28px; padding-bottom: 10px; }
+.offer-slide-why { grid-template-columns: 1fr 1.1fr; }
+.offer-slide-why .hook-hero { min-height: 100%; }
+.offer-slide-why .hook-hero-img { height: 100%; min-height: 280px; }
+.offer-slide-why .hook-body { display: flex; flex-direction: column; justify-content: center; }
 @media (max-width: 900px) {
-  .founder-hook-band .founder-hook { grid-template-columns: 1fr; }
-  .founder-hook-band .hook-hero-img { height: 200px; min-height: 0; }
+  .offer-slide-why { grid-template-columns: 1fr; }
+  .offer-slide-why .hook-hero-img { height: 190px; min-height: 0; }
+}
+@media (max-width: 480px) {
+  .branch-card { padding: 10px; }
+  .branch-card h4 { font-size: 0.8rem; }
 }

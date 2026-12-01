@@ -395,50 +395,92 @@ html[data-theme="dark"] .contact-num-pill .num-wa-link { background: #B3262B; }
 html[data-theme="dark"] .contact-num-pill .num-wa-link.num-ico { background: transparent; }
 
 /* ==========================================================================
-   v25.10.3 - Founder message: brand-tinted card, accent bar, quote mark, grouped signature.
-   Visual treatment only; the copy is untouched.
+   v25.10.4 - Founder message: same card language as the rest of the site
+   (surface, 1px border, radius-lg, soft shadow). No side bar, quote mark or gradient.
    ========================================================================== */
 .founder-body {
-  position: relative;
-  padding: 26px 22px 22px;
+  padding: 22px 20px 20px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(166, 28, 32, 0.16);
-  background:
-    radial-gradient(120% 70% at 100% 0%, rgba(166, 28, 32, 0.07), transparent 60%),
-    linear-gradient(180deg, #FFF6F6 0%, var(--surface) 70%);
+  border: 1px solid var(--border);
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
-  overflow: hidden;
 }
-.founder-body::before { /* thin crimson accent bar on the reading edge */
-  content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px;
-  background: linear-gradient(180deg, #A61C20, #D2494D);
-}
-.founder-body::after { /* large soft quote mark */
-  content: "\201D"; position: absolute; inset-block-start: -18px; inset-inline-end: 14px;
-  font-family: Georgia, "Times New Roman", serif; font-size: 8rem; line-height: 1;
-  color: rgba(166, 28, 32, 0.09); pointer-events: none;
-}
-.founder-body > * { position: relative; z-index: 1; }
-.founder-body .founder-quote { color: var(--ink); font-weight: 800; }
+.founder-body .founder-quote { color: var(--ink); font-weight: 800; font-size: 1.08rem !important; line-height: 1.85 !important; margin: 0 0 16px; }
+.founder-body .founder-text { font-size: 0.94rem; line-height: 1.9; margin-bottom: 12px; }
 .founder-hook-line {
-  background: rgba(166, 28, 32, 0.08);
-  border-inline-start: 3px solid #A61C20;
-  border-radius: 10px;
-  padding: 12px 16px;
-  margin-top: 20px;
+  background: transparent;
+  border-inline-start: 2px solid var(--crimson);
+  border-radius: 0;
+  padding: 2px 14px;
+  margin-top: 18px;
+  font-size: 0.98rem;
 }
-.founder-signature {
-  margin-top: 18px; padding-top: 16px;
-  border-top: 1px solid rgba(166, 28, 32, 0.22);
+.founder-signature { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+@media (max-width: 560px) { .founder-body { padding: 18px 16px 16px; } }
+
+/* v25.10.3b - phone numbers: plain numbers, no boxes. Small theme-colored WhatsApp/call glyph beside each. */
+.contact-nums-row { display: flex !important; flex-wrap: nowrap; gap: 14px; justify-content: flex-start; overflow: visible; }
+.contact-num-pill { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 6px; background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0; min-width: 0; flex: 0 1 auto; }
+.contact-num-pill .num-call-link { padding: 0 !important; background: transparent !important; font-size: 0.8rem !important; letter-spacing: -0.2px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.contact-num-pill .num-call-link:hover { background: transparent !important; color: var(--crimson); }
+.contact-num-pill .num-wa-link { width: 24px !important; height: 24px !important; border: 0 !important; border-radius: 50%; background: var(--crimson-soft) !important; color: var(--crimson) !important; flex: none; }
+.contact-num-pill .num-wa-link svg { stroke: currentColor !important; width: 13px !important; height: 13px !important; opacity: 1; }
+.contact-num-pill .num-wa-link.num-ico { background: transparent !important; color: var(--text-muted) !important; width: 14px !important; }
+html[data-theme="dark"] .contact-num-pill .num-wa-link { color: #FF9A9E !important; }
+@media (max-width: 480px) {
+  .contact-nums-row { gap: 10px; }
+  .contact-num-pill { gap: 4px; }
+  .contact-num-pill .num-call-link { font-size: 0.74rem !important; }
+  .contact-num-pill .num-wa-link { width: 22px !important; height: 22px !important; }
 }
-html[data-theme="dark"] .founder-body {
-  border-color: rgba(255, 154, 158, 0.18);
-  background:
-    radial-gradient(120% 70% at 100% 0%, rgba(255, 87, 92, 0.10), transparent 60%),
-    linear-gradient(180deg, #1B2428 0%, var(--surface) 75%);
+
+/* v25.10.3b - closing CTA pill: one clean line */
+.invite-cta { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.invite-pill {
+  flex: 0 1 auto; min-width: 0; min-height: 50px; padding-inline: 22px; gap: 10px;
+  font-size: 0.95rem; white-space: nowrap;
+  background: linear-gradient(135deg, #A61C20, #C4353A); border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 8px 22px rgba(166, 28, 32, .26);
 }
-html[data-theme="dark"] .founder-body::before { background: linear-gradient(180deg, #FF7378, #B3262B); }
-html[data-theme="dark"] .founder-body::after { color: rgba(255, 154, 158, 0.10); }
-html[data-theme="dark"] .founder-hook-line { background: rgba(255, 87, 92, 0.10); border-inline-start-color: #FF9A9E; }
-html[data-theme="dark"] .founder-signature { border-top-color: rgba(255, 154, 158, 0.25); }
-@media (max-width: 560px) { .founder-body { padding: 22px 18px 18px; } }
+.invite-pill span { overflow: hidden; text-overflow: ellipsis; }
+html[data-theme="dark"] .invite-pill { background: linear-gradient(135deg, #B3262B, #D2494D); }
+@media (max-width: 480px) { .invite-pill { padding-inline: 16px; font-size: 0.9rem; gap: 8px; min-height: 48px; } }
+
+/* phone numbers: full card width under the label so three numbers fit on one line */
+@media (max-width: 560px) {
+  .contact-item-phones .contact-item-head { flex-wrap: wrap; }
+  .contact-item-phones .contact-item-meta { display: contents; }
+  .contact-item-phones .contact-item-meta > small { flex: 1; }
+  .contact-item-phones .contact-nums-row { flex: 0 0 100%; order: 3; margin-top: 10px; justify-content: space-between; }
+}
+
+/* branches in two columns: keep the map button inside the card */
+@media (max-width: 560px) {
+  .branch-foot { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
+  .branch-foot .branch-phone { justify-content: center; font-size: 0.8rem; }
+  .branch-foot .branch-map-jump { width: 100% !important; height: 34px !important; min-height: 34px !important; border-radius: 10px; }
+}
+
+@media (max-width: 480px) {
+  .contact-item-phones .contact-nums-row { gap: 6px; }
+  .contact-item-phones .contact-num-pill { gap: 3px; }
+  .contact-item-phones .contact-num-pill .num-call-link { font-size: 0.68rem !important; letter-spacing: -0.3px; }
+  .contact-item-phones .contact-num-pill .num-wa-link { width: 18px !important; height: 18px !important; }
+  .contact-item-phones .contact-num-pill .num-wa-link svg { width: 11px !important; height: 11px !important; }
+  .invite-pill > i:first-child { display: none; }
+  .invite-pill { flex: 1 1 auto; justify-content: center; }
+  .invite-pill span { overflow: visible; text-overflow: clip; }
+}
+.contact-item-phones .contact-num-pill .num-wa-link, .contact-item-phones .contact-num-pill .num-call-link { min-width: 0 !important; min-height: 0 !important; }
+.contact-item-phones .contact-num-pill .num-call-link { height: auto !important; }
+
+/* v25.10.4 - slides share one height on mobile: let the image take the slack instead of leaving a gap */
+@media (max-width: 900px) {
+  .offer-slide { grid-template-rows: minmax(170px, 1fr) auto; align-content: stretch; }
+  .offer-slide .offer-media img { height: 100%; min-height: 170px; max-height: none; }
+  .offer-body { justify-content: flex-start; }
+  .offer-slide-why { grid-template-rows: minmax(180px, 1fr) auto; }
+  .offer-slide-why .hook-hero { min-height: 180px; }
+  .offer-slide-why .hook-hero-img { height: 100%; min-height: 180px; }
+  .offer-slide-why .hook-body { justify-content: flex-start; }
+}
