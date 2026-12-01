@@ -134,10 +134,10 @@ html[data-theme="dark"] .lba-tag { background: rgba(255,87,92,.12); color: #FF9A
 .header-actions, .pj-nav, .cr-nav { direction: ltr; }
 /* project CTA buttons: strong, equal */
 .pj-cta .pj-btn { height: 44px; min-width: 150px; justify-content: center; padding: 0 20px; font-weight: 800; border-radius: 12px; }
-.pj-cta .pj-btn-primary { background: #fff !important; color: #A61C20 !important; border: 1px solid #fff !important; }
-.pj-cta .pj-btn-primary:hover { background: #fdeaea !important; }
-.pj-cta .pj-btn-wa { background: transparent !important; color: #fff !important; border: 1px solid rgba(255,255,255,.8) !important; }
-.pj-cta .pj-btn-wa:hover { background: rgba(255,255,255,.14) !important; }
+.pj-cta .pj-btn-primary { background: var(--crimson) !important; color: #fff !important; border: 1px solid var(--crimson) !important; }
+.pj-cta .pj-btn-primary:hover { background: var(--crimson-dark, #8B1518) !important; }
+.pj-cta .pj-btn-wa { background: transparent !important; color: var(--ink) !important; border: 1px solid var(--bd) !important; }
+.pj-cta .pj-btn-wa:hover { border-color: var(--crimson) !important; color: var(--crimson) !important; background: transparent !important; }
 .pj-cta .pj-btn span { display: inline !important; }
 
 /* v25.7.8 review fixes */
@@ -490,25 +490,14 @@ html[data-theme="dark"] .invite-pill { background: linear-gradient(135deg, #B326
    ========================================================================== */
 #founder {
   background:
-    radial-gradient(60% 45% at 88% 0%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 60%),
-    linear-gradient(155deg, var(--crimson), #8B1518);
+    radial-gradient(55% 40% at 88% 0%, rgba(166, 28, 32, 0.05), rgba(166, 28, 32, 0) 60%),
+    linear-gradient(180deg, #FBF8F5, #F6F1EC);
 }
-#founder .section-title { color: #fff; }
-#founder .section-tag {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.35);
-}
-#founder .section-tag i, #founder .section-tag svg { color: #fff; }
-#founder .founder-body { border-color: rgba(255, 255, 255, 0.25); }
 html[data-theme="dark"] #founder {
   background:
-    radial-gradient(60% 45% at 88% 0%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 60%),
-    linear-gradient(155deg, #7d1417, #5c0e11);
+    radial-gradient(55% 40% at 88% 0%, rgba(166, 28, 32, 0.10), rgba(166, 28, 32, 0) 60%),
+    linear-gradient(180deg, #171C20, #13171B);
 }
-html[data-theme="dark"] #founder .section-title { color: #fff; }
-html[data-theme="dark"] #founder .section-tag { color: #fff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
-html[data-theme="dark"] #founder .section-tag i, html[data-theme="dark"] #founder .section-tag svg { color: #fff; }
 
 /* v25.10.5 - slider project slides: kicker + location line + text clamp */
 .offer-kicker {
@@ -521,3 +510,24 @@ html[data-theme="dark"] #founder .section-tag i, html[data-theme="dark"] #founde
 }
 .offer-body p.offer-loc { display: flex; align-items: center; gap: 5px; font-size: 0.88rem; }
 .offer-body p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ==========================================================================
+   v25.10.7 - Calm palette pass: softer surfaces, fewer heavy fills/containers
+   ========================================================================== */
+/* Why-us slide: photo shows through a calm dark veil, crimson only as a hint */
+.hook-hero::after {
+  background: linear-gradient(
+    to top,
+    rgba(16, 20, 24, 0.90) 0%,
+    rgba(16, 20, 24, 0.62) 40%,
+    rgba(20, 24, 28, 0.30) 70%,
+    rgba(166, 28, 32, 0.16) 100%
+  ) !important;
+}
+/* Project info: one quiet container, plain cells, hairline dividers */
+.pj-infocard { box-shadow: none; padding: 6px 16px 14px; }
+.pj-infocard .pj-fact { background: none; border: 0; border-radius: 0; }
+.pj-infocard .pj-fact + .pj-fact { border-inline-start: 1px solid var(--bd); }
+html[data-theme="dark"] .pj-infocard .pj-fact { background: none; border: 0; }
+/* Founder card stays a plain site card on the calm band */
+#founder .founder-body { box-shadow: none; }

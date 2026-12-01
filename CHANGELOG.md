@@ -1,5 +1,26 @@
 # Life Building site - Changelog
 
+## v25.10.7
+v25.10.7 - اعادة هيكلة الالوان وتبسيط التصميم / Calm palette restructure + simplification
+
+طلب المستخدم: اللون الاحمر قوي - اعادة هيكلة الالوان كلها لتكون اريح للعين، تصميم منسق اكثر، حاويات اقل، وبساطة في كل الموقع.
+User request: the red is too strong - restructure the whole palette to be easier on the eye, more coordinated, fewer containers, simpler everywhere.
+
+AR:
+- قسم المؤسس: خلفية هادئة عاجية دافئة مع لمسة خفيفة جدا من القرمزي بدل الشريط الاحمر العميق.
+- شريحة "ليه تختارنا": الصورة تظهر تحت غطاء داكن هادئ مع تلميح قرمزي خفيف بدل التدرج الاحمر القوي.
+- صفحة المشروع - شريط الدعوة (CTA): بطاقة محايدة بحدود خفيفة وعنوان قرمزي بدل الكتلة الحمراء الكبيرة، والازرار اصبحت قرمزية/محددة بشكل متسق.
+- بطاقة معلومات المشروع: حاوية واحدة هادئة بدون ظل، وخلايا بسيطة بفواصل رفيعة بدل صناديق داخل صناديق.
+- بطاقة المؤسس بدون ظل ثقيل فوق الخلفية الهادئة.
+EN:
+- Founder section: calm warm ivory band with a whisper of crimson instead of the deep red band.
+- Why-us slide: photo under a calm dark veil with a subtle crimson hint instead of the heavy red gradient.
+- Project page CTA: neutral bordered card with a crimson title instead of the big red block; consistent crimson/outline buttons.
+- Project info card: one quiet container, no shadow, plain cells with hairline dividers instead of boxes-in-boxes.
+- Founder card without heavy shadow on the calm band.
+
+Files: theme.css, project.css (+ ?v=25.10.7 in 404/admin/careers/index/project.html)
+
 ## v25.10.6
 - Founder message section: the backdrop band is now the site's own deep crimson (same gradient as the CTA bands), white section title and tag pill on top, card unchanged. Works in light and dark.
 - Project page: the faint pink step line and the legacy pink facts band now use brand-crimson tints, so no off-palette pink remains.
