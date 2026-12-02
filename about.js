@@ -30,11 +30,12 @@
     const der = { st1: String(new Date().getFullYear() - 2012), st2: Array.isArray(d.branches) && d.branches.length ? String(d.branches.filter((b) => b && b.visible !== false).length) : '', st3: Array.isArray(d.services) && d.services.length ? String(d.services.length) : '', st4: Array.isArray(d.sectors) && d.sectors.length ? String(d.sectors.length) : '' };
     const stats = (Array.isArray(hero.stats) ? hero.stats : []).map((s0) => { const s = { ...s0 }; if (der[s.id]) s.num = (String(s.num).startsWith('+') ? '+' : '') + der[s.id]; return s; }).map((s) => `<div class="ab-stat"><strong dir="ltr">${esc(s.num)}</strong><span>${esc(tr(s.label))}</span></div>`).join('');
     const cats = ['design', 'execution', 'infra'];
+    const ico = (n) => (n && /^[a-z0-9-]+$/i.test(n)) ? `<i class="ab-ico" data-lucide="${n}" aria-hidden="true"></i>` : '';
     const svc = cats.map((c) => {
       const items = (Array.isArray(d.services) ? d.services : []).filter((s) => s.category === c);
-      return items.length ? `<div class="ab-group"><h3>${esc(L.cat[c])}</h3><ul>${items.map((s) => `<li><strong>${esc(tr(s.title))}</strong><span>${esc(tr(s.desc))}</span></li>`).join('')}</ul></div>` : '';
+      return items.length ? `<div class="ab-group"><h3>${esc(L.cat[c])}</h3><ul>${items.map((s) => `<li>${ico(s.icon)}<strong>${esc(tr(s.title))}</strong><span>${esc(tr(s.desc))}</span></li>`).join('')}</ul></div>` : '';
     }).join('');
-    const sec = (Array.isArray(d.sectors) ? d.sectors : []).map((s) => `<li><strong>${esc(tr(s.title))}</strong><span>${esc(tr(s.desc))}</span></li>`).join('');
+    const sec = (Array.isArray(d.sectors) ? d.sectors : []).map((s) => `<li>${ico(s.icon)}<strong>${esc(tr(s.title))}</strong><span>${esc(tr(s.desc))}</span></li>`).join('');
     const prj = (Array.isArray(d.projects) ? d.projects : []).filter((p) => p && p.id && p.visible !== false).slice(0, 4).map((p) => `<a class="ab-proj" href="/project/${encodeURIComponent(p.id)}"><img src="${esc(p.image || '')}" alt="${esc(tr(p.title))}" loading="lazy" decoding="async"><span class="ab-proj-t">${esc(tr(p.title))}</span><span class="ab-proj-s">${esc(tr(p.location))}</span></a>`).join('');
     const q = tr(f.quote);
     main.innerHTML = `

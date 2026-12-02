@@ -264,3 +264,13 @@ html[data-theme="dark"] .ab-slogan, html[data-theme="dark"] .ab-stat strong, htm
 
 /* v25.10.27 server-rendered H1 (replaced when the page script renders its own) */
 .seo-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* v25.10.36 - About: sectors and services as cards */
+.ab-group ul, .ab-sectors { gap: 12px; }
+.ab-group li, .ab-sectors li { position: relative; padding: 16px 16px 16px; gap: 6px; background: var(--surface, #fff); border: 1px solid var(--bd, #e5e7eb); border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: transform .25s ease, box-shadow .25s ease; }
+.ab-group li:hover, .ab-sectors li:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16,24,40,.08); }
+.ab-ico { width: 40px; height: 40px; padding: 10px; box-sizing: border-box; border-radius: 50%; background: #A61C20; color: #fff; stroke: #fff; margin-bottom: 4px; flex: none; }
+svg.ab-ico { width: 40px; height: 40px; }
+@media (min-width: 769px) { .ab-group ul, .ab-sectors { grid-template-columns: repeat(3, 1fr); column-gap: 14px; } }
+html[data-theme="dark"] .ab-group li, html[data-theme="dark"] .ab-sectors li { background: #172126; border-color: rgba(255,255,255,.08); }
+@media (prefers-reduced-motion: reduce) { .ab-group li, .ab-sectors li { transition: none; } .ab-group li:hover, .ab-sectors li:hover { transform: none; } }

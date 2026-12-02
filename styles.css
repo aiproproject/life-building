@@ -621,7 +621,7 @@ html[dir="ltr"] .hero-overlay {
   object-fit: cover;
   opacity: 0;
   transform: scale(1.04);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 4.5s ease-out;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s ease-out;
 }
 .project-slide-img.active {
   opacity: 1;
@@ -2547,7 +2547,7 @@ html[dir="rtl"] .founder-qmark { transform: scaleX(-1); }
   background: var(--surface);
   box-shadow: var(--shadow-md);
 }
-.offers-track { display: flex; direction: ltr; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
+.offers-track { display: flex; direction: ltr; transition: transform .3s cubic-bezier(.22, .8, .3, 1); }
 .offer-slide { min-width: 100%; display: grid; grid-template-columns: 1.05fr 1fr; align-items: stretch; direction: rtl; }
 html[dir="ltr"] .offer-slide { direction: ltr; }
 .offer-media { position: relative; overflow: hidden; }

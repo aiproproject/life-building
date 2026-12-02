@@ -1165,6 +1165,7 @@
 
   function stopOffersAuto() { if (offersTimer) { clearInterval(offersTimer); offersTimer = null; } }
 
+  let offersTouching = false;
   function pauseOffersTemporarily() {
     offersPaused = true;
     clearTimeout(offersResumeTimer);
@@ -1272,11 +1273,12 @@
     const slider = document.getElementById('offersSlider');
     if (slider && !slider.dataset.offersWired) {
       slider.dataset.offersWired = '1';
-      slider.addEventListener('mouseenter', () => { offersPaused = true; });
-      slider.addEventListener('mouseleave', () => { offersPaused = false; });
+      slider.addEventListener('mouseenter', (e) => { if (!offersTouching) offersPaused = true; });
+      slider.addEventListener('mouseleave', () => { if (!offersTouching && !dragging) pauseOffersTemporarily(); });
       let startX = null, startY = null, dragging = false, moved = false, lockedH = false, dragT0 = 0;
       const trackEl = document.getElementById('offersTrack');
       const endDrag = (e) => {
+        offersTouching = false;
         if (!dragging) return;
         const dx = (e && e.clientX !== undefined && startX !== null) ? e.clientX - startX : 0;
         dragging = false;
@@ -1292,6 +1294,8 @@
       slider.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         startX = e.clientX; startY = e.clientY; dragging = true; moved = false; lockedH = false; dragT0 = Date.now();
+        offersTouching = true;
+        trackEl.style.transition = 'none'; trackEl.style.transform = `translateX(${-offersIndex * 100}%)`;
         offersPaused = true;
         clearTimeout(offersResumeTimer);
       });
@@ -1326,7 +1330,7 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (total > 1 && !reduce) {
       offersTimer = setInterval(() => {
-        if (!offersPaused) goOffer(offersIndex + 1, true);
+        if (!offersPaused && !offersTouching && document.visibilityState === 'visible') goOffer(offersIndex + 1, true);
       }, 5000);
     }
   }
@@ -1830,7 +1834,7 @@
         });
 
         card.addEventListener('mouseenter', () => { paused = true; });
-        card.addEventListener('mouseleave', () => { paused = false; });
+        card.addEventListener('mouseleave', () => { clearTimeout(card._rt); card._rt = setTimeout(() => { paused = false; }, 1500); });
 
         // Smooth Touch Swipe (Left/Right) to switch project photos manually on mobile
         let touchStartX = 0;
@@ -1841,14 +1845,14 @@
             if (!e.touches?.[0]) return;
             touchStartX = e.touches[0].clientX;
             touchStartY = e.touches[0].clientY;
-            paused = true;
+            paused = true; clearTimeout(card._rt);
           },
           { passive: true }
         );
         card.addEventListener(
           'touchend',
           (e) => {
-            paused = false;
+            clearTimeout(card._rt); card._rt = setTimeout(() => { paused = false; }, 6000);
             if (!e.changedTouches?.[0] || imgs.length <= 1) return;
             const dx = e.changedTouches[0].clientX - touchStartX;
             const dy = e.changedTouches[0].clientY - touchStartY;

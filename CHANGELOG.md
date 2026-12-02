@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.36
+Slider: faster slide transition (0.42s to 0.3s) and project-photo fade (0.75s to 0.45s); touching, dragging or hovering stops autoplay so manual swipe always wins, the track no longer jumps mid-animation when you start a swipe, and autoplay resumes about 6s after you let go. About page: sectors and services are now cards with the existing icons (content unchanged). Touch test at 360/390/414 (AR/EN): swipe left = next, swipe right = previous, no autoplay jump after a swipe.
+
 ## v25.10.35
 Full-team audit (design, content, AR/EN, mobile/desktop, links, performance, accessibility). Fixes: English "Why us" slide no longer overflows/clips on phones (text and buttons wrap); vendor libraries cached 7 days (faster repeat visits); sections already scrolled past always reveal (no blank areas after fast scroll/anchor jumps). No content, prices, numbers or photos changed.
 
