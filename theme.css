@@ -820,3 +820,10 @@ html[data-theme="dark"] .topic-more { color: #FF9A9E !important; }
 /* v25.10.27 branch directions button */
 .branch-foot { gap: 8px; }
 
+
+/* v25.10.28 tidy title wrapping: balanced lines, at most two lines in cards */
+.project-body h3, .project-title-link, .ab-proj-t, .pj-np b, .offer-body h3 { text-wrap: balance; overflow-wrap: anywhere; }
+.project-body h3 { line-height: 1.35; }
+.project-title-link { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 0; }
+.ab-proj-t, .pj-np b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.pj-hero-text h1, .of-title, .ab-hero h1 { text-wrap: balance; }

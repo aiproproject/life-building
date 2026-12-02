@@ -2922,7 +2922,7 @@
       "image": "assets/images/real/site-hashmi-2.jpg",
       "badge": { "ar": "تشطيبات فاخرة", "en": "Luxury Finishing" },
       "location": { "ar": "العاشر من رمضان — من قلب الموقع", "en": "10th of Ramadan — Live Site" },
-      "title": { "ar": "أعمال المحارة والواجهات بالحجر الهاشمي", "en": "Plastering & Hashmi Stone Facades" },
+      "title": { "ar": "المحارة وواجهات الحجر الهاشمي", "en": "Plastering & Hashmi Stone Facades" },
       "summary": {
         "ar": "محارة هندسية دقيقة وتكسيات حجر هاشمي للواجهات والأسوار بتسليم هندسي معتمد.",
         "en": "Precision plastering and natural Hashmi stone cladding for facades and boundary walls."
