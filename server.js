@@ -1560,6 +1560,8 @@ ${offerUrls}
     let cacheHeader = 'public, max-age=604800, stale-while-revalidate=86400';
     if (isCodeAsset) cacheHeader = isVersioned && ext !== '.html' ? 'public, max-age=31536000, immutable' : 'no-cache, must-revalidate';
     else if (isVersioned) cacheHeader = 'public, max-age=31536000, immutable';
+    // Third-party files in assets/vendor never change: cache them for a week without a version tag.
+    if (/[\\/]assets[\\/]vendor[\\/]/.test(resolvedPath)) cacheHeader = 'public, max-age=604800, stale-while-revalidate=86400';
 
     setSecurityHeaders(res, isAdminPage, String(req.headers['x-forwarded-proto'] || '').startsWith('https'));
 

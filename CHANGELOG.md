@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.35
+Full-team audit (design, content, AR/EN, mobile/desktop, links, performance, accessibility). Fixes: English "Why us" slide no longer overflows/clips on phones (text and buttons wrap); vendor libraries cached 7 days (faster repeat visits); sections already scrolled past always reveal (no blank areas after fast scroll/anchor jumps). No content, prices, numbers or photos changed.
+
 ## v25.10.34
 Tightened the empty space between the contact section (form, channels, social) and the branches block: from about 38px plus padding to 16px on phones and 20px on desktop (spacing scale), and the heading-to-cards gap to one step. No content changes.
 

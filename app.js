@@ -420,7 +420,7 @@
     revealEls.forEach((el) => {
       if (el.classList.contains('in-view')) return;
       const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.92 && rect.bottom > -60) el.classList.add('in-view');
+      if (rect.top < vh * 0.92) el.classList.add('in-view');
     });
   }
 

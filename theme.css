@@ -1031,3 +1031,5 @@ html .branch-card .branch-badge { align-self: center; }
 html .branches-full-wrap { margin-top: var(--s4, 24px); }
 html .branches-full-head { margin-bottom: var(--s3, 16px); }
 html .contact-hub-grid { margin-bottom: 0; padding-bottom: 0; }
+/* v25.10.35: long English labels wrap instead of being clipped inside the slide buttons */
+@media (max-width: 480px) { html .hook-actions .btn span { white-space: normal !important; text-align: center; line-height: 1.25; font-size: .92rem; } }

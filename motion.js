@@ -24,6 +24,10 @@
       });
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     targets.forEach(function (el) { el.classList.add('mo'); io.observe(el); });
+    /* Blocks that were scrolled past quickly (fast flick, anchor jump) are shown, never left hidden. */
+    window.addEventListener('scroll', function () {
+      targets.forEach(function (el) { if (!el.classList.contains('mo-in') && el.getBoundingClientRect().bottom < 0) el.classList.add('mo-in'); });
+    }, { passive: true });
     setTimeout(function () { targets.forEach(function (el) { el.classList.add('mo-in'); }); }, 7000);
 
     /* light stagger for card grids already using .reveal-up */

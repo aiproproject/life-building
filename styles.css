@@ -2596,3 +2596,10 @@ html[data-theme="dark"] .offer-bar.active { background: #FF9A9E; }
   .branch-card { padding: 10px; }
   .branch-card h4 { font-size: 0.8rem; }
 }
+
+/* v25.10.35: prevent slide content (English text) from overflowing the card on narrow screens */
+.offer-slide > * { min-width: 0; }
+@media (max-width: 900px) {
+  .offer-slide-why, .offer-slide { grid-template-columns: minmax(0, 1fr); }
+  .offer-slide-why .hook-actions { flex-wrap: wrap; }
+}
