@@ -967,9 +967,6 @@ html[data-theme="dark"] .contact-icon-box { background: #B3262B !important; }
 .branch-foot { flex-wrap: wrap; row-gap: var(--s2, 8px); }
 .branch-foot .branch-phone-row { flex: 1 1 100%; }
 .branch-foot .branch-dir, .branch-foot .branch-map-jump { margin-inline-end: 0; }
-.mo-mark { position: absolute; top: 0; left: 50%; width: 64px; height: 3px; margin-left: -32px; border-radius: 0 0 3px 3px; background: var(--crimson); transform: scaleX(0); opacity: 0; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .7s ease; pointer-events: none; }
-.mo-mark.mo-in { transform: scaleX(1); opacity: .85; }
-@media (prefers-reduced-motion: reduce) { .mo-mark { display: none; } }
 
 /* v25.10.31 phones and email always sit on the left edge (LTR), icon then number */
 #contactChannelsList .contact-item { direction: ltr; text-align: left; }
@@ -991,10 +988,9 @@ html .reveal-up.in-view { transform: none; }
 .mo { transform: translate3d(0, 36px, 0); transition-duration: .8s; }
 .mo-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1200; background: var(--crimson); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
-  html .reveal-up, html .mo, html .mo-mark { transform: none !important; transition-property: opacity !important; transition-duration: .5s !important; }
+  html .reveal-up, html .mo { transform: none !important; transition-property: opacity !important; transition-duration: .5s !important; }
   html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view) { transform: none; }
   .mo { transform: none; }
-  .mo-mark { display: block; }
   .mo-progress { display: none; }
 }
 
@@ -1015,3 +1011,10 @@ html .branch-card .branch-icons > .lb-ico { order: 1; }
 html .branch-card .branch-icons > .branch-dir { order: 2; }
 html .branch-card .branch-icons > .branch-map-jump { order: 3; }
 html .branch-card .branch-icons > * { width: 40px !important; height: 40px !important; min-width: 40px !important; max-width: 40px; padding: 0 !important; box-sizing: border-box; flex: none; }
+
+/* v25.10.32 no divider lines at section entry */
+html .branches-full-wrap { border-top: 0; padding-top: 0; }
+html #offers, html #founder, html #services, html #map-journey, html #faq, html #contact, html .section, html .ab-sec { border-top: 0 !important; border-bottom: 0 !important; }
+html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view) { transform: translate3d(0, 36px, 0); }
+html .cr-section h2, html .cr-section .section-title { text-align: start; }
+html .ab-hero { border-bottom: 0 !important; }

@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.32
+Removed section-entry separators: the short crimson line that grew at the top of each section (motion.js and CSS), the 1px divider lines at the top of home sections, About sections and the About hero bottom, and the rule above the branches block. Removed the 0.985 scale from the reveal so headers stay exactly aligned while revealing. Careers section headings aligned to the same start edge. Section badge, title and subtitle share one start edge on every section (checked). Scroll progress bar and the smooth reveal are unchanged.
+
 ## v25.10.31
 Motion fix: the old code force-revealed everything 2.5s after page load, so scroll animation never showed. Removed it. Reveal is now stronger (36px slide, 0.8s, stagger), with a thin scroll progress bar and a line cue at each new section. Reduced motion (also Android "remove animations") now keeps a short fade instead of nothing. Hero stats count up from 0 once when seen (Latin digits, +14 unchanged). Phone numbers and email are LTR and left-aligned, icon then number, in Arabic and English. Branch cards redesigned: one column on phones, alternating tint, bigger name, readable address, number line, then one equal icon row (WhatsApp/call, directions, map).
 

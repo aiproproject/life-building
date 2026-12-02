@@ -1,4 +1,4 @@
-/* Section reveal, stagger, entry cue and scroll progress bar. Opacity/transform only, no layout shift. */
+/* Section reveal, stagger and scroll progress bar. Opacity/transform only, no layout shift. */
 (function () {
   'use strict';
   /* Reduced motion (also set by Android "remove animations") keeps a short fade; CSS removes the movement. */
@@ -25,20 +25,6 @@
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     targets.forEach(function (el) { el.classList.add('mo'); io.observe(el); });
     setTimeout(function () { targets.forEach(function (el) { el.classList.add('mo-in'); }); }, 7000);
-
-    /* Section entry cue: a short crimson line grows at the top of each section as it comes in. */
-    document.querySelectorAll('main > section, body > section').forEach(function (sec) {
-      if (sec.matches('.hero') || sec.getBoundingClientRect().top < vh * 0.5) return;
-      if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
-      var mark = document.createElement('i');
-      mark.className = 'mo-mark';
-      mark.setAttribute('aria-hidden', 'true');
-      sec.insertBefore(mark, sec.firstChild);
-      var mio = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { mark.classList.add('mo-in'); mio.disconnect(); }
-      }, { threshold: 0, rootMargin: '0px 0px -25% 0px' });
-      mio.observe(sec);
-    });
 
     /* light stagger for card grids already using .reveal-up */
     document.querySelectorAll('.reveal-up').forEach(function (el) {
