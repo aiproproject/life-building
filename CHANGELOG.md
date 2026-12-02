@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.33
+Branch cards centered: badge, name, address, then the icon row, then the phone number below the icons. Phone numbers now show the Egypt country code, LTR, e.g. +20 106 518 8153 (mobile) and +20 55 437 0440 (landline), in the contact section and branch cards, Arabic and English. Only the displayed text changed; tel: and wa.me links and the stored numbers are untouched. Contact section keeps left alignment, icon then number.
+
 ## v25.10.32
 Removed section-entry separators: the short crimson line that grew at the top of each section (motion.js and CSS), the 1px divider lines at the top of home sections, About sections and the About hero bottom, and the rule above the branches block. Removed the 0.985 scale from the reveal so headers stay exactly aligned while revealing. Careers section headings aligned to the same start edge. Section badge, title and subtitle share one start edge on every section (checked). Scroll progress bar and the smooth reveal are unchanged.
 

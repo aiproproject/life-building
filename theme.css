@@ -1018,3 +1018,11 @@ html #offers, html #founder, html #services, html #map-journey, html #faq, html 
 html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view) { transform: translate3d(0, 36px, 0); }
 html .cr-section h2, html .cr-section .section-title { text-align: start; }
 html .ab-hero { border-bottom: 0 !important; }
+
+/* v25.10.33 branch cards centered: icon row first, number below */
+html .branch-card { align-items: center; text-align: center; }
+html .branch-card .branch-foot { align-items: center !important; }
+html .branch-card .branch-foot .branch-icons { justify-content: center; }
+html .branch-card .branch-foot .lb-num { justify-content: center; text-align: center; }
+html .branch-card .branch-foot { direction: ltr; }
+html .branch-card .branch-badge { align-self: center; }
