@@ -253,3 +253,14 @@ html[data-theme="dark"] .ab-sec-b { background: #141C20; } html[data-theme="dark
 html[data-theme="dark"] .ab-sec p, html[data-theme="dark"] .ab-quote { color: #D5DEE2; }
 html[data-theme="dark"] .ab-sec h2, html[data-theme="dark"] .ab-hero h1, html[data-theme="dark"] .ab-cta h2 { color: #F1F5F6; }
 html[data-theme="dark"] .ab-slogan, html[data-theme="dark"] .ab-stat strong, html[data-theme="dark"] .ab-sign strong { color: #FF9A9E !important; }
+
+/* v25.10.27 About: featured projects (real project data) */
+.ab-projs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
+.ab-proj { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; background: var(--surface, #fff); border: 1px solid var(--bd, #e5e7eb); border-radius: 14px; overflow: hidden; }
+.ab-proj img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--soft, #f4f4f4); }
+.ab-proj-t { font-weight: 800; padding: 8px 12px 0; }
+.ab-proj-s { font-size: .85rem; color: var(--muted, #667085); padding: 0 12px 12px; }
+.ab-proj:hover { border-color: var(--crimson, #A61C20); }
+
+/* v25.10.27 server-rendered H1 (replaced when the page script renders its own) */
+.seo-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

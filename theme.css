@@ -231,7 +231,7 @@ input[type=checkbox]:focus-visible{outline:2px solid #A61C20;outline-offset:-4px
 [data-theme="dark"] input[type=checkbox]::before{background:#1a1a1f;border-color:#FF7A7E}
 [data-theme="dark"] input[type=checkbox]:checked::before{background-color:#A61C20}
 .brand,.pj-brand,.cr-brand{width:160px;flex:none;justify-content:flex-start;overflow:visible}
-.social-icon-only,.branch-map-jump.icon-only-btn{width:44px;height:44px}
+.social-icon-only,.branch-map-jump.icon-only-btn,.branch-dir.icon-only-btn{width:44px;height:44px}
 
 /* dark theme: dim the light map tiles (OSM + ArcGIS light-gray base); satellite imagery stays natural */
 [data-theme="dark"] .leaflet-tile[src*="tile.openstreetmap.org"],
@@ -816,3 +816,7 @@ html[data-theme="dark"] .of-price strong,
 html[data-theme="dark"] .cr-file-name,
 html[data-theme="dark"] .cr-field label span,
 html[data-theme="dark"] .topic-more { color: #FF9A9E !important; }
+
+/* v25.10.27 branch directions button */
+.branch-foot { gap: 8px; }
+

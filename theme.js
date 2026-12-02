@@ -55,3 +55,29 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* v25.10.27: Arabic accessible names for English aria-labels (restored when the page is switched to English) */
+(function () {
+  var root = document.documentElement;
+  var MAP = { 'Home': 'الرئيسية', 'Primary': 'التنقل الرئيسي', 'Menu': 'القائمة', 'Close': 'إغلاق', 'Previous': 'السابق', 'Next': 'التالي', 'Back to top': 'العودة للأعلى', 'Footer': 'روابط التذييل', 'Social Media': 'حسابات التواصل الاجتماعي', 'Map Styles': 'أنماط الخريطة', 'Remove': 'إزالة', 'English': 'English' };
+  var busy = false, t = 0;
+  function run() {
+    if (busy) return; busy = true;
+    var ar = (root.lang || 'ar') !== 'en';
+    document.querySelectorAll('[aria-label]').forEach(function (el) {
+      var v = el.getAttribute('aria-label'), en = el.getAttribute('data-aria-en');
+      if (ar) {
+        var base = en || v, m = /^Slide (\d+)$/.exec(base);
+        var out = MAP[base] && base !== 'English' ? MAP[base] : (m ? 'شريحة ' + m[1] : null);
+        if (out) { if (!en) el.setAttribute('data-aria-en', v); if (v !== out) el.setAttribute('aria-label', out); }
+      } else if (en && v !== en) { el.setAttribute('aria-label', en); }
+    });
+    busy = false;
+  }
+  function later() { clearTimeout(t); t = setTimeout(run, 150); }
+  document.addEventListener('DOMContentLoaded', function () {
+    run();
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(later).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  });
+})();

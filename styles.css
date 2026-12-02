@@ -1311,7 +1311,21 @@ html[data-animations="off"] .project-hover-reveal {
   align-items: center;
   gap: 3px;
 }
+.branch-dir {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
 .branch-map-jump:hover { color: var(--crimson); }
+.branch-dir { text-decoration: none; }
+.branch-dir:hover { color: var(--crimson); }
 
 /* Unified Tabbed Form Card */
 .unified-form-card {

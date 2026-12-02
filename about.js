@@ -3,17 +3,17 @@
   const T = {
     ar: {
       title: 'من نحن', story: 'قصتنا', vision: 'رؤيتنا', numbers: 'لايف بيلدنج بالأرقام', services: 'ما نقدمه', sectors: 'القطاعات التي نعمل بها', founder: 'كلمة المؤسس',
-      since: 'منذ ٢٠١٢', hq: 'المقر الرئيسي',
-      s1: 'بدأت لايف بيلدنج رحلتها سنة ٢٠١٢ في العاشر من رمضان، وكان عهدها مع كل عميل بسيطاً وصادقاً: أن تعمل في مشروعه كأنه بيتها الشخصي.',
+      since: 'منذ 2012', hq: 'المقر الرئيسي',
+      s1: 'بدأت لايف بيلدنج رحلتها سنة 2012 في العاشر من رمضان، وكان عهدها مع كل عميل بسيطاً وصادقاً: أن تعمل في مشروعه كأنه بيتها الشخصي.',
       cat: { design: 'التصميم والاستشارات', execution: 'التنفيذ والتشطيبات', infra: 'البنية التحتية والمرافق' },
-      cta: 'جاهز نبدأ مشروعك؟ تواصل معنا', wa: 'واتساب', contact: 'نموذج التواصل', projects: 'شاهد مشاريعنا'
+      cta: 'هل أنت مستعد لبدء مشروعك؟ تواصل معنا', wa: 'واتساب', contact: 'نموذج التواصل', projects: 'شاهد مشاريعنا', projTitle: 'أبرز مشاريعنا'
     },
     en: {
       title: 'About us', story: 'Our story', vision: 'Our vision', numbers: 'Life Building in numbers', services: 'What we offer', sectors: 'Sectors we work in', founder: "Founder's word",
       since: 'Since 2012', hq: 'Headquarters',
       s1: 'Life Building began its journey in 2012 in 10th of Ramadan City, with a simple and sincere promise to every client: to work on their project as if it were our own home.',
       cat: { design: 'Design & consulting', execution: 'Execution & finishing', infra: 'Infrastructure & utilities' },
-      cta: 'Ready to start your project? Contact us', wa: 'WhatsApp', contact: 'Contact form', projects: 'See our projects'
+      cta: 'Ready to start your project? Contact us', wa: 'WhatsApp', contact: 'Contact form', projects: 'See our projects', projTitle: 'Featured projects'
     }
   };
   const L = T[lang];
@@ -35,6 +35,7 @@
       return items.length ? `<div class="ab-group"><h3>${esc(L.cat[c])}</h3><ul>${items.map((s) => `<li><strong>${esc(tr(s.title))}</strong><span>${esc(tr(s.desc))}</span></li>`).join('')}</ul></div>` : '';
     }).join('');
     const sec = (Array.isArray(d.sectors) ? d.sectors : []).map((s) => `<li><strong>${esc(tr(s.title))}</strong><span>${esc(tr(s.desc))}</span></li>`).join('');
+    const prj = (Array.isArray(d.projects) ? d.projects : []).filter((p) => p && p.id && p.visible !== false).slice(0, 4).map((p) => `<a class="ab-proj" href="/project/${encodeURIComponent(p.id)}"><img src="${esc(p.image || '')}" alt="${esc(tr(p.title))}" loading="lazy" decoding="async"><span class="ab-proj-t">${esc(tr(p.title))}</span><span class="ab-proj-s">${esc(tr(p.location))}</span></a>`).join('');
     const q = tr(f.quote);
     main.innerHTML = `
       <section class="ab-hero"><div class="pj-wrap">
@@ -54,6 +55,7 @@
         ${tr(hero.titleLine1) ? `<p>${esc(tr(hero.titleLine1))}</p>` : ''}
       </div></section>
       ${stats ? `<section class="ab-sec ab-sec-a"><div class="pj-wrap"><h2>${esc(L.numbers)}</h2><div class="ab-stats">${stats}</div></div></section>` : ''}
+      ${prj ? `<section class="ab-sec ab-sec-c"><div class="pj-wrap"><h2>${esc(L.projTitle)}</h2><div class="ab-projs">${prj}</div></div></section>` : ''}
       ${svc ? `<section class="ab-sec ab-sec-c"><div class="pj-wrap"><h2>${esc(L.services)}</h2>${svc}</div></section>` : ''}
       ${sec ? `<section class="ab-sec ab-sec-a"><div class="pj-wrap"><h2>${esc(L.sectors)}</h2><ul class="ab-sectors">${sec}</ul></div></section>` : ''}
       ${q ? `<section class="ab-sec ab-sec-b"><div class="pj-wrap ab-narrow"><h2>${esc(L.founder)}</h2><p class="ab-quote">${esc(q)}</p><p class="ab-sign"><strong>${esc(tr(f.signatureName))}</strong><span>${esc(tr(f.signatureRole))}</span></p></div></section>` : ''}

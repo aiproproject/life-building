@@ -497,6 +497,9 @@ async function injectPageSeo(html, baseName, pathname, origin) {
     if (img) { setMeta(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${e(img)}" />`); setMeta(/<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${e(img)}" />`); }
     const canon = `<link rel="canonical" href="${e(url)}" />`;
     setMeta(/<link rel="canonical"[^>]*>/, canon);
+    // The page script renders the same H1 later; this copy lets crawlers and no-JS readers see it.
+    const h1Text = baseName === 'offers.html' ? 'عروضنا وباقاتنا' : baseName === 'about.html' ? 'من نحن' : (ar((baseName === 'offer.html' ? (c.offers || []).find((x) => x && String(x.id) === decodeURIComponent((pathname.match(/^\/offer\/([^/]+)/) || [])[1] || '')) : (c.projects || []).find((x) => x && String(x.id) === decodeURIComponent((pathname.match(/^\/project\/([^/]+)/) || [])[1] || '')))?.title) || '');
+    if (h1Text) html = html.replace('<main id="pjMain">', `<main id="pjMain"><h1 class="seo-h1">${e(latinDigits(h1Text))}</h1>`);
     const json = JSON.stringify({ '@context': 'https://schema.org', ...ld }).replace(/</g, '\\u003c');
     html = html.replace('</head>', `<script type="application/ld+json">${json}</script>\n</head>`);
     return html;
@@ -1477,8 +1480,6 @@ async function handleStatic(req, res, pathname) {
     const body = [
       'User-agent: *',
       'Allow: /',
-      'Disallow: /admin',
-      'Disallow: /admin.html',
       'Disallow: /api/',
       '',
       `Sitemap: ${origin}/sitemap.xml`,

@@ -50,14 +50,14 @@
       founder_cta: 'تواصل مع المكتب',
       founder_more: 'تعرّف علينا أكثر', footer_about: 'من نحن', nav_offers_f: 'عروضنا',
       founder_hook: 'لو عندك حلم أرض أو بيت، احكيلنا عنه. هنسمعك الأول.',
-      next_services: 'اكتشف خدماتنا', next_projects: 'شاهد مشاريعنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معنا', next_top: 'العودة إلى أعلى الصفحة',
+      next_services: 'اكتشف خدماتنا', next_founder: 'تعرّف على مؤسس الشركة', next_projects: 'شاهد مشاريعنا', next_map: 'تجوّل على الخريطة', next_contact: 'ابدأ مشروعك معنا', next_top: 'العودة إلى أعلى الصفحة',
       services_all: 'كل الخدمات', srv_cl_design: 'تصميم واستشارات', srv_cl_build: 'تنفيذ وتشطيبات', srv_cl_manage: 'إدارة وتراخيص',
       faq_tag: 'أسئلة شائعة', faq_title: 'أسئلة تتكرر كثيراً — وإجابات واضحة',
       faq_q1: 'كيف تُحتسب تكلفة المشروع؟', faq_a1: 'لا توجد أسعار جاهزة أو قائمة أسعار منشورة؛ يُقدَّر كل مشروع بحسب نوعه ومساحته وتفاصيله. الاستشارة الأولى مجانية: أرسل لنا تفاصيل مشروعك عبر نموذج الطلب أو واتساب وسنرد عليك بعرض مناسب.',
       faq_q2: 'كم تستغرق مدة التنفيذ؟', faq_a2: 'تختلف المدة بحسب حجم المشروع ونطاق العمل. نتفق معك على جدول زمني واضح يُدوَّن في العقد قبل أن نبدأ.',
       faq_q3: 'هل يوجد ضمان على الأعمال؟', faq_a3: 'تتم أعمالنا بعقود واضحة تتضمن بنود الضمان المتفق عليها لكل مشروع. اسأل مهندسينا عن تفاصيل ضمان مشروعك في الاستشارة المجانية.',
       faq_q4: 'هل تساعدون في التراخيص؟', faq_a4: 'نعم — التراخيص والمصالحات من ضمن خدماتنا. أخبرنا بحالتك وسيوضح لك مهندسونا الخطوات المطلوبة.',
-      invite_cta: 'جاهز نبدأ مشروعك؟ تواصل معنا',
+      invite_cta: 'هل أنت مستعد لبدء مشروعك؟ تواصل معنا',
       latest_projects: 'آخر مشاريعنا',
       view_project: 'شاهد المشروع',
       hook_tag: 'لماذا لايف بيلدنج',
@@ -107,7 +107,7 @@
       map_legend_cluster: 'مجموعة',
       tab_quick_msg: 'رسالة سريعة',
       tab_planner: 'تخطيط ومعاينة',
-      gal_tag: 'صور حقيقية ١٠٠٪',
+      gal_tag: 'صور حقيقية 100٪',
       gal_title: 'من قلب الموقع — مراحل التنفيذ',
       gal_desc: 'لقطات فعلية موثقة من مواقع عمل لايف بيلدنج من التأسيس وحتى التسليم.',
       est_tag: 'خطّط لمشروعك بذكاء',
@@ -128,7 +128,7 @@
       est_email_btn: 'إرسال مباشر للمكتب',
       branches_tag: 'فروعنا وانتشارنا',
       branches_title: 'نصل إليك عبر فروعنا الرئيسية',
-      branches_desc: 'نخدم مشروعاتكم في العاشر من رمضان، الشرقية، القاهرة، ٦ أكتوبر، السويس، والإسماعيلية.',
+      branches_desc: 'نخدم مشروعاتكم في العاشر من رمضان، الشرقية، القاهرة، 6 أكتوبر، السويس، والإسماعيلية.',
       contact_tag: 'تواصل معنا',
       copy_btn: 'نسخ',
       form_title: 'أرسل استفسارك أو ملفات مشروعك مباشرة',
@@ -138,7 +138,7 @@
       lbl_drive_link: 'رابط ملفات خارجي / درايف (اختياري)',
       lbl_msg: 'تفاصيل المشروع',
       attach_title: 'أرفق مخططات أو صور المشروع (اختياري)',
-      attach_hint: 'PDF, صور, DWG, ZIP (حتى ٨ ملفات — ١٢ ميجابايت)',
+      attach_hint: 'PDF, صور, DWG, ZIP (حتى 8 ملفات — 12 ميجابايت)',
       form_submit_direct: 'إرسال للمكتب الهندسي',
       form_submit_wa: 'عبر واتساب',
       form_submit_email: 'تأكيد الإرسال المباشر',
@@ -156,7 +156,7 @@
       sent_ok_stored: '✓ تم استلام رسالتك ومرفقاتك، وهي محفوظة لدى الإدارة، وسيتم التواصل معك قريباً.',
       est_sent_ok_stored: '✓ تم استلام طلب المعاينة والمرفقات، وهو محفوظ لدى المكتب الهندسي، وسيتم التواصل معك قريباً.',
       est_need_contact: 'يرجى كتابة الاسم ورقم الهاتف أو البريد ليتمكن فريقنا الهندسي من التواصل معك.',
-      file_limit_err: 'الحد الأقصى ٨ ملفات بإجمالي ١٢ ميجابايت.'
+      file_limit_err: 'الحد الأقصى 8 ملفات بإجمالي 12 ميجابايت.'
     },
     en: {
       nav_founder: 'About',
@@ -175,7 +175,7 @@
       founder_cta: 'Contact Office',
       founder_more: 'More about us', footer_about: 'About us', nav_offers_f: 'Offers',
       founder_hook: 'If you are dreaming of a home or a piece of land, tell us about it. We will listen first.',
-      next_services: 'Explore our services', next_projects: 'See our projects', next_map: 'Explore the map', next_contact: 'Start your project', next_top: 'Back to top',
+      next_services: 'Explore our services', next_founder: 'Meet the founder', next_projects: 'See our projects', next_map: 'Explore the map', next_contact: 'Start your project', next_top: 'Back to top',
       services_all: 'All services', srv_cl_design: 'Design & Consulting', srv_cl_build: 'Construction & Finishing', srv_cl_manage: 'Management & Licensing',
       faq_tag: 'FAQ', faq_title: 'Common questions, clear answers',
       faq_q1: 'How is the project cost calculated?', faq_a1: 'There are no fixed published prices — every project is priced from its type, area and details. The first consultation is free: send your project details through the request form or WhatsApp and we will reply with a suitable offer.',
@@ -1402,7 +1402,7 @@
     setTxt('brandBuildingSpan', 'BUILDING');
     setTxt('brandSubSpan', tObj({ ar: 'استشارات هندسية', en: 'Engineering Consulting' }));
     setTxt('topbarHqText', tObj(settings.topbarHq, 'المقر الرئيسي: العاشر من رمضان', 'HQ: 10th of Ramadan City'));
-    setTxt('sinceBadgeText', tObj(settings.sinceBadge, 'منذ ٢٠١٢', 'Since 2012'));
+    setTxt('sinceBadgeText', tObj(settings.sinceBadge, 'منذ 2012', 'Since 2012'));
     setTxt('footerBrandName', fullBrand);
     setTxt('footerCopyBrand', fullBrand);
     setTxt('footerTaglineText', tObj(settings.footerTagline));
@@ -1917,7 +1917,7 @@
               </a>
               ${
                 hasCoords
-                  ? `<button type="button" class="branch-map-jump icon-only-btn" data-fly-uid="br_${esc(br.id)}" aria-label="${esc(dict.fly_on_map)}" title="${esc(dict.fly_on_map)}">
+                  ? `<a class="branch-dir icon-only-btn" href="https://www.google.com/maps/dir/?api=1&destination=${Number(br.lat)},${Number(br.lng)}" target="_blank" rel="noopener noreferrer" aria-label="${(currentLang === 'ar' ? 'اتجاهات' : 'Directions')}" title="${(currentLang === 'ar' ? 'اتجاهات' : 'Directions')}"><i data-lucide="navigation" class="lucide-sm"></i></a><button type="button" class="branch-map-jump icon-only-btn" data-fly-uid="br_${esc(br.id)}" aria-label="${esc(dict.fly_on_map)}" title="${esc(dict.fly_on_map)}">
                       <i data-lucide="map-pin" class="lucide-sm"></i>
                     </button>`
                   : ''
@@ -2484,7 +2484,7 @@
       "en": "Fly seamlessly from the world map straight into our active engineering sites and offices."
     },
     "sinceBadge": {
-      "ar": "منذ ٢٠١٢",
+      "ar": "منذ 2012",
       "en": "Since 2012"
     },
     "topbarHq": {
@@ -2496,11 +2496,11 @@
       "en": "Life Building | Engineering Consultations & Development"
     },
     "seoDescription": {
-      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات.",
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير منذ 2012 بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات.",
       "en": "Life Building Engineering Consultations & Development since 2012 — Smart buildings, architectural & structural design, execution, and luxury finishing."
     },
     "footerTagline": {
-      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير — نبني مستقبلك منذ ٢٠١٢",
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير — نبني مستقبلك منذ 2012",
       "en": "Life Building Engineering Consultations & Development — We build your future since 2012"
     }
   },
@@ -2509,28 +2509,28 @@
       "id": "js1",
       "icon": "compass",
       "target": "#founder",
-      "title": { "ar": "١. اكتشف رؤيتنا", "en": "1. Our Vision" },
-      "sub": { "ar": "خبرة وضمان منذ ٢٠١٢", "en": "Trusted Since 2012" }
+      "title": { "ar": "1. اكتشف رؤيتنا", "en": "1. Our Vision" },
+      "sub": { "ar": "خبرة وضمان منذ 2012", "en": "Trusted Since 2012" }
     },
     {
       "id": "js2",
       "icon": "layers",
       "target": "#services",
-      "title": { "ar": "٢. استكشف خدماتنا", "en": "2. Our Services" },
-      "sub": { "ar": "١١ خدمة هندسية متكاملة", "en": "11 Integrated Services" }
+      "title": { "ar": "2. استكشف خدماتنا", "en": "2. Our Services" },
+      "sub": { "ar": "12 خدمة هندسية متكاملة", "en": "12 Integrated Services" }
     },
     {
       "id": "js3",
       "icon": "globe-2",
       "target": "#map-journey",
-      "title": { "ar": "٣. جولة الخريطة والموقع", "en": "3. Live Map Tour" },
+      "title": { "ar": "3. جولة الخريطة والموقع", "en": "3. Live Map Tour" },
       "sub": { "ar": "شاهد مشاريعنا على الطبيعة", "en": "Explore Real Sites" }
     },
     {
       "id": "js4",
       "icon": "paperclip",
       "target": "#estimator",
-      "title": { "ar": "٤. أرفق مخططك وابدأ", "en": "4. Attach & Start" },
+      "title": { "ar": "4. أرفق مخططك وابدأ", "en": "4. Attach & Start" },
       "sub": { "ar": "إرسال مباشر للمكتب الهندسي", "en": "Direct Engineering Review" }
     }
   ],
@@ -2604,7 +2604,7 @@
   "hero": {
     "backgroundImage": "assets/images/hero-architecture.jpg",
     "eyebrow": {
-      "ar": "منذ ٢٠١٢ • المباني الذكية والأنظمة البيئية",
+      "ar": "منذ 2012 • المباني الذكية والأنظمة البيئية",
       "en": "Since 2012 • Smart Buildings & Environmental Systems"
     },
     "titleLine1": {
@@ -2891,7 +2891,7 @@
       "image": "assets/images/real/model-276-1.jpg",
       "badge": { "ar": "سكني", "en": "Residential" },
       "location": { "ar": "العاشر من رمضان — مناطق المجاورة", "en": "10th of Ramadan City" },
-      "title": { "ar": "مشروع نموذج ٢٧٦ إسكان اجتماعي", "en": "Social Housing Model 276" },
+      "title": { "ar": "مشروع نموذج 276 إسكان اجتماعي", "en": "Social Housing Model 276" },
       "summary": {
         "ar": "تنفيذ متكامل من الهيكل الخرساني والمباني وحتى الواجهات الكلاسيكية الفاخرة.",
         "en": "Complete execution from reinforced concrete structure to classical stone facades."
@@ -3011,16 +3011,16 @@
     {
       "id": "g1",
       "image": "assets/images/real/model-276-2.jpg",
-      "step": { "ar": "المرحلة ١: الهيكل والمباني", "en": "Phase 1: Structure & Masonry" },
+      "step": { "ar": "المرحلة 1: الهيكل والمباني", "en": "Phase 1: Structure & Masonry" },
       "caption": {
-        "ar": "تنفيذ الخرسانات وأعمال الطوب الأحمر في مشروع نموذج ٢٧٦",
+        "ar": "تنفيذ الخرسانات وأعمال الطوب الأحمر في مشروع نموذج 276",
         "en": "Reinforced concrete and red-brick masonry works at Model 276"
       }
     },
     {
       "id": "g2",
       "image": "assets/images/real/site-hashmi-1.jpg",
-      "step": { "ar": "المرحلة ٢: المحارة والواجهات", "en": "Phase 2: Plastering & Facades" },
+      "step": { "ar": "المرحلة 2: المحارة والواجهات", "en": "Phase 2: Plastering & Facades" },
       "caption": {
         "ar": "تشطيب المحارة وتأسيس الحليات المعمارية للواجهات",
         "en": "Precision plastering and architectural moldings preparation"
@@ -3029,7 +3029,7 @@
     {
       "id": "g3",
       "image": "assets/images/real/site-hashmi-2.jpg",
-      "step": { "ar": "المرحلة ٣: الحجر الهاشمي", "en": "Phase 3: Hashmi Stone Cladding" },
+      "step": { "ar": "المرحلة 3: الحجر الهاشمي", "en": "Phase 3: Hashmi Stone Cladding" },
       "caption": {
         "ar": "تكسيات الحجر الهاشمي والعقود المعمارية للأسوار والمداخل",
         "en": "Hashmi stone facades and classical archways for boundary walls"
@@ -3038,7 +3038,7 @@
     {
       "id": "g4",
       "image": "assets/images/real/site-hashmi-3.jpg",
-      "step": { "ar": "المرحلة ٤: دقة التسليم", "en": "Phase 4: Handover Precision" },
+      "step": { "ar": "المرحلة 4: دقة التسليم", "en": "Phase 4: Handover Precision" },
       "caption": {
         "ar": "إشراف هندسي مباشر في الموقع على أدق التفاصيل",
         "en": "Direct on-site engineering supervision down to the finest detail"
@@ -3053,7 +3053,7 @@
       "lng": 31.7419,
       "badge": { "ar": "المقر الرئيسي", "en": "Headquarters" },
       "city": { "ar": "العاشر من رمضان — الشرقية", "en": "10th of Ramadan City" },
-      "address": { "ar": "الأردنية — بجوار عتريس للسيراميك (٤٤٦٢٩)", "en": "Al-Ordoneya — Next to Etris Ceramics (44629)" },
+      "address": { "ar": "الأردنية — بجوار عتريس للسيراميك (44629)", "en": "Al-Ordoneya — Next to Etris Ceramics (44629)" },
       "phone": "01065188153"
     },
     {
@@ -3073,7 +3073,7 @@
       "lng": 30.8924,
       "badge": { "ar": "فرع الجيزة", "en": "Giza Branch" },
       "city": { "ar": "السادس من أكتوبر", "en": "6th of October City" },
-      "address": { "ar": "٤٠ جابر بن حيان – زهراء أكتوبر الجديدة", "en": "40 Gaber Ibn Hayyan — Zahraa October El-Gadida" },
+      "address": { "ar": "40 جابر بن حيان – زهراء أكتوبر الجديدة", "en": "40 Gaber Ibn Hayyan — Zahraa October El-Gadida" },
       "phone": "01022815819"
     },
     {
@@ -3083,7 +3083,7 @@
       "lng": 32.5621,
       "badge": { "ar": "فرع القناة", "en": "Suez Canal Branch" },
       "city": { "ar": "السويس", "en": "Suez" },
-      "address": { "ar": "الجناين : الحسني — شارع صلاح شيبوب", "en": "El-Ganayen: El-Hasany — Salah Sheiboub St." },
+      "address": { "ar": "الجناين – الحسني — شارع صلاح شيبوب", "en": "El-Ganayen – El-Hasany — Salah Sheiboub St." },
       "phone": "01065188153"
     }
   ]

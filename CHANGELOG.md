@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.27
+v25.10.27 - Round 2 from the independent audit. Careers: general-application option, open-jobs counter hidden when zero, clear empty-state text, Arabic title/footer. Digits: Latin everywhere except the founder text and chatbot; "11 services" corrected to 12. Home: sections reordered (projects, services, founder, map) with matching next links. Branch "directions" button and JSON-LD LocalBusiness per branch from existing data; branch address typo fixed. About: featured projects section from real project data. Server-rendered H1 on about/offers/offer/project. favicon.ico added. Arabic aria-labels. Admin path no longer listed in robots.txt (still noindex, login rate-limited).
+
 ## v25.10.26
 v25.10.26 - Dark mode: all remaining crimson text (about tag/slogan/stats/signature, offer prices and ended label, project subtitle, careers file name and required marks, topic links) now uses a lighter readable red on dark backgrounds. No content change.
 

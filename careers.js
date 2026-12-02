@@ -6,13 +6,13 @@
       back: 'العودة إلى الموقع', apply_now: 'قدّم الآن', eyebrow: 'وظائف متاحة',
       hero_title: 'اعمل معنا وابنِ مستقبلك مع فريق لايف بيلدنج',
       notice_ph: 'مثال: أسبوعين',
-      hero_hook: 'فريق يعمل بشغف، وكل فرد فيه يكبر مع كل مشروع. انضم إلينا واكبر معنا.',
+      hero_hook: 'فريق يعمل بشغف، وكل فرد فيه ينمو مع كل مشروع. انضم إلينا وانمُ معنا.',
       hero_sub: 'منذ 2012 ونحن ننفذ مشاريع سكنية وتجارية وصناعية في 6 قطاعات. نبحث عن مهندسين ومصممين يحبون العمل المتقن — قدّم أونلاين وارفع سيرتك الذاتية في دقيقة.',
       stat_jobs: 'وظيفة مفتوحة', stat_since: 'نعمل منذ', stat_sectors: 'قطاعات هندسية', stat_branches: 'فروع',
       how_title: 'كيف نختار؟', how_s1_t: 'قدّم أونلاين', how_s1_d: 'املأ النموذج وارفع سيرتك الذاتية في دقيقة.',
       how_s2_t: 'مراجعة بعناية', how_s2_d: 'نراجع كل طلب بأنفسنا ولا يُتجاهَل أي طلب.',
-      how_s3_t: 'مقابلة ورد', how_s3_d: 'نتواصل مع المرشحين المناسبين لتحديد مقابلة.',
-      jobs_title: 'الوظائف المتاحة', search_ph: 'ابحث عن وظيفة…', no_jobs: 'لا توجد وظائف مطابقة للبحث.',
+      how_s3_t: 'المقابلة والرد', how_s3_d: 'نتواصل مع المرشحين المناسبين لتحديد مقابلة.',
+      jobs_title: 'الوظائف المتاحة', search_ph: 'ابحث عن وظيفة…', no_jobs: 'لا توجد وظائف مطابقة للبحث.', no_open: 'لا توجد وظائف معلنة حالياً. يمكنك إرسال تقديم عام وسنتواصل معك عند توفر فرصة مناسبة.',
       form_title: 'قدّم على وظيفة',
       form_sub: 'املأ البيانات وارفع سيرتك الذاتية (PDF أو DOCX، أقصى حجم 5 ميجا). نراجع كل الطلبات ونتواصل مع المرشحين المناسبين.',
       f_job: 'الوظيفة', f_name: 'الاسم بالكامل', f_phone: 'رقم الهاتف', f_email: 'البريد الإلكتروني',
@@ -26,7 +26,7 @@
       submit: 'إرسال الطلب', success_title: 'تم استلام طلبك ✓',
       success_sub: 'شكرًا لك! تم تسجيل طلبك وجارٍ مراجعته. إذا كانت بياناتك مناسبة سنتواصل معك على رقم الهاتف نفسه.',
       rights: 'كل الحقوق محفوظة', back_site: 'الموقع الرئيسي', all: 'كل الأقسام', apply: 'قدّم على الوظيفة',
-      sending: 'جاري الإرسال…', choose_job: 'اختر الوظيفة', pick_first: 'اختر وظيفة من القائمة أولاً.',
+      sending: 'جاري الإرسال…', choose_job: 'اختر الوظيفة', general_app: 'تقديم عام (بدون وظيفة محددة)', brand: 'لايف بيلدنج', pick_first: 'اختر وظيفة من القائمة أولاً.',
       need_name: 'اكتب الاسم بالكامل.', need_phone: 'رقم الهاتف غير صحيح.', need_email: 'البريد الإلكتروني غير صحيح.',
       need_cv: 'يجب رفع السيرة الذاتية.', need_consent: 'يجب الموافقة على حفظ البيانات.',
       cv_big: 'حجم الملف أكبر من 5 ميجا.', send_fail: 'حدثت مشكلة في الإرسال. حاول مجدداً.'
@@ -41,7 +41,7 @@
       how_title: 'How we hire', how_s1_t: 'Apply online', how_s1_d: 'Fill the form and upload your CV in a minute.',
       how_s2_t: 'Careful review', how_s2_d: 'We review every application ourselves; none is ignored.',
       how_s3_t: 'Interview & reply', how_s3_d: 'We contact suitable candidates to set an interview.',
-      jobs_title: 'Open positions', search_ph: 'Search a role…', no_jobs: 'No roles match your search.',
+      jobs_title: 'Open positions', search_ph: 'Search a role…', no_jobs: 'No roles match your search.', no_open: 'There are no open roles right now. Send a general application and we will contact you when a suitable role opens.',
       form_title: 'Apply for a role',
       form_sub: 'Fill in your details and upload your CV (PDF or DOCX, max 5 MB). We review every application and contact shortlisted candidates.',
       f_job: 'Role', f_name: 'Full name', f_phone: 'Mobile number', f_email: 'Email',
@@ -55,7 +55,7 @@
       submit: 'Send application', success_title: 'Application received ✓',
       success_sub: 'Thank you. Your application is saved and under review. If it matches, we will call you on the number you gave.',
       rights: 'All rights reserved', back_site: 'Main website', all: 'All departments', apply: 'Apply for this role',
-      sending: 'Sending…', choose_job: 'Choose a role', pick_first: 'Pick a role from the list first.',
+      sending: 'Sending…', choose_job: 'Choose a role', general_app: 'General application (no specific role)', brand: 'Life Building', pick_first: 'Pick a role from the list first.',
       need_name: 'Enter your full name.', need_phone: 'That mobile number looks wrong.', need_email: 'That email looks wrong.',
       need_cv: 'Please attach your CV.', need_consent: 'Please accept the data consent.',
       cv_big: 'The file is larger than 5 MB.', send_fail: 'Sending failed. Please try again.'
@@ -137,7 +137,7 @@
       </article>`
       )
       .join('');
-    if (empty) empty.hidden = list.length > 0;
+    if (empty) { empty.hidden = list.length > 0; empty.textContent = t(jobs.length ? 'no_jobs' : 'no_open'); }
     wrap.querySelectorAll('[data-apply]').forEach((b) => {
       b.addEventListener('click', () => {
         const sel = document.getElementById('crJob');
@@ -152,7 +152,7 @@
     const sel = document.getElementById('crJob');
     if (!sel) return;
     sel.innerHTML =
-      `<option value="">${esc(t('choose_job'))}</option>` +
+      `<option value="general">${esc(t('general_app'))}</option>` +
       jobs.map((j) => `<option value="${esc(j.id)}">${esc(txt(j.title))} — ${esc(txt(j.dept))}</option>`).join('');
   }
 
@@ -266,7 +266,7 @@
       jobs = [];
     }
     const statEl = document.getElementById('statJobs');
-    if (statEl) statEl.textContent = String(jobs.length);
+    if (statEl) { statEl.textContent = String(jobs.length); if (!jobs.length && statEl.parentElement) statEl.parentElement.hidden = true; }
     fillJobSelect();
     renderChips();
     renderJobs();
