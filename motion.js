@@ -1,8 +1,8 @@
-/* v25.10.30 gentle motion: section reveal and stagger. Opacity/transform only, no layout shift. */
+/* Section reveal, stagger, entry cue and scroll progress bar. Opacity/transform only, no layout shift. */
 (function () {
   'use strict';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) return;
+  /* Reduced motion (also set by Android "remove animations") keeps a short fade; CSS removes the movement. */
+  if (!('IntersectionObserver' in window)) return;
   function run() {
     var vh = window.innerHeight || 800;
     var seen = new Set();
@@ -45,12 +45,28 @@
       if (el.classList.contains('in-view')) return;
       var idx = Array.prototype.indexOf.call(el.parentNode.children, el) % 4;
       if (!idx) return;
-      el.style.transitionDelay = (idx * 70) + 'ms';
+      el.style.transitionDelay = (idx * 110) + 'ms';
       var clear = function () { el.style.transitionDelay = ''; };
       el.addEventListener('transitionend', clear, { once: true });
       setTimeout(clear, 1400);
     });
   }
+  /* Thin scroll progress bar at the top: shows the page is alive while scrolling. */
+  var bar = document.createElement('div');
+  bar.className = 'mo-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var ticking = false;
+  function paint() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(paint); }
+  }, { passive: true });
+  paint();
+
   if (document.readyState === 'complete') setTimeout(run, 300);
   else window.addEventListener('load', function () { setTimeout(run, 300); }, { once: true });
 })();

@@ -970,3 +970,48 @@ html[data-theme="dark"] .contact-icon-box { background: #B3262B !important; }
 .mo-mark { position: absolute; top: 0; left: 50%; width: 64px; height: 3px; margin-left: -32px; border-radius: 0 0 3px 3px; background: var(--crimson); transform: scaleX(0); opacity: 0; transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .7s ease; pointer-events: none; }
 .mo-mark.mo-in { transform: scaleX(1); opacity: .85; }
 @media (prefers-reduced-motion: reduce) { .mo-mark { display: none; } }
+
+/* v25.10.31 phones and email always sit on the left edge (LTR), icon then number */
+#contactChannelsList .contact-item { direction: ltr; text-align: left; }
+#contactChannelsList .contact-item-head { flex-direction: row !important; justify-content: flex-start; }
+#contactChannelsList .contact-num-pill { flex-direction: row !important; justify-content: flex-start !important; gap: var(--s2, 8px); }
+#contactChannelsList .contact-num-pill .lb-num { flex: 0 1 auto; }
+#contactChannelsList .contact-email-link { direction: ltr; justify-content: flex-start; text-align: left; flex-direction: row; }
+#contactChannelsList .contact-email-link > div, #contactChannelsList .contact-email-link strong, #contactChannelsList .contact-email-link small { text-align: left; }
+.branch-foot { direction: ltr; flex-direction: column !important; align-items: flex-start !important; flex-wrap: nowrap; gap: var(--s2, 8px); }
+.branch-foot .lb-num { min-height: 32px; }
+.branch-foot .branch-icons { display: flex; align-items: center; gap: var(--s2, 8px); }
+.branch-foot .branch-icons > * { width: 40px; height: 40px; flex: none; }
+.stat-num { font-variant-numeric: tabular-nums; }
+
+/* v25.10.31 clearer scroll motion. Stronger slide and fade; reduced motion keeps a short fade only. */
+html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view) { opacity: 0; transform: translate3d(0, 36px, 0) scale(.985); }
+html .reveal-up { transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+html .reveal-up.in-view { transform: none; }
+.mo { transform: translate3d(0, 36px, 0); transition-duration: .8s; }
+.mo-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1200; background: var(--crimson); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  html .reveal-up, html .mo, html .mo-mark { transform: none !important; transition-property: opacity !important; transition-duration: .5s !important; }
+  html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view) { transform: none; }
+  .mo { transform: none; }
+  .mo-mark { display: block; }
+  .mo-progress { display: none; }
+}
+
+/* v25.10.31 branch cards: calm card, clear text hierarchy, one icon row */
+html .branches-full-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4, 24px); }
+@media (max-width: 1100px) { html .branches-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { html .branches-full-grid { grid-template-columns: 1fr; gap: var(--s3, 16px); } }
+html .branch-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2, 8px); padding: var(--s4, 24px); border-radius: var(--radius-lg, 14px); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); text-align: start; }
+html .branch-card:nth-child(even) { background: var(--bg-alt); }
+html .branch-card .branch-badge { font-size: .8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--crimson-soft); color: var(--crimson); letter-spacing: 0; }
+html[data-theme="dark"] .branch-card .branch-badge { color: #FF9A9E; }
+html .branch-card h4 { font-size: 1.3rem; font-weight: 800; line-height: 1.45; color: var(--ink); margin: var(--s1, 4px) 0 0; }
+html .branch-card .branch-addr { font-size: .95rem; line-height: 1.8; color: var(--text-muted); flex: 1 1 auto; }
+html .branch-card .branch-foot { width: 100%; margin-top: var(--s2, 8px); padding-top: var(--s3, 16px); border-top: 1px solid var(--border); }
+html .branch-card .lb-num { font-size: 1.1rem; font-weight: 800; }
+html .branch-card .branch-icons { direction: ltr; flex-direction: row !important; justify-content: flex-start; }
+html .branch-card .branch-icons > .lb-ico { order: 1; }
+html .branch-card .branch-icons > .branch-dir { order: 2; }
+html .branch-card .branch-icons > .branch-map-jump { order: 3; }
+html .branch-card .branch-icons > * { width: 40px !important; height: 40px !important; min-width: 40px !important; max-width: 40px; padding: 0 !important; box-sizing: border-box; flex: none; }

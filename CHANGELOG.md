@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.31
+Motion fix: the old code force-revealed everything 2.5s after page load, so scroll animation never showed. Removed it. Reveal is now stronger (36px slide, 0.8s, stagger), with a thin scroll progress bar and a line cue at each new section. Reduced motion (also Android "remove animations") now keeps a short fade instead of nothing. Hero stats count up from 0 once when seen (Latin digits, +14 unchanged). Phone numbers and email are LTR and left-aligned, icon then number, in Arabic and English. Branch cards redesigned: one column on phones, alternating tint, bigger name, readable address, number line, then one equal icon row (WhatsApp/call, directions, map).
+
 ## v25.10.30
 Contact icons unified: number taps call (tel:), round icon opens WhatsApp (wa.me). Landline shows the same round icon with a phone glyph. Branch cards, contact section and social icons share one class, one size and one color. Map/direction buttons and contact heading icons match. New motion.js: gentle section reveal and a short line cue when a new section enters; stagger on card grids; respects reduced motion; opacity/transform only. Cleanup: removed CHANGES-v22/v23 (archived in CHANGELOG), removed unused topicLinksOf, README rewritten in short English, header comments added. No npm dependencies, so nothing to audit; security headers, CSRF, rate limits re-checked.
 
