@@ -34,7 +34,7 @@
       "en": "Fly seamlessly from the world map straight into our active engineering sites and offices."
     },
     "sinceBadge": {
-      "ar": "منذ ٢٠١٢",
+      "ar": "منذ 2012",
       "en": "Since 2012"
     },
     "topbarHq": {
@@ -46,11 +46,11 @@
       "en": "Life Building | Engineering Consultations & Development"
     },
     "seoDescription": {
-      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير منذ ٢٠١٢ بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات.",
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير منذ 2012 بقيادة م. محمد ج. شلبي — المباني الذكية، التصميمات المعمارية والإنشائية، التنفيذ والتشطيبات.",
       "en": "Life Building Engineering Consultations & Development since 2012 — Smart buildings, architectural & structural design, execution, and luxury finishing."
     },
     "footerTagline": {
-      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير — نبني مستقبلك منذ ٢٠١٢",
+      "ar": "لايف بيلدنج للاستشارات الهندسية والتطوير — نبني مستقبلك منذ 2012",
       "en": "Life Building Engineering Consultations & Development — We build your future since 2012"
     }
   },
@@ -60,11 +60,11 @@
       "icon": "compass",
       "target": "#founder",
       "title": {
-        "ar": "١. اكتشف رؤيتنا",
+        "ar": "1. اكتشف رؤيتنا",
         "en": "1. Our Vision"
       },
       "sub": {
-        "ar": "خبرة وضمان منذ ٢٠١٢",
+        "ar": "خبرة وضمان منذ 2012",
         "en": "Trusted Since 2012"
       }
     },
@@ -73,12 +73,12 @@
       "icon": "layers",
       "target": "#services",
       "title": {
-        "ar": "٢. استكشف خدماتنا",
+        "ar": "2. استكشف خدماتنا",
         "en": "2. Our Services"
       },
       "sub": {
-        "ar": "١١ خدمة هندسية متكاملة",
-        "en": "11 Integrated Services"
+        "ar": "12 خدمة هندسية متكاملة",
+        "en": "12 Integrated Services"
       }
     },
     {
@@ -86,7 +86,7 @@
       "icon": "globe-2",
       "target": "#map-journey",
       "title": {
-        "ar": "٣. جولة الخريطة والموقع",
+        "ar": "3. جولة الخريطة والموقع",
         "en": "3. Live Map Tour"
       },
       "sub": {
@@ -99,7 +99,7 @@
       "icon": "paperclip",
       "target": "#estimator",
       "title": {
-        "ar": "٤. أرفق مخططك وابدأ",
+        "ar": "4. أرفق مخططك وابدأ",
         "en": "4. Attach & Start"
       },
       "sub": {
@@ -199,7 +199,7 @@
   "hero": {
     "backgroundImage": "assets/images/hero-architecture.jpg",
     "eyebrow": {
-      "ar": "منذ ٢٠١٢ • المباني الذكية والأنظمة البيئية",
+      "ar": "منذ 2012 • المباني الذكية والأنظمة البيئية",
       "en": "Since 2012 • Smart Buildings & Environmental Systems"
     },
     "titleLine1": {
@@ -580,7 +580,7 @@
         "en": "10th of Ramadan City"
       },
       "title": {
-        "ar": "مشروع نموذج ٢٧٦ إسكان اجتماعي",
+        "ar": "مشروع نموذج 276 إسكان اجتماعي",
         "en": "Social Housing Model 276"
       },
       "summary": {
@@ -813,11 +813,11 @@
       "id": "g1",
       "image": "assets/images/real/model-276-2.jpg",
       "step": {
-        "ar": "المرحلة ١: الهيكل والمباني",
+        "ar": "المرحلة 1: الهيكل والمباني",
         "en": "Phase 1: Structure & Masonry"
       },
       "caption": {
-        "ar": "تنفيذ الخرسانات وأعمال الطوب الأحمر في مشروع نموذج ٢٧٦",
+        "ar": "تنفيذ الخرسانات وأعمال الطوب الأحمر في مشروع نموذج 276",
         "en": "Reinforced concrete and red-brick masonry works at Model 276"
       }
     },
@@ -825,7 +825,7 @@
       "id": "g2",
       "image": "assets/images/real/site-hashmi-1.jpg",
       "step": {
-        "ar": "المرحلة ٢: المحارة والواجهات",
+        "ar": "المرحلة 2: المحارة والواجهات",
         "en": "Phase 2: Plastering & Facades"
       },
       "caption": {
@@ -837,7 +837,7 @@
       "id": "g3",
       "image": "assets/images/real/site-hashmi-2.jpg",
       "step": {
-        "ar": "المرحلة ٣: الحجر الهاشمي",
+        "ar": "المرحلة 3: الحجر الهاشمي",
         "en": "Phase 3: Hashmi Stone Cladding"
       },
       "caption": {
@@ -849,7 +849,7 @@
       "id": "g4",
       "image": "assets/images/real/site-hashmi-3.jpg",
       "step": {
-        "ar": "المرحلة ٤: دقة التسليم",
+        "ar": "المرحلة 4: دقة التسليم",
         "en": "Phase 4: Handover Precision"
       },
       "caption": {
@@ -873,7 +873,7 @@
         "en": "10th of Ramadan City"
       },
       "address": {
-        "ar": "الأردنية — بجوار عتريس للسيراميك (٤٤٦٢٩)",
+        "ar": "الأردنية — بجوار عتريس للسيراميك (44629)",
         "en": "Al-Ordoneya — Next to Etris Ceramics (44629)"
       },
       "phone": "01065188153"
@@ -911,7 +911,7 @@
         "en": "6th of October City"
       },
       "address": {
-        "ar": "٤٠ جابر بن حيان – زهراء أكتوبر الجديدة",
+        "ar": "40 جابر بن حيان – زهراء أكتوبر الجديدة",
         "en": "40 Gaber Ibn Hayyan — Zahraa October El-Gadida"
       },
       "phone": "01022815819"
@@ -930,8 +930,8 @@
         "en": "Suez"
       },
       "address": {
-        "ar": "الجناين : الحسني — شارع صلاح شيبوب",
-        "en": "El-Ganayen: El-Hasany — Salah Sheiboub St."
+        "ar": "الجناين – الحسني — شارع صلاح شيبوب",
+        "en": "El-Ganayen – El-Hasany — Salah Sheiboub St."
       },
       "phone": "01065188153"
     }
