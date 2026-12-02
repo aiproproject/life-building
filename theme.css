@@ -1026,3 +1026,8 @@ html .branch-card .branch-foot .branch-icons { justify-content: center; }
 html .branch-card .branch-foot .lb-num { justify-content: center; text-align: center; }
 html .branch-card .branch-foot { direction: ltr; }
 html .branch-card .branch-badge { align-self: center; }
+
+/* v25.10.34 tighter gap between the contact grid and the branches block (24px, spacing scale) */
+html .branches-full-wrap { margin-top: var(--s4, 24px); }
+html .branches-full-head { margin-bottom: var(--s3, 16px); }
+html .contact-hub-grid { margin-bottom: 0; padding-bottom: 0; }

@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.34
+Tightened the empty space between the contact section (form, channels, social) and the branches block: from about 38px plus padding to 16px on phones and 20px on desktop (spacing scale), and the heading-to-cards gap to one step. No content changes.
+
 ## v25.10.33
 Branch cards centered: badge, name, address, then the icon row, then the phone number below the icons. Phone numbers now show the Egypt country code, LTR, e.g. +20 106 518 8153 (mobile) and +20 55 437 0440 (landline), in the contact section and branch cards, Arabic and English. Only the displayed text changed; tel: and wa.me links and the stored numbers are untouched. Contact section keeps left alignment, icon then number.
 
