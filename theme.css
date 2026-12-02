@@ -827,3 +827,111 @@ html[data-theme="dark"] .topic-more { color: #FF9A9E !important; }
 .project-title-link { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 0; }
 .ab-proj-t, .pj-np b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .pj-hero-text h1, .of-title, .ab-hero h1 { text-wrap: balance; }
+
+/* ===== v25.10.29 spacing rhythm =====
+   One scale: 8 / 12 / 16 / 24 / 32 / 48 (72 for desktop sections).
+   Small gaps (inside a card) 8-12, between cards 16, between blocks 24-32, between sections 48. */
+:root { --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --sec-y: 48px; }
+@media (min-width: 900px) { :root { --s4: 20px; --s5: 28px; --s6: 40px; --s7: 56px; --sec-y: 72px; } }
+
+/* sections and headings */
+html .section { padding-block: var(--sec-y); }
+html .offers-section { padding-block: var(--s6); }
+html .section-header-row { margin-bottom: var(--s6); gap: var(--s4); }
+html .section-tag { margin-bottom: var(--s3); }
+html .section-title { margin-bottom: var(--s3); line-height: 1.5; }
+html .next-cta { margin-top: var(--s6); }
+html .live-site-block { margin-top: var(--s7); padding-top: var(--s6); }
+html .filter-pills { gap: var(--s2); }
+
+/* hero */
+html .hero-eyebrow { margin-bottom: var(--s4); }
+html .hero-title { line-height: 1.5; margin-bottom: var(--s4); }
+html .hero-desc { line-height: 1.85; margin-bottom: var(--s5); }
+html .hero-cta { gap: var(--s3); margin-bottom: var(--s5); }
+html .hero-stats { gap: var(--s3); margin-top: var(--s5); }
+html .stat-card { padding: var(--s3) var(--s4); }
+
+/* card interiors: padding 16, title -> meta -> body -> actions spaced by 8-12 */
+html .service-card, html .branch-card, html .contact-item { padding: var(--s4); }
+html .service-card h4, html .branch-card h4 { margin: 0 0 var(--s2); line-height: 1.5; }
+html .service-card p, html .branch-card p { margin: 0; line-height: 1.8; }
+html .branch-card { gap: var(--s2); }
+html .branch-foot { margin-top: var(--s3); gap: var(--s3); }
+html .project-body { padding: var(--s3) var(--s4); display: flex; flex-direction: column; gap: var(--s2); }
+html .project-body h3 { margin: 0; }
+html .gallery-grid figure figcaption { padding: var(--s3); line-height: 1.7; }
+html .offer-body { padding: var(--s4); gap: var(--s3); }
+html .hook-body { padding: var(--s4); }
+html .hook-list { gap: var(--s4); }
+html .hook-list li { gap: var(--s3); }
+html .hook-actions { gap: var(--s3); margin-top: var(--s4); }
+
+/* grids: 16 between cards on phones, 24 on desktop */
+html .projects-grid, html .gallery-grid, html .srv-cluster-grid, html .branches-full-grid, html .ab-projs, html .ofl-grid, html .pj-more { gap: var(--s4); }
+@media (min-width: 900px) { html .projects-grid, html .gallery-grid, html .srv-cluster-grid, html .branches-full-grid, html .ab-projs, html .ofl-grid, html .pj-more { gap: var(--s5); } }
+html .srv-cluster { margin-bottom: var(--s6); }
+html .srv-cluster-title { margin-bottom: var(--s3); }
+
+/* faq, contact, forms */
+html .faq-list { gap: var(--s3); }
+html .faq-item summary { padding: var(--s4); line-height: 1.7; }
+html .faq-item p { padding: 0 var(--s4) var(--s4); line-height: 1.85; }
+html .form-group { margin-bottom: var(--s4); }
+html .form-group label, html .cr-field label { margin-bottom: var(--s2); display: block; }
+html .cr-form { gap: var(--s4); padding: var(--s4); }
+html .cr-field { gap: var(--s2); }
+
+/* footer */
+html .footer { padding-block: var(--s6) 84px; }
+html .footer-links { margin-top: var(--s4); gap: var(--s2) var(--s5); }
+html .footer-inner { gap: var(--s5); }
+
+/* about */
+html .ab-hero { padding: var(--s7) 0 var(--s5); }
+html .ab-sec { padding-block: var(--s7); }
+html .ab-sec h2 { margin-bottom: var(--s4); line-height: 1.5; }
+html .ab-narrow p { margin: 0 0 var(--s4); line-height: 1.95; }
+html .ab-stats { gap: var(--s4); }
+html .ab-group { margin-bottom: var(--s5); }
+html .ab-group li, html .ab-sectors li { padding: var(--s3) 0; gap: var(--s2); }
+html .ab-cta { padding: var(--s7) 0 var(--s7); }
+html .ab-proj-t { padding: var(--s3) var(--s4) 0; }
+html .ab-proj-s { padding: 0 var(--s4) var(--s4); }
+
+/* offers + offer */
+html .of-wrap { padding: var(--s5) var(--s4) var(--s7); }
+html .of-title { margin: var(--s4) 0 var(--s3); line-height: 1.5; }
+html .of-lead { margin-bottom: var(--s4); }
+html .of-details h2 { margin: var(--s5) 0 var(--s3); }
+html .of-details p { margin: 0 0 var(--s3); }
+html .of-actions { gap: var(--s3); margin: var(--s5) 0; }
+html .ofl-grid { margin: var(--s5) 0; }
+html .ofl-body { padding: var(--s4); gap: var(--s3); }
+
+/* project page */
+html .pj-infocard { padding: var(--s3) var(--s4) var(--s4); }
+html .pj-facts { gap: var(--s3); }
+html .pj-fact { padding: var(--s3); gap: var(--s2); }
+html .pj-lead { margin-top: var(--s5); line-height: 1.9; }
+html .pj-step { padding-bottom: var(--s5); gap: var(--s4); }
+html .pj-step h3 { margin: 0 0 var(--s2); line-height: 1.5; }
+html .pj-sub { margin: 0 0 var(--s3); }
+html .pj-cta { padding: var(--s5); margin: var(--s5) 0 var(--s6); gap: var(--s4); }
+html .pj-np { padding: var(--s3); gap: var(--s3); }
+
+/* careers */
+html .cr-hero { padding: var(--s7) 0 var(--s6); }
+html .cr-how-step { padding: var(--s4); gap: var(--s2) var(--s3); }
+html .cr-job { padding: var(--s4); gap: var(--s3); }
+html .cr-job h3 { line-height: 1.5; }
+html .cr-section { padding-block: var(--s5); }
+
+/* chatbot panel */
+html .lba-msgs { padding: var(--s4); gap: var(--s3); }
+html .lba-chips { gap: var(--s2); padding: 0 var(--s4) var(--s3); }
+html .lba-form { padding: var(--s3) var(--s4); gap: var(--s2); }
+html .lba-head { padding: var(--s3) var(--s4); }
+html .sector-card { padding: var(--s4); }
+html .sector-card h3 { margin-bottom: var(--s2); }
+html .sectors-grid { gap: var(--s4); }

@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.29
+v25.10.29 - One spacing scale (8/12/16/24/32/48, larger on desktop) across home, about, offers, offer, project, careers, footer and chatbot: consistent section padding, card padding, gaps between title/meta/body/buttons, grid gaps, form fields, chips. No content change.
+
 ## v25.10.28
 v25.10.28 - Project title "أعمال المحارة والواجهات بالحجر الهاشمي" tightened to "المحارة وواجهات الحجر الهاشمي". Project/featured/next-project titles now wrap balanced and clamp at two lines.
 
