@@ -1,3 +1,4 @@
+// Life Building server: static files, JSON API, admin auth, mail, SEO pages. No npm dependencies.
 const http = require('node:http');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');

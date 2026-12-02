@@ -1,46 +1,59 @@
-# LIFE BUILDING — Website & Admin CMS (v22)
+# LIFE BUILDING website and admin CMS
 
-موقع لايف بيلدنج للاستشارات الهندسية والتطوير + لوحة تحكم كاملة، بدون أي مكتبات خارجية (Node.js فقط).
+Bilingual (Arabic/English) site for Life Building engineering consultancy, with an admin panel.
+Plain Node.js (18+), no npm dependencies, no build step.
 
-## التشغيل محلياً
+## Run
 
 ```bash
 node server.js
-# الموقع:  http://localhost:4173
-# الإدارة: http://localhost:4173/admin
+# site:  http://localhost:4173
+# admin: http://localhost:4173/admin
 ```
 
-لا توجد خطوات بناء (`build`). المشروع يحتاج Node.js 18 أو أحدث فقط.
+## Layout
 
-## متغيرات البيئة (اختياري)
-
-| المتغير | الغرض |
+| Path | Purpose |
 | --- | --- |
-| `PORT` | بورت التشغيل (Render يضبطه تلقائياً). |
-| `ADMIN_USERNAME` | اسم مستخدم الإدارة عند أول تشغيل فقط. |
-| `ADMIN_PASSWORD` | كلمة مرور الإدارة عند أول تشغيل فقط (8 أحرف على الأقل). |
-| `SESSION_SECRET` | سرّ توقيع جلسات الإدارة (16 حرفاً على الأقل). يُنشأ تلقائياً إن لم يوجد. |
-| `DATA_DIR` | مسار مجلد البيانات (مثال: قرص دائم على Render مثل `/var/data`). |
-| `INQUIRY_WEBHOOK_URL` | رابط Google Apps Script / أي Webhook لنسخة إضافية من كل رسالة (حماية من فقدان البيانات). |
-| `MAIL_PROVIDER` / `SMTP_*` / `RESEND_API_KEY` / `WEB3FORMS_KEY` | إعدادات البريد (أو من لوحة التحكم). |
+| `server.js`, `lib/` | HTTP server, API, auth, mail, SEO pages (`lib/bake.js` pre-renders content for crawlers) |
+| `index.html`, `about.html`, `offers.html`, `offer.html`, `project.html`, `careers.html` | Public pages |
+| `app.js` | Home page logic. Other pages use their own `*.js` |
+| `styles.css`, `theme.css`, `project.css`, `careers.css`, `assistant.css` | Styles. `theme.css` loads last and wins |
+| `motion.js` | Scroll reveal between sections. Skipped when reduced motion is on |
+| `assistant.js` | Chatbot widget |
+| `admin.html`, `admin.js`, `admin.css` | Admin panel |
+| `data/site-content.json` | Seed content. Live edits override it until the server restarts |
+| `render.yaml` | Free Render deploy. `render-paid.yaml` adds a persistent disk (about 7.25 USD/month) |
 
-## مهم — تخزين البيانات على Render
+## Environment variables
 
-الخطة المجانية على Render لا تحتفظ بالملفات: أي إعادة نشر أو إعادة تشغيل بعد سكون (spin-down) تمسح
-`data/` (الرسائل، المرفقات، تعديلات المحتوى) و`assets/images/uploads/`.
+| Name | Purpose |
+| --- | --- |
+| `PORT` | Port (Render sets it) |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | First-run admin account (password 8+ chars) |
+| `SESSION_SECRET` | Signs admin sessions (16+ chars). Generated if missing |
+| `DATA_DIR` | Folder for data. Point it at a persistent disk |
+| `MAIL_PROVIDER`, `MAIL_TO`, `MAIL_CC`, `RESEND_API_KEY`, `SMTP_*` | Inquiry email |
+| `INQUIRY_WEBHOOK_URL` | Extra copy of every inquiry (Apps Script or any webhook) |
+| `AI_ENABLED`, `AI_MODELS`, `AI_BASE_URL`, `AI_API_KEY` | Optional chatbot AI backend |
 
-الحلول المجانية:
-1. `INQUIRY_WEBHOOK_URL` إلى Google Apps Script يكتب كل رسالة في Google Sheet (مجاني تماماً وبدون كارت).
-2. أو `DATA_DIR` على قرص دائم (Render Disk — مدفوع).
-3. أو الاحتفاظ بالمحتوى في المستودع عبر تعديل `data/site-content.json` ثم إعادة النشر.
+## Render Free limits
 
-## النشر على Render
+- Restarts wipe `data/` and uploads: inquiries, admin edits, users.
+- SMTP is blocked, so mail uses Resend. The free sender only delivers to the Resend account owner until a domain is verified.
 
-`render.yaml` جاهز: خدمة Web، الخطة المجانية، `startCommand: node server.js`.
+## Security
 
-## الأمان
+- Passwords: scrypt with salt. Sessions: HMAC-signed, 7 days, revoked on logout.
+- CSRF token on admin writes. Login attempts are rate limited per IP.
+- Uploads are checked by file signature, stored outside the public path, size capped.
+- Only allow-listed file types are served. Security headers and a strict CSP are set on every response.
 
-- كلمة المرور مخزّنة بـ scrypt + salt، والجلسات موقّعة HMAC ولها مهلة 7 أيام، وتُلغى عند تسجيل الخروج.
-- CSRF token على كل عمليات الإدارة، وحد أقصى لمحاولات الدخول (5 محاولات / 15 دقيقة).
-- المرفقات تُفحص ببصمة الملف (magic bytes) لا بالامتداد، وتُخزّن خارج المسار العام.
-- ملفات المشروع والبيانات غير قابلة للتحميل من المتصفح (allowlist للامتدادات).
+## Contact link rules
+
+- Tap the number: `tel:` call. Tap the round icon: WhatsApp (`wa.me`). Landlines show a phone icon that also calls.
+- All round icons use one class, `.lb-ico`, so look and color stay the same everywhere.
+
+## Release
+
+Edit, bump `?v=` in the HTML files, add new files to the `Dockerfile` COPY lines, add a `CHANGELOG.md` entry, push to `main`. Render deploys automatically.
