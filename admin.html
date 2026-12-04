@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.36" />
-  <link rel="stylesheet" href="admin.css?v=25.10.36" />
+  <link rel="stylesheet" href="assets/vendor/leaflet.css?v=25.10.37" />
+  <link rel="stylesheet" href="admin.css?v=25.10.37" />
 </head>
 <body>
   <!-- Login Screen -->
@@ -167,6 +167,11 @@
           </div>
         </div>
         <div class="topbar-actions">
+          <div class="adm-langseg" role="group" aria-label="عرض لغات المحتوى" id="admLangSeg">
+            <button type="button" data-langmode="both" class="active" title="العربية والإنجليزية معاً / Arabic and English together">AR+EN</button>
+            <button type="button" data-langmode="ar" title="العربية فقط / Arabic only">AR</button>
+            <button type="button" data-langmode="en" title="الإنجليزية فقط / English only">EN</button>
+          </div>
           <button type="button" class="adm-icon-btn" id="admLangToggle" aria-label="English" title="English">
             <i data-lucide="languages" class="adm-ic"></i>
           </button>
@@ -1423,8 +1428,8 @@
   </div>
 
   <div class="adm-toast" id="admToast"></div>
-  <script src="assets/vendor/lucide.min.js?v=25.10.36"></script>
-  <script src="assets/vendor/leaflet.js?v=25.10.36"></script>
-  <script src="admin.js?v=25.10.36"></script>
+  <script src="assets/vendor/lucide.min.js?v=25.10.37"></script>
+  <script src="assets/vendor/leaflet.js?v=25.10.37"></script>
+  <script src="admin.js?v=25.10.37"></script>
 </body>
 </html>

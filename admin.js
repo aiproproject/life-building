@@ -336,6 +336,79 @@ function doPost(e) {
     applyAdminLanguage(admLang === 'ar' ? 'en' : 'ar');
   });
 
+  /* ---- content language visibility: AR+EN together, or one language at a time ---- */
+  const LANGMODE_KEY = 'lb_adm_langmode';
+  let admLangMode = ['both', 'ar', 'en'].includes(localStorage.getItem(LANGMODE_KEY))
+    ? localStorage.getItem(LANGMODE_KEY)
+    : 'both';
+
+  function langOfField(el) {
+    if (!el || !el.dataset) return '';
+    for (const k in el.dataset) {
+      const v = el.dataset[k];
+      if (typeof v === 'string' && /\.(ar|en)$/.test(v)) return v.slice(-2);
+    }
+    return '';
+  }
+
+  function applyLangMode() {
+    if (langModeObserver) langModeObserver.disconnect();
+    const mode = admLangMode;
+    document.querySelectorAll('#admLangSeg [data-langmode]').forEach((b) => {
+      const on = b.dataset.langmode === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.content-panes .field, .adm-modal .field').forEach((field) => {
+      const inputs = [...field.querySelectorAll('input, textarea, select')].filter((i) => langOfField(i));
+      if (!inputs.length) return;
+      const hasAr = inputs.some((i) => langOfField(i) === 'ar');
+      const hasEn = inputs.some((i) => langOfField(i) === 'en');
+      inputs.forEach((i) => {
+        const l = langOfField(i);
+        const hide = (mode === 'ar' && l === 'en') || (mode === 'en' && l === 'ar');
+        i.classList.toggle('lang-hide', hide);
+      });
+      const hideWholeField = (mode === 'ar' && hasEn && !hasAr) || (mode === 'en' && hasAr && !hasEn);
+      field.classList.toggle('lang-hide', hideWholeField);
+      const label = field.querySelector(':scope > label');
+      if (label) {
+        if (!label.dataset.orig) label.dataset.orig = label.textContent;
+        const orig = label.dataset.orig;
+        const next =
+          mode === 'ar'
+            ? orig.replace(/\s*\(\s*عربي\s*\/\s*(EN|English)\s*\)/i, ' (عربي)')
+            : mode === 'en'
+              ? orig.replace(/\s*\(\s*عربي\s*\/\s*(EN|English)\s*\)/i, ' (English)')
+              : orig;
+        if (label.textContent !== next) label.textContent = next;
+      }
+    });
+    if (langModeObserver) observeLangMode();
+  }
+
+  document.querySelectorAll('#admLangSeg [data-langmode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      admLangMode = b.dataset.langmode;
+      try { localStorage.setItem(LANGMODE_KEY, admLangMode); } catch (e) {}
+      applyLangMode();
+    });
+  });
+
+  let langModeTimer = null;
+  let langModeObserver = null;
+  function observeLangMode() {
+    document.querySelectorAll('.content-panes, .adm-modal').forEach((el) => {
+      langModeObserver.observe(el, { childList: true, subtree: true });
+    });
+  }
+  langModeObserver = new MutationObserver(() => {
+    clearTimeout(langModeTimer);
+    langModeTimer = setTimeout(applyLangMode, 60);
+  });
+  observeLangMode();
+  applyLangMode();
+
   function markDirty(dirty = true) {
     isDirty = dirty;
     if (!unsavedIndicator) return;

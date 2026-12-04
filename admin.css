@@ -1882,3 +1882,78 @@ body {
 .offer-admin-btn .split-2 { display: grid; gap: 8px; }
 .offer-admin-btn .adm-check { margin-bottom: 2px; }
 .admin-item-actions { flex-wrap: wrap; gap: 8px; }
+
+/* ==========================================================================
+   v25.10.37 — ONE SYSTEM (admin dashboard)
+   Same frame, same scale, same card, same button as the public site.
+   ========================================================================== */
+:root{
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px; --sp6:32px;
+  --r-card:16px; --r-ctl:10px; --frame:1180px;
+}
+.content-panes{ width:min(var(--frame),100%); padding:var(--sp5) var(--sp6) var(--sp6); }
+.panel{ padding:var(--sp5); margin-bottom:var(--sp5); border-radius:var(--r-card); }
+.panel-head{ margin-bottom:var(--sp4); padding-bottom:var(--sp4); gap:var(--sp4); }
+.panel-head h3{ font-size:1rem; }
+.kpi-grid{ gap:var(--sp4); margin-bottom:var(--sp5); }
+.kpi-card{ padding:var(--sp4) var(--sp5); border-radius:var(--r-card); }
+.kpi-card strong{ font-size:1.75rem; }
+.topbar-admin{ padding:var(--sp3) var(--sp6); }
+.topbar-actions{ gap:var(--sp2); }
+.topbar-actions .adm-btn, .topbar-actions .admin-user-tag{ height:40px; border-radius:var(--r-ctl); }
+.adm-btn{ height:44px; border-radius:var(--r-ctl); }
+.adm-btn-sm{ height:36px; padding-inline:12px; }
+.adm-icon-btn{ width:40px; height:40px; border-radius:var(--r-ctl); }
+.form-grid-2{ gap:var(--sp4) var(--sp5); }
+.field{ margin-bottom:var(--sp4); }
+.field label{ margin-bottom:6px; }
+.field input, .field select, .field textarea, .inline-controls select{ padding:10px 14px; border-radius:var(--r-ctl); min-height:44px; }
+.field textarea{ min-height:96px; }
+.split-2{ gap:var(--sp3); }
+.stack-list{ gap:var(--sp4); }
+.stack-row{ padding:var(--sp4); border-radius:var(--r-ctl); }
+.adm-modal-box{ border-radius:var(--r-card); }
+.adm-modal-head{ padding:var(--sp4) var(--sp5); }
+.adm-modal-body{ padding:var(--sp5); }
+.side-link{ padding:10px 14px; border-radius:var(--r-ctl); }
+.sidebar-nav{ gap:var(--sp1); }
+.inline-controls{ gap:var(--sp2); }
+.cards-admin-grid, .media-grid{ gap:var(--sp4); }
+
+/* KPI accent: one style on every screen */
+.kpi-card{ position:relative; overflow:hidden; }
+.kpi-card::after{ content:""; position:absolute; inset-block:0; inset-inline-start:0; width:3px; background:linear-gradient(180deg,var(--crimson),rgba(166,28,32,.25)); }
+
+@media (max-width: 980px){
+  .content-panes{ padding:var(--sp4) var(--sp4) var(--sp6); }
+  .kpi-grid{ gap:var(--sp3); margin-bottom:var(--sp4); }
+  .kpi-card{ padding:var(--sp3) var(--sp4); border-top:0; }
+  .panel{ padding:var(--sp4); border-radius:var(--r-card); margin-bottom:var(--sp4); }
+  .panel-head{ margin-bottom:var(--sp3); padding-bottom:var(--sp3); }
+  .topbar-admin{ padding:var(--sp3) var(--sp4); gap:var(--sp2); }
+  .form-grid-2, .cards-admin-grid, .split-2{ gap:var(--sp3); }
+}
+
+/* ---- language visibility: AR+EN together, or one language at a time ---- */
+.adm-langseg{ display:inline-flex; align-items:center; gap:2px; padding:3px; background:var(--bg); border:1px solid var(--border); border-radius:var(--r-ctl); }
+.adm-langseg button{ height:32px; min-width:44px; padding:0 10px; border:0; border-radius:8px; background:transparent; color:var(--muted); font-family:inherit; font-size:.76rem; font-weight:800; letter-spacing:.02em; cursor:pointer; transition:background .18s ease,color .18s ease; }
+.adm-langseg button:hover{ color:var(--slate); }
+.adm-langseg button.active{ background:var(--crimson); color:#fff; box-shadow:0 6px 14px -8px rgba(166,28,32,.9); }
+.adm-langseg button:focus-visible{ outline:2px solid var(--crimson); outline-offset:2px; }
+.lang-hide{ display:none !important; }
+@media (max-width: 980px){ .adm-langseg{ order:-1; } .adm-langseg button{ min-width:40px; height:30px; font-size:.72rem; } }
+
+/* single-language mode: the remaining input fills the row; stacked rows use both columns */
+.split-2:has(.lang-hide){ grid-template-columns:1fr !important; }
+@media (min-width: 981px){
+  .stack-row .form-grid-2{ grid-template-columns:1fr 1fr; gap:var(--sp3) var(--sp4); }
+  .stack-row-head{ gap:var(--sp3); flex-wrap:wrap; }
+  .stack-row-head > *{ min-width:0; }
+}
+.stack-row-head .inline-controls{ flex-wrap:nowrap; align-items:center; }
+.stack-row-head select{ max-width:240px; }
+@media (max-width: 980px){
+  #saveAllBtn span{ display:none; }
+  #saveAllBtn{ width:40px; padding:0; }
+  #saveAllBtn i{ margin:0; }
+}

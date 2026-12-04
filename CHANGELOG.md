@@ -1,5 +1,31 @@
 # Life Building site - Changelog
 
+## v25.10.37
+Full end-to-end layout review (desktop + mobile, AR + EN, public site + admin), one unified design system.
+
+Public site
+- One frame on every page: home, about, offers, project, offer and careers now share the same 1180px content frame and the same side gutters (previously 1180 vs 1120 vs 760).
+- One spacing scale (4/8/12/16/24/32/48/64/96) at every breakpoint. Removed the off-scale desktop values (20/28/40/56) that made spacing look random.
+- One card: same 16px radius and 24px padding for service, sector, branch, project, gallery, FAQ, offer and about cards. Same 24px grid gap everywhere.
+- One button: 40/46/52px heights, 10px radius, identical on public site and admin.
+- Home order is now a journey: hero > offers > services > sectors > projects > founder > map > FAQ > contact.
+- Sectors moved out of the founder section into their own section right after services (no divider lines).
+- Contact is one block: phone numbers and email stacked and aligned inside a single card; at 900px+ the info and the form sit in one shared card instead of two split cards.
+- Footer: brand, links on one line, copyright on one row, privacy on one small line. Footer height 251px > 203px, no extra page length.
+- Grids: 2 columns on phones, 3 from 700px, 4 from 900px (gallery, branches, about projects). Projects stay 2-up with 1 column on phones.
+- Header height, brand sizes and the FAQ measure are the same on every page.
+- About page: sections no longer zig-zag between a full frame and a centred 760px block; headings share one edge.
+
+Admin dashboard
+- Same frame, spacing scale, card radius and button sizes as the public site.
+- Panels, KPI cards, form fields, modals and sidebar items all use the one scale; KPI accent line uses the same style on mobile and desktop.
+- New language control in the top bar: AR+EN shows Arabic and English fields together, AR shows Arabic only, EN shows English only. Applies to every field including dynamically generated rows (journey steps, projects, offers, branches), rewrites the "(عربي / EN)" labels to the chosen language, and remembers the choice.
+- Save button collapses to its icon on phones so the top bar no longer truncates.
+
+Code review
+- 15 review passes (structure, CSS system, JS, RTL/LTR, responsive, accessibility, forms, i18n, performance, security, SEO, media, error states, dead code, consistency). Findings and fixes in QA-LOG-v25.10.37.md.
+- Fixed: text clipping in the header subtitle, half-width inputs in single-language mode, double card borders in the contact block, off-scale spacing values, inconsistent KPI accent, footer height.
+
 ## v25.10.36
 Slider: faster slide transition (0.42s to 0.3s) and project-photo fade (0.75s to 0.45s); touching, dragging or hovering stops autoplay so manual swipe always wins, the track no longer jumps mid-animation when you start a swipe, and autoplay resumes about 6s after you let go. About page: sectors and services are now cards with the existing icons (content unchanged). Touch test at 360/390/414 (AR/EN): swipe left = next, swipe right = previous, no autoplay jump after a swipe.
 
