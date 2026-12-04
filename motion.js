@@ -35,10 +35,10 @@
       if (el.classList.contains('in-view')) return;
       var idx = Array.prototype.indexOf.call(el.parentNode.children, el) % 4;
       if (!idx) return;
-      el.style.transitionDelay = (idx * 110) + 'ms';
+      el.style.transitionDelay = (idx * 80) + 'ms';
       var clear = function () { el.style.transitionDelay = ''; };
       el.addEventListener('transitionend', clear, { once: true });
-      setTimeout(clear, 1400);
+      setTimeout(clear, 900);
     });
   }
   /* Thin scroll progress bar at the top: shows the page is alive while scrolling. */

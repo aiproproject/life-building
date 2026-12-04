@@ -1,5 +1,34 @@
 # Life Building site - Changelog
 
+## v25.10.38
+Section-by-section alignment and motion pass: every section re-measured against the same frame, one type ladder, one icon language, one motion system.
+
+Typography
+- One line-height ladder: hero title 1.18 (was 1.5), section titles 1.22 (was 1.5), card titles 1.35-1.45, body copy 1.7. Arabic headings no longer float apart from their own lines.
+- One card-title size for compact cards (service, sector) and one for wide cards (project, offer, branch).
+
+Layout
+- FAQ list spans the full content frame like every other section (was 900px, flush to one side, leaving a 280px hole).
+- Offers slides use two equal columns (was 1.05fr vs 1fr, a 28px difference), mosaic gaps on the spacing scale, and the offers band follows the same section rhythm as every other section.
+- Hero stat cards use the same 16px radius as every other card (was 12px).
+- Branch cards reserve two title lines so all four cards start their address on the same row.
+- The back-to-top control in the contact CTA matches the pill height instead of floating smaller beside it.
+- Removed the divider line above the live-photos block in projects.
+
+Icons
+- Every card icon is now the same 40px crimson circle with a white glyph (services and sectors), matching contact, branches and about. Service and sector cards previously used pale rounded squares, a second icon language.
+
+Footer
+- Social icons are a plain row in the footer instead of a white card, so they read as part of the footer. Footer height 203px > 173px.
+
+Motion
+- One motion system: one 24px travel, one 0.6s duration, one easing curve, one 80ms stagger (previously 18px and 36px travel, 0.6s and 0.8s durations, 110ms stagger).
+- Removed the duplicate reveal rules that were overriding each other. Reduced motion keeps a short fade and never a transform.
+
+Verification
+- Frame audit at 390, 1000 and 1440 on every home section: each section's content sits on the same frame.
+- Request battery 57/57, 0 failures.
+
 ## v25.10.37
 Full end-to-end layout review (desktop + mobile, AR + EN, public site + admin), one unified design system.
 

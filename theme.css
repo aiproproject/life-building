@@ -1193,3 +1193,80 @@ html .footer-privacy{ grid-area:2 / 2 / 3 / 4; text-align:end; border-top:0; pad
   html .footer-inner{ grid-template-columns:1fr; }
   html .footer-brand, html .footer-links, html .footer-copy, html .footer-socials, html .footer-privacy{ grid-area:auto; justify-self:center; text-align:center; }
 }
+
+/* ==========================================================================
+   v25.10.38 — section-by-section alignment + one motion system
+   Every section re-measured against the same frame (--frame), the same
+   spacing scale and one type ladder. Motion is transform/opacity only.
+   ========================================================================== */
+:root{ --mo-dist:24px; --mo-dur:.6s; --mo-ease:cubic-bezier(.22,1,.36,1); }
+
+/* ---- one type ladder: display, section, card, body ---- */
+html .hero-title{ line-height:1.18; letter-spacing:-.022em; }
+html .section-title{ line-height:1.22; letter-spacing:-.012em; }
+html .of-title{ line-height:1.22; letter-spacing:-.012em; }
+html .section-desc, html .of-lead{ line-height:1.7; }
+html .branch-card h4{ line-height:1.3; }
+html .pj-step h3, html .cr-job h3{ line-height:1.4; }
+html .service-card h3, html .service-card h4, html .sector-card h3{ font-size:1.06rem; line-height:1.45; }
+html .project-card h3, html .offer-title-link, html .hook-title{ font-size:1.2rem; line-height:1.35; }
+html .service-card p, html .sector-card p, html .branch-card .branch-addr, html .ab-proj p{ line-height:1.7; }
+
+/* ---- FAQ: full frame width like every other section ---- */
+html .faq-list{ max-width:none; width:100%; }
+
+/* ---- hero stat cards: same radius as every other card ---- */
+html .stat-card{ border-radius:var(--r-card); }
+
+/* ---- offers: two equal columns, gaps from the scale, same section rhythm ---- */
+@media (min-width:769px){ html .offer-slide{ grid-template-columns:1fr 1fr; } }
+html .hub-grid{ gap:var(--s1); }
+html .offers-section{ padding-block:var(--sec-y); }
+
+/* ---- one motion system: one distance, one duration, one easing, one stagger ---- */
+html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view),
+html.anim-ready:not([data-animations="off"]) .mo:not(.mo-in){
+  opacity:0; transform:translate3d(0,var(--mo-dist),0);
+}
+html .reveal-up, html .mo{
+  transition:opacity var(--mo-dur) var(--mo-ease), transform var(--mo-dur) var(--mo-ease);
+}
+html .reveal-up.in-view, html .mo.mo-in{ opacity:1; transform:none; }
+html:not(.anim-ready) .mo, html[data-animations="off"] .mo{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  html.anim-ready:not([data-animations="off"]) .reveal-up:not(.in-view),
+  html.anim-ready:not([data-animations="off"]) .mo:not(.mo-in){ transform:none; }
+}
+
+/* ---- one icon language: every card icon is the same 40px crimson circle ---- */
+html .card-lucide-box{
+  width:40px; height:40px; border-radius:50%;
+  background:var(--crimson); color:#fff;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+html .card-lucide-box svg, html .card-lucide-box svg *{ color:#fff !important; stroke:#fff !important; }
+html .card-lucide-box svg{ width:20px; height:20px; }
+html .sector-card:hover .card-lucide-box,
+html .service-card:hover .card-lucide-box{ background:var(--crimson-dark, #7d1418); color:#fff; }
+html[data-theme="dark"] .card-lucide-box{ background:#B3262B; }
+html[data-theme="dark"] .sector-card:hover .card-lucide-box,
+html[data-theme="dark"] .service-card:hover .card-lucide-box{ background:#C8363B; }
+
+/* ---- branch cards: two title lines reserved so every card starts its address on the same row ---- */
+html .branch-card h4{ min-height:2.6em; display:flex; align-items:center; justify-content:center; }
+
+/* ---- CTA row: the back-to-top control matches the pill height instead of floating small ---- */
+html .next-cta .top-icon, html .invite-cta .top-icon{ width:50px; height:50px; min-width:50px; border-radius:50%; }
+
+/* ---- no divider lines: the live-photos block sits in the flow like every other block ---- */
+html .live-site-block{ border-top:0 !important; }
+
+/* ---- footer socials: a bare row on the footer, not a white card ---- */
+html .footer .footer-socials{
+  background:transparent; border:0; padding:0; border-radius:0;
+  justify-content:flex-end; gap:var(--s3); margin-top:0; flex-wrap:nowrap;
+}
+html .footer .footer-socials .social-strip-label{ color:#8FA0AC; font-weight:600; }
+@media (max-width:820px){
+  html .footer .footer-socials{ justify-content:center; flex-wrap:wrap; }
+}
