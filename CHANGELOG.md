@@ -1,5 +1,17 @@
 # Life Building site - Changelog
 
+## v25.10.39
+Visual review pass (real rendered pixels, 390 / 1000 / 1440).
+
+Icons
+- Footer social icons were stretched (34x44 instead of 34x34) because the footer grid stretched them. All icons are now locked square (aspect-ratio 1/1, no flex stretch).
+- The map-pin button on branch cards was 40x36 on phones. Now 40x40.
+- Automated check of every svg/img/icon circle on the home page at 390, 1000 and 1440: zero non-square icons.
+
+Empty areas
+- Service cards had the icon at the far end and a blank half on the wide desktop card. Icon now sits beside title and text from 700px. Services section 1641px to 1293px tall.
+- Gap audit per section: no section has an internal hole; top and bottom padding follow the one section scale.
+
 ## v25.10.38
 Section-by-section alignment and motion pass: every section re-measured against the same frame, one type ladder, one icon language, one motion system.
 
