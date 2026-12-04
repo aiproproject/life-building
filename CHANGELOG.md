@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v25.10.40
+Contact on desktop (from 1100px): the three phone numbers and the email now sit on ONE line inside one card, above the form. The info/form split into two columns is gone at this width, so the contact block is one full-width block. Below 1100px the stacked layout is unchanged.
+Checked at 1100, 1280 and 1440 in Arabic and 1440 in English: no overflow outside the card.
+
 ## v25.10.39
 Visual review pass (real rendered pixels, 390 / 1000 / 1440).
 
