@@ -1,5 +1,9 @@
 # Life Building site - Changelog
 
+## v25.10.41
+Contact order: intro, then the form, then the numbers + email block (one line, one card on desktop), then branches. Same order on phones (form first, numbers and email stacked after it).
+Branch phone numbers on phones no longer wrap onto two lines inside the 2-column cards.
+
 ## v25.10.40
 Contact on desktop (from 1100px): the three phone numbers and the email now sit on ONE line inside one card, above the form. The info/form split into two columns is gone at this width, so the contact block is one full-width block. Below 1100px the stacked layout is unchanged.
 Checked at 1100, 1280 and 1440 in Arabic and 1440 in English: no overflow outside the card.

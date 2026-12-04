@@ -1313,3 +1313,16 @@ html .card-lucide-box, html .contact-icon-box, html .top-icon{ aspect-ratio:1/1;
   html #contactChannelsList .contact-item-phones .contact-nums-row{ display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; gap:var(--s4) !important; }
   html #contactChannelsList .contact-item-phones .contact-item-head{ width:100%; }
 }
+
+/* ---- v25.10.41 contact order: intro, form, then the numbers + email block (all widths) ---- */
+html .contact-hub-grid{ display:grid; grid-template-columns:minmax(0,1fr); }
+html .contact-hub-grid .contact-info-col{ display:contents; }
+html .contact-hub-grid .contact-info-col > .section-tag{ order:1; justify-self:start; }
+html .contact-hub-grid .contact-info-col > .section-title{ order:2; }
+html .contact-hub-grid .contact-info-col > .section-desc{ order:3; }
+html .contact-hub-grid .unified-form-card{ order:4; }
+html .contact-hub-grid #contactChannelsList{ order:5; margin-block:0; }
+@media (min-width:900px){ html .contact-hub-grid{ grid-template-columns:minmax(0,1fr) !important; } }
+html .contact-hub-grid .contact-info-col > .section-title, html .contact-hub-grid .contact-info-col > .section-desc{ margin:0; }
+html .contact-hub-grid{ row-gap:var(--s4); }
+@media (max-width:600px){ html .branch-card .lb-num{ font-size:.92rem; white-space:nowrap; letter-spacing:-.01em; } html .branch-card{ padding:var(--s4) var(--s3); } }
