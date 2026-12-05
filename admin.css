@@ -1957,3 +1957,6 @@ body {
   #saveAllBtn{ width:40px; padding:0; }
   #saveAllBtn i{ margin:0; }
 }
+
+/* v25.10.42 same for the admin: sidebar and content never shift when a tab is taller or shorter */
+html{ scrollbar-gutter:stable; }

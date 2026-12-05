@@ -1326,3 +1326,6 @@ html .contact-hub-grid #contactChannelsList{ order:5; margin-block:0; }
 html .contact-hub-grid .contact-info-col > .section-title, html .contact-hub-grid .contact-info-col > .section-desc{ margin:0; }
 html .contact-hub-grid{ row-gap:var(--s4); }
 @media (max-width:600px){ html .branch-card .lb-num{ font-size:.92rem; white-space:nowrap; letter-spacing:-.01em; } html .branch-card{ padding:var(--s4) var(--s3); } }
+
+/* v25.10.42 no sideways jump when the scrollbar appears: reserve its width always */
+html{ scrollbar-gutter:stable; }

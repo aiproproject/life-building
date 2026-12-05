@@ -1,5 +1,8 @@
 # Life Building site - Changelog
 
+## v25.10.42
+Layout stability: the page and the admin reserve the scrollbar width (scrollbar-gutter: stable). Before, the header, content and the admin sidebar shifted 15px sideways whenever a page or admin tab became tall enough to need a scrollbar (for example while content loaded, or when switching admin tabs). Tested at 1920x1080, 1440x900, 1366x768.
+
 ## v25.10.41
 Contact order: intro, then the form, then the numbers + email block (one line, one card on desktop), then branches. Same order on phones (form first, numbers and email stacked after it).
 Branch phone numbers on phones no longer wrap onto two lines inside the 2-column cards.
